@@ -24,5 +24,12 @@ def get_llm_settings() -> LLMSettings:
 
 
 def create_llm_client() -> tuple[OpenAI, LLMSettings]:
+    """One attempt per provider call: max_retries=0.
+
+    The OpenAI SDK otherwise retries 429s and 5xx twice with its own backoff, inside the
+    call, which hides rate-limit waits inside "generate" latency and spends quota on retries
+    nobody sees. Retries now happen only where they are timed and recorded: the API returns
+    503 with Retry-After on a rate limit, and clients (eval/collect_answer_runs.py) wait.
+    """
     settings = get_llm_settings()
-    return OpenAI(api_key=settings.api_key, base_url=settings.base_url), settings
+    return OpenAI(api_key=settings.api_key, base_url=settings.base_url, max_retries=0), settings

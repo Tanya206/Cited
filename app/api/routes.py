@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 import re
+import time
 from urllib.parse import quote
 
 import chromadb
@@ -144,7 +145,21 @@ def highlight_evidence(chunk_id: str, request: Request, q: str = "") -> Response
 
 @router.post("/answer", response_model=AnswerResponse)
 def answer(payload: AnswerRequest, request: Request) -> AnswerResponse:
-    if not is_actionable_question(payload.query):
+    # Server-side stage timings in milliseconds. A provider call is one attempt
+    # (create_llm_client sets max_retries=0), so "generate" never includes rate-limit waits
+    # or retries; those happen in the client and are recorded there.
+    started = time.perf_counter()
+    timings: dict[str, float] = {}
+
+    def lap(stage: str, since: float) -> float:
+        now = time.perf_counter()
+        timings[stage] = round((now - since) * 1000, 1)
+        return now
+
+    actionable = is_actionable_question(payload.query)
+    mark = lap("validate_ms", started)
+    if not actionable:
+        timings["total_ms"] = round((time.perf_counter() - started) * 1000, 1)
         return AnswerResponse(
             answer=(
                 "Please ask a complete research question so I can retrieve "
@@ -154,6 +169,7 @@ def answer(payload: AnswerRequest, request: Request) -> AnswerResponse:
             retrieved_count=0,
             reranked_count=0,
             refused=True,
+            timings_ms=timings,
         )
 
     trace = answer_trace(payload.query)
@@ -167,6 +183,7 @@ def answer(payload: AnswerRequest, request: Request) -> AnswerResponse:
         }
         trace.update(metadata=prompt_info)
         services: Services = request.app.state.services
+        mark = time.perf_counter()
         retrieved = hybrid_retrieve(
             payload.query,
             services.collection,
@@ -176,8 +193,10 @@ def answer(payload: AnswerRequest, request: Request) -> AnswerResponse:
             k_per_retriever=payload.retrieve_k,
             k_final=payload.retrieve_k,
         )
+        mark = lap("retrieve_ms", mark)
         trace.update(metadata={"retrieved_count": len(retrieved)})
         reranked = services.reranker.rerank(payload.query, retrieved, payload.rerank_k)
+        mark = lap("rerank_ms", mark)
         trace.update(metadata={"reranked_count": len(reranked), "chunk_ids": [c["chunk_id"] for c in reranked]})
 
         usage: dict[str, int] = {}
@@ -186,13 +205,16 @@ def answer(payload: AnswerRequest, request: Request) -> AnswerResponse:
         except ProviderRateLimitError as error:
             # Our dependency is temporarily unavailable, not broken: 503, and pass on
             # the provider's Retry-After so clients wait instead of hammering it.
-            trace.update(output={"error": str(error), **prompt_info}, level="ERROR")
+            lap("generate_ms", mark)
+            trace.update(output={"error": str(error), **prompt_info, "timings_ms": timings}, level="ERROR")
             headers = {"Retry-After": str(error.retry_after)} if error.retry_after else None
             raise HTTPException(status_code=503, detail=str(error), headers=headers) from error
         except GenerationError as error:
-            trace.update(output={"error": str(error), **prompt_info}, level="ERROR")
+            lap("generate_ms", mark)
+            trace.update(output={"error": str(error), **prompt_info, "timings_ms": timings}, level="ERROR")
             raise HTTPException(status_code=502, detail=str(error)) from error
 
+        lap("generate_ms", mark)
         by_id = {chunk["chunk_id"]: chunk for chunk in reranked}
         citations = [
             Citation(
@@ -206,6 +228,7 @@ def answer(payload: AnswerRequest, request: Request) -> AnswerResponse:
             )
             for chunk_id in citation_ids
         ]
+        timings["total_ms"] = round((time.perf_counter() - started) * 1000, 1)
         response = AnswerResponse(
             answer=answer_text,
             citations=citations,
@@ -216,12 +239,14 @@ def answer(payload: AnswerRequest, request: Request) -> AnswerResponse:
             reranked_chunk_ids=[chunk["chunk_id"] for chunk in reranked],
             **prompt_info,
             usage=usage,
+            timings_ms=timings,
         )
         # The prompt version is also in the output, so it is recorded even if the tracing
         # backend replaces rather than merges metadata between updates.
         trace.update(output={
             "answer": answer_text, "citation_ids": citation_ids, "refused": refused, **prompt_info,
             "usage": usage,
+            "timings_ms": timings,
         })
         return response
     finally:

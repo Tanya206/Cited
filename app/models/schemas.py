@@ -39,3 +39,6 @@ class AnswerResponse(BaseModel):
     # (provider_calls, prompt_tokens, completion_tokens, total_tokens, reasoning_tokens).
     # Empty when no provider call was made.
     usage: dict[str, int] = Field(default_factory=dict)
+    # Server-side stage latency in ms: validate_ms, retrieve_ms, rerank_ms, generate_ms,
+    # total_ms. One provider attempt per call, so no rate-limit wait is inside generate_ms.
+    timings_ms: dict[str, float] = Field(default_factory=dict)
