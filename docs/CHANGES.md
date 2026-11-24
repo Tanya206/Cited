@@ -352,3 +352,32 @@ Report: `eval/results/ragas_pilot_2026-11-19.md`.
 - Spend: Groq 14,151 tokens; NIM about 136K tokens plus one timed-out run.
 
 **Tests:** 67 -> 70 passed.
+
+---
+
+## 2026-11-24: 5D part 1, latency instrumentation (branch `ws/5d-instrument`, stacked on `ws/5b-pilot`)
+
+Owner approved: instrument first, then collect the 90 v2 answers, with two conditions: rate-limit
+waits and retries recorded separately and kept out of generate latency, and the results caveat
+stating the sequential load, N and hardware. The 1,000-request no-LLM latency run stays separate.
+
+### Decision: one provider attempt per call
+- **Problem:** the OpenAI SDK retries 429 and 5xx twice inside the call with its own backoff, so a
+  server-side generate timing would silently include rate-limit waits (gap S4).
+- **Options:** keep SDK retries and accept mixed timings; turn them off and retry only in clients,
+  where waits are timed. Chosen: `max_retries=0`.
+- **Trade-off:** a transient provider 5xx now fails the live request at once (gap S18, 5G).
+- **Verification:** test asserts `client.max_retries == 0`.
+
+### Decision: where each second is recorded
+- Server: `/answer` returns `timings_ms` (validate, retrieve, rerank, generate, total) for the
+  attempt that succeeded; also in the trace output.
+- Client (`collect_answer_runs`): attempts, rate-limit waits and seconds, error retries and backoff
+  seconds, time lost on failed attempts, and the successful request's wall time, each separate.
+  A suggested wait above 900 s (a daily cap) stops the run; everything collected is kept.
+- Every record carries the load profile (sequential, local single-process server, platform).
+- `eval/latency_report.py`: nearest-rank p50/p95 per stage and for tokens, p99 only at n >= 1000,
+  waits reported separately, caveat built in. The 5 pilot answers predate timing and are listed
+  as excluded rather than mixed in.
+- **Verification:** 10 new tests (retry paths with a fake server and clock, timings present, waits
+  kept out of stage latency, percentiles). Suite 70 -> 80.
