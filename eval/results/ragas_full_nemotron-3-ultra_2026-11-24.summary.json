@@ -1,0 +1,644 @@
+{
+  "judges": [
+    "nvidia/nemotron-3-ultra-550b-a55b"
+  ],
+  "prompt_versions": [
+    "answer_v1"
+  ],
+  "generator_models": [
+    "openai/gpt-oss-20b"
+  ],
+  "embedding_model": [
+    "BAAI/bge-small-en-v1.5"
+  ],
+  "dataset_sha256": [
+    "def465d3ecaf75e98095710bf6b0a68a50c8ef3950435661310532fb1b448cb2"
+  ],
+  "scored_on": [
+    "2026-11-19",
+    "2026-11-24"
+  ],
+  "refused_not_scored": [
+    "G07",
+    "G24",
+    "G43",
+    "G48",
+    "G61",
+    "G104",
+    "G111",
+    "G118",
+    "G120"
+  ],
+  "metrics": {
+    "faithfulness": {
+      "overall": {
+        "n": 72,
+        "mean": 0.893,
+        "ci95": [
+          0.832,
+          0.945
+        ],
+        "median": 1.0,
+        "min": 0.0,
+        "share_perfect": 0.722
+      },
+      "by_category": {
+        "application": {
+          "n": 8,
+          "mean": 0.927,
+          "ci95": [
+            0.833,
+            1.0
+          ],
+          "median": 1.0,
+          "min": 0.667,
+          "share_perfect": 0.75
+        },
+        "comparison": {
+          "n": 4,
+          "mean": 0.95,
+          "ci95": [
+            0.85,
+            1.0
+          ],
+          "median": 1.0,
+          "min": 0.8,
+          "share_perfect": 0.75
+        },
+        "definition": {
+          "n": 4,
+          "mean": 0.938,
+          "ci95": [
+            0.812,
+            1.0
+          ],
+          "median": 1.0,
+          "min": 0.75,
+          "share_perfect": 0.75
+        },
+        "method": {
+          "n": 32,
+          "mean": 0.937,
+          "ci95": [
+            0.9,
+            0.969
+          ],
+          "median": 1.0,
+          "min": 0.667,
+          "share_perfect": 0.656
+        },
+        "numeric_table": {
+          "n": 17,
+          "mean": 0.765,
+          "ci95": [
+            0.529,
+            0.941
+          ],
+          "median": 1.0,
+          "min": 0.0,
+          "share_perfect": 0.765
+        },
+        "numeric_table_text": {
+          "n": 4,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "median": 1.0,
+          "min": 1.0,
+          "share_perfect": 1.0
+        }
+      },
+      "by_category_too_small": {
+        "benchmark": 1,
+        "numeric": 2
+      },
+      "by_author": {
+        "added_not_reviewed": {
+          "n": 12,
+          "mean": 0.829,
+          "ci95": [
+            0.583,
+            1.0
+          ],
+          "median": 1.0,
+          "min": 0.0,
+          "share_perfect": 0.75
+        },
+        "added_owner_reviewed": {
+          "n": 5,
+          "mean": 0.8,
+          "ci95": [
+            0.4,
+            1.0
+          ],
+          "median": 1.0,
+          "min": 0.0,
+          "share_perfect": 0.8
+        },
+        "owner_written": {
+          "n": 55,
+          "mean": 0.915,
+          "ci95": [
+            0.863,
+            0.957
+          ],
+          "median": 1.0,
+          "min": 0.0,
+          "share_perfect": 0.709
+        }
+      },
+      "by_author_too_small": {},
+      "lowest": [
+        [
+          "G63",
+          0.0
+        ],
+        [
+          "G107",
+          0.0
+        ],
+        [
+          "G108",
+          0.0
+        ],
+        [
+          "G109",
+          0.0
+        ],
+        [
+          "G46",
+          0.333
+        ]
+      ]
+    },
+    "llm_context_precision_without_reference": {
+      "overall": {
+        "n": 72,
+        "mean": 0.697,
+        "ci95": [
+          0.626,
+          0.765
+        ],
+        "median": 0.808,
+        "min": 0.0,
+        "share_perfect": 0.25
+      },
+      "by_category": {
+        "application": {
+          "n": 8,
+          "mean": 0.707,
+          "ci95": [
+            0.555,
+            0.844
+          ],
+          "median": 0.753,
+          "min": 0.333,
+          "share_perfect": 0.0
+        },
+        "comparison": {
+          "n": 4,
+          "mean": 0.261,
+          "ci95": [
+            0.0,
+            0.523
+          ],
+          "median": 0.183,
+          "min": 0.0,
+          "share_perfect": 0.0
+        },
+        "definition": {
+          "n": 4,
+          "mean": 0.68,
+          "ci95": [
+            0.456,
+            0.905
+          ],
+          "median": 0.655,
+          "min": 0.411,
+          "share_perfect": 0.25
+        },
+        "method": {
+          "n": 32,
+          "mean": 0.759,
+          "ci95": [
+            0.665,
+            0.845
+          ],
+          "median": 0.875,
+          "min": 0.167,
+          "share_perfect": 0.219
+        },
+        "numeric_table": {
+          "n": 17,
+          "mean": 0.688,
+          "ci95": [
+            0.516,
+            0.845
+          ],
+          "median": 0.833,
+          "min": 0.0,
+          "share_perfect": 0.471
+        },
+        "numeric_table_text": {
+          "n": 4,
+          "mean": 0.665,
+          "ci95": [
+            0.412,
+            0.917
+          ],
+          "median": 0.667,
+          "min": 0.325,
+          "share_perfect": 0.25
+        }
+      },
+      "by_category_too_small": {
+        "benchmark": 1,
+        "numeric": 2
+      },
+      "by_author": {
+        "added_not_reviewed": {
+          "n": 12,
+          "mean": 0.52,
+          "ci95": [
+            0.34,
+            0.701
+          ],
+          "median": 0.5,
+          "min": 0.0,
+          "share_perfect": 0.167
+        },
+        "added_owner_reviewed": {
+          "n": 5,
+          "mean": 0.84,
+          "ci95": [
+            0.52,
+            1.0
+          ],
+          "median": 1.0,
+          "min": 0.2,
+          "share_perfect": 0.8
+        },
+        "owner_written": {
+          "n": 55,
+          "mean": 0.722,
+          "ci95": [
+            0.646,
+            0.796
+          ],
+          "median": 0.81,
+          "min": 0.0,
+          "share_perfect": 0.218
+        }
+      },
+      "by_author_too_small": {},
+      "lowest": [
+        [
+          "G41",
+          0.0
+        ],
+        [
+          "G45",
+          0.0
+        ],
+        [
+          "G109",
+          0.0
+        ],
+        [
+          "G46",
+          0.167
+        ],
+        [
+          "G124",
+          0.167
+        ]
+      ]
+    },
+    "answer_relevancy": {
+      "overall": {
+        "n": 72,
+        "mean": 0.907,
+        "ci95": [
+          0.878,
+          0.933
+        ],
+        "median": 0.95,
+        "min": 0.493,
+        "share_perfect": 0.111
+      },
+      "by_category": {
+        "application": {
+          "n": 8,
+          "mean": 0.899,
+          "ci95": [
+            0.836,
+            0.957
+          ],
+          "median": 0.93,
+          "min": 0.757,
+          "share_perfect": 0.0
+        },
+        "comparison": {
+          "n": 4,
+          "mean": 0.94,
+          "ci95": [
+            0.895,
+            0.985
+          ],
+          "median": 0.947,
+          "min": 0.875,
+          "share_perfect": 0.0
+        },
+        "definition": {
+          "n": 4,
+          "mean": 0.998,
+          "ci95": [
+            0.993,
+            1.0
+          ],
+          "median": 1.0,
+          "min": 0.99,
+          "share_perfect": 0.75
+        },
+        "method": {
+          "n": 32,
+          "mean": 0.912,
+          "ci95": [
+            0.881,
+            0.939
+          ],
+          "median": 0.938,
+          "min": 0.719,
+          "share_perfect": 0.125
+        },
+        "numeric_table": {
+          "n": 17,
+          "mean": 0.839,
+          "ci95": [
+            0.746,
+            0.921
+          ],
+          "median": 0.945,
+          "min": 0.493,
+          "share_perfect": 0.0
+        },
+        "numeric_table_text": {
+          "n": 4,
+          "mean": 0.995,
+          "ci95": [
+            0.993,
+            0.999
+          ],
+          "median": 0.995,
+          "min": 0.992,
+          "share_perfect": 0.25
+        }
+      },
+      "by_category_too_small": {
+        "benchmark": 1,
+        "numeric": 2
+      },
+      "by_author": {
+        "added_not_reviewed": {
+          "n": 12,
+          "mean": 0.853,
+          "ci95": [
+            0.736,
+            0.958
+          ],
+          "median": 0.989,
+          "min": 0.493,
+          "share_perfect": 0.167
+        },
+        "added_owner_reviewed": {
+          "n": 5,
+          "mean": 0.907,
+          "ci95": [
+            0.844,
+            0.969
+          ],
+          "median": 0.945,
+          "min": 0.812,
+          "share_perfect": 0.0
+        },
+        "owner_written": {
+          "n": 55,
+          "mean": 0.918,
+          "ci95": [
+            0.892,
+            0.942
+          ],
+          "median": 0.949,
+          "min": 0.561,
+          "share_perfect": 0.109
+        }
+      },
+      "by_author_too_small": {},
+      "numeric_vs_other": {
+        "numeric": {
+          "n": 23,
+          "mean": 0.877,
+          "ci95": [
+            0.805,
+            0.942
+          ],
+          "median": 0.956,
+          "min": 0.493,
+          "share_perfect": 0.043
+        },
+        "other": {
+          "n": 49,
+          "mean": 0.92,
+          "ci95": [
+            0.897,
+            0.943
+          ],
+          "median": 0.949,
+          "min": 0.719,
+          "share_perfect": 0.143
+        }
+      },
+      "lowest": [
+        [
+          "G106",
+          0.493
+        ],
+        [
+          "G102",
+          0.51
+        ],
+        [
+          "G107",
+          0.557
+        ],
+        [
+          "G59",
+          0.561
+        ],
+        [
+          "G27",
+          0.719
+        ]
+      ]
+    },
+    "context_recall": {
+      "overall": {
+        "n": 72,
+        "mean": 0.875,
+        "ci95": [
+          0.792,
+          0.944
+        ],
+        "median": 1.0,
+        "min": 0.0,
+        "share_perfect": 0.875
+      },
+      "by_category": {
+        "application": {
+          "n": 8,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "median": 1.0,
+          "min": 1.0,
+          "share_perfect": 1.0
+        },
+        "comparison": {
+          "n": 4,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "median": 1.0,
+          "min": 1.0,
+          "share_perfect": 1.0
+        },
+        "definition": {
+          "n": 4,
+          "mean": 0.75,
+          "ci95": [
+            0.25,
+            1.0
+          ],
+          "median": 1.0,
+          "min": 0.0,
+          "share_perfect": 0.75
+        },
+        "method": {
+          "n": 32,
+          "mean": 0.938,
+          "ci95": [
+            0.844,
+            1.0
+          ],
+          "median": 1.0,
+          "min": 0.0,
+          "share_perfect": 0.938
+        },
+        "numeric_table": {
+          "n": 17,
+          "mean": 0.706,
+          "ci95": [
+            0.471,
+            0.882
+          ],
+          "median": 1.0,
+          "min": 0.0,
+          "share_perfect": 0.706
+        },
+        "numeric_table_text": {
+          "n": 4,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "median": 1.0,
+          "min": 1.0,
+          "share_perfect": 1.0
+        }
+      },
+      "by_category_too_small": {
+        "benchmark": 1,
+        "numeric": 2
+      },
+      "by_author": {
+        "added_not_reviewed": {
+          "n": 12,
+          "mean": 0.667,
+          "ci95": [
+            0.417,
+            0.917
+          ],
+          "median": 1.0,
+          "min": 0.0,
+          "share_perfect": 0.667
+        },
+        "added_owner_reviewed": {
+          "n": 5,
+          "mean": 0.8,
+          "ci95": [
+            0.4,
+            1.0
+          ],
+          "median": 1.0,
+          "min": 0.0,
+          "share_perfect": 0.8
+        },
+        "owner_written": {
+          "n": 55,
+          "mean": 0.927,
+          "ci95": [
+            0.855,
+            0.982
+          ],
+          "median": 1.0,
+          "min": 0.0,
+          "share_perfect": 0.927
+        }
+      },
+      "by_author_too_small": {},
+      "lowest": [
+        [
+          "G34",
+          0.0
+        ],
+        [
+          "G46",
+          0.0
+        ],
+        [
+          "G52",
+          0.0
+        ],
+        [
+          "G59",
+          0.0
+        ],
+        [
+          "G102",
+          0.0
+        ]
+      ]
+    }
+  },
+  "judge_cost": {
+    "records": 288,
+    "calls": 720,
+    "prompt_tokens": 1011246,
+    "completion_tokens": 478655,
+    "note": "records carried over from the pilot count their pilot calls"
+  },
+  "caveats": [
+    "Golden set written by the author and by Claude Code; scored by an LLM judge. Not an accuracy claim.",
+    "Scores are conditional on the system answering: 9 refused answerable items have no score.",
+    "One judge, one run; LLM judges vary between runs and models (second-judge agreement check pending).",
+    "Context recall depends on golden reference quality (see eval/GOLDEN_REVIEW.md)."
+  ],
+  "source": "eval/results/ragas_full_nemotron-3-ultra_2026-11-24.jsonl"
+}
