@@ -196,6 +196,10 @@ def main() -> None:
     run_config = RunConfig(
         max_workers=int(os.getenv("RAGAS_MAX_WORKERS", "2")),
         max_retries=int(os.getenv("RAGAS_MAX_RETRIES", "3")),
+        # Ragas applies this per metric score, not per call. Context precision makes one judge call
+        # per context (6 here), and a reasoning judge can need ~30-60 s each, so 180 s (the Ragas
+        # default) cut off G23 on 2026-11-24.
+        timeout=int(os.getenv("RAGAS_TIMEOUT", "600")),
     )
 
     done = completed_pairs(args.output)
