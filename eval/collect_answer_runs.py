@@ -8,6 +8,8 @@ evaluator. It does not put corpus text into Git.
 import argparse
 import json
 import math
+import os
+import platform
 import re
 import time
 from datetime import date
@@ -42,6 +44,75 @@ def _rate_limit_wait_seconds(response: requests.Response) -> int | None:
         float(amount) * _UNIT_SECONDS[unit.lower()] for amount, unit in _DURATION_PART.findall(match.group(1))
     )
     return max(1, math.ceil(seconds))
+
+
+# Recorded with every answer run so latency numbers always carry their conditions.
+# Retried with backoff (a 503 without a parseable wait is treated as transient too).
+TRANSIENT_STATUSES = {500, 502, 503, 504}
+
+LOAD_PROFILE = {
+    "pattern": "sequential, one request at a time",
+    "server": "local uvicorn, single process",
+    "platform": platform.platform(),
+    "processor": platform.processor(),
+    "logical_cpus": os.cpu_count(),
+}
+
+
+def _post_with_accounting(args, item: dict) -> tuple[dict, dict]:
+    """POST one question; retry rate limits and transient errors; account for every second.
+
+    Rate-limit waits do not count against the error-retry budget. A suggested wait longer
+    than --max-wait-seconds (a daily cap, not a per-minute limit) stops the run; everything
+    collected so far is already on disk, so --resume continues later.
+    """
+    client = {"attempts": 0, "rate_limit_waits": 0, "rate_limit_wait_s": 0.0,
+              "error_retries": 0, "error_backoff_s": 0.0, "failed_attempts_s": 0.0}
+    while True:
+        client["attempts"] += 1
+        started = time.perf_counter()
+        response = None
+        try:
+            response = requests.post(
+                f"{args.base_url}/answer",
+                json={"query": item["question"], "retrieve_k": args.retrieve_k, "rerank_k": args.rerank_k},
+                timeout=180,
+            )
+            elapsed = time.perf_counter() - started
+            if response.ok:
+                client["successful_request_ms"] = round(elapsed * 1000, 1)
+                for key in ("rate_limit_wait_s", "error_backoff_s", "failed_attempts_s"):
+                    client[key] = round(client[key], 3)
+                return response.json(), client
+            client["failed_attempts_s"] += elapsed
+            wait_seconds = _rate_limit_wait_seconds(response) if response.status_code in {429, 503} else None
+            if wait_seconds is not None:
+                if not args.wait_for_rate_limit or wait_seconds > args.max_wait_seconds:
+                    raise RuntimeError(
+                        f"{item['id']}: provider asks to wait {wait_seconds}s "
+                        f"(limit {args.max_wait_seconds}s; likely the daily token cap). Collected items are "
+                        f"saved; rerun with --resume later. Response: {response.text[:300]}"
+                    )
+                print(f"{item['id']} rate limited; waiting {wait_seconds}s")
+                client["rate_limit_waits"] += 1
+                client["rate_limit_wait_s"] += wait_seconds
+                time.sleep(wait_seconds)
+                continue
+            if response.status_code not in TRANSIENT_STATUSES:
+                response.raise_for_status()
+        except requests.RequestException as error:
+            if response is None:
+                client["failed_attempts_s"] += time.perf_counter() - started
+            if response is not None and response.status_code not in TRANSIENT_STATUSES:
+                raise RuntimeError(f"{item['id']} failed: {error}; body={response.text[:500]}") from error
+        if client["error_retries"] >= 2:
+            body = response.text[:500] if response is not None else "no response"
+            raise RuntimeError(f"{item['id']} failed after {client['attempts']} attempts; last body={body}")
+        backoff = 2 ** client["error_retries"]
+        client["error_retries"] += 1
+        client["error_backoff_s"] += backoff
+        print(f"{item['id']} transient error; retrying in {backoff}s")
+        time.sleep(backoff)
 
 
 def _completed_ids(path: Path, retry_ids: set[str] | None = None) -> set[str]:
@@ -97,6 +168,8 @@ def main() -> None:
     # configuration nobody serves (gap H3).
     parser.add_argument("--retrieve-k", type=int, default=20)
     parser.add_argument("--rerank-k", type=int, default=6)
+    parser.add_argument("--max-wait-seconds", type=int, default=900,
+                        help="stop instead of waiting longer than this (a daily cap, not a per-minute limit)")
     parser.add_argument(
         "--resume",
         action="store_true",
@@ -137,45 +210,7 @@ def main() -> None:
                 print(item["id"], "already collected; skipping")
                 continue
 
-            payload = None
-            for attempt in range(3):
-                response = None
-                try:
-                    response = requests.post(
-                        f"{args.base_url}/answer",
-                        json={"query": item["question"], "retrieve_k": args.retrieve_k, "rerank_k": args.rerank_k},
-                        timeout=180,
-                    )
-                    if response.status_code in {500, 502, 503, 504} and attempt < 2:
-                        wait_seconds = _rate_limit_wait_seconds(response)
-                        if wait_seconds is not None:
-                            if not args.wait_for_rate_limit:
-                                raise RuntimeError(
-                                    f"Groq rate limit reached. Retry after approximately "
-                                    f"{wait_seconds} seconds, then resume with "
-                                    f"--resume. Response: {response.text[:500]}"
-                                )
-                            print(
-                                f"{item['id']} Groq rate limit; waiting "
-                                f"{wait_seconds}s before retrying..."
-                            )
-                            time.sleep(wait_seconds)
-                            continue
-                        print(f"{item['id']} temporary HTTP {response.status_code}; retrying...")
-                        time.sleep(2 ** attempt)
-                        continue
-                    response.raise_for_status()
-                    payload = response.json()
-                    break
-                except requests.RequestException as error:
-                    if attempt == 2:
-                        detail = response.text[:1000] if response is not None else "no response body"
-                        raise RuntimeError(
-                            f"{item['id']} failed for question {item['question']!r}: {error}; body={detail}"
-                        ) from error
-                    print(f"{item['id']} request error; retrying...")
-                    time.sleep(2 ** attempt)
-
+            payload, client = _post_with_accounting(args, item)
             if payload is None:
                 raise RuntimeError(f"{item['id']} returned no answer payload")
 
@@ -203,6 +238,13 @@ def main() -> None:
                 "dataset": str(args.dataset).replace("\\", "/"),
                 "dataset_sha256": dataset_sha256,
                 "collected_on": date.today().isoformat(),
+                # Latency. server_timings_ms is the API's own per-stage time for the successful
+                # attempt; client is everything around it, recorded separately: rate-limit
+                # waits, error retries and time lost on failed attempts never enter the
+                # server timings.
+                "server_timings_ms": payload.get("timings_ms", {}),
+                "client": client,
+                "load": LOAD_PROFILE,
             }
             handle.write(json.dumps(_single_line(record), ensure_ascii=True) + "\n")
             print(item["id"], "contexts=", len(contexts), "refused=", record["refused"])
