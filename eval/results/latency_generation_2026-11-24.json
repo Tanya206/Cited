@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-24",
+  "n_timed": 76,
+  "excluded_without_timings": [
+    "G09",
+    "G27",
+    "G33",
+    "G60",
+    "G106"
+  ],
+  "generator_models": [
+    "openai/gpt-oss-20b"
+  ],
+  "prompt_versions": [
+    "answer_v1"
+  ],
+  "hardware": "AMD Ryzen 7 7735U (8 cores, 16 threads), 16 GB RAM (15.2 GB usable), integrated Radeon graphics, no CUDA GPU; Windows 11; generator calls go over the internet to Groq",
+  "load_profiles": [
+    {
+      "logical_cpus": 16,
+      "pattern": "sequential, one request at a time",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+      "server": "local uvicorn, single process"
+    }
+  ],
+  "stages_ms": {
+    "validate_ms": {
+      "n": 76,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "max": 0.1
+    },
+    "retrieve_ms": {
+      "n": 76,
+      "mean": 61.2,
+      "p50": 53.0,
+      "p95": 80.4,
+      "max": 316.2
+    },
+    "rerank_ms": {
+      "n": 76,
+      "mean": 1380.6,
+      "p50": 1368.6,
+      "p95": 1566.8,
+      "max": 1771.9
+    },
+    "generate_ms": {
+      "n": 76,
+      "mean": 1110.5,
+      "p50": 1073.2,
+      "p95": 1636.5,
+      "max": 2810.8
+    },
+    "total_ms": {
+      "n": 76,
+      "mean": 2560.7,
+      "p50": 2515.2,
+      "p95": 3272.3,
+      "max": 4047.2
+    }
+  },
+  "tokens_per_request": {
+    "prompt_tokens": {
+      "n": 76,
+      "mean": 2156.6,
+      "p50": 2175.0,
+      "p95": 2600.0,
+      "max": 4342.0
+    },
+    "completion_tokens": {
+      "n": 76,
+      "mean": 420.5,
+      "p50": 386.0,
+      "p95": 781.0,
+      "max": 1502.0
+    },
+    "reasoning_tokens": {
+      "n": 76,
+      "mean": 321.2,
+      "p50": 282.0,
+      "p95": 668.0,
+      "max": 1159.0
+    },
+    "total_tokens": {
+      "n": 76,
+      "mean": 2577.1,
+      "p50": 2503.0,
+      "p95": 3151.0,
+      "max": 5844.0
+    },
+    "provider_calls": {
+      "n": 76,
+      "mean": 1.0,
+      "p50": 1.0,
+      "p95": 1.0,
+      "max": 2.0
+    }
+  },
+  "client_waits_and_retries": {
+    "requests": 76,
+    "rate_limit_waits": 85,
+    "rate_limit_wait_s": 1544.0,
+    "error_retries": 0,
+    "error_backoff_s": 0.0,
+    "failed_attempts_s": 168.3
+  },
+  "caveat": "Measured on a sequential load of 76 requests (one at a time, local single-process server) on AMD Ryzen 7 7735U (8 cores, 16 threads), 16 GB RAM (15.2 GB usable), integrated Radeon graphics, no CUDA GPU; Windows 11; generator calls go over the internet to Groq. Server-side stage timings exclude rate-limit waits and retries, which are reported separately. Generate latency includes network time to the provider and its queue. p99 is not reported below n=1000. This is not a concurrency or throughput test."
+}
