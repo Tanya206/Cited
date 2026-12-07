@@ -352,3 +352,78 @@ Report: `eval/results/ragas_pilot_2026-11-19.md`.
 - Spend: Groq 14,151 tokens; NIM about 136K tokens plus one timed-out run.
 
 **Tests:** 67 -> 70 passed.
+
+---
+
+## 2026-11-24: 5D part 1, latency instrumentation (branch `ws/5d-instrument`, stacked on `ws/5b-pilot`)
+
+Owner approved: instrument first, then collect the 90 v2 answers, with two conditions: rate-limit
+waits and retries recorded separately and kept out of generate latency, and the results caveat
+stating the sequential load, N and hardware. The 1,000-request no-LLM latency run stays separate.
+
+### Decision: one provider attempt per call
+- **Problem:** the OpenAI SDK retries 429 and 5xx twice inside the call with its own backoff, so a
+  server-side generate timing would silently include rate-limit waits (gap S4).
+- **Options:** keep SDK retries and accept mixed timings; turn them off and retry only in clients,
+  where waits are timed. Chosen: `max_retries=0`.
+- **Trade-off:** a transient provider 5xx now fails the live request at once (gap S18, 5G).
+- **Verification:** test asserts `client.max_retries == 0`.
+
+### Decision: where each second is recorded
+- Server: `/answer` returns `timings_ms` (validate, retrieve, rerank, generate, total) for the
+  attempt that succeeded; also in the trace output.
+- Client (`collect_answer_runs`): attempts, rate-limit waits and seconds, error retries and backoff
+  seconds, time lost on failed attempts, and the successful request's wall time, each separate.
+  A suggested wait above 900 s (a daily cap) stops the run; everything collected is kept.
+- Every record carries the load profile (sequential, local single-process server, platform).
+- `eval/latency_report.py`: nearest-rank p50/p95 per stage and for tokens, p99 only at n >= 1000,
+  waits reported separately, caveat built in. The 5 pilot answers predate timing and are listed
+  as excluded rather than mixed in.
+- **Verification:** 10 new tests (retry paths with a fake server and clock, timings present, waits
+  kept out of stage latency, percentiles). Suite 70 -> 80.
+
+## 2026-11-24: 5B full Ragas run on golden v2 (gate G2 approved: "Approve both")
+
+### Result (`eval/results/ragas_full_nemotron-3-ultra_2026-11-24.summary.md`)
+Judge `nvidia/nemotron-3-ultra-550b-a55b` (NIM), generator `openai/gpt-oss-20b` (Groq), prompt
+`answer_v1`, retrieve k=20, rerank k=6, answer-relevancy embeddings bge-small-en-v1.5. n=72 for
+every metric: the 72 answered items of the 81 collected so far (9 not yet collected, 9 refused and
+unscored). 20 records (5 pilot items) carried over from the 2026-11-19 pilot, same judge settings.
+
+| metric | n | mean | 95% CI (bootstrap, 10k, seeded) |
+|---|---|---|---|
+| faithfulness | 72 | 0.893 | 0.832 to 0.945 |
+| context precision (no reference) | 72 | 0.697 | 0.626 to 0.765 |
+| answer relevancy | 72 | 0.907 | 0.878 to 0.933 |
+| context recall | 72 | 0.875 | 0.792 to 0.944 |
+
+Tables are the weak spot: `numeric_table` (n=17) faithfulness 0.765 and context recall 0.706,
+versus `method` (n=32) 0.937 and 0.938. Together with 5 of the 9 false refusals being table
+questions, this is answer-level evidence for 5F (gap S9).
+
+### The four faithfulness zeros, read by hand
+- G108, G109: wrong answers on table comparisons (G109 says "Yes"; the table has Inception-LSTM
+  99.73 above the paper's 99.68). Real failures.
+- G63: the answer says "85.5% top-1 accuracy"; the table column is retrieval mAP. The question
+  calls it "accuracy", so the golden item invited the error. Fix proposed in
+  `eval/GOLDEN_REVIEW.md` (needs owner say-so, gate G4).
+- G107: correct but bare ("UC Merced"); the 98.50 row is in the context. Unclear whether the
+  judge could not verify a bare comparison; not claimed either way.
+
+### Decision: per-score timeout (gap S19)
+- **Problem:** Ragas' default 180 s per score stopped the run at G23 context precision (6 calls
+  to a reasoning judge). Scores already saved were kept.
+- **Options:** fewer contexts per sample (changes the metric); a larger timeout. Chosen:
+  `RAGAS_TIMEOUT`, default 600 s (commit d80edeb).
+- **Verification:** the resumed run finished all 288 records, 0 NaN, 0 duplicates.
+
+### Second judge: not run
+NIM queued gemma-4-31b: one 11-token reply took 138 s (nemotron 1.2 s, same request). At 1800 s
+per score the first item still had no score after 30 min, so the run was stopped. Sample fixed
+in advance (`eval/results/second_judge_sample_2026-11-24.json`, 30 items, seeded, stratified).
+Retry only after a one-request latency probe under about 10 s.
+
+### Caveats
+Golden set written by the author and by Claude Code (the Claude-added items are table-heavy, so
+the by-author split is confounded with category); one judge, one run; scores are conditional on
+the system answering. Not an accuracy claim.

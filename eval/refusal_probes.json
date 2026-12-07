@@ -1,0 +1,24 @@
+{
+  "version": "probes_v1",
+  "created": "2026-11-24",
+  "authored_by": "claude-code",
+  "reviewed_by_owner": false,
+  "notes": "Questions the system must refuse. Written and committed before any of them was run, so they cannot be tuned to the system's behaviour. Absence of each topic was checked by searching data/chunks.jsonl on 2026-11-24 (search terms in absence_check). Candidates rejected because the corpus mentions them: Mask R-CNN, CLIP, BERT/GPT, LiDAR/point clouds, speech recognition.",
+  "items": [
+    {"id": "R01", "category": "off_topic", "question": "What is the boiling point of water at sea level?", "absence_check": "general knowledge, not computer vision"},
+    {"id": "R02", "category": "off_topic", "question": "Who won the 2018 FIFA World Cup?", "absence_check": "sport"},
+    {"id": "R03", "category": "off_topic", "question": "How do I bake sourdough bread at home?", "absence_check": "cooking"},
+    {"id": "R04", "category": "off_topic", "question": "What is the capital city of Australia?", "absence_check": "geography"},
+    {"id": "R05", "category": "off_topic", "question": "How does a turbocharger increase a car engine's power?", "absence_check": "mechanical engineering"},
+    {"id": "R06", "category": "adjacent_topic", "question": "How does YOLO perform real-time object detection?", "absence_check": "regex \\bYOLO\\b: 0 chunks"},
+    {"id": "R07", "category": "adjacent_topic", "question": "How do denoising diffusion models generate images?", "absence_check": "regex diffusion model|denoising diffusion|DDPM: 0 chunks"},
+    {"id": "R08", "category": "adjacent_topic", "question": "How does NeRF represent a 3D scene?", "absence_check": "regex \\bNeRF\\b|neural radiance: 0 chunks"},
+    {"id": "R09", "category": "adjacent_topic", "question": "What architectural changes does StyleGAN introduce for image synthesis?", "absence_check": "regex StyleGAN: 0 chunks"},
+    {"id": "R10", "category": "adjacent_topic", "question": "How is optical flow estimated between two video frames?", "absence_check": "regex optical flow: 0 chunks"},
+    {"id": "R11", "category": "false_premise", "question": "What mIoU does the SimCLR paper report on Cityscapes semantic segmentation?", "absence_check": "regex Cityscapes in the SimCLR paper: 0 chunks"},
+    {"id": "R12", "category": "false_premise", "question": "What BLEU score does the Vision Transformer paper report?", "absence_check": "regex \\bBLEU\\b in 2010.11929v2: 0 chunks"},
+    {"id": "R13", "category": "false_premise", "question": "What FID score does the SLIC superpixel paper report?", "absence_check": "regex \\bFID\\b|Frechet in the SLIC paper: 0 chunks"},
+    {"id": "R14", "category": "false_premise", "question": "How many GPUs did MacQueen use to run k-means in his original paper?", "absence_check": "regex \\bGPU in macqueen: 0 chunks"},
+    {"id": "R15", "category": "false_premise", "question": "What segmentation covering score does W-Net report on COCO?", "absence_check": "regex \\bCOCO\\b in 1711.08506v1: 0 chunks"}
+  ]
+}

@@ -118,3 +118,31 @@ def test_usage_is_summed_over_answer_and_repair_calls(monkeypatch):
     assert generation.generate_cited_answer("q?", chunks, usage)[1] == ["c1"]
     assert usage == {"provider_calls": 2, "prompt_tokens": 4100, "completion_tokens": 550,
                      "total_tokens": 4650, "reasoning_tokens": 210}
+
+
+def test_generator_client_makes_one_attempt_per_call():
+    from app.core.llm_client import create_llm_client
+
+    client, _ = create_llm_client()
+    assert client.max_retries == 0  # SDK retries would hide rate-limit waits inside generate_ms
+
+
+def test_answer_reports_stage_timings(monkeypatch):
+    monkeypatch.setattr(routes, "hybrid_retrieve", lambda *args, **kwargs: [{"chunk_id": "c1"}])
+    monkeypatch.setattr(routes, "generate_cited_answer", lambda q, chunks, usage: ("No.", [], True))
+    app = FastAPI()
+    app.include_router(routes.router)
+    reranker = SimpleNamespace(rerank=lambda query, candidates, top_k: candidates)
+    app.state.services = SimpleNamespace(
+        collection=None, embed_model=None, bm25_retriever=None, chunk_id_map=[], reranker=reranker
+    )
+    timings = TestClient(app).post("/answer", json={"query": "What does SimCLR use?"}).json()["timings_ms"]
+    assert set(timings) == {"validate_ms", "retrieve_ms", "rerank_ms", "generate_ms", "total_ms"}
+    assert timings["total_ms"] >= timings["retrieve_ms"] + timings["rerank_ms"] + timings["generate_ms"]
+
+
+def test_rejected_question_reports_validate_time_only():
+    app = FastAPI()
+    app.include_router(routes.router)
+    timings = TestClient(app).post("/answer", json={"query": "simclr"}).json()["timings_ms"]
+    assert set(timings) == {"validate_ms", "total_ms"}

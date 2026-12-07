@@ -38,6 +38,12 @@ Checked and left as they are:
   indexed paper reports Potsdam mIoU. It is a hard near-miss.
 - The other items: no issue found.
 
+### Found by the full Ragas run (2026-11-24): proposals only, not applied (gate G4)
+
+| Item | Issue | Evidence | Proposed fix |
+|---|---|---|---|
+| G63 | The question calls 85.5 an "accuracy". In the DINO table it is mAP for nearest-neighbour image retrieval (columns: Method, Arch., Dim., Resolution, mAP). The question led the generator to answer "85.5% top-1 accuracy", which the judge marked unsupported (faithfulness 0.0) | retrieved chunk 4 of G63: "Method Arch. Dim. Resolution mAP ... DINO ViT-B/8 1536 3202 85.5", directly followed by "4.2.1 Nearest neighbor retrieval with DINO ViT" | Question: "Which DINO configuration reaches 85.5 mAP in the nearest-neighbour retrieval table?" Waits for the owner's say-so; v1 stays frozen with the old wording |
+
 ## Systemic issues
 
 1. **Doc hit is inflated by method names.** 33 of 60 answerable questions contain an acronym or

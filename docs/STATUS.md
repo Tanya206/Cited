@@ -3,70 +3,67 @@
 Rewritten at the end of every session. Read this first, then the last entries of
 `docs/CHANGES.md` and `docs/GAPS.md`.
 
-**Last updated:** 2026-11-19 (part 2)
-**Working branch:** `ws/5b-pilot` (committed, not pushed)
-**Estimated build completion:** Tuesday 2026-11-24 (the full Ragas run adds about 1.3 days of
-Groq budget; see `eval/results/ragas_pilot_2026-11-19.md`)
+**Last updated:** 2026-11-24
+**Working branch:** `ws/5d-instrument` (committed, not pushed). Contains the 5D instrumentation,
+latency results, refusal scorer and the full Ragas results.
+**Estimated build completion:** Monday 2026-11-30 (the 2026-11-24 estimate slipped; reasons below)
 
 ## Next step
 
-1. Owner: review and push `ws/5b-pilot`; merge when CI is green.
-2. Owner, G5: set `RAGAS_MODEL=nvidia/nemotron-3-ultra-550b-a55b` in `.env`.
-3. Owner, G2: approve the full run (90 answerable v2 items: about 255K Groq tokens over about
-   1.3 days, 900 judge calls, about 1.94M NIM tokens, about 3 hours of judging), plus a
-   second-judge faithfulness check on about 30 items.
-4. Owner, G6: decide the 5F decision rule (gap S9).
-5. Assistant after G2: collect answers (resumable, waits on rate limits), judge, refusal scoring.
+1. Owner: review and push `ws/5d-instrument` (it already contains the merged `ws/5b-pilot`
+   history; no rebase needed).
+2. Owner, G4: approve or reject the G63 wording fix in `eval/GOLDEN_REVIEW.md` (85.5 is mAP,
+   not accuracy).
+3. Owner, G6: decide the 5F decision rule. New evidence for it: `numeric_table` faithfulness
+   0.765 (n=17) against 0.937 for `method` (n=32), and 5 of 9 false refusals are table questions.
+4. Assistant, once Groq's rolling daily quota frees up: start the API on port 8765, check the
+   health count is 2,771 chunks, `--resume` the collection (9 answers left), judge them, run
+   `python -m eval.run_refusals` (26 cases), re-run `python -m eval.ragas_report`.
+5. Assistant: second judge (gemma-4-31b, faithfulness, 30 fixed items) only after a one-request
+   probe answers in under about 10 s (gap S19).
 
 ## Done
 
-- Workstream 0, G1; 5A (PR #5); 5C (PR #6).
-- 5B part 1: golden v1 frozen; retrieval ladder on v1 (PR #7).
-- 5B part 2: golden v2 (101 items), v2 ladder, provider survey, resumable Ragas runner (PR #8).
-- 5B pilot: 5 items, measured costs, judge chosen (nemotron-3-ultra), 3 bugs fixed.
+- Workstream 0, G1; 5A (PR #5); 5C (PR #6); 5B part 1 (PR #7); 5B part 2 (PR #8); pilot (PR #9).
+- 5D part 1: per-stage latency and token usage in `/answer`; collector accounts waits apart.
+- Collection: 81 of 90 v2 answers. Latency n=76 sequential: total p50 2,515 ms, p95 3,272 ms;
+  rerank is the slowest stage (p50 1,369 ms).
+- Full Ragas, n=72 answered items, nemotron judge: faithfulness 0.893, context precision
+  0.697, answer relevancy 0.907, context recall 0.875 (95% CIs in the summary file).
+- 15 refusal probes committed before any run; scorer written and tested.
 
-## Measured pace (assistant wall-clock, from git)
+## Why the estimate slipped
 
-| Work | Original estimate | Measured |
-|---|---|---|
-| 5A | 1 day | 29 min |
-| 5C | 0.5 day | about 15 min |
-| 5B part 1 (ladder) | part of 3 days | 12 min |
+The 2026-11-24 completion assumed the whole collection and judging would fit in one day. Measured:
+Groq's 200K tokens/day stopped the collection at 81 of 90 answers (2,577 tokens per request on
+average), and judging hit two timeouts (gap S19). Neither is assistant time; both are provider
+limits.
 
 ## Re-estimate of the remaining work
 
-Code and reading work has run 15 to 30 times faster than the day-based estimates. The
-remaining work is mostly limited by things that pace does not change: owner reviews, gates,
-provider quotas and unmeasured compute. Agent times below are estimates scaled from the
-measured pace; the other limits are listed separately.
+Assumes one owner review sitting per day, as before.
 
 | Work | Assistant time (estimate) | What actually limits it |
 |---|---|---|
-| 5B golden review (60 items) and v2 | 1-2 h | owner spot-check of 10+ fixes |
-| 5B 20+ table questions | 1-2 h | none |
-| 5B provider survey, resumable judge, S5 fix | 1-1.5 h | none |
-| 5B pilot, then full Ragas and refusal scoring | 0.5-1 h | G2 approval; NIM 40 RPM; generator daily quota (unknown; Groq's daily limit blocked the last run) |
-| 5D observability, load run, runbook | 2-3 h | generation requests use quota |
-| 5F Docling | 1-2 h | Docling CPU time not yet measured; G2 model download; G3 rebuild (27 min on 2026-11-12) |
+| 5B finish: 9 answers, refusals, second judge | 0.5-1 h | Groq daily quota; NIM queue for gemma |
+| 5D rest: 1,000-request no-LLM latency run, runbook, injected failure | 2-3 h | none (no LLM calls for the load run) |
+| 5F Docling | 1-2 h | G6 decision rule; G2 model download; G3 rebuild (27 min on 2026-11-12) |
 | 5E CI gate, lint, red-build proof | 1-2 h | owner push to show the red build |
-| 5G Docker and AWS | 3-4 h | Docker image build; AWS steps need the owner (G5) |
+| 5G Docker and AWS | 3-4 h | AWS steps need the owner (G5) |
 | 5I README and docs | 1-2 h | final numbers |
 
-Total assistant time: about 12-20 hours. Calendar estimate, assuming one owner review sitting
-per day: 5B part 2 on 19-20 Nov, 5D and 5F on 21 Nov, 5E and 5G on 22-23 Nov, 5I on 24 Nov.
-**Most likely completion: Tuesday 2026-11-24.** Earliest: Sunday 22 Nov, if quotas and Docling
-cooperate. It slips day for day if the generator's daily quota stops the Ragas run or Docling
-on CPU takes hours. Both are measured early (pilot, one-paper Docling timing) so a slip shows
-up quickly.
+Calendar: 5B finish and 5D on 25 Nov, 5F on 26 Nov, 5E on 27 Nov, 5G on 28-29 Nov, 5I on
+30 Nov. Slips day for day if an owner sitting is skipped or a gate waits.
 
 ## Not verified
 
-- CI for `ws/5b-eval` (runs after the push).
-- Generator daily quota (Groq or replacement) and NIM credit balance.
+- CI for `ws/5d-instrument` (runs after the push).
+- NIM credit balance (gap S16); whether the gemma queue clears.
+- Answers and scores for the 9 uncollected items.
 
 ## Session end checklist
 
 - `git status` clean on the session branch; scratch files outside the repo.
-- `python -m pytest -q` passes.
+- `python -m pytest -q` passes (87 on 2026-11-24).
 - One commit per change; `docs/CHANGES.md`, `docs/GAPS.md` and this file updated.
 - Owner reviews the diff and pushes (CLAUDE.md rule 3).
