@@ -427,3 +427,37 @@ Retry only after a one-request latency probe under about 10 s.
 Golden set written by the author and by Claude Code (the Claude-added items are table-heavy, so
 the by-author split is confounded with category); one judge, one run; scores are conditional on
 the system answering. Not an accuracy claim.
+
+## 2026-12-07: 5B finished: last 9 answers, judging, refusal run (branch `ws/5b-finish`)
+
+Pre-flight before any spend: health 2,771 chunks; golden v2 content hash, prompt hash
+(`answer_v1`), generator and k=20/6 all equal to the 81 answers from 2026-11-24. (A raw-byte hash
+first looked different; the collector hashes parsed JSON, which ignores CRLF. Not a change.)
+
+### Collection and judging
+- 9 answers collected (G125-G133); G126 refused. All 90 v2 answerable items now collected,
+  10 refused (11%).
+- Same judge, resumed into the same file (it keeps its 2026-11-24 name; records carry
+  `scored_on`: 20 from 2026-11-19, 268 from 2026-11-24, 32 from 2026-12-07).
+
+| metric (n=80) | mean | 95% CI |
+|---|---|---|
+| faithfulness | 0.904 | 0.847 to 0.951 |
+| context precision (no reference) | 0.699 | 0.631 to 0.764 |
+| answer relevancy | 0.897 | 0.867 to 0.923 |
+| context recall | 0.887 | 0.812 to 0.950 |
+
+Tables stay weakest: `numeric_table` faithfulness 0.765, context recall 0.706 (n=17).
+
+### Refusal run (`eval/results/refusal_runs_2026-12-07.summary.json`)
+- Must-refuse: 22/25 refused (off-topic 5/5, false premise 5/5, in-domain 6/6, table 2/3,
+  adjacent topic 3/5). Without the flawed probe R10 (gap S22): 22/24.
+- Clarification G50: rejected by validation, as expected.
+- False refusals on answerable items: 10/90.
+- Failures read by hand: R08 answered from model knowledge with valid but unsupporting citation IDs
+  (gap S20, High); G121 read the 10% row for a 1% question (S21); R10 is grounded in the corpus
+  (S22).
+
+### Caveats
+Golden set and probes written by the author and Claude Code; one judge, one run; answers
+collected on two dates (2026-11-24 and 2026-12-07) with identical config. Not an accuracy claim.
