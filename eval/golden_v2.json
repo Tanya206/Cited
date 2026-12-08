@@ -1696,8 +1696,8 @@
     {
       "id": "G63",
       "category": "numeric_table",
-      "question": "Which DINO configuration in the table reaches 85.5 accuracy?",
-      "reference_answer": "DINO with ViT-B/8 reaches 85.5 accuracy in the listed configuration.",
+      "question": "Which DINO configuration reaches 85.5 mAP in the nearest-neighbour retrieval table?",
+      "reference_answer": "DINO with ViT-B/8 (1536-dimensional features) reaches 85.5 mAP in the nearest-neighbour retrieval table.",
       "expected_doc_ids": [
         "2104.14294v2"
       ],
@@ -1713,8 +1713,26 @@
           "doc_id": "2104.14294v2",
           "page_number": 6,
           "quote": "DINO | ViT-B/8 | 1536 | 3202 | 85.5"
+        },
+        {
+          "doc_id": "2104.14294v2",
+          "page_number": 6,
+          "quote": "Nearest neighbor retrieval with DINO ViT"
         }
-      ]
+      ],
+      "changed_in_v2": [
+        "85.5 is mAP in the nearest-neighbour retrieval table (columns Method, Arch., Dim., Resolution, mAP), not accuracy; question and reference reworded (found by the full Ragas run 2026-11-24, approved by the owner 2026-12-08)"
+      ],
+      "provenance": {
+        "authored_by": "owner",
+        "fixed_by": "claude-code",
+        "reviewed_by_owner": true,
+        "owner_review": {
+          "date": "2026-12-08",
+          "checked": "owner confirmed in chat that 85.5 is mAP, not accuracy",
+          "verdict": "ok"
+        }
+      }
     },
     {
       "id": "G64",
