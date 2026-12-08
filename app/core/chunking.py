@@ -157,11 +157,60 @@ def chunk_document(structured_path: str) -> tuple[list[dict], int]:
     return all_chunks, total_skipped
 
 
-def chunk_all(structured_dir: str, output_path: str) -> None:
+def chunk_docling_tables(sidecar_path: str) -> tuple[list[dict], int]:
+    """Docling tables as ADDITIONAL chunks (decision D1; workstream 5F).
+
+    Read from the sidecar JSON written by scripts/docling_tables.py in the separate Docling
+    venv. Body text and PyMuPDF chunks are untouched. IDs use a separate ``_d`` series so the
+    positional PyMuPDF IDs (``_c``) do not shift. Tables flagged by the sidecar (merged
+    side-by-side tables, collapsed merged cells, pseudocode, tiny) are not embedded.
+    Returns (chunks, flagged_tables_skipped).
+    """
+    with open(sidecar_path, "r", encoding="utf-8") as f:
+        sidecar = json.load(f)
+    doc_id = sidecar["doc_id"]
+    chunks, skipped, idx = [], 0, 0
+    for table in sidecar["tables"]:
+        if not table["flags"]["embed"] or not table["page_number"]:
+            skipped += 1
+            continue
+        # Docling's markdown starts with the caption; keep only the table rows and put the
+        # caption in front once, so a split piece still starts with its header row.
+        lines = [line for line in table["markdown"].split("\n") if line.startswith("|")]
+        if len(lines) < 3:
+            skipped += 1
+            continue
+        rows = "\n".join(lines)
+        prefix = f"{table['caption']}\n\n" if table["caption"] else ""
+        text = prefix + rows
+        pieces = [text] if token_len(text) <= 512 else [
+            prefix + piece for piece in split_large_table(rows, max_tokens=440)
+        ]
+        for part_num, piece_text in enumerate(pieces, start=1):
+            chunks.append({
+                "chunk_id": f"{doc_id}_d{idx:03d}",
+                "doc_id": doc_id,
+                "page_number": table["page_number"],
+                "chunk_type": "table",
+                "table_source": "docling",
+                "text": piece_text,
+                "token_count": token_len(piece_text),
+                "table_part": part_num,
+                "table_part_total": len(pieces),
+            })
+            idx += 1
+    return chunks, skipped
+
+
+def chunk_all(structured_dir: str, output_path: str, docling_dir: str | None = None) -> None:
     """Chunk every paper, write all chunks to one JSONL file, print a
-    per-type summary for a sanity check before embedding."""
+    per-type summary for a sanity check before embedding.
+
+    ``docling_dir`` (or env DOCLING_TABLES_DIR) adds Docling table chunks from sidecar files;
+    off by default (workstream 5F decides whether it becomes the default)."""
     all_chunks = []
     total_skipped = 0
+    docling_dir = docling_dir if docling_dir is not None else os.getenv("DOCLING_TABLES_DIR") or None
     files = [f for f in os.listdir(structured_dir) if f.endswith(".json")]
 
     for fname in sorted(files):
@@ -170,6 +219,11 @@ def chunk_all(structured_dir: str, output_path: str) -> None:
         all_chunks.extend(chunks)
         total_skipped += skipped
         print(f"{fname[:-5]}: {len(chunks)} chunks ({skipped} suspicious tables skipped)")
+        sidecar = os.path.join(docling_dir, fname) if docling_dir else None
+        if sidecar and os.path.exists(sidecar):
+            extra, flagged = chunk_docling_tables(sidecar)
+            all_chunks.extend(extra)
+            print(f"  + docling: {len(extra)} table chunks ({flagged} flagged tables skipped)")
 
     with open(output_path, "w", encoding="utf-8") as f:
         for chunk in all_chunks:
