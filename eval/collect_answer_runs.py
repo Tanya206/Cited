@@ -225,6 +225,8 @@ def main() -> None:
                 "user_input": item["question"],
                 "response": payload["answer"],
                 "retrieved_contexts": contexts,
+                # Which reranked chunks the answer cites (gap S20: support is checked against these).
+                "cited_chunk_ids": [c["chunk_id"] for c in payload.get("citations", [])],
                 "reference": item["reference_answer"],
                 "reference_contexts": expected_contexts,
                 "refused": payload.get("refused", False),
