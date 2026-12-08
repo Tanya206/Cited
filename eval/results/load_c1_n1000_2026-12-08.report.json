@@ -1,0 +1,78 @@
+{
+  "n_requests": 1000,
+  "status_counts": {
+    "200": 1000
+  },
+  "failure_rate": 0.0,
+  "failures_by_error": {},
+  "refusal_rate": 0.008,
+  "refusals_by_reason": {
+    "validation": 8
+  },
+  "citation_coverage": 1.0,
+  "n_answered": 992,
+  "latency_ms": {
+    "validate_ms": {
+      "n": 1000,
+      "p50": 0.5,
+      "p95": 0.7,
+      "p99": 0.8,
+      "max": 1.6
+    },
+    "retrieve_ms": {
+      "n": 992,
+      "p50": 36.7,
+      "p95": 60.4,
+      "p99": 77.5,
+      "max": 174.5
+    },
+    "rerank_ms": {
+      "n": 992,
+      "p50": 1105.6,
+      "p95": 1324.0,
+      "p99": 1457.1,
+      "max": 1508.4
+    },
+    "generate_ms": {
+      "n": 992,
+      "p50": 19.0,
+      "p95": 39.8,
+      "p99": 43.0,
+      "max": 47.3
+    },
+    "support_ms": {
+      "n": 992,
+      "p50": 0.5,
+      "p95": 0.8,
+      "p99": 0.9,
+      "max": 1.7
+    },
+    "total_ms": {
+      "n": 1000,
+      "p50": 1167.3,
+      "p95": 1386.0,
+      "p99": 1514.8,
+      "max": 1585.9
+    }
+  },
+  "tokens": {
+    "n_requests_with_provider_calls": 992,
+    "prompt_mean": 2022.3,
+    "completion_mean": 57.1
+  },
+  "estimated_cost": null,
+  "generator_models": {
+    "fake-stub": 992,
+    "null": 8
+  },
+  "prompt_versions": {
+    "answer_v1": 992,
+    "null": 8
+  },
+  "source": {
+    "log": "logs\\load_2026-12-08.jsonl",
+    "since": null,
+    "until": null,
+    "price_source": null
+  }
+}
