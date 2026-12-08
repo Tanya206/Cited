@@ -9,6 +9,8 @@ data/crops_test/
 data/chroma_db/
 data/chunks.jsonl
 data/bm25_index/
+# everything else under data/ too (baseline copies, Docling sidecars hold paper text)
+data/
 
 # environment
 .env
@@ -37,3 +39,4 @@ CLAUDE.md
 .claude/
 skills-lock.json
 logs/
+
