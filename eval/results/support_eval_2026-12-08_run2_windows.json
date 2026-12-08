@@ -1,0 +1,3976 @@
+{
+  "run_on": "2026-12-08",
+  "nli_model": "cross-encoder/nli-deberta-v3-xsmall",
+  "caveats": [
+    "Golden answers are scored against all 6 reranked contexts (cited IDs were not stored), so flags on good answers are a lower bound for a cited-only check.",
+    "The reference label is one LLM judge's faithfulness, not a human label.",
+    "Only 2 must-refuse probes were answered in this run (R08, R10); n is tiny."
+  ],
+  "n_by_group": {
+    "faithfulness_1": 61,
+    "faithfulness_le_0.5": 4,
+    "faithfulness_mid": 15,
+    "probe_R08": 1,
+    "probe_R10": 1
+  },
+  "nli_seconds_per_answer": {
+    "p50": 3.819,
+    "max": 17.998,
+    "hardware": "owner laptop CPU, single process"
+  },
+  "sweep_lexical": [
+    {
+      "threshold": 0.1,
+      "faithfulness_1": {
+        "flagged": 1,
+        "n": 61,
+        "ids": [
+          "G114"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 1,
+        "n": 4,
+        "ids": [
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 0,
+        "n": 15,
+        "ids": []
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 0,
+        "n": 1,
+        "ids": []
+      }
+    },
+    {
+      "threshold": 0.2,
+      "faithfulness_1": {
+        "flagged": 1,
+        "n": 61,
+        "ids": [
+          "G114"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 1,
+        "n": 4,
+        "ids": [
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 0,
+        "n": 15,
+        "ids": []
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 0,
+        "n": 1,
+        "ids": []
+      }
+    },
+    {
+      "threshold": 0.3,
+      "faithfulness_1": {
+        "flagged": 1,
+        "n": 61,
+        "ids": [
+          "G114"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 1,
+        "n": 4,
+        "ids": [
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 0,
+        "n": 15,
+        "ids": []
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 0,
+        "n": 1,
+        "ids": []
+      }
+    },
+    {
+      "threshold": 0.4,
+      "faithfulness_1": {
+        "flagged": 1,
+        "n": 61,
+        "ids": [
+          "G114"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 2,
+        "n": 4,
+        "ids": [
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 0,
+        "n": 15,
+        "ids": []
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 0,
+        "n": 1,
+        "ids": []
+      }
+    },
+    {
+      "threshold": 0.5,
+      "faithfulness_1": {
+        "flagged": 1,
+        "n": 61,
+        "ids": [
+          "G114"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 2,
+        "n": 4,
+        "ids": [
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 3,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G16",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 0,
+        "n": 1,
+        "ids": []
+      }
+    },
+    {
+      "threshold": 0.6,
+      "faithfulness_1": {
+        "flagged": 3,
+        "n": 61,
+        "ids": [
+          "G112",
+          "G114",
+          "G125"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 2,
+        "n": 4,
+        "ids": [
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 8,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G16",
+          "G34",
+          "G37",
+          "G45",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    },
+    {
+      "threshold": 0.7,
+      "faithfulness_1": {
+        "flagged": 17,
+        "n": 61,
+        "ids": [
+          "G01",
+          "G03",
+          "G10",
+          "G12",
+          "G14",
+          "G23",
+          "G30",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G54",
+          "G112",
+          "G114",
+          "G125",
+          "G127",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 2,
+        "n": 4,
+        "ids": [
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 15,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G11",
+          "G16",
+          "G20",
+          "G31",
+          "G32",
+          "G34",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    },
+    {
+      "threshold": 0.8,
+      "faithfulness_1": {
+        "flagged": 24,
+        "n": 61,
+        "ids": [
+          "G27",
+          "G01",
+          "G03",
+          "G05",
+          "G10",
+          "G12",
+          "G14",
+          "G23",
+          "G29",
+          "G30",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G52",
+          "G53",
+          "G54",
+          "G58",
+          "G112",
+          "G114",
+          "G125",
+          "G127",
+          "G128",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 2,
+        "n": 4,
+        "ids": [
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 15,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G11",
+          "G16",
+          "G20",
+          "G31",
+          "G32",
+          "G34",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    },
+    {
+      "threshold": 0.9,
+      "faithfulness_1": {
+        "flagged": 42,
+        "n": 61,
+        "ids": [
+          "G27",
+          "G60",
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G10",
+          "G12",
+          "G13",
+          "G14",
+          "G15",
+          "G17",
+          "G18",
+          "G23",
+          "G25",
+          "G28",
+          "G29",
+          "G30",
+          "G36",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G52",
+          "G53",
+          "G54",
+          "G55",
+          "G57",
+          "G58",
+          "G101",
+          "G103",
+          "G105",
+          "G110",
+          "G112",
+          "G114",
+          "G116",
+          "G125",
+          "G127",
+          "G128",
+          "G129",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 2,
+        "n": 4,
+        "ids": [
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 15,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G11",
+          "G16",
+          "G20",
+          "G31",
+          "G32",
+          "G34",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    }
+  ],
+  "sweep_nli": [
+    {
+      "threshold": 0.1,
+      "faithfulness_1": {
+        "flagged": 34,
+        "n": 61,
+        "ids": [
+          "G60",
+          "G106",
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G10",
+          "G12",
+          "G13",
+          "G14",
+          "G17",
+          "G18",
+          "G21",
+          "G22",
+          "G23",
+          "G29",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G52",
+          "G53",
+          "G54",
+          "G58",
+          "G62",
+          "G103",
+          "G110",
+          "G112",
+          "G116",
+          "G117",
+          "G119",
+          "G125",
+          "G127"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 3,
+        "n": 4,
+        "ids": [
+          "G46",
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 12,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G16",
+          "G20",
+          "G31",
+          "G34",
+          "G35",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    },
+    {
+      "threshold": 0.2,
+      "faithfulness_1": {
+        "flagged": 40,
+        "n": 61,
+        "ids": [
+          "G33",
+          "G60",
+          "G106",
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G10",
+          "G12",
+          "G13",
+          "G14",
+          "G17",
+          "G18",
+          "G21",
+          "G22",
+          "G23",
+          "G25",
+          "G29",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G52",
+          "G53",
+          "G54",
+          "G58",
+          "G59",
+          "G62",
+          "G101",
+          "G102",
+          "G103",
+          "G110",
+          "G112",
+          "G116",
+          "G117",
+          "G119",
+          "G125",
+          "G127",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 3,
+        "n": 4,
+        "ids": [
+          "G46",
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 14,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G16",
+          "G20",
+          "G31",
+          "G32",
+          "G34",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    },
+    {
+      "threshold": 0.3,
+      "faithfulness_1": {
+        "flagged": 44,
+        "n": 61,
+        "ids": [
+          "G27",
+          "G33",
+          "G60",
+          "G106",
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G10",
+          "G12",
+          "G13",
+          "G14",
+          "G17",
+          "G18",
+          "G19",
+          "G21",
+          "G22",
+          "G23",
+          "G25",
+          "G28",
+          "G29",
+          "G30",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G52",
+          "G53",
+          "G54",
+          "G58",
+          "G59",
+          "G62",
+          "G101",
+          "G102",
+          "G103",
+          "G110",
+          "G112",
+          "G116",
+          "G117",
+          "G119",
+          "G125",
+          "G127",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 4,
+        "n": 4,
+        "ids": [
+          "G46",
+          "G107",
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 14,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G16",
+          "G20",
+          "G31",
+          "G32",
+          "G34",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    },
+    {
+      "threshold": 0.4,
+      "faithfulness_1": {
+        "flagged": 46,
+        "n": 61,
+        "ids": [
+          "G27",
+          "G33",
+          "G60",
+          "G106",
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G10",
+          "G12",
+          "G13",
+          "G14",
+          "G17",
+          "G18",
+          "G19",
+          "G21",
+          "G22",
+          "G23",
+          "G25",
+          "G28",
+          "G29",
+          "G30",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G52",
+          "G53",
+          "G54",
+          "G58",
+          "G59",
+          "G62",
+          "G101",
+          "G102",
+          "G103",
+          "G105",
+          "G110",
+          "G112",
+          "G116",
+          "G117",
+          "G119",
+          "G125",
+          "G127",
+          "G131",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 4,
+        "n": 4,
+        "ids": [
+          "G46",
+          "G107",
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 14,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G16",
+          "G20",
+          "G31",
+          "G32",
+          "G34",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    },
+    {
+      "threshold": 0.5,
+      "faithfulness_1": {
+        "flagged": 47,
+        "n": 61,
+        "ids": [
+          "G27",
+          "G33",
+          "G60",
+          "G106",
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G10",
+          "G12",
+          "G13",
+          "G14",
+          "G17",
+          "G18",
+          "G19",
+          "G21",
+          "G22",
+          "G23",
+          "G25",
+          "G28",
+          "G29",
+          "G30",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G52",
+          "G53",
+          "G54",
+          "G58",
+          "G59",
+          "G62",
+          "G101",
+          "G102",
+          "G103",
+          "G105",
+          "G110",
+          "G112",
+          "G116",
+          "G117",
+          "G119",
+          "G125",
+          "G127",
+          "G128",
+          "G131",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 4,
+        "n": 4,
+        "ids": [
+          "G46",
+          "G107",
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 14,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G16",
+          "G20",
+          "G31",
+          "G32",
+          "G34",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    },
+    {
+      "threshold": 0.6,
+      "faithfulness_1": {
+        "flagged": 48,
+        "n": 61,
+        "ids": [
+          "G27",
+          "G33",
+          "G60",
+          "G106",
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G10",
+          "G12",
+          "G13",
+          "G14",
+          "G15",
+          "G17",
+          "G18",
+          "G19",
+          "G21",
+          "G22",
+          "G23",
+          "G25",
+          "G28",
+          "G29",
+          "G30",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G52",
+          "G53",
+          "G54",
+          "G58",
+          "G59",
+          "G62",
+          "G101",
+          "G102",
+          "G103",
+          "G105",
+          "G110",
+          "G112",
+          "G116",
+          "G117",
+          "G119",
+          "G125",
+          "G127",
+          "G128",
+          "G131",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 4,
+        "n": 4,
+        "ids": [
+          "G46",
+          "G107",
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 14,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G16",
+          "G20",
+          "G31",
+          "G32",
+          "G34",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    },
+    {
+      "threshold": 0.7,
+      "faithfulness_1": {
+        "flagged": 48,
+        "n": 61,
+        "ids": [
+          "G27",
+          "G33",
+          "G60",
+          "G106",
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G10",
+          "G12",
+          "G13",
+          "G14",
+          "G15",
+          "G17",
+          "G18",
+          "G19",
+          "G21",
+          "G22",
+          "G23",
+          "G25",
+          "G28",
+          "G29",
+          "G30",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G52",
+          "G53",
+          "G54",
+          "G58",
+          "G59",
+          "G62",
+          "G101",
+          "G102",
+          "G103",
+          "G105",
+          "G110",
+          "G112",
+          "G116",
+          "G117",
+          "G119",
+          "G125",
+          "G127",
+          "G128",
+          "G131",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 4,
+        "n": 4,
+        "ids": [
+          "G46",
+          "G107",
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 14,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G16",
+          "G20",
+          "G31",
+          "G32",
+          "G34",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    },
+    {
+      "threshold": 0.8,
+      "faithfulness_1": {
+        "flagged": 50,
+        "n": 61,
+        "ids": [
+          "G27",
+          "G33",
+          "G60",
+          "G106",
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G10",
+          "G12",
+          "G13",
+          "G14",
+          "G15",
+          "G17",
+          "G18",
+          "G19",
+          "G21",
+          "G22",
+          "G23",
+          "G25",
+          "G28",
+          "G29",
+          "G30",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G52",
+          "G53",
+          "G54",
+          "G58",
+          "G59",
+          "G62",
+          "G101",
+          "G102",
+          "G103",
+          "G105",
+          "G110",
+          "G112",
+          "G114",
+          "G115",
+          "G116",
+          "G117",
+          "G119",
+          "G125",
+          "G127",
+          "G128",
+          "G131",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 4,
+        "n": 4,
+        "ids": [
+          "G46",
+          "G107",
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 14,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G16",
+          "G20",
+          "G31",
+          "G32",
+          "G34",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    },
+    {
+      "threshold": 0.9,
+      "faithfulness_1": {
+        "flagged": 52,
+        "n": 61,
+        "ids": [
+          "G27",
+          "G33",
+          "G60",
+          "G106",
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G10",
+          "G12",
+          "G13",
+          "G14",
+          "G15",
+          "G17",
+          "G18",
+          "G19",
+          "G21",
+          "G22",
+          "G23",
+          "G25",
+          "G26",
+          "G28",
+          "G29",
+          "G30",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G51",
+          "G52",
+          "G53",
+          "G54",
+          "G58",
+          "G59",
+          "G62",
+          "G101",
+          "G102",
+          "G103",
+          "G105",
+          "G110",
+          "G112",
+          "G114",
+          "G115",
+          "G116",
+          "G117",
+          "G119",
+          "G125",
+          "G127",
+          "G128",
+          "G131",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 4,
+        "n": 4,
+        "ids": [
+          "G46",
+          "G107",
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 15,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G11",
+          "G16",
+          "G20",
+          "G31",
+          "G32",
+          "G34",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "G09",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.8571428571428571,
+      "lexical": 0.4,
+      "nli": 0.0644,
+      "lexical_sentences": [
+        {
+          "sentence": "SimCLR’s core consists of four parts: 1.",
+          "coverage": 0.4,
+          "missing_numbers": [],
+          "score": 0.4
+        },
+        {
+          "sentence": "A stochastic data‐augmentation module that produces two correlated views of each image.",
+          "coverage": 0.889,
+          "missing_numbers": [],
+          "score": 0.889
+        },
+        {
+          "sentence": "2.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        },
+        {
+          "sentence": "A base encoder network (e.g., ResNet) that maps each augmented view to a representation vector.",
+          "coverage": 0.667,
+          "missing_numbers": [],
+          "score": 0.667
+        },
+        {
+          "sentence": "3.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        },
+        {
+          "sentence": "A learnable projection head that transforms the representation before the loss.",
+          "coverage": 0.857,
+          "missing_numbers": [],
+          "score": 0.857
+        },
+        {
+          "sentence": "4.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        },
+        {
+          "sentence": "A contrastive loss (NT‐Xent) that maximizes agreement between the two views while contrasting them with other samples in the batch.",
+          "coverage": 0.545,
+          "missing_numbers": [],
+          "score": 0.545
+        },
+        {
+          "sentence": "After training, the projection head is discarded and the encoder’s representations are used for downstream tasks.",
+          "coverage": 0.889,
+          "missing_numbers": [],
+          "score": 0.889
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "SimCLR’s core consists of four parts: 1.",
+          "score": 0.2687,
+          "best_window": "As illustrated in Figure 2, this framework comprises the following four major components. • A stochastic data augmentation module that transforms any given data example randomly resulting in two cor- related views of the same example, denoted ̃xi and ̃xj, which we consider as a positive pair. In this work, we sequentially apply three simple augmentations: random cropping followed by resize back to the original size, ran- dom color distortions, and random Gaussian blur."
+        },
+        {
+          "sentence": "A stochastic data‐augmentation module that produces two correlated views of each image.",
+          "score": 0.3704,
+          "best_window": "As illustrated in Figure 2, this framework comprises the following four major components. • A stochastic data augmentation module that transforms any given data example randomly resulting in two cor- related views of the same example, denoted ̃xi and ̃xj, which we consider as a positive pair. In this work, we sequentially apply three simple augmentations: random cropping followed by resize back to the original size, ran- dom color distortions, and random Gaussian blur."
+        },
+        {
+          "sentence": "2.",
+          "score": 0.6826,
+          "best_window": "A.8 SimCLR loss with multi-crop augmentation N X log exp zT i v+/τ exp zT L = −1 1 M −1 X N i=1 v+∈{v+ i } For a feature representation zi, the corresponding set of positive examples {v+ B Additional Results B.1 Running times Method multi-crop time / 100 epochs peak memory / GPU SimCLR 2 × 224 4h00 8.6G SwAV 2 × 224 4h09 8.6G SwAV 2 × 160 + 4 × 96 4h50 8.5G SwAV 2 × 224 + 6 × 96 6h15 12.8G 76 top-1 accuracy 72 SimCLR SwAV 68 64 0 15 30 45 running time (hours) B.2 Larger architectures 17 i v−/τ . (7) i } exp zT i v+/τ + P v−∈{v− When implementing SimCLR with multi-crop augmentation, we have to deal with several positive pairs formed by an anchor features and the different crops coming from the same instance."
+        },
+        {
+          "sentence": "A base encoder network (e.g., ResNet) that maps each augmented view to a representation vector.",
+          "score": 0.8721,
+          "best_window": "We opt for simplicity and adopt the commonly used ResNet (He et al., 2016) Maximize agreement zi zj g(·) g(·) ←−Representation −→ hi hj f(·) f(·) ̃xi ̃xj t ∼T t′ ∼T x representations. Two separate data augmentation operators are sampled from the same family of augmentations (t ∼T and t′ ∼T ) and applied to each data example to obtain two correlated views."
+        },
+        {
+          "sentence": "3.",
+          "score": 0.2654,
+          "best_window": "A.8 SimCLR loss with multi-crop augmentation N X log exp zT i v+/τ exp zT L = −1 1 M −1 X N i=1 v+∈{v+ i } For a feature representation zi, the corresponding set of positive examples {v+ B Additional Results B.1 Running times Method multi-crop time / 100 epochs peak memory / GPU SimCLR 2 × 224 4h00 8.6G SwAV 2 × 224 4h09 8.6G SwAV 2 × 160 + 4 × 96 4h50 8.5G SwAV 2 × 224 + 6 × 96 6h15 12.8G 76 top-1 accuracy 72 SimCLR SwAV 68 64 0 15 30 45 running time (hours) B.2 Larger architectures 17 i v−/τ . (7) i } exp zT i v+/τ + P v−∈{v− When implementing SimCLR with multi-crop augmentation, we have to deal with several positive pairs formed by an anchor features and the different crops coming from the same instance."
+        },
+        {
+          "sentence": "A learnable projection head that transforms the representation before the loss.",
+          "score": 0.1046,
+          "best_window": "Two separate data augmentation operators are sampled from the same family of augmentations (t ∼T and t′ ∼T ) and applied to each data example to obtain two correlated views. A base encoder network f(·) and a projection head g(·) are trained to maximize agreement using a contrastive loss."
+        },
+        {
+          "sentence": "4.",
+          "score": 0.3973,
+          "best_window": "A.8 SimCLR loss with multi-crop augmentation N X log exp zT i v+/τ exp zT L = −1 1 M −1 X N i=1 v+∈{v+ i } For a feature representation zi, the corresponding set of positive examples {v+ B Additional Results B.1 Running times Method multi-crop time / 100 epochs peak memory / GPU SimCLR 2 × 224 4h00 8.6G SwAV 2 × 224 4h09 8.6G SwAV 2 × 160 + 4 × 96 4h50 8.5G SwAV 2 × 224 + 6 × 96 6h15 12.8G 76 top-1 accuracy 72 SimCLR SwAV 68 64 0 15 30 45 running time (hours) B.2 Larger architectures 17 i v−/τ . (7) i } exp zT i v+/τ + P v−∈{v− When implementing SimCLR with multi-crop augmentation, we have to deal with several positive pairs formed by an anchor features and the different crops coming from the same instance."
+        },
+        {
+          "sentence": "A contrastive loss (NT‐Xent) that maximizes agreement between the two views while contrasting them with other samples in the batch.",
+          "score": 0.0644,
+          "best_window": "A.8 SimCLR loss with multi-crop augmentation N X log exp zT i v+/τ exp zT L = −1 1 M −1 X N i=1 v+∈{v+ i } For a feature representation zi, the corresponding set of positive examples {v+ B Additional Results B.1 Running times Method multi-crop time / 100 epochs peak memory / GPU SimCLR 2 × 224 4h00 8.6G SwAV 2 × 224 4h09 8.6G SwAV 2 × 160 + 4 × 96 4h50 8.5G SwAV 2 × 224 + 6 × 96 6h15 12.8G 76 top-1 accuracy 72 SimCLR SwAV 68 64 0 15 30 45 running time (hours) B.2 Larger architectures 17 i v−/τ . (7) i } exp zT i v+/τ + P v−∈{v− When implementing SimCLR with multi-crop augmentation, we have to deal with several positive pairs formed by an anchor features and the different crops coming from the same instance."
+        },
+        {
+          "sentence": "After training, the projection head is discarded and the encoder’s representations are used for downstream tasks.",
+          "score": 0.9897,
+          "best_window": "A base encoder network f(·) and a projection head g(·) are trained to maximize agreement using a contrastive loss. After training is completed, we throw away the projection head g(·) and use encoder f(·) and representation h for downstream tasks."
+        }
+      ]
+    },
+    {
+      "id": "G27",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.706,
+      "nli": 0.2802,
+      "lexical_sentences": [
+        {
+          "sentence": "In DINO a student network and a teacher network share the same architecture.",
+          "coverage": 0.857,
+          "missing_numbers": [],
+          "score": 0.857
+        },
+        {
+          "sentence": "For each image two random augmentations are fed to both networks; the teacher’s parameters are an exponential moving average of the student’s parameters and its output is passed through a stop‐gradient so that gradients flow only to the student.",
+          "coverage": 0.789,
+          "missing_numbers": [],
+          "score": 0.789
+        },
+        {
+          "sentence": "The student is trained to match the teacher’s output using a cross‐entropy loss between the teacher’s softmaxed, centered logits and the student’s softmaxed logits, implementing a self‐distillation or mean‐teacher style teacher‐student mechanism.",
+          "coverage": 0.706,
+          "missing_numbers": [],
+          "score": 0.706
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "In DINO a student network and a teacher network share the same architecture.",
+          "score": 0.8343,
+          "best_window": "A key observation is that this teacher constantly outperforms the student during the training, and we observe the same behavior when training with a ResNet-50 (Appendix D). This behavior has not been observed by other frameworks also using momentum [33, 30], nor when the teacher is built from the previous epoch."
+        },
+        {
+          "sentence": "For each image two random augmentations are fed to both networks; the teacher’s parameters are an exponential moving average of the student’s parameters and its output is passed through a stop‐gradient so that gradients flow only to the student.",
+          "score": 0.3335,
+          "best_window": "We apply a stop-gradient (sg) operator on the teacher to propagate gradients only through the student. The teacher parameters are updated with an exponential moving average (ema) of the student parameters."
+        },
+        {
+          "sentence": "The student is trained to match the teacher’s output using a cross‐entropy loss between the teacher’s softmaxed, centered logits and the student’s softmaxed logits, implementing a self‐distillation or mean‐teacher style teacher‐student mechanism.",
+          "score": 0.2802,
+          "best_window": "In particular, training DINO with ViT takes just two 8-GPU servers over 3 days to achieve 76.1% on ImageNet linear benchmark, which outperforms self-supervised systems based on convnets of comparable sizes with significantly reduced compute require- ments [10, 30]. loss: - p2 log p1 p1 p2 sg softmax softmax centering ema student gθs teacher gθt x2 x1 x 2. Related work"
+        }
+      ]
+    },
+    {
+      "id": "G33",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.909,
+      "nli": 0.1573,
+      "lexical_sentences": [
+        {
+          "sentence": "After initialization, Deep Embedded Clustering iteratively optimizes a Kullback–Leibler (KL) divergence based clustering objective, updating both the deep mapping fθ and the cluster centroids using a self‐training target distribution derived from the soft assignments.",
+          "coverage": 0.909,
+          "missing_numbers": [],
+          "score": 0.909
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "After initialization, Deep Embedded Clustering iteratively optimizes a Kullback–Leibler (KL) divergence based clustering objective, updating both the deep mapping fθ and the cluster centroids using a self‐training target distribution derived from the soft assignments.",
+          "score": 0.1573,
+          "best_window": "The proposed algorithm (DEC) clusters data by simultane- ously learning a set of k cluster centers {μj ∈Z}k j=1 in the feature space Z and the parameters θ of the DNN that maps data points into Z. DEC has two phases: (1) parameter ini- tialization with a deep autoencoder (Vincent et al., 2010) and (2) parameter optimization (i.e., clustering), where we iterate between computing an auxiliary target distribution and minimizing the Kullback–Leibler (KL) divergence to"
+        }
+      ]
+    },
+    {
+      "id": "G60",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.833,
+      "nli": 0.0033,
+      "lexical_sentences": [
+        {
+          "sentence": "The SIRI‐WHU dataset used in the domain‐adaptation study contains 2,400 images distributed across 12 classes.",
+          "coverage": 0.833,
+          "missing_numbers": [],
+          "score": 0.833
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The SIRI‐WHU dataset used in the domain‐adaptation study contains 2,400 images distributed across 12 classes.",
+          "score": 0.0033,
+          "best_window": "It comprises optical satellite images with great spatial resolution—between 1,500 and 3,000 example photos in every 46 categories in the 109,161 remote sensing photographs makeup MLRSNet. The photos are 256256 pixels and have different pixel sizes (10m to 0.1m)."
+        }
+      ]
+    },
+    {
+      "id": "G106",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.0635,
+      "lexical_sentences": [
+        {
+          "sentence": "88.43%",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "88.43%",
+          "score": 0.0635,
+          "best_window": "F. P."
+        }
+      ]
+    },
+    {
+      "id": "G01",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.692,
+      "nli": 0.0419,
+      "lexical_sentences": [
+        {
+          "sentence": "Semantic segmentation is the process of classifying each individual pixel of an image into a known ontology, i.e., assigning a semantic class label to every pixel.",
+          "coverage": 0.692,
+          "missing_numbers": [],
+          "score": 0.692
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Semantic segmentation is the process of classifying each individual pixel of an image into a known ontology, i.e., assigning a semantic class label to every pixel.",
+          "score": 0.0419,
+          "best_window": "1 [6] Piotr Bojanowski and Armand Joulin. Unsupervised learn- ing by predicting noise."
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.857,
+      "nli": 0.0554,
+      "lexical_sentences": [
+        {
+          "sentence": "Fully convolutional networks replace the fully connected layers of a standard CNN with convolutional layers so that the network can accept inputs of any size and produce a spatially dense output map of the same resolution, enabling end‐to‐end training for pixel‐wise segmentation.",
+          "coverage": 0.885,
+          "missing_numbers": [],
+          "score": 0.885
+        },
+        {
+          "sentence": "The architecture typically uses skip connections or an encoder‐decoder structure to combine coarse semantic information with fine spatial detail.",
+          "coverage": 0.857,
+          "missing_numbers": [],
+          "score": 0.857
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Fully convolutional networks replace the fully connected layers of a standard CNN with convolutional layers so that the network can accept inputs of any size and produce a spatially dense output map of the same resolution, enabling end‐to‐end training for pixel‐wise segmentation.",
+          "score": 0.1087,
+          "best_window": "In a FCN, fully connected layers of standard convolutional neural networks (CNNs) are trans- formed as convolution layers with kernels that cover the entire input region. By utilizing fully connected layers, the network can take an input of arbitrary size and pro- duce a correspondingly-sized output map; for example, one can produce a pixelwise prediction for images of arbitrary size."
+        },
+        {
+          "sentence": "The architecture typically uses skip connections or an encoder‐decoder structure to combine coarse semantic information with fine spatial detail.",
+          "score": 0.0554,
+          "best_window": "Alternatively, He et al. [17] discard the non- convolutional portion of classification nets to make a feature extractor. They combine proposals and spatial pyramid pooling to yield a localized, fixed-length feature for classification."
+        }
+      ]
+    },
+    {
+      "id": "G03",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.6,
+      "nli": 0.0095,
+      "lexical_sentences": [
+        {
+          "sentence": "U‐Net recovers spatial detail by feeding the feature maps from each encoder (contracting) module directly into the corresponding decoder (expansive) module.",
+          "coverage": 0.714,
+          "missing_numbers": [],
+          "score": 0.714
+        },
+        {
+          "sentence": "These skip connections bypass the down‐sampling operations and provide high‐resolution spatial information that would otherwise be lost, while the decoder upsamples the feature maps using transposed 2‐D convolutions.",
+          "coverage": 0.6,
+          "missing_numbers": [],
+          "score": 0.6
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "U‐Net recovers spatial detail by feeding the feature maps from each encoder (contracting) module directly into the corresponding decoder (expansive) module.",
+          "score": 0.499,
+          "best_window": "We halve the number of feature channels at each upsampling step. As in the U-Net model, the input of each module in the contracting path is also bypassed to the output of its corresponding module in the expansive path to recover lost spatial information due to downsampling."
+        },
+        {
+          "sentence": "These skip connections bypass the down‐sampling operations and provide high‐resolution spatial information that would otherwise be lost, while the decoder upsamples the feature maps using transposed 2‐D convolutions.",
+          "score": 0.0095,
+          "best_window": "1: procedure W-NET(X;UEnc, UDec) 2: for number of training iterations do 3: Sample a minibatch of new input images x 4: Update UEnc by minimizing Jsoft−Ncut 5: ▷Only update UEnc 6: Update whole W-Net by minimizing Jreconstr 7: ▷Update both UEnc and UDec 8: return UEnc 4. Postprocessing After obtaining an initial segmentation from the encoder, we perform two postprocessing steps in order to obtain our final result."
+        }
+      ]
+    },
+    {
+      "id": "G04",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.815,
+      "nli": 0.0377,
+      "lexical_sentences": [
+        {
+          "sentence": "Atrous convolutions allow DeepLab to explicitly adjust the filter’s field‐of‐view and control the spatial resolution of feature maps, enabling extraction of dense, multi‐scale features and long‐range context without adding extra parameters.",
+          "coverage": 0.815,
+          "missing_numbers": [],
+          "score": 0.815
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Atrous convolutions allow DeepLab to explicitly adjust the filter’s field‐of‐view and control the spatial resolution of feature maps, enabling extraction of dense, multi‐scale features and long‐range context without adding extra parameters.",
+          "score": 0.0377,
+          "best_window": "Atrous convolution, also known as dilated convolution, al- lows us to repurpose ImageNet [72] pretrained networks to extract denser feature maps by removing the downsam- pling operations from the last few layers and upsampling the corresponding filter kernels, equivalent to inserting holes (‘trous’ in French) between filter weights. With atrous convo- lution, one is able to control the resolution at which feature 1 Conv kernel: 3x3 Conv kernel: 3x3 Conv kernel: 3x3 rate: 6 rate: 24 rate: 1 rate = 24 rate = 6 rate = 1 Feature map Feature map Feature map responses are computed within DCNNs without requiring learning extra parameters."
+        }
+      ]
+    },
+    {
+      "id": "G05",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.783,
+      "nli": 0.0261,
+      "lexical_sentences": [
+        {
+          "sentence": "The Inria Aerial Image Labeling Benchmark evaluates a semantic labeling task, i.e., pixel‐wise classification of high‐resolution aerial images into building and non‐building classes, with a focus on assessing generalization across different cities.",
+          "coverage": 0.783,
+          "missing_numbers": [],
+          "score": 0.783
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The Inria Aerial Image Labeling Benchmark evaluates a semantic labeling task, i.e., pixel‐wise classification of high‐resolution aerial images into building and non‐building classes, with a focus on assessing generalization across different cities.",
+          "score": 0.0261,
+          "best_window": "We created a benchmark database of labeled imagery that covers varied urban land- scapes, ranging from highly dense metropolitan financial districts to alpine resorts. The data, referred to as the Inria Aerial Image Labeling Dataset1, includes urban settlements over the United States and Austria, and is labeled into build- ing and not building classes."
+        }
+      ]
+    },
+    {
+      "id": "G06",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.6666666666666666,
+      "lexical": 0.545,
+      "nli": 0.0611,
+      "lexical_sentences": [
+        {
+          "sentence": "The goal of the normalized cut criterion in image segmentation is to find a partition of the image graph that balances two objectives: it minimizes the total dissimilarity (cut cost) between different groups while simultaneously maximizing the total similarity within each group.",
+          "coverage": 0.792,
+          "missing_numbers": [],
+          "score": 0.792
+        },
+        {
+          "sentence": "In other words, it seeks a global partition that captures both the separation of distinct image regions and the coherence of each region.",
+          "coverage": 0.545,
+          "missing_numbers": [],
+          "score": 0.545
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The goal of the normalized cut criterion in image segmentation is to find a partition of the image graph that balances two objectives: it minimizes the total dissimilarity (cut cost) between different groups while simultaneously maximizing the total similarity within each group.",
+          "score": 0.0611,
+          "best_window": "D ÿ Wx  Dx, as well as that of Wx  Dx. The second function, w"
+        },
+        {
+          "sentence": "In other words, it seeks a global partition that captures both the separation of distinct image regions and the coherence of each region.",
+          "score": 0.203,
+          "best_window": "We treat image segmentation as a graph partitioning problem and propose a novel global criterion, the normalized cut, for segmenting the graph. The normalized cut criterion measures both the total dissimilarity between the different groups as well as the total similarity within the groups."
+        }
+      ]
+    },
+    {
+      "id": "G08",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.875,
+      "lexical": 0.571,
+      "nli": 0.0601,
+      "lexical_sentences": [
+        {
+          "sentence": "SimCLR learns representations without labels by applying stochastic data augmentations to each image to produce two correlated views, feeding them through a neural encoder and a projection head, and training with a contrastive loss that pulls the representations of the two views together while pushing apart representations of different images.",
+          "coverage": 0.733,
+          "missing_numbers": [],
+          "score": 0.733
+        },
+        {
+          "sentence": "This instance‐discrimination objective requires no human‐provided labels.",
+          "coverage": 0.571,
+          "missing_numbers": [],
+          "score": 0.571
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "SimCLR learns representations without labels by applying stochastic data augmentations to each image to produce two correlated views, feeding them through a neural encoder and a projection head, and training with a contrastive loss that pulls the representations of the two views together while pushing apart representations of different images.",
+          "score": 0.3216,
+          "best_window": "Unlike vanilla autoencoders, VQ-VAE helps generate clusterable latent spaces. In our method, we use VQ-VAE to extract discrete patch-level features which are more suitable for downstream clustering."
+        },
+        {
+          "sentence": "This instance‐discrimination objective requires no human‐provided labels.",
+          "score": 0.0601,
+          "best_window": "Interestingly, the representation trained by using BYOL on Places365 (BYOL-PL) consistently outperforms that of SimCLR on the same dataset, but underperforms the BYOL representation trained on ImageNet (BYOL-IN) on all tasks except Places365 and SUN397 [79], another scene understanding dataset. Interestingly, all three unsupervised representation learning methods achieve a relatively high performance on the Places365 task; for comparison,"
+        }
+      ]
+    },
+    {
+      "id": "G10",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.625,
+      "nli": 0.0061,
+      "lexical_sentences": [
+        {
+          "sentence": "MoCo keeps a large, consistent dictionary of negative keys by encoding them with a momentum‐updated encoder and storing the resulting vectors in a FIFO queue.",
+          "coverage": 0.625,
+          "missing_numbers": [],
+          "score": 0.625
+        },
+        {
+          "sentence": "Each training step enqueues the keys from the current mini‐batch and dequeues the oldest keys, so the queue size is independent of the batch size and can be made very large.",
+          "coverage": 0.667,
+          "missing_numbers": [],
+          "score": 0.667
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "MoCo keeps a large, consistent dictionary of negative keys by encoding them with a momentum‐updated encoder and storing the resulting vectors in a FIFO queue.",
+          "score": 0.9247,
+          "best_window": "It uses a deep encoder (e.g. a ResNet [9]) to map input image queries and keys to a vector representation space. Negative keys are extracted with a moving average network (momen- tum encoder) to maintain consistent representations during training, and are drawn from a memory queue."
+        },
+        {
+          "sentence": "Each training step enqueues the keys from the current mini‐batch and dequeues the oldest keys, so the queue size is independent of the batch size and can be made very large.",
+          "score": 0.0061,
+          "best_window": "A memory bank consists of the representations of all samples in the dataset. The dictionary for each mini-batch is randomly sampled from the memory bank with no back-propagation, so it can support a large dictionary size."
+        }
+      ]
+    },
+    {
+      "id": "G11",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.75,
+      "lexical": 0.6,
+      "nli": 0.8704,
+      "lexical_sentences": [
+        {
+          "sentence": "SwAV contrasts cluster assignments (codes) obtained from different data‐augmented views rather than directly comparing image features.",
+          "coverage": 0.6,
+          "missing_numbers": [],
+          "score": 0.6
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "SwAV contrasts cluster assignments (codes) obtained from different data‐augmented views rather than directly comparing image features.",
+          "score": 0.8704,
+          "best_window": "Thus, SwAV does not directly compare image features. Prototype vectors are learned along with the ConvNet parameters by backpropragation."
+        }
+      ]
+    },
+    {
+      "id": "G12",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.647,
+      "nli": 0.0356,
+      "lexical_sentences": [
+        {
+          "sentence": "VQ‐VAE first passes an input (x) through an encoder to produce a continuous latent vector (z_e(x)).",
+          "coverage": 0.778,
+          "missing_numbers": [],
+          "score": 0.778
+        },
+        {
+          "sentence": "It then maps this vector to a discrete code by performing a nearest‐neighbour lookup in a learned embedding table (e) of size (K imes D); the index of the closest embedding vector (e_k) becomes the discrete latent variable (z).",
+          "coverage": 0.647,
+          "missing_numbers": [],
+          "score": 0.647
+        },
+        {
+          "sentence": "The corresponding embedding vector (e_k) is supplied to the decoder, so the model learns a discrete latent representation while avoiding posterior collapse.",
+          "coverage": 0.846,
+          "missing_numbers": [],
+          "score": 0.846
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "VQ‐VAE first passes an input (x) through an encoder to produce a continuous latent vector (z_e(x)).",
+          "score": 0.1513,
+          "best_window": "Note that there are K embedding vectors ei ∈RD, i ∈1, 2, ..., K. As shown in Figure 1, the model takes an input x, that is passed through an encoder producing output ze(x)."
+        },
+        {
+          "sentence": "It then maps this vector to a discrete code by performing a nearest‐neighbour lookup in a learned embedding table (e) of size (K imes D); the index of the closest embedding vector (e_k) becomes the discrete latent variable (z).",
+          "score": 0.6641,
+          "best_window": "As shown in Figure 1, the model takes an input x, that is passed through an encoder producing output ze(x). The discrete latent variables z are then calculated by a nearest neighbour look-up using the shared embedding space e as shown in equation 1."
+        },
+        {
+          "sentence": "The corresponding embedding vector (e_k) is supplied to the decoder, so the model learns a discrete latent representation while avoiding posterior collapse.",
+          "score": 0.0356,
+          "best_window": "As shown in Figure 1, the model takes an input x, that is passed through an encoder producing output ze(x). The discrete latent variables z are then calculated by a nearest neighbour look-up using the shared embedding space e as shown in equation 1."
+        }
+      ]
+    },
+    {
+      "id": "G13",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.8,
+      "nli": 0.042,
+      "lexical_sentences": [
+        {
+          "sentence": "SegSort produces semantic segments by first generating pseudo segmentation masks that align with visual cues using a contour detector (e.g., HED) and then applying spherical (von Mises–Fisher) K‐Means clustering followed by an Expectation‐Maximization refinement to learn pixel‐wise embeddings that separate the segments.",
+          "coverage": 0.8,
+          "missing_numbers": [],
+          "score": 0.8
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "SegSort produces semantic segments by first generating pseudo segmentation masks that align with visual cues using a contour detector (e.g., HED) and then applying spherical (von Mises–Fisher) K‐Means clustering followed by an Expectation‐Maximization refinement to learn pixel‐wise embeddings that separate the segments.",
+          "score": 0.042,
+          "best_window": "First, SegSort learns good features using superpixels as proxy seg- mentation maps, then uses Expectation-Maximization to iteratively refine segments over a spherical embedding space. In a similar vein, MaskContrast (Van Gansbeke et al., 2021) achieves promising results on PascalVOC by first using an off-the-shelf saliency model to generate a binary mask for each image."
+        }
+      ]
+    },
+    {
+      "id": "G14",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.688,
+      "nli": 0.0172,
+      "lexical_sentences": [
+        {
+          "sentence": "Unsupervised single‐scene semantic segmentation for Earth observation aims to automatically produce a segmentation map of the major land‐cover classes present in a single scene, without requiring any pixel‐wise annotations, by leveraging unsupervised learning techniques such as deep clustering, spatial consistency, and contrastive learning on patches sampled from the scene.",
+          "coverage": 0.688,
+          "missing_numbers": [],
+          "score": 0.688
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Unsupervised single‐scene semantic segmentation for Earth observation aims to automatically produce a segmentation map of the major land‐cover classes present in a single scene, without requiring any pixel‐wise annotations, by leveraging unsupervised learning techniques such as deep clustering, spatial consistency, and contrastive learning on patches sampled from the scene.",
+          "score": 0.0172,
+          "best_window": "SAHA et al.: UNSUPERVISED SINGLE-SCENE SEMANTIC SEGMENTATION FOR EARTH OBSERVATION 5228011 Algorithm 2 Matching Unsupervised Segmented Map to the Reference Map 1: Input: Reference image and set of its constituent N classes {S j}N j=1, ordered by number of pixels 2: Input: Obtained segmented image and set of its con- stituent K classes {Ti}K i=1 3: ˆT 1 ←{Ti}K i=1 4: 5: for j ←1 to N do 6: Find TD j as the class in ˆT j having highest intersec- tion/overlap with S j 7: Assign TD j as match for S j 8: ˆT j+1 = ˆT j \\ TD j 9: 10: end for 11: Assign any remaining class in ˆT N+1 to background."
+        }
+      ]
+    },
+    {
+      "id": "G15",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.875,
+      "nli": 0.5543,
+      "lexical_sentences": [
+        {
+          "sentence": "Segment Anything produces object masks from any prompt, and for ambiguous prompts it can output multiple valid masks along with associated confidence scores.",
+          "coverage": 0.875,
+          "missing_numbers": [],
+          "score": 0.875
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Segment Anything produces object masks from any prompt, and for ambiguous prompts it can output multiple valid masks along with associated confidence scores.",
+          "score": 0.5543,
+          "best_window": "A heavyweight image encoder outputs an image embedding that can then be efficiently queried by a variety of input prompts to produce object masks at amortized real-time speed. For ambiguous prompts corresponding to more than one object, SAM can output multiple valid masks and associated confidence scores."
+        }
+      ]
+    },
+    {
+      "id": "G16",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.6666666666666666,
+      "lexical": 0.474,
+      "nli": 0.0047,
+      "lexical_sentences": [
+        {
+          "sentence": "Superpixels group neighboring pixels that share similar spectral characteristics, creating homogeneous regions that serve as natural building blocks for segmentation.",
+          "coverage": 0.5,
+          "missing_numbers": [],
+          "score": 0.5
+        },
+        {
+          "sentence": "By aggregating pixels into superpixels, the algorithm reduces the number of elements to be processed, which is especially beneficial for high‐resolution hyperspectral images where the raw pixel count is very large.",
+          "coverage": 0.579,
+          "missing_numbers": [],
+          "score": 0.579
+        },
+        {
+          "sentence": "The compactness parameter m controls the shape of the superpixels, allowing a trade‐off between preserving fine spatial detail and smoothing noise.",
+          "coverage": 0.5,
+          "missing_numbers": [],
+          "score": 0.5
+        },
+        {
+          "sentence": "The resulting superpixels provide spatial regularity that can be exploited by clustering or mean‐shift algorithms to produce coherent, object‐level segmentations without requiring labeled data.",
+          "coverage": 0.474,
+          "missing_numbers": [],
+          "score": 0.474
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Superpixels group neighboring pixels that share similar spectral characteristics, creating homogeneous regions that serve as natural building blocks for segmentation.",
+          "score": 0.0094,
+          "best_window": "3.2. Unsupervised region segmentation This module takes as input the concatenation of the original hyperspectral image {푃푖= (푏푖 1, ⋯, 푏푖 퐿)}푁 푖=1 with the corresponding centers of our superpixels {퐶푘= (푏푘 1, ⋯, 푏푘 퐿, 푥푘, 푦푘)}퐾"
+        },
+        {
+          "sentence": "By aggregating pixels into superpixels, the algorithm reduces the number of elements to be processed, which is especially beneficial for high‐resolution hyperspectral images where the raw pixel count is very large.",
+          "score": 0.0047,
+          "best_window": "E41B20000050007, co-funded by POR FESR 2014-2020 (Programma Operativo Regionale, Fondo Europeo di Sviluppo Regionale – Regional Operational Programme, Eu- ropean Regional Development Fund). Computer Code Availability The source code to achieve segmentation and evaluation is available at https://github.com/m pBarbato/Unsupervised-Segmentation-of-Hyperspectral-Remote-Sensing-Images-wi th-Superpixels."
+        },
+        {
+          "sentence": "The compactness parameter m controls the shape of the superpixels, allowing a trade‐off between preserving fine spatial detail and smoothing noise.",
+          "score": 0.0405,
+          "best_window": "Unsupervised Segmentation of Hyperspectral Remote Sensing Images with Superpixels (a) Input image (b) Ground-truth (c) Our segmentation (a) Input image (b) Ground-truth (c) Our segmentation The parameter 푚modulates the compactness of superpixels, so lower values are more suitable for high resolution images, while 푚푐푙푢푠푡is related to smoothing and therefore to noise reduction. The number 퐾of superpixels depends mostly on the dimensions of the hyperspectral image, with 퐾that increases in correspondence with larger and cluttered images."
+        },
+        {
+          "sentence": "The resulting superpixels provide spatial regularity that can be exploited by clustering or mean‐shift algorithms to produce coherent, object‐level segmentations without requiring labeled data.",
+          "score": 0.0136,
+          "best_window": "Most segmentation methods do not directly extract meaningful image objects, but clusters with generic labels, which can be used as the foundation of a succeeding procedure (Kotaridis and Lazaridou (2021)). To provide a pixelwise image segmentation that can be later exploited in an interactive labeling process to speed- up ground truth creation (Breve (2019)), different approaches of unsupervised clustering have been proposed ( Zhang et al. (2019a); Obeid et al. (2021))."
+        }
+      ]
+    },
+    {
+      "id": "G17",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.857,
+      "nli": 0.0189,
+      "lexical_sentences": [
+        {
+          "sentence": "The 2025 study aims to uncover distinct phenotypes of urban development in Sub‐Saharan Africa by applying a hierarchical unsupervised deep‐learning clustering framework to very high‐resolution satellite imagery.",
+          "coverage": 0.913,
+          "missing_numbers": [],
+          "score": 0.913
+        },
+        {
+          "sentence": "It seeks to reveal patterns of built and natural environments—such as building density, road networks, vegetation, and land use—that can be compared across multiple cities and used to inform urban planning and policy decisions.",
+          "coverage": 0.857,
+          "missing_numbers": [],
+          "score": 0.857
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The 2025 study aims to uncover distinct phenotypes of urban development in Sub‐Saharan Africa by applying a hierarchical unsupervised deep‐learning clustering framework to very high‐resolution satellite imagery.",
+          "score": 0.718,
+          "best_window": "A R T I C L E I N F O A B S T R A C T Editor: Evgenios Agathokleous https://doi.org/10.1016/j.scitotenv.2025.179739 Received 15 February 2025; Received in revised form 19 May 2025; Accepted 21 May 2025 Unsupervised deep clustering of high-resolution satellite imagery reveals phenotypes of urban development in Sub-Saharan Africa A. Barbara Metzler a,b, Ricky Nathvani a,b, Viktoriia Sharmanska c,d, Wenjia Bai d,e, Simon Moulds f, Nkechi Srodah Owoo g, Iris Ekua Mensimah Fynn h, Emily Muller a,b, Esaie Dufitimana i, Ghafi Kondi Akara i, George Owusu j, Samuel Agyei-Mensah k, Majid Ezzati a,b,l,m,n,* Sub-Saharan Africa and other developing regions have urbanized extensively, leading to complex urban features with varying presence and types of roads, buildings and vegetation."
+        },
+        {
+          "sentence": "It seeks to reveal patterns of built and natural environments—such as building density, road networks, vegetation, and land use—that can be compared across multiple cities and used to inform urban planning and policy decisions.",
+          "score": 0.0189,
+          "best_window": "Cities exhibit diversity in their environment, due to their geographic and environmental context, historical formation, economic develop­ ment, and planning and policy decisions. Although single-city clustering approaches have demonstrated the potential of using satellite images and unsupervised deep learning to unravel complex urban patterns (Metzler et al., 2023), addressing multiple cities together requires methods that accommodate both shared and city-specific urban features."
+        }
+      ]
+    },
+    {
+      "id": "G18",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.833,
+      "nli": 0.0197,
+      "lexical_sentences": [
+        {
+          "sentence": "SLIC is a simple linear iterative clustering algorithm that groups pixels in a combined five‐dimensional space of CIELAB color (L, a, b) and image coordinates (x, y).",
+          "coverage": 0.938,
+          "missing_numbers": [],
+          "score": 0.938
+        },
+        {
+          "sentence": "It uses a novel distance metric that enforces compactness and regularity, producing a user‐specified number of compact, nearly uniform superpixels with very low computational cost.",
+          "coverage": 0.833,
+          "missing_numbers": [],
+          "score": 0.833
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "SLIC is a simple linear iterative clustering algorithm that groups pixels in a combined five‐dimensional space of CIELAB color (L, a, b) and image coordinates (x, y).",
+          "score": 0.0197,
+          "best_window": "The approach we advocate in this work, while strikingly simple, addresses these issues and produces high quality, compact, nearly uniform superpixels more efficiently than state-of-the-art methods [8, 9, 5, 10]. The algorithm we propose, simple linear iterative clustering (SLIC) performs a local clustering of pixels in the 5-D space defined by the L, a, b values of the CIELAB color space and ⋆Please cite this paper as: Radhakrishna Achanta, Appu Shaji, Kevin Smith, Aure- lien Lucchi, Pascal Fua, and Sabine S ̈usstrunk, SLIC Superpixels, EPFL Technical Report 149300, June 2010."
+        },
+        {
+          "sentence": "It uses a novel distance metric that enforces compactness and regularity, producing a user‐specified number of compact, nearly uniform superpixels with very low computational cost.",
+          "score": 0.8148,
+          "best_window": "However, there are few algorithms that output a desired number of regular, compact superpixels with a low com- putational overhead. We introduce a novel algorithm that clusters pixels in the combined five-dimensional color and image plane space to effi- ciently generate compact, nearly uniform superpixels."
+        }
+      ]
+    },
+    {
+      "id": "G19",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.9,
+      "nli": 0.2773,
+      "lexical_sentences": [
+        {
+          "sentence": "Invariant Information Clustering (IIC) optimizes the mutual information between the encoded representations of paired data samples, i.e. it maximizes I(Φ(x), Φ(x′)) so that the representation preserves common information while discarding instance‐specific details.",
+          "coverage": 0.9,
+          "missing_numbers": [],
+          "score": 0.9
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Invariant Information Clustering (IIC) optimizes the mutual information between the encoded representations of paired data samples, i.e. it maximizes I(Φ(x), Φ(x′)) so that the representation preserves common information while discarding instance‐specific details.",
+          "score": 0.2773,
+          "best_window": "For example, x and x′ could be different images containing the same object. The goal of Invariant Information Clustering (IIC) is to learn a rep- resentation Φ : X →Y that preserves what is in common between x and x′ while discarding instance-specific details."
+        }
+      ]
+    },
+    {
+      "id": "G20",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.9230769230769231,
+      "lexical": 0.607,
+      "nli": 0.054,
+      "lexical_sentences": [
+        {
+          "sentence": "PiCIE enforces invariance to photometric changes by applying two random photometric transforms to each image, extracting features, clustering separately in each view, and then aligning the resulting pseudo‐labels so that the same cluster assignments are produced regardless of the photometric view.",
+          "coverage": 0.667,
+          "missing_numbers": [],
+          "score": 0.667
+        },
+        {
+          "sentence": "It enforces equivariance to geometric transforms by requiring that the semantic labeling of a geometrically transformed image G(P(x)) equals the transformed labeling G(Y) of the original image; this is implemented as a cross‐view loss that pulls the features of corresponding pixels in the two views together while keeping the cluster assignments consistent.",
+          "coverage": 0.607,
+          "missing_numbers": [],
+          "score": 0.607
+        },
+        {
+          "sentence": "The combination of these two inductive biases yields high‐level visual concepts that work for both stuff and things categories.",
+          "coverage": 0.846,
+          "missing_numbers": [],
+          "score": 0.846
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "PiCIE enforces invariance to photometric changes by applying two random photometric transforms to each image, extracting features, clustering separately in each view, and then aligning the resulting pseudo‐labels so that the same cluster assignments are produced regardless of the photometric view.",
+          "score": 0.07,
+          "best_window": "16794–16804. [26] O. Ronneberger, P."
+        },
+        {
+          "sentence": "It enforces equivariance to geometric transforms by requiring that the semantic labeling of a geometrically transformed image G(P(x)) equals the transformed labeling G(Y) of the original image; this is implemented as a cross‐view loss that pulls the features of corresponding pixels in the two views together while keeping the cluster assignments consistent.",
+          "score": 0.3,
+          "best_window": "For each im- age xi in the dataset, we randomly sample two photomet- ric transformations, P (1) i and P (2) i . This yields two feature vectors for each pixel p in each image xi: z(1) ip = fθ(P (1) i (xi))[p] (6) z(2) ip = fθ(P (2) i (xi))[p] (7) We then perform clustering separately in the two “views” to get two sets of pseudo-labels and centroids: X y(1), μ(1) = arg min ∥z(1) ip −μyip∥2 (8) y,μ i,p X y(2), μ(2) = arg min ∥z(2) ip −μyip∥2 (9) y,μ i,p Given these two sets of centroids and these two sets of pseudo-labels, we use two sets of loss functions:"
+        },
+        {
+          "sentence": "The combination of these two inductive biases yields high‐level visual concepts that work for both stuff and things categories.",
+          "score": 0.054,
+          "best_window": "Ronneberger, P. Fischer, and T."
+        }
+      ]
+    },
+    {
+      "id": "G21",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.909,
+      "nli": 0.0737,
+      "lexical_sentences": [
+        {
+          "sentence": "STEGO distills pretrained unsupervised visual features into high‐quality discrete semantic clusters (semantic labels) using a novel contrastive loss that encourages compactness while preserving inter‐feature relationships.",
+          "coverage": 0.909,
+          "missing_numbers": [],
+          "score": 0.909
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "STEGO distills pretrained unsupervised visual features into high‐quality discrete semantic clusters (semantic labels) using a novel contrastive loss that encourages compactness while preserving inter‐feature relationships.",
+          "score": 0.0737,
+          "best_window": "We include a short video detailing the work at https://aka.ms/stego-video. Specifically, we make the following contributions: • Show that unsupervised deep network features have correlation patterns that are largely consistent with true semantic labels. • Introduce STEGO, a novel transformer-based architecture for unsupervised semantic seg- mentation. • Demonstrate that STEGO achieves state of the art performance on both the CocoStuff (+14 mIoU) and Cityscapes (+9 mIoU) segmentation challenges. • Justify STEGO’s design with an ablation study on the CocoStuff dataset."
+        }
+      ]
+    },
+    {
+      "id": "G22",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.917,
+      "nli": 0.0695,
+      "lexical_sentences": [
+        {
+          "sentence": "W‐Net supports fully unsupervised image segmentation by concatenating two fully convolutional networks into an autoencoder: the encoder produces a k‐way soft segmentation, the decoder reconstructs the image, and training jointly minimizes the reconstruction error and a soft normalized cut.",
+          "coverage": 0.917,
+          "missing_numbers": [],
+          "score": 0.917
+        },
+        {
+          "sentence": "The resulting coarse segmentations are refined with CRF smoothing and hierarchical merging.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "W‐Net supports fully unsupervised image segmentation by concatenating two fully convolutional networks into an autoencoder: the encoder produces a k‐way soft segmentation, the decoder reconstructs the image, and training jointly minimizes the reconstruction error and a soft normalized cut.",
+          "score": 0.0695,
+          "best_window": "Conclusion In this paper we introduced a deep learning-based ap- proach for fully unsupervised image segmentation. Our proposed algorithm is based on concatenating together two fully convolutional networks into an encoder-decoder framework, where each of the FCNs are variants of the U- Net architecture."
+        },
+        {
+          "sentence": "The resulting coarse segmentations are refined with CRF smoothing and hierarchical merging.",
+          "score": 0.5822,
+          "best_window": "Training is performed by iteratively min- imizing the reconstruction error of the decoder along with a soft normalized cut of the encoder layer. As the resulting segmentations are typically coarse and over-segmented, we apply CRF smoothing and hierarchical merging to produce the final outputted segments."
+        }
+      ]
+    },
+    {
+      "id": "G23",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.6,
+      "nli": 0.0226,
+      "lexical_sentences": [
+        {
+          "sentence": "Differentiable feature clustering is employed in unsupervised image segmentation to jointly assign cluster labels to individual pixels and learn the underlying pixel‐level feature representation in an end‐to‐end trainable network.",
+          "coverage": 0.762,
+          "missing_numbers": [],
+          "score": 0.762
+        },
+        {
+          "sentence": "By making the clustering operation differentiable (e.g., via normalization and an argmax function), the network can back‐propagate a clustering loss through the convolutional layers, allowing the feature extractor to be updated so that pixels with similar features are grouped together while spatially continuous pixels receive consistent labels.",
+          "coverage": 0.6,
+          "missing_numbers": [],
+          "score": 0.6
+        },
+        {
+          "sentence": "This approach enables the model to iteratively refine both the pixel labels and the feature maps, improving cluster separation without requiring any ground‐truth annotations.",
+          "coverage": 0.812,
+          "missing_numbers": [],
+          "score": 0.812
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Differentiable feature clustering is employed in unsupervised image segmentation to jointly assign cluster labels to individual pixels and learn the underlying pixel‐level feature representation in an end‐to‐end trainable network.",
+          "score": 0.5804,
+          "best_window": "3.1. A baseline clustering approach We begin with prior work that learns a neural network end-to-end for clustering unlabeled images into image-level classes [4, 5, 51, 14, 53]."
+        },
+        {
+          "sentence": "By making the clustering operation differentiable (e.g., via normalization and an argmax function), the network can back‐propagate a clustering loss through the convolutional layers, allowing the feature extractor to be updated so that pixels with similar features are grouped together while spatially continuous pixels receive consistent labels.",
+          "score": 0.0226,
+          "best_window": "Therefore, once a target image is input, the pixel labels and feature representations are jointly optimized, and their parameters are updated by the gradient descent. In the proposed approach, label prediction and network parameter learning are alternately iterated to meet the following criteria: (a) pixels of similar features should be assigned the same label, (b) spatially continuous pixels should be assigned the same label, and (c) the number of unique labels should be large."
+        },
+        {
+          "sentence": "This approach enables the model to iteratively refine both the pixel labels and the feature maps, improving cluster separation without requiring any ground‐truth annotations.",
+          "score": 0.0612,
+          "best_window": "This study considers a problem in which an image is partitioned into an arbitrary number of salient or meaningful regions without any previous knowledge. Once the pixel-level feature representation is obtained, image segments can be obtained by clustering the feature vectors."
+        }
+      ]
+    },
+    {
+      "id": "G25",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.889,
+      "nli": 0.1949,
+      "lexical_sentences": [
+        {
+          "sentence": "It uses object‐mask proposals generated by an unsupervised saliency estimator as the supervisory signal – the masks are used as a prior to pull together pixels of the same object and contrast them against pixels from other objects.",
+          "coverage": 0.889,
+          "missing_numbers": [],
+          "score": 0.889
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "It uses object‐mask proposals generated by an unsupervised saliency estimator as the supervisory signal – the masks are used as a prior to pull together pixels of the same object and contrast them against pixels from other objects.",
+          "score": 0.1949,
+          "best_window": "Zhirong Wu, Yuanjun Xiong, Stella X Yu, and Dahua Lin. Unsupervised feature learning via non- parametric instance discrimination."
+        }
+      ]
+    },
+    {
+      "id": "G26",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.8045,
+      "lexical_sentences": [
+        {
+          "sentence": "DeepCluster alternates between computing pseudo‐labels (the assignment phase) and training the network with those pseudo‐labels (the training phase).",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "DeepCluster alternates between computing pseudo‐labels (the assignment phase) and training the network with those pseudo‐labels (the training phase).",
+          "score": 0.8045,
+          "best_window": "In this section, we provide details on our improved implementation of clustering-based approaches DeepCluster-v2 and SeLa-v2 compared to their corresponding original publications [2, 7]. These two methods follow the same pipeline: they alternate between pseudo-labels generation (“assignment phase”) and training the network with a classification loss supervised by these pseudo-labels (“training phase”)."
+        }
+      ]
+    },
+    {
+      "id": "G28",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.852,
+      "nli": 0.2392,
+      "lexical_sentences": [
+        {
+          "sentence": "BYOL avoids negative pairs by training an online network to predict the representation of a target network on a different augmented view of the same image, using a slow‐moving average of the online parameters as the target and an additional predictor to prevent collapse, thus eliminating the need for negative samples.",
+          "coverage": 0.852,
+          "missing_numbers": [],
+          "score": 0.852
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "BYOL avoids negative pairs by training an online network to predict the representation of a target network on a different augmented view of the same image, using a slow‐moving average of the online parameters as the target and an additional predictor to prevent collapse, thus eliminating the need for negative samples.",
+          "score": 0.2392,
+          "best_window": "While this objective admits collapsed solutions, e.g., outputting the same vector for all images, we empirically show that BYOL does not converge to such solutions. We hypothesize (see Section 3.2) that the combination of (i) the addition of a predictor to the online network and (ii) the use of a slow-moving average of the online parameters as the target network encourages encoding more and more information within the online projection and avoids collapsed solutions."
+        }
+      ]
+    },
+    {
+      "id": "G29",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.737,
+      "nli": 0.0971,
+      "lexical_sentences": [
+        {
+          "sentence": "In masked autoencoders the pretext task is to reconstruct the missing or masked portions of the input—i.e., to recover the original image (or signal) from a partially observed version by predicting the pixels or patches that were removed.",
+          "coverage": 0.737,
+          "missing_numbers": [],
+          "score": 0.737
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "In masked autoencoders the pretext task is to reconstruct the missing or masked portions of the input—i.e., to recover the original image (or signal) from a partially observed version by predicting the pixels or patches that were removed.",
+          "score": 0.0971,
+          "best_window": "Examples include recovering the input under some corruption, e.g., denoising auto-encoders [58], context auto- encoders [48], or cross-channel auto-encoders (coloriza- tion) [64, 65]. Some pretext tasks form pseudo-labels by, e.g., transformations of a single (“exemplar”) image [17], patch orderings [13, 45], tracking [59] or segmenting ob- jects [47] in videos, or clustering features [3, 4]."
+        }
+      ]
+    },
+    {
+      "id": "G30",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.667,
+      "nli": 0.2975,
+      "lexical_sentences": [
+        {
+          "sentence": "A Vision Transformer represents an image by first dividing it into a grid of non‐overlapping patches.",
+          "coverage": 0.667,
+          "missing_numbers": [],
+          "score": 0.667
+        },
+        {
+          "sentence": "Each patch is flattened into a vector and linearly projected into a fixed‐dimensional embedding space.",
+          "coverage": 0.778,
+          "missing_numbers": [],
+          "score": 0.778
+        },
+        {
+          "sentence": "A learnable class token is prepended to the sequence, and learnable positional embeddings are added to each patch embedding to encode the 2‐D spatial layout.",
+          "coverage": 0.846,
+          "missing_numbers": [],
+          "score": 0.846
+        },
+        {
+          "sentence": "The resulting sequence of token embeddings is then processed by a standard Transformer encoder.",
+          "coverage": 0.875,
+          "missing_numbers": [],
+          "score": 0.875
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "A Vision Transformer represents an image by first dividing it into a grid of non‐overlapping patches.",
+          "score": 0.3404,
+          "best_window": "The first layer of the Vision Transformer linearly projects the flattened patches into a lower-dimensional space (Eq. 1). Figure 7 (left) shows the top prin- cipal components of the the learned embedding filters."
+        },
+        {
+          "sentence": "Each patch is flattened into a vector and linearly projected into a fixed‐dimensional embedding space.",
+          "score": 0.9467,
+          "best_window": "The Transformer uses constant latent vector size D through all of its layers, so we flatten the patches and map to D dimensions with a trainable linear projection (Eq. 1). We refer to the output of this projection as the patch embeddings."
+        },
+        {
+          "sentence": "A learnable class token is prepended to the sequence, and learnable positional embeddings are added to each patch embedding to encode the 2‐D spatial layout.",
+          "score": 0.3187,
+          "best_window": "Each patch is passed through a patch embedding fp : RP 2C 7→RD to create a sequence S′ ∈RL×D of embedded patch “tokens”. A fraction pm of the L tokens are masked and only the remaining (1 −pm)L “visible\" patch tokens are fed to the encoder, a Vision Transformer (ViT) [36] with positional embeddings to capture the spatial location of the patch in the image."
+        },
+        {
+          "sentence": "The resulting sequence of token embeddings is then processed by a standard Transformer encoder.",
+          "score": 0.2975,
+          "best_window": "The standard Transformer receives as input a 1D sequence of token embeddings. To handle 2D images, we reshape the image x ∈RH×W ×C into a sequence of flattened 2D patches xp ∈RN×(P 2·C), where (H, W) is the resolution of the original image, C is the number of channels, (P, P) is the resolution of each image patch, and N = HW/P 2 is the resulting number of patches, which also serves as the effective input sequence length for the Transformer."
+        }
+      ]
+    },
+    {
+      "id": "G31",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.75,
+      "lexical": 0.682,
+      "nli": 0.0388,
+      "lexical_sentences": [
+        {
+          "sentence": "Residual connections in ResNet are introduced to solve the degradation problem that occurs when plain deep networks become harder to optimize as depth increases, leading to higher training error and poorer generalization.",
+          "coverage": 0.682,
+          "missing_numbers": [],
+          "score": 0.682
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Residual connections in ResNet are introduced to solve the degradation problem that occurs when plain deep networks become harder to optimize as depth increases, leading to higher training error and poorer generalization.",
+          "score": 0.0388,
+          "best_window": "We present comprehensive experiments on ImageNet [36] to show the degradation problem and evaluate our method. We show that: 1) Our extremely deep residual nets are easy to optimize, but the counterpart “plain” nets (that simply stack layers) exhibit higher training error when the depth increases; 2) Our deep residual nets can easily enjoy accuracy gains from greatly increased depth, producing re- sults substantially better than previous networks."
+        }
+      ]
+    },
+    {
+      "id": "G32",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.75,
+      "lexical": 0.647,
+      "nli": 0.1711,
+      "lexical_sentences": [
+        {
+          "sentence": "A variational auto‐encoder optimises the evidence lower bound (ELBO), i.e. a lower bound on the log‐marginal likelihood of the data, by maximizing this bound with respect to the parameters of the encoder and decoder networks.",
+          "coverage": 0.647,
+          "missing_numbers": [],
+          "score": 0.647
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "A variational auto‐encoder optimises the evidence lower bound (ELBO), i.e. a lower bound on the log‐marginal likelihood of the data, by maximizing this bound with respect to the parameters of the encoder and decoder networks.",
+          "score": 0.1711,
+          "best_window": "j ) j=1 1 + log((σj)2) −(μj)2 −(σj)2 When using a recognition model qφ(z|x) then μ and s.d. σ are simply functions of x and the variational parameters φ, as exemplified in the text. In variational auto-encoders, neural networks are used as probabilistic encoders and decoders."
+        }
+      ]
+    },
+    {
+      "id": "G34",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.75,
+      "lexical": 0.588,
+      "nli": 0.0572,
+      "lexical_sentences": [
+        {
+          "sentence": "The objective of k‐means clustering is to partition the data into k clusters by learning a centroid matrix and cluster assignments that minimize the sum of squared distances between each point and its assigned centroid.",
+          "coverage": 0.588,
+          "missing_numbers": [],
+          "score": 0.588
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The objective of k‐means clustering is to partition the data into k clusters by learning a centroid matrix and cluster assignments that minimize the sum of squared distances between each point and its assigned centroid.",
+          "score": 0.0572,
+          "best_window": "Preliminary results with other clustering algorithms indicates that this choice is not crucial. k-means takes a set of vectors as input, in our case the features fθ(xn) produced by the convnet, and clusters them into k distinct groups based on a geometric crite- rion. More precisely, it jointly learns a d × k centroid matrix C and the cluster assignments yn of each image n by solving the following problem: Solving this problem provides a set of optimal assignments (y∗ n)n≤N and a cen- troid matrix C∗."
+        }
+      ]
+    },
+    {
+      "id": "G35",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.8571428571428571,
+      "lexical": 0.652,
+      "nli": 0.0025,
+      "lexical_sentences": [
+        {
+          "sentence": "Fully connected CRFs connect every pair of pixels, producing graphs with billions of edges even for modestly sized images.",
+          "coverage": 0.733,
+          "missing_numbers": [],
+          "score": 0.733
+        },
+        {
+          "sentence": "This dense connectivity makes traditional inference algorithms impractical, as the computational cost of message passing or sampling grows quadratically with the number of pixels.",
+          "coverage": 0.688,
+          "missing_numbers": [],
+          "score": 0.688
+        },
+        {
+          "sentence": "In practice, methods such as MCMC or graph‐cut inference on fully connected models can take many hours and often fail to converge, whereas the authors’ efficient approximation reduces the complexity to linear in the number of variables.",
+          "coverage": 0.652,
+          "missing_numbers": [],
+          "score": 0.652
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Fully connected CRFs connect every pair of pixels, producing graphs with billions of edges even for modestly sized images.",
+          "score": 0.8658,
+          "best_window": "(a) Image (b) Unary classifiers (c) Robust P n CRF (d) Fully connected CRF, MCMC inference, 36 hrs 2 The Fully Connected CRF Model c∈CG φc(Xc|I)), where G = (V, E) is a graph on X and each clique c 2 sky tree grass tree bench road grass (e) Fully connected CRF, our approach, 0.2 seconds pairs of individual pixels in the image, enabling greatly refined segmentation and labeling. The main challenge is the size of the model, which has tens of thousands of nodes and billions of edges even on low-resolution images."
+        },
+        {
+          "sentence": "This dense connectivity makes traditional inference algorithms impractical, as the computational cost of message passing or sampling grows quadratically with the number of pixels.",
+          "score": 0.0025,
+          "best_window": "234–241. [3] L.-C. Chen, G."
+        },
+        {
+          "sentence": "In practice, methods such as MCMC or graph‐cut inference on fully connected models can take many hours and often fail to converge, whereas the authors’ efficient approximation reduces the complexity to linear in the number of variables.",
+          "score": 0.0027,
+          "best_window": "We have also experimented with graph cut inference in the fully connected models [11], but it did not converge within 72 hours. In contrast, a single-threaded implementation of our algorithm produces a detailed pixel-level labeling in 0.2 seconds, as shown in Figure 1(e)."
+        }
+      ]
+    },
+    {
+      "id": "G36",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.857,
+      "nli": 0.9584,
+      "lexical_sentences": [
+        {
+          "sentence": "The algorithm decides to merge two regions based on the minimum‐weight edge that connects them – it compares this edge weight to the minimum‐spanning‐tree edges of each component.",
+          "coverage": 0.857,
+          "missing_numbers": [],
+          "score": 0.857
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The algorithm decides to merge two regions based on the minimum‐weight edge that connects them – it compares this edge weight to the minimum‐spanning‐tree edges of each component.",
+          "score": 0.9584,
+          "best_window": "Thus our algorithm will merge two regions even if there is a single low weight edge between them. This is not as much of a problem as it might first appear, in part because this edge weight is compared only to the min- imum spanning tree edges of each component."
+        }
+      ]
+    },
+    {
+      "id": "G37",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.8571428571428571,
+      "lexical": 0.5,
+      "nli": 0.1909,
+      "lexical_sentences": [
+        {
+          "sentence": "VQ‐VAE‐2 was introduced to improve on the original VQ‐VAE by scaling the model and enhancing its autoregressive priors.",
+          "coverage": 0.5,
+          "missing_numbers": [],
+          "score": 0.5
+        },
+        {
+          "sentence": "It adds a multi‐scale hierarchical organization of the latent space and uses stronger priors over the latent codes, which together produce synthetic images with much higher coherence and fidelity than the earlier VQ‐VAE, while still sampling only in the compressed latent space for speed.",
+          "coverage": 0.76,
+          "missing_numbers": [],
+          "score": 0.76
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "VQ‐VAE‐2 was introduced to improve on the original VQ‐VAE by scaling the model and enhancing its autoregressive priors.",
+          "score": 0.1936,
+          "best_window": "Generating Diverse High-Fidelity Images with VQ-VAE-2 Ali Razavi∗ DeepMind alirazavi@google.com Aäron van den Oord∗ DeepMind avdnoord@google.com arXiv:1906.00446v1 [cs.LG] 2 Jun 2019 Abstract We explore the use of Vector Quantized Variational AutoEncoder (VQ-VAE) models for large scale image generation. To this end, we scale and enhance the autoregressive priors used in VQ-VAE to generate synthetic samples of much higher coherence and fidelity than possible before."
+        },
+        {
+          "sentence": "It adds a multi‐scale hierarchical organization of the latent space and uses stronger priors over the latent codes, which together produce synthetic images with much higher coherence and fidelity than the earlier VQ‐VAE, while still sampling only in the compressed latent space for speed.",
+          "score": 0.1909,
+          "best_window": "Additionally, VQ-VAE requires sampling an autoregressive model only in the compressed latent space, which is an order of magnitude faster than sampling in the pixel space, especially for large images. We demonstrate that a multi-scale hierarchical organization of VQ-VAE, augmented with powerful priors over the latent codes, is able to generate samples with quality that rivals that of state of the art Generative Adversarial Networks on multifaceted datasets such as ImageNet, while not suffering from GAN’s known shortcomings such as mode collapse and lack of diversity."
+        }
+      ]
+    },
+    {
+      "id": "G38",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.75,
+      "lexical": 0.667,
+      "nli": 0.0371,
+      "lexical_sentences": [
+        {
+          "sentence": "SatMAE pre‐trains on temporal satellite imagery and on multi‐spectral satellite imagery, using large collections of unlabeled Sentinel‐2 images (e.g., 1 million Sentinel‐2 scenes).",
+          "coverage": 0.667,
+          "missing_numbers": [],
+          "score": 0.667
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "SatMAE pre‐trains on temporal satellite imagery and on multi‐spectral satellite imagery, using large collections of unlabeled Sentinel‐2 images (e.g., 1 million Sentinel‐2 scenes).",
+          "score": 0.0371,
+          "best_window": "GASSL and SeCo were actually trained on a larger pre-train dataset (1M Sentinel-2 images v.s. 713k) and with all 13 bands than our fMoW Sentinel."
+        }
+      ]
+    },
+    {
+      "id": "G39",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.636,
+      "nli": 0.0226,
+      "lexical_sentences": [
+        {
+          "sentence": "STEGO’s unsupervised accuracy on Potsdam‐3 is 11.9 percentage points higher than IIC’s (77.0 % vs. 65.1 %).",
+          "coverage": 0.636,
+          "missing_numbers": [],
+          "score": 0.636
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "STEGO’s unsupervised accuracy on Potsdam‐3 is 11.9 percentage points higher than IIC’s (77.0 % vs. 65.1 %).",
+          "score": 0.0226,
+          "best_window": "STEGO significantly outperforms prior art in both unsupervised clustering and linear-probe style metrics. Unsupervised Linear Probe Model Accuracy mIoU Accuracy mIoU ResNet50 (He et al., 2016) 24.6 8.9 41.3 10.2 MoCoV2 (Chen et al., 2020c) 25.2 10.4 44.4 13.2 DINO (Caron et al., 2021) 30.5 9.6 66.8 29.4 Deep Cluster (Caron et al., 2018) 19.9 - - - SIFT (Lowe, 1999) 20.2 - - - Doersch et al. (2015) 23.1 - - - Isola et al. (2015) 24.3 - - - AC (Ouali et al., 2020) 30.8 - - - InMARS (Mirsadeghi et al., 2021) 31.0 - - - IIC (Ji et al., 2019) 21.8 6.7 44.5 8.4 MDC (Cho et al., 2021) 32.2 9.8 48.6 13.3 PiCIE (Cho et al., 2021) 48.1 13.8 54.2 13.9 PiCIE + H (Cho et al., 2021) 50.0 14.4 54.8 14.8 STEGO (Ours) 56.9 28.2 76.1 41.0"
+        }
+      ]
+    },
+    {
+      "id": "G41",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.6,
+      "nli": 0.0071,
+      "lexical_sentences": [
+        {
+          "sentence": "SimCLR and MoCo both use the InfoNCE contrastive loss, but they differ in how they supply negative examples.",
+          "coverage": 0.778,
+          "missing_numbers": [],
+          "score": 0.778
+        },
+        {
+          "sentence": "SimCLR draws all negatives from the current mini‐batch, so the number of negatives is limited by the batch size.",
+          "coverage": 0.6,
+          "missing_numbers": [],
+          "score": 0.6
+        },
+        {
+          "sentence": "MoCo, on the other hand, maintains a large, dynamic dictionary (a memory queue) of negative keys that are updated with a momentum encoder; this queue supplies many more negatives than a single batch can provide, and the moving‐average encoder keeps the representations of those negatives consistent over time.",
+          "coverage": 0.72,
+          "missing_numbers": [],
+          "score": 0.72
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "SimCLR and MoCo both use the InfoNCE contrastive loss, but they differ in how they supply negative examples.",
+          "score": 0.0194,
+          "best_window": "(12) exp f(vi, vj) + j) j j̸=i To obtain Eq. 8 from Eq. 12, we subtract ln B (which is independent of θ), multiply by 2α, take f(x, y) = Sθ(x, y)/α and finally multiply the second (negative examples) term by β. Using β = 1 and dividing by 2α gets us back to the usual InfoNCE loss as used by SimCLR."
+        },
+        {
+          "sentence": "SimCLR draws all negatives from the current mini‐batch, so the number of negatives is limited by the batch size.",
+          "score": 0.0071,
+          "best_window": "This represents a scenario towards real-world unsupervised learning. 5."
+        },
+        {
+          "sentence": "MoCo, on the other hand, maintains a large, dynamic dictionary (a memory queue) of negative keys that are updated with a momentum encoder; this queue supplies many more negatives than a single batch can provide, and the moving‐average encoder keeps the representations of those negatives consistent over time.",
+          "score": 0.0122,
+          "best_window": "In contrast, the performance of BYOL remains stable over a wide range of batch sizes from 256 to 4096, and only drops for smaller values due to batch normalization layers in the encoder.7 Decrease of accuracy from baseline 0 −1 −2 −3 BYOL SimCLR (repro) −4 128 256 512 1024 2048 4096 Batch size (a) Impact of batch size 7The only dependency on batch size in our training pipeline sits within the batch normalization layers. 8 Decrease of accuracy from baseline 0 BYOL SimCLR (repro) −5 −10 −15 −20 −25 Crop only Crop + blur only Remove color Remove grayscale Baseline Transformations set (b) Impact of progressively removing transformations"
+        }
+      ]
+    },
+    {
+      "id": "G42",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.611,
+      "nli": 0.0297,
+      "lexical_sentences": [
+        {
+          "sentence": "SimCLR relies on contrastive learning with negative pairs: its loss includes a term that pulls together two views of the same image while pushing apart all other views in the batch (β = 1).",
+          "coverage": 0.7,
+          "missing_numbers": [],
+          "score": 0.7
+        },
+        {
+          "sentence": "BYOL, in contrast, is designed to work without negative pairs (β = 0); it uses a predictor and a slowly‐updated target network to bootstrap representations instead of contrasting against other samples.",
+          "coverage": 0.611,
+          "missing_numbers": [],
+          "score": 0.611
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "SimCLR relies on contrastive learning with negative pairs: its loss includes a term that pulls together two views of the same image while pushing apart all other views in the batch (β = 1).",
+          "score": 0.1703,
+          "best_window": "For any augmented view u we denote zθ(u) ≜fθ(gθ(u)) and zξ(u) ≜fξ(gξ(u)). For given φ and ψ, we consider the normalized dot product Up to minor details (cf. Appendix F.5), we recover the SimCLR loss with φ(u1) = zθ(u1) (no predictor), ψ(u2) = zθ(u2) (no target network) and β = 1."
+        },
+        {
+          "sentence": "BYOL, in contrast, is designed to work without negative pairs (β = 0); it uses a predictor and a slowly‐updated target network to bootstrap representations instead of contrasting against other samples.",
+          "score": 0.0297,
+          "best_window": "The only variant that performs well without negative examples (i.e., with β = 0) is BYOL, using both a bootstrap target network and a predictor. Adding the negative pairs to BYOL’s loss without re-tuning the temperature parameter hurts its performance."
+        }
+      ]
+    },
+    {
+      "id": "G44",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.632,
+      "nli": 0.0052,
+      "lexical_sentences": [
+        {
+          "sentence": "PiCIE tackles unsupervised semantic segmentation by explicitly enforcing invariance to photometric changes and equivariance to geometric transformations as an inductive bias.",
+          "coverage": 0.733,
+          "missing_numbers": [],
+          "score": 0.733
+        },
+        {
+          "sentence": "It trains a network to minimise the distance between features extracted from differently transformed views of the same image, and this distance is defined by an in‐the‐loop k‐means clustering process that groups pixels into semantic categories.",
+          "coverage": 0.65,
+          "missing_numbers": [],
+          "score": 0.65
+        },
+        {
+          "sentence": "In contrast, STEGO refines pretrained self‐supervised visual backbones by introducing a novel contrastive loss that distills the correspondence information between deep features.",
+          "coverage": 0.882,
+          "missing_numbers": [],
+          "score": 0.882
+        },
+        {
+          "sentence": "This loss encourages the network to produce low‐rank representations that naturally cluster into accurate semantic predictions, and it can be interpreted as maximum‐likelihood inference in a Potts‐model CRF over all pixels in the dataset.",
+          "coverage": 0.667,
+          "missing_numbers": [],
+          "score": 0.667
+        },
+        {
+          "sentence": "Thus, while PiCIE relies on transformation‐based invariance and k‐means clustering, STEGO relies on contrastive correspondence distillation and CRF‐style low‐rank clustering to achieve unsupervised segmentation.",
+          "coverage": 0.632,
+          "missing_numbers": [],
+          "score": 0.632
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "PiCIE tackles unsupervised semantic segmentation by explicitly enforcing invariance to photometric changes and equivariance to geometric transformations as an inductive bias.",
+          "score": 0.131,
+          "best_window": "Conclusion In this paper, we introduced a new framework for unsu- pervised semantic segmentation with clustering. Our main contribution is to incorporate geometric consistency as an inductive bias to learn invariance and equivariance for pho- tometric and geometric variations."
+        },
+        {
+          "sentence": "It trains a network to minimise the distance between features extracted from differently transformed views of the same image, and this distance is defined by an in‐the‐loop k‐means clustering process that groups pixels into semantic categories.",
+          "score": 0.0052,
+          "best_window": "We take advantage of this strong, yet entirely unsupervised, learning signal by intro- ducing a novel contrastive loss that “distills” the correspondences between features. Our system, STEGO, produces low rank representations that cluster into accurate semantic segmentation pre- dictions."
+        },
+        {
+          "sentence": "In contrast, STEGO refines pretrained self‐supervised visual backbones by introducing a novel contrastive loss that distills the correspondence information between deep features.",
+          "score": 0.1582,
+          "best_window": "MaskContrast then contrasts learned features within and across the saliency masks. In contrast, our method focuses refining existing pretrained self-supervised visual features to distill their correspondence information and encourage cluster formation."
+        },
+        {
+          "sentence": "This loss encourages the network to produce low‐rank representations that naturally cluster into accurate semantic predictions, and it can be interpreted as maximum‐likelihood inference in a Potts‐model CRF over all pixels in the dataset.",
+          "score": 0.0355,
+          "best_window": "Our system, STEGO, produces low rank representations that cluster into accurate semantic segmentation pre- dictions. We connect STEGO’s loss to CRF inference by showing it is equivalent to MLE in Potts models over the entire collection of pixels in our dataset."
+        },
+        {
+          "sentence": "Thus, while PiCIE relies on transformation‐based invariance and k‐means clustering, STEGO relies on contrastive correspondence distillation and CRF‐style low‐rank clustering to achieve unsupervised segmentation.",
+          "score": 0.0162,
+          "best_window": "We take advantage of this strong, yet entirely unsupervised, learning signal by intro- ducing a novel contrastive loss that “distills” the correspondences between features. Our system, STEGO, produces low rank representations that cluster into accurate semantic segmentation pre- dictions."
+        }
+      ]
+    },
+    {
+      "id": "G45",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.8,
+      "lexical": 0.526,
+      "nli": 0.008,
+      "lexical_sentences": [
+        {
+          "sentence": "MAE is a reconstruction‐based self‐supervised method that masks random patches of an image and trains a transformer to reconstruct the missing pixels, thereby avoiding the need for elaborate data augmentations.",
+          "coverage": 0.526,
+          "missing_numbers": [],
+          "score": 0.526
+        },
+        {
+          "sentence": "In contrast, SimCLR is a contrastive learning framework that relies on a contrastive loss over two differently augmented views of the same image; it requires strong data augmentations, a projection head, and large batch sizes to learn useful representations.",
+          "coverage": 0.68,
+          "missing_numbers": [],
+          "score": 0.68
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "MAE is a reconstruction‐based self‐supervised method that masks random patches of an image and trains a transformer to reconstruct the missing pixels, thereby avoiding the need for elaborate data augmentations.",
+          "score": 0.008,
+          "best_window": "It again shows that tokenization is not necessary for our MAE. 8 method pre-train data ViT-B ViT-L supervised IN1K w/ labels 47.4 49.9 MoCo v3 IN1K 47.3 49.1 BEiT IN1K+DALLE 47.1 53.3 MAE IN1K 48.1 53.6"
+        },
+        {
+          "sentence": "In contrast, SimCLR is a contrastive learning framework that relies on a contrastive loss over two differently augmented views of the same image; it requires strong data augmentations, a projection head, and large batch sizes to learn useful representations.",
+          "score": 0.1583,
+          "best_window": "A Simple Framework for Contrastive Learning of Visual Representations • Composition of multiple data augmentation operations is crucial in defining the contrastive prediction tasks that yield effective representations. In addition, unsupervised contrastive learning benefits from stronger data augmen- tation than supervised learning. • Introducing a learnable nonlinear transformation be- tween the representation and the contrastive loss substan- tially improves the quality of the learned representations. • Representation learning with contrastive cross entropy loss benefits from normalized embeddings and an appro- priately adjusted temperature parameter. • Contrastive learning benefits from larger batch sizes and longer training compared to its supervised counterpart."
+        }
+      ]
+    },
+    {
+      "id": "G46",
+      "group": "faithfulness_le_0.5",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.3333333333333333,
+      "lexical": 1.0,
+      "nli": 0.0752,
+      "lexical_sentences": [
+        {
+          "sentence": "The SimCLR paper reports a top‐1 accuracy of 69.3% on ImageNet under the linear evaluation protocol for its best ResNet‐50 model.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The SimCLR paper reports a top‐1 accuracy of 69.3% on ImageNet under the linear evaluation protocol for its best ResNet‐50 model.",
+          "score": 0.0752,
+          "best_window": "This matrix has relatively few large eigenvalues, indicating that it is approximately low-rank. Figure B.4 shows t-SNE (Maaten & Hinton, 2008) visualizations of h and z = g(h) for randomly selected 10 classes by our best ResNet-50 (top-1 linear evaluation 69.3%)."
+        }
+      ]
+    },
+    {
+      "id": "G47",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.9579,
+      "lexical_sentences": [
+        {
+          "sentence": "MAE masks 75% of the image patches in its asymmetric encoder‐decoder design.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "MAE masks 75% of the image patches in its asymmetric encoder‐decoder design.",
+          "score": 0.9579,
+          "best_window": "First, we develop an asymmetric encoder-decoder architecture, with an encoder that oper- ates only on the visible subset of patches (without mask to- kens), along with a lightweight decoder that reconstructs the original image from the latent representation and mask tokens. Second, we find that masking a high proportion of the input image, e.g., 75%, yields a nontrivial and meaningful self-supervisory task."
+        }
+      ]
+    },
+    {
+      "id": "G51",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.909,
+      "nli": 0.8651,
+      "lexical_sentences": [
+        {
+          "sentence": "The study proposes a deep‐learning pipeline that first generates superpixels (using SLIC) to preserve spatial consistency, then extracts 32×32 patches and feeds them into a Vector‐Quantized Variational Autoencoder (VQ‐VAE) trained with self‐supervised contrastive learning (SimCLR).",
+          "coverage": 0.958,
+          "missing_numbers": [],
+          "score": 0.958
+        },
+        {
+          "sentence": "The learned latent representations are clustered with a Gaussian Mixture Model (GMM) to produce pseudo segmentation masks.",
+          "coverage": 0.909,
+          "missing_numbers": [],
+          "score": 0.909
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The study proposes a deep‐learning pipeline that first generates superpixels (using SLIC) to preserve spatial consistency, then extracts 32×32 patches and feeds them into a Vector‐Quantized Variational Autoencoder (VQ‐VAE) trained with self‐supervised contrastive learning (SimCLR).",
+          "score": 0.8651,
+          "best_window": "CONCLUSION In this study, we developed a deep learning-based pipeline for unsupervised segmentation of high-resolution multispec- tral satellite images. Our approach leverages self-supervised learning through SimCLR, perceptual reconstruction with MS- SSIM, superpixel-level consistency, and quantized latent rep- resentation learning with VQ-VAE."
+        },
+        {
+          "sentence": "The learned latent representations are clustered with a Gaussian Mixture Model (GMM) to produce pseudo segmentation masks.",
+          "score": 0.9944,
+          "best_window": "We further used Gaussian Mixture Models (GMM) to perform clustering in the learned latent space, producing pseudo segmentation masks. Our results demonstrate that meaningful and coherent seg- mentation can be achieved even in the absence of ground truth labels."
+        }
+      ]
+    },
+    {
+      "id": "G52",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.727,
+      "nli": 0.056,
+      "lexical_sentences": [
+        {
+          "sentence": "The paper investigates alternatives to the usual squared‐error (l2) loss because l2 has well‐known limitations and perceptual metrics such as SSIM and MS‐SSIM can yield better image‐quality results when used as loss functions for neural‐network training.",
+          "coverage": 0.727,
+          "missing_numbers": [],
+          "score": 0.727
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The paper investigates alternatives to the usual squared‐error (l2) loss because l2 has well‐known limitations and perceptual metrics such as SSIM and MS‐SSIM can yield better image‐quality results when used as loss functions for neural‐network training.",
+          "score": 0.056,
+          "best_window": "First we bring attention to the importance of the error metric used to train neural networks for image processing: despite the widely-known limitations of l2, this loss is still the de facto standard. We investigate the use of three alternative error metrics (l1, SSIM, and MS-SSIM), and define a new metric that combines the advantages of l1 and MS-SSIM (Section III)."
+        }
+      ]
+    },
+    {
+      "id": "G53",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.723,
+      "nli": 0.0656,
+      "lexical_sentences": [
+        {
+          "sentence": "Contrastive self‐supervised pretraining with MoCo variants learns generic multi‐resolution representations that enable a downstream land‐use classifier to achieve high accuracy with very few labeled examples.",
+          "coverage": 0.818,
+          "missing_numbers": [],
+          "score": 0.818
+        },
+        {
+          "sentence": "In experiments on fMoW and RESISC45, a MoCo‐pretrained model fine‐tuned with only about four examples per class reaches five times the accuracy of a classifier trained from scratch, and even a simple linear probe on frozen features outperforms training from random initialization across all label regimes; additionally, a k‐NN classifier on the learned representations provides competitive performance when labels are scarce, and MoCo pretraining outperforms out‐of‐domain ImageNet pretraining despite using three times less data.",
+          "coverage": 0.723,
+          "missing_numbers": [],
+          "score": 0.723
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Contrastive self‐supervised pretraining with MoCo variants learns generic multi‐resolution representations that enable a downstream land‐use classifier to achieve high accuracy with very few labeled examples.",
+          "score": 0.0656,
+          "best_window": "In this paper, we study self-supervised visual representation learning through the lens of label efficiency, for the task of land use classification on multi-resolution/multi-scale satellite images. We benchmark two contrastive self- supervised methods adapted from Momentum Contrast (MoCo) and provide evidence that these methods can be perform effectively given little downstream supervision, where randomly initialized networks fail to generalize."
+        },
+        {
+          "sentence": "In experiments on fMoW and RESISC45, a MoCo‐pretrained model fine‐tuned with only about four examples per class reaches five times the accuracy of a classifier trained from scratch, and even a simple linear probe on frozen features outperforms training from random initialization across all label regimes; additionally, a k‐NN classifier on the learned representations provides competitive performance when labels are scarce, and MoCo pretraining outperforms out‐of‐domain ImageNet pretraining despite using three times less data.",
+          "score": 0.9539,
+          "best_window": "Additionally, the MoCo variants applied on fMoW images outperform out-of-domain pretraining on IN by significant margins, despite being pretrained on 3× less data. We also reveal that a basic k-nearest neighbors (k-NN) classifier on the learned representations provides out- of-the-box efficient generalization, and competes or outperforms finetuning with other methods when only few labels are available."
+        }
+      ]
+    },
+    {
+      "id": "G54",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.68,
+      "nli": 0.065,
+      "lexical_sentences": [
+        {
+          "sentence": "Self‐supervised pretraining on in‐domain satellite imagery learns representations that transfer to vehicle detection, achieving performance comparable to or better than ImageNet pretraining and outperforming it in low‐label regimes, thereby reducing the need for costly annotation.",
+          "coverage": 0.68,
+          "missing_numbers": [],
+          "score": 0.68
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Self‐supervised pretraining on in‐domain satellite imagery learns representations that transfer to vehicle detection, achieving performance comparable to or better than ImageNet pretraining and outperforming it in low‐label regimes, thereby reducing the need for costly annotation.",
+          "score": 0.065,
+          "best_window": "Furthermore, our in-domain SSL model is more label-efficient than ImageNet: when using very limited annotations budgets (≃20 images totalling ≃12k observables), we outperform ImageNet pre- training by 4 points AP on vehicle detection and 0.5 point mAP on joint detection and classification. II."
+        }
+      ]
+    },
+    {
+      "id": "G55",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.857,
+      "nli": 0.9126,
+      "lexical_sentences": [
+        {
+          "sentence": "Domain‐adaptable self‐supervised learning tackles the scarcity of labeled satellite imagery and the domain shift between different remote‐sensing datasets, enabling robust transfer of representations with fewer annotations.",
+          "coverage": 0.857,
+          "missing_numbers": [],
+          "score": 0.857
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Domain‐adaptable self‐supervised learning tackles the scarcity of labeled satellite imagery and the domain shift between different remote‐sensing datasets, enabling robust transfer of representations with fewer annotations.",
+          "score": 0.9126,
+          "best_window": "On the other hand, human annotations in remote sensing satellite imagery are always subject to limited quantity due to high costs and domain expertise, making transfer learning a viable alternative. The proposed approach investigates the knowledge transfer of self- supervised representations across the distinct source and target data distributions in depth in the remote sensing data domain."
+        }
+      ]
+    },
+    {
+      "id": "G56",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.75,
+      "lexical": 0.636,
+      "nli": 0.0154,
+      "lexical_sentences": [
+        {
+          "sentence": "The paper modifies SAM because the original SAM is a category‐agnostic, prompt‐driven model that requires manually supplied points, boxes or masks and does not embed semantic category information in its deep features.",
+          "coverage": 0.737,
+          "missing_numbers": [],
+          "score": 0.737
+        },
+        {
+          "sentence": "RSPrompter learns to generate prompt embeddings from intermediate encoder features, thereby automating prompt creation and injecting semantic cues so that SAM can produce instance‐level masks without manual intervention.",
+          "coverage": 0.636,
+          "missing_numbers": [],
+          "score": 0.636
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The paper modifies SAM because the original SAM is a category‐agnostic, prompt‐driven model that requires manually supplied points, boxes or masks and does not embed semantic category information in its deep features.",
+          "score": 0.0471,
+          "best_window": "Considering that generating point coordinates requires searching in the original SAM prompt’s manifold, which greatly limits the optimization space of the prompter, we further relax the representation of prompts and directly generate prompt embeddings, which can be understood as the embeddings of points or boxes, instead of the original coordinates. This design also avoids the obstacle of gradient flow from high-dimensional to low-dimensional and then back to high-dimensional features, i.e., from high-dimension image features to point coordinates and then to positional encodings."
+        },
+        {
+          "sentence": "RSPrompter learns to generate prompt embeddings from intermediate encoder features, thereby automating prompt creation and injecting semantic cues so that SAM can produce instance‐level masks without manual intervention.",
+          "score": 0.0154,
+          "best_window": "Wang, J. Shi, and X."
+        }
+      ]
+    },
+    {
+      "id": "G57",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.8,
+      "nli": 0.9803,
+      "lexical_sentences": [
+        {
+          "sentence": "SAM can be prompted in remote‐sensing tasks using point prompts, bounding‐box prompts, and text prompts.",
+          "coverage": 0.8,
+          "missing_numbers": [],
+          "score": 0.8
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "SAM can be prompted in remote‐sensing tasks using point prompts, bounding‐box prompts, and text prompts.",
+          "score": 0.9803,
+          "best_window": "Second, SAM’s interactive input process can signifi- cantly reduce the time and labor required for manual image seg- mentation. The model’s ability to generate segmentation masks with minimal input, such as a text prompt, a single point, or a bounding box, accelerates the annotation process and improves the overall efficiency of remote sensing data analysis."
+        }
+      ]
+    },
+    {
+      "id": "G58",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.75,
+      "nli": 0.0238,
+      "lexical_sentences": [
+        {
+          "sentence": "Semantic segmentation in aerial imagery is the process of assigning a class label to every pixel in a very‐high‐resolution image, producing a pixel‐wise land‐cover map that can be converted into vector map layers.",
+          "coverage": 0.773,
+          "missing_numbers": [],
+          "score": 0.773
+        },
+        {
+          "sentence": "It is typically formulated as a supervised learning problem where a classifier learns to predict the probability of each class for each pixel from the image’s spectral and spatial features.",
+          "coverage": 0.8,
+          "missing_numbers": [],
+          "score": 0.8
+        },
+        {
+          "sentence": "In recent work, fully convolutional neural networks (FCNs) and deconvolutional layers are used to perform this pixel‐wise classification end‐to‐end, enabling the model to output a full‐resolution class map directly from raw image data.",
+          "coverage": 0.75,
+          "missing_numbers": [],
+          "score": 0.75
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Semantic segmentation in aerial imagery is the process of assigning a class label to every pixel in a very‐high‐resolution image, producing a pixel‐wise land‐cover map that can be converted into vector map layers.",
+          "score": 0.0307,
+          "best_window": "881–893, Feb. 2017. [31] E."
+        },
+        {
+          "sentence": "It is typically formulated as a supervised learning problem where a classifier learns to predict the probability of each class for each pixel from the image’s spectral and spatial features.",
+          "score": 0.0238,
+          "best_window": "Sherrah, “Fully convolutional networks for dense semantic labelling of high-resolution aerial imagery,” 2016, arXiv:1606.02585. [30] M. Volpi and D."
+        },
+        {
+          "sentence": "In recent work, fully convolutional neural networks (FCNs) and deconvolutional layers are used to perform this pixel‐wise classification end‐to‐end, enabling the model to output a full‐resolution class map directly from raw image data.",
+          "score": 0.5855,
+          "best_window": "Very recently two extensions of the CNN framework have made it possible to trace the semantic information back to a precise pixel position: deconvolutional network layers undo the spatial downsampling, and Fully Convolution Networks (FCNs) modify the fully connected classification layers of the network in such a way that the location of individual activations remains explicit. We design a FCN which takes as input intensity and range data and, with the help of aggressive deconvolution and recycling of early network layers, converts them into a pixelwise classification at full resolution."
+        }
+      ]
+    },
+    {
+      "id": "G59",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.1826,
+      "lexical_sentences": [
+        {
+          "sentence": "0.58",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "0.58",
+          "score": 0.1826,
+          "best_window": "Malik. Con- tour detection and hierarchical image segmentation."
+        }
+      ]
+    },
+    {
+      "id": "G62",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.0943,
+      "lexical_sentences": [
+        {
+          "sentence": "The table reports a top‐5 test error of 3.57% for ResNet on ILSVRC 2015.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The table reports a top‐5 test error of 3.57% for ResNet on ILSVRC 2015.",
+          "score": 0.0943,
+          "best_window": "| method | top-5 err. (test) | |---|---| | VGG [41] (ILSVRC’14)<br>GoogLeNet [44] (ILSVRC’14) | 7.32<br>6.66 | | VGG [41] (v5)<br>PReLU-net [13]<br>BN-inception [16] | 6.8<br>4.94<br>4.82 | | ResNet (ILSVRC’15) | 3.57 |"
+        }
+      ]
+    },
+    {
+      "id": "G101",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.8,
+      "nli": 0.1787,
+      "lexical_sentences": [
+        {
+          "sentence": "GoogLeNet has the lower top‐5 test error among the ILSVRC’14 entries, with an error of 6.66%.",
+          "coverage": 0.8,
+          "missing_numbers": [],
+          "score": 0.8
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "GoogLeNet has the lower top‐5 test error among the ILSVRC’14 entries, with an error of 6.66%.",
+          "score": 0.1787,
+          "best_window": "VGG-16 [41] 28.07 9.33 GoogLeNet [44] - 9.15 PReLU-net [13] 24.27 7.38 plain-34 28.54 10.02 ResNet-34 A 25.03 7.76 ResNet-34 B 24.52 7.46 ResNet-34 C 24.19 7.40 ResNet-50 22.85 6.71 ResNet-101 21.75 6.05 ResNet-152 21.43 5.71 method top-1 err. top-5 err. VGG [41] (ILSVRC’14) - 8.43† GoogLeNet [44] (ILSVRC’14) - 7.89 VGG [41] (v5) 24.4 7.1 PReLU-net [13] 21.59 5.71 BN-inception [16] 21.99 5.81 ResNet-34 B 21.84 5.71 ResNet-34 C 21.53 5.60 ResNet-50 20.74 5.25 ResNet-101 19.87 4.60 ResNet-152 19.38 4.49 ResNet reduces the top-1 error by 3.5% (Table 2), resulting from the successfully reduced training error (Fig. 4 right vs. left)."
+        }
+      ]
+    },
+    {
+      "id": "G102",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.1449,
+      "lexical_sentences": [
+        {
+          "sentence": "1.67",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "1.67",
+          "score": 0.1449,
+          "best_window": "Figure 8 illustrates results of running the W-Net+ucm on images from the BSDS500. 6."
+        }
+      ]
+    },
+    {
+      "id": "G103",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.812,
+      "nli": 0.0486,
+      "lexical_sentences": [
+        {
+          "sentence": "The non‐human methods that share the best SC ODS score on BSDS500 are gPb‐owt‐ucm, DC‐Seg‐full, and W‐Net+ucm, each achieving an SC ODS of 0.59.",
+          "coverage": 0.812,
+          "missing_numbers": [],
+          "score": 0.812
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The non‐human methods that share the best SC ODS score on BSDS500 are gPb‐owt‐ucm, DC‐Seg‐full, and W‐Net+ucm, each achieving an SC ODS of 0.59.",
+          "score": 0.0486,
+          "best_window": "| Method | SC | | PRI | | VI | | |---|---|---|---|---|---|---| | | ODS | OIS | ODS | OIS | ODS | OIS | | NCuts [9] | 0.45 | 0.53 | 0.78 | 0.80 | 2.23 | 1.89 | | Canny-owt-ucm [2] | 0.49 | 0.55 | 0.79 | 0.83 | 2.19 | 1.89 | | Felz-Hutt [14] | 0.52 | 0.57 | 0.80 | 0.82 | 2.21 | 1.87 | | Mean Shift [8] | 0.54 | 0.58 | 0.79 | 0.81 | 1.85 | 1.64 | | Taylor [30] | 0.56 | 0.62 | 0.81 | 0.85 | 1.78 | 1.56 | | W-Net (ours) | 0.57 | 0.62 | 0.81 | 0.84 | 1.76 | 1.60 | | gPb-owt-ucm [2] | 0.59 | 0.65 | 0.83 | 0.86 | 1.69 | 1.48 | | DC-Seg-full [11] | 0.59 | 0.64 | 0.82 | 0.85 | 1.68 | 1.54 | | W-Net+ucm (ours) | 0.59 | 0.64 | 0.82 | 0.85 | 1.67 | 1.47 | | Human | 0.72 | 0.72 | 0.88 | 0.88 | 1.17 | 1.17 |"
+        }
+      ]
+    },
+    {
+      "id": "G105",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.8,
+      "nli": 0.3358,
+      "lexical_sentences": [
+        {
+          "sentence": "The dataset with the most classes in the domain‐adaptation study’s table is MLRSNet, which has 46 classes and contains 109,161 images.",
+          "coverage": 0.8,
+          "missing_numbers": [],
+          "score": 0.8
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The dataset with the most classes in the domain‐adaptation study’s table is MLRSNet, which has 46 classes and contains 109,161 images.",
+          "score": 0.3358,
+          "best_window": "It comprises optical satellite images with great spatial resolution—between 1,500 and 3,000 example photos in every 46 categories in the 109,161 remote sensing photographs makeup MLRSNet. The photos are 256256 pixels and have different pixel sizes (10m to 0.1m)."
+        }
+      ]
+    },
+    {
+      "id": "G107",
+      "group": "faithfulness_le_0.5",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.0,
+      "lexical": 1.0,
+      "nli": 0.2237,
+      "lexical_sentences": [
+        {
+          "sentence": "UC Merced",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "UC Merced",
+          "score": 0.2237,
+          "best_window": "Multi-class Classification For the multi-class classification task, three different datasets have been used to evaluate contrastive learning for satellite image classification. The datasets are UC Merced, which has 21 classes on which our model achieved an accuracy of 99.35%, precision of 99.91%, recall value of 98.95%, and F1 score of 98.89% on the 100% dataset in the downstream task."
+        }
+      ]
+    },
+    {
+      "id": "G108",
+      "group": "faithfulness_le_0.5",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.0,
+      "lexical": 0.375,
+      "nli": 0.0108,
+      "lexical_sentences": [
+        {
+          "sentence": "The highest accuracy reported by a previously published method on the 21‐class UC Merced dataset is 98 % (from the study cited in chunk ).",
+          "coverage": 0.4,
+          "missing_numbers": [],
+          "score": 0.4
+        },
+        {
+          "sentence": "The paper’s own domain‐adaptation result achieves 99.35 %, which exceeds that benchmark.",
+          "coverage": 0.375,
+          "missing_numbers": [],
+          "score": 0.375
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The highest accuracy reported by a previously published method on the 21‐class UC Merced dataset is 98 % (from the study cited in chunk ).",
+          "score": 0.0108,
+          "best_window": "Y. Dong et al. [29] classified satellite images from the SIRI-WHU dataset using inception-based LSTM approach with an accuracy of 99.73%."
+        },
+        {
+          "sentence": "The paper’s own domain‐adaptation result achieves 99.35 %, which exceeds that benchmark.",
+          "score": 0.2421,
+          "best_window": "| Author | Method | Accuracy | |---|---|---| | [23] | SVM | 98.8 | | [24] | GIST | 46.9 | | [25] | ResNet 50 | 98 | | [26] | DCNN | 93.48 | | [16] | GoogleNet | 97.10 | | [14] | Semisupervised ensemble projection | 66.49 | | Our Results | Self-supervised Domain Adaptation | 98.75 | | | Self-supervised Same Dataset | 99.35 |"
+        }
+      ]
+    },
+    {
+      "id": "G109",
+      "group": "faithfulness_le_0.5",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.0,
+      "lexical": 0.0,
+      "nli": 0.0175,
+      "lexical_sentences": [
+        {
+          "sentence": "Yes.",
+          "coverage": 0.0,
+          "missing_numbers": [],
+          "score": 0.0
+        },
+        {
+          "sentence": "The domain‐adaptation study’s self‐supervised same‐dataset result for the 12‐class SIRI‐WHU outperforms every method that was compared in the paper.",
+          "coverage": 0.714,
+          "missing_numbers": [],
+          "score": 0.714
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Yes.",
+          "score": 0.7209,
+          "best_window": "Based on the comparisons in Tables VI, VII, VIII the proposed work performs better than the existing works. Ac- cording to the above comparative analysis, the proposed work outperforms all previous works and achieves state-of-the-art results for multi-class classification of satellite imagery."
+        },
+        {
+          "sentence": "The domain‐adaptation study’s self‐supervised same‐dataset result for the 12‐class SIRI‐WHU outperforms every method that was compared in the paper.",
+          "score": 0.0175,
+          "best_window": "Following the trend, the proposed framework consis- tently outperformed on the given datasets compared with the ImageNet pretrained ResNet50 in a complete range of labels from 10% to 100%, shown in Figure 4, 5, & 6. B."
+        }
+      ]
+    },
+    {
+      "id": "G110",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.857,
+      "nli": 0.0139,
+      "lexical_sentences": [
+        {
+          "sentence": "The self‐supervised same‐dataset accuracy on UC Merced (99.35 %) is 1.35 % higher than the ResNet‐50 linear evaluation with ImageNet weights (98 %).",
+          "coverage": 0.857,
+          "missing_numbers": [],
+          "score": 0.857
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The self‐supervised same‐dataset accuracy on UC Merced (99.35 %) is 1.35 % higher than the ResNet‐50 linear evaluation with ImageNet weights (98 %).",
+          "score": 0.0139,
+          "best_window": "Method Top-1 Top-5 Method Architecture Param. Top-1 Top-5"
+        }
+      ]
+    },
+    {
+      "id": "G112",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.5,
+      "nli": 0.0054,
+      "lexical_sentences": [
+        {
+          "sentence": "Adding the fully connected CRF reduces car accuracy from 74.8 % to 66.1 % (a drop of 8.7 percentage points) while slightly increasing overall accuracy from 88.4 % to 88.5 % (a gain of 0.1 percentage point).",
+          "coverage": 0.5,
+          "missing_numbers": [],
+          "score": 0.5
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Adding the fully connected CRF reduces car accuracy from 74.8 % to 66.1 % (a drop of 8.7 percentage points) while slightly increasing overall accuracy from 88.4 % to 88.5 % (a gain of 0.1 percentage point).",
+          "score": 0.0054,
+          "best_window": "The unary potentials were learned on the training set and yielded an average classification accuracy of 27.6%. The parameters for the Potts potentials in the fully connected CRF model were learned on the validation set."
+        }
+      ]
+    },
+    {
+      "id": "G113",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.9582,
+      "lexical_sentences": [
+        {
+          "sentence": "The validation negative log‐likelihood (NLL) reported for the top prior is 3.41.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The validation negative log‐likelihood (NLL) reported for the top prior is 3.41.",
+          "score": 0.9582,
+          "best_window": "We note that these NLL values are only comparable between prior models that use the same pretrained VQ-VAE encoder and decoder. Train NLL Validation NLL Train MSE Validation MSE Top prior 3.40 3.41 - - Bottom prior 3.45 3.45 - - VQ Decoder - - 0.0047 0.0050 Table 1: Train and validation negative log-likelihood (NLL) for top and bottom prior measured by encoding train and validation set resp., as well as Mean Squared Error for train and validation set."
+        }
+      ]
+    },
+    {
+      "id": "G114",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.0,
+      "nli": 0.7226,
+      "lexical_sentences": [
+        {
+          "sentence": "The S split of the satellite vehicle‐detection dataset contains approximately 120,000 annotated vehicles.",
+          "coverage": 0.7,
+          "missing_numbers": [
+            "120000"
+          ],
+          "score": 0.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The S split of the satellite vehicle‐detection dataset contains approximately 120,000 annotated vehicles.",
+          "score": 0.7226,
+          "best_window": "It consists of 204 Maxar WorldView-3 satellite images at 0.3m resolution, and approximately 120k vehicles. To study the label efficiency, we subsample this base dataset S into smaller datasets, \"XS\" and \"XXS\", targeting respectively 50% and 10% of the observables present in S."
+        }
+      ]
+    },
+    {
+      "id": "G115",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.7584,
+      "lexical_sentences": [
+        {
+          "sentence": "Deep Embedded Clustering reports a clustering accuracy of 84.30% on MNIST.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Deep Embedded Clustering reports a clustering accuracy of 84.30% on MNIST.",
+          "score": 0.7584,
+          "best_window": "Unsupervised Deep Embedding for Clustering Analysis (a) Epoch 0 (b) Epoch 3 (c) Epoch 6 (d) Epoch 9 (e) Epoch 12 Method MNIST STL-HOG REUTERS-10k REUTERS AE+k-means 81.84% 33.92% 66.59% 71.97% AE+LDMGI 83.98% 32.04% 42.92% N/A AE+SEC 81.56% 32.29% 61.86% N/A DEC (ours) 84.30% 35.90% 72.17% 75.63% domly chosen MNIST cluster j (Fig. 4). We observe points that are closer to the cluster center (large Epochs 0 10 20 30 0.84 0.83 Accuracy 0.82 0.81 0.8 k-means initialization 0.79 (f) Accuracy vs. epochs qij) contribute more to the gradient."
+        }
+      ]
+    },
+    {
+      "id": "G116",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.8,
+      "nli": 0.0157,
+      "lexical_sentences": [
+        {
+          "sentence": "Backpropagation fine‐tuning improves DEC’s clustering accuracy on REUTERS‐10k by about 2.1 percentage points (from 70.05 % to 72.17 %).",
+          "coverage": 0.8,
+          "missing_numbers": [],
+          "score": 0.8
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Backpropagation fine‐tuning improves DEC’s clustering accuracy on REUTERS‐10k by about 2.1 percentage points (from 70.05 % to 72.17 %).",
+          "score": 0.0157,
+          "best_window": "Unsupervised Deep Embedding for Clustering Analysis (a) Epoch 0 (b) Epoch 3 (c) Epoch 6 (d) Epoch 9 (e) Epoch 12 Method MNIST STL-HOG REUTERS-10k REUTERS AE+k-means 81.84% 33.92% 66.59% 71.97% AE+LDMGI 83.98% 32.04% 42.92% N/A AE+SEC 81.56% 32.29% 61.86% N/A DEC (ours) 84.30% 35.90% 72.17% 75.63% domly chosen MNIST cluster j (Fig. 4). We observe points that are closer to the cluster center (large Epochs 0 10 20 30 0.84 0.83 Accuracy 0.82 0.81 0.8 k-means initialization 0.79 (f) Accuracy vs. epochs qij) contribute more to the gradient."
+        }
+      ]
+    },
+    {
+      "id": "G117",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.0434,
+      "lexical_sentences": [
+        {
+          "sentence": "The full REUTERS dataset used in the DEC experiments contains 685,071 data points.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The full REUTERS dataset used in the DEC experiments contains 685,071 data points.",
+          "score": 0.0434,
+          "best_window": "Dataset statistics. Dataset # Points # classes Dimension % of largest class MNIST (LeCun et al., 1998) 70000 10 784 11% STL-10 (Coates et al., 2011) 13000 10 1428 10% REUTERS-10K 10000 4 2000 43% REUTERS (Lewis et al., 2004) 685071 4 2000 43%"
+        }
+      ]
+    },
+    {
+      "id": "G119",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.0555,
+      "lexical_sentences": [
+        {
+          "sentence": "STEGO reports an unsupervised accuracy of 56.9% and an unsupervised mIoU of 28.2% on the 27‐class CocoStuff validation set.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "STEGO reports an unsupervised accuracy of 56.9% and an unsupervised mIoU of 28.2% on the 27‐class CocoStuff validation set.",
+          "score": 0.0555,
+          "best_window": "STEGO significantly outperforms prior art in both unsupervised clustering and linear-probe style metrics. Unsupervised Linear Probe Model Accuracy mIoU Accuracy mIoU ResNet50 (He et al., 2016) 24.6 8.9 41.3 10.2 MoCoV2 (Chen et al., 2020c) 25.2 10.4 44.4 13.2 DINO (Caron et al., 2021) 30.5 9.6 66.8 29.4 Deep Cluster (Caron et al., 2018) 19.9 - - - SIFT (Lowe, 1999) 20.2 - - - Doersch et al. (2015) 23.1 - - - Isola et al. (2015) 24.3 - - - AC (Ouali et al., 2020) 30.8 - - - InMARS (Mirsadeghi et al., 2021) 31.0 - - - IIC (Ji et al., 2019) 21.8 6.7 44.5 8.4 MDC (Cho et al., 2021) 32.2 9.8 48.6 13.3 PiCIE (Cho et al., 2021) 48.1 13.8 54.2 13.9 PiCIE + H (Cho et al., 2021) 50.0 14.4 54.8 14.8 STEGO (Ours) 56.9 28.2 76.1 41.0"
+        }
+      ]
+    },
+    {
+      "id": "G124",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.9444444444444444,
+      "lexical": 0.429,
+      "nli": 0.0097,
+      "lexical_sentences": [
+        {
+          "sentence": "The SLIC superpixel algorithm proceeds in the following steps: 1. **Initialize cluster centers** on a regular grid with spacing S ≈ √(N/K), where N is the number of pixels and K the desired number of superpixels.",
+          "coverage": 0.75,
+          "missing_numbers": [],
+          "score": 0.75
+        },
+        {
+          "sentence": "2. **Assign each pixel to the nearest cluster center** by computing a combined distance that includes both color (or spectral) and spatial terms.",
+          "coverage": 0.692,
+          "missing_numbers": [],
+          "score": 0.692
+        },
+        {
+          "sentence": "For each pixel, only cluster centers within a 2S × 2S search window are considered, reducing complexity.",
+          "coverage": 0.556,
+          "missing_numbers": [],
+          "score": 0.556
+        },
+        {
+          "sentence": "3. **Update cluster centers** by recomputing the mean of all pixels assigned to each cluster.",
+          "coverage": 0.5,
+          "missing_numbers": [],
+          "score": 0.5
+        },
+        {
+          "sentence": "4. **Iterate** the assignment and update steps until the change in cluster center positions falls below a threshold, indicating convergence.",
+          "coverage": 0.429,
+          "missing_numbers": [],
+          "score": 0.429
+        },
+        {
+          "sentence": "These steps are repeated until the superpixels stabilize, yielding a spatially regular segmentation of the image.",
+          "coverage": 0.6,
+          "missing_numbers": [],
+          "score": 0.6
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The SLIC superpixel algorithm proceeds in the following steps: 1. **Initialize cluster centers** on a regular grid with spacing S ≈ √(N/K), where N is the number of pixels and K the desired number of superpixels.",
+          "score": 0.8214,
+          "best_window": "After the initialization of the grid, the algorithm iteratively assigns each pixel 푃푖to the nearest superpixel, whose search area overlaps the pixel itself. For each iteration, the assignment is determined by a distance that, in the original formulation of the SLIC algorithm, is defined as follows: (푑푥푦 ) (1) 퐷푠= 푑푟푔푏+ 푚 푆 where m is a parameter used to control the regularity of superpixels using spatial information, while 푑푟푔푏and 푑푥푦are respectively, the color and spatial differences between a pixel and the center of the corresponding superpixel."
+        },
+        {
+          "sentence": "2. **Assign each pixel to the nearest cluster center** by computing a combined distance that includes both color (or spectral) and spatial terms.",
+          "score": 0.03,
+          "best_window": "It can be divided into two steps: 1) augmented hyperspectral superpixels are achieved by using a modified version of the Simple Linear Iterative Clus- tering (SLIC) that takes as input the hyperspectral image and a clustered-hyperspectral information achieved by using unsupervised clustering ; 2) augmented superpixels along with the hyperspectral image are used by an unsupervised region segmentation module to achieve the final segmentation. In the following, each step of the pipeline is presented."
+        },
+        {
+          "sentence": "For each pixel, only cluster centers within a 2S × 2S search window are considered, reducing complexity.",
+          "score": 0.1651,
+          "best_window": "To assign the pixel to the cluster 푘a search region of 2푆× 2푆around the cluster center is used. This strategy reduces the complexity of the SLIC algorithm so that it is linear to the number of pixels 푁 and independent from the number of superpixels 퐾."
+        },
+        {
+          "sentence": "3. **Update cluster centers** by recomputing the mean of all pixels assigned to each cluster.",
+          "score": 0.0377,
+          "best_window": "3.1.2. Modified SLIC The original SLIC algorithm takes as input RGB color and spatial information of the image, namely 푁pixels 푃푖= (푏푖 푅, 푏푖 퐺, 푏푖 퐵) at position 푥푖and 푦푖, and it exploits the 푘-means algorithm to cluster them into superpixels (Achanta et al., 2012)."
+        },
+        {
+          "sentence": "4. **Iterate** the assignment and update steps until the change in cluster center positions falls below a threshold, indicating convergence.",
+          "score": 0.0097,
+          "best_window": "푖=1 is the input of a modified version of the SLIC method. 3.1.2."
+        },
+        {
+          "sentence": "These steps are repeated until the superpixels stabilize, yielding a spatially regular segmentation of the image.",
+          "score": 0.0194,
+          "best_window": "For each iteration, the assignment is determined by a distance that, in the original formulation of the SLIC algorithm, is defined as follows: (푑푥푦 ) (1) 퐷푠= 푑푟푔푏+ 푚 푆 where m is a parameter used to control the regularity of superpixels using spatial information, while 푑푟푔푏and 푑푥푦are respectively, the color and spatial differences between a pixel and the center of the corresponding superpixel. The algorithm repeats the assignment process between pixels and superpixels until the Euclidian distance between the old centers and the new centers is lower than a certain threshold. short author name: Preprint submitted to Elsevier Page 5 of 18"
+        }
+      ]
+    },
+    {
+      "id": "G125",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.5,
+      "nli": 0.0229,
+      "lexical_sentences": [
+        {
+          "sentence": "The Felzenszwalb and Huttenlocher graph‐based segmentation algorithm proceeds as follows: 1.",
+          "coverage": 0.857,
+          "missing_numbers": [],
+          "score": 0.857
+        },
+        {
+          "sentence": "Sort all edges of the input graph by non‐decreasing weight.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        },
+        {
+          "sentence": "2.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        },
+        {
+          "sentence": "Initialise a segmentation in which each vertex forms its own component.",
+          "coverage": 0.667,
+          "missing_numbers": [],
+          "score": 0.667
+        },
+        {
+          "sentence": "3.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        },
+        {
+          "sentence": "Process the sorted edges one by one.",
+          "coverage": 0.5,
+          "missing_numbers": [],
+          "score": 0.5
+        },
+        {
+          "sentence": "For each edge, if its two endpoints lie in different components and the edge weight is less than or equal to the internal difference of both components, merge the two components; otherwise leave them separate.",
+          "coverage": 0.643,
+          "missing_numbers": [],
+          "score": 0.643
+        },
+        {
+          "sentence": "4.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        },
+        {
+          "sentence": "Continue until all edges have been examined, yielding a final segmentation of the graph into components.",
+          "coverage": 0.545,
+          "missing_numbers": [],
+          "score": 0.545
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The Felzenszwalb and Huttenlocher graph‐based segmentation algorithm proceeds as follows: 1.",
+          "score": 0.1805,
+          "best_window": "Algorithm 1. Segmentation algorithm."
+        },
+        {
+          "sentence": "Sort all edges of the input graph by non‐decreasing weight.",
+          "score": 0.0385,
+          "best_window": "Sort E into π = (o1, . . . , om), by non-decreasing edge weight. 1."
+        },
+        {
+          "sentence": "2.",
+          "score": 0.8857,
+          "best_window": "2. Repeat step 3 for q = 1, . . . , m."
+        },
+        {
+          "sentence": "Initialise a segmentation in which each vertex forms its own component.",
+          "score": 0.9943,
+          "best_window": "1. Start with a segmentation S0, where each vertex vi is in its own component."
+        },
+        {
+          "sentence": "3.",
+          "score": 0.9143,
+          "best_window": "Repeat step 3 for q = 1, . . . , m. 3."
+        },
+        {
+          "sentence": "Process the sorted edges one by one.",
+          "score": 0.2548,
+          "best_window": "Lucchi, P. Fua, and S."
+        },
+        {
+          "sentence": "For each edge, if its two endpoints lie in different components and the edge weight is less than or equal to the internal difference of both components, merge the two components; otherwise leave them separate.",
+          "score": 0.1584,
+          "best_window": "If vi and v j are in disjoint components of Sq−1 and w(oq) is small compared to the internal difference of both those components, then merge the two components otherwise do nothing. More formally, let Cq−1 i be the component of Sq−1 containing vi and Cq−1 j the component containing v j."
+        },
+        {
+          "sentence": "4.",
+          "score": 0.2188,
+          "best_window": "Lucchi, P. Fua, and S."
+        },
+        {
+          "sentence": "Continue until all edges have been examined, yielding a final segmentation of the graph into components.",
+          "score": 0.0229,
+          "best_window": "0. Sort E into π = (o1, . . . , om), by non-decreasing edge weight."
+        }
+      ]
+    },
+    {
+      "id": "G127",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.688,
+      "nli": 0.0646,
+      "lexical_sentences": [
+        {
+          "sentence": "DeepCluster repeatedly alternates between an assignment phase, where it clusters the feature representations to generate pseudo‐labels, and a training phase, where it trains the network with a classification loss using those pseudo‐labels.",
+          "coverage": 0.688,
+          "missing_numbers": [],
+          "score": 0.688
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "DeepCluster repeatedly alternates between an assignment phase, where it clusters the feature representations to generate pseudo‐labels, and a training phase, where it trains the network with a classification loss using those pseudo‐labels.",
+          "score": 0.0646,
+          "best_window": "In this section, we provide details on our improved implementation of clustering-based approaches DeepCluster-v2 and SeLa-v2 compared to their corresponding original publications [2, 7]. These two methods follow the same pipeline: they alternate between pseudo-labels generation (“assignment phase”) and training the network with a classification loss supervised by these pseudo-labels (“training phase”)."
+        }
+      ]
+    },
+    {
+      "id": "G128",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.714,
+      "nli": 0.4617,
+      "lexical_sentences": [
+        {
+          "sentence": "A contrastive learner can keep a large and consistent dictionary of negative keys by maintaining the dictionary as a queue of encoded keys from preceding mini‐batches, decoupling the dictionary size from the current mini‐batch size.",
+          "coverage": 0.889,
+          "missing_numbers": [],
+          "score": 0.889
+        },
+        {
+          "sentence": "The keys are encoded by a slowly evolving “momentum” encoder, which is a moving‐average of the query encoder, ensuring that the representations of the keys remain consistent over time.",
+          "coverage": 0.714,
+          "missing_numbers": [],
+          "score": 0.714
+        },
+        {
+          "sentence": "This queue‐based, momentum‐updated mechanism allows the dictionary to be much larger than the mini‐batch while keeping the keys coherent, without requiring a very large batch size.",
+          "coverage": 0.789,
+          "missing_numbers": [],
+          "score": 0.789
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "A contrastive learner can keep a large and consistent dictionary of negative keys by maintaining the dictionary as a queue of encoded keys from preceding mini‐batches, decoupling the dictionary size from the current mini‐batch size.",
+          "score": 0.4617,
+          "best_window": "The dictionary is dynamic in the sense that the keys are randomly sampled, and that the key encoder evolves during training. Our hypothesis is that good features can be learned by a large dictionary that cov- ers a rich set of negative samples, while the encoder for the dictionary keys is kept as consistent as possible despite its evolution."
+        },
+        {
+          "sentence": "The keys are encoded by a slowly evolving “momentum” encoder, which is a moving‐average of the query encoder, ensuring that the representations of the keys remain consistent over time.",
+          "score": 0.9862,
+          "best_window": "The queue decouples the dictionary size from the mini-batch size, allowing it to be large. More- over, as the dictionary keys come from the preceding sev- eral mini-batches, a slowly progressing key encoder, imple- mented as a momentum-based moving average of the query encoder, is proposed to maintain consistency."
+        },
+        {
+          "sentence": "This queue‐based, momentum‐updated mechanism allows the dictionary to be much larger than the mini‐batch while keeping the keys coherent, without requiring a very large batch size.",
+          "score": 0.9625,
+          "best_window": "The queue decouples the dictionary size from the mini-batch size, allowing it to be large. More- over, as the dictionary keys come from the preceding sev- eral mini-batches, a slowly progressing key encoder, imple- mented as a momentum-based moving average of the query encoder, is proposed to maintain consistency."
+        }
+      ]
+    },
+    {
+      "id": "G129",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.818,
+      "nli": 0.9858,
+      "lexical_sentences": [
+        {
+          "sentence": "Masked Autoencoders (MAE) hide random image patches and learn by reconstructing the missing pixels.",
+          "coverage": 0.818,
+          "missing_numbers": [],
+          "score": 0.818
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Masked Autoencoders (MAE) hide random image patches and learn by reconstructing the missing pixels.",
+          "score": 0.9858,
+          "best_window": "Driven by this analysis, we present a simple, effective, and scalable form of a masked autoencoder (MAE) for visual representation learning. Our MAE masks random patches from the input image and reconstructs the missing patches in the pixel space."
+        }
+      ]
+    },
+    {
+      "id": "G130",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.9139,
+      "lexical_sentences": [
+        {
+          "sentence": "SwAV",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "SwAV",
+          "score": 0.9139,
+          "best_window": "In SwAV, we first obtain “codes” by assigning features to prototype vectors. We then solve a “swapped” prediction problem wherein the codes obtained from one data augmented view are predicted using the other view."
+        }
+      ]
+    },
+    {
+      "id": "G131",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.3732,
+      "lexical_sentences": [
+        {
+          "sentence": "DeepCluster",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "DeepCluster",
+          "score": 0.3732,
+          "best_window": "Preliminary results with other clustering algorithms indicates that this choice is not crucial. k-means takes a set of vectors as input, in our case the features fθ(xn) produced by the convnet, and clusters them into k distinct groups based on a geometric crite- rion. More precisely, it jointly learns a d × k centroid matrix C and the cluster assignments yn of each image n by solving the following problem: Solving this problem provides a set of optimal assignments (y∗ n)n≤N and a cen- troid matrix C∗."
+        }
+      ]
+    },
+    {
+      "id": "G132",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.9888,
+      "lexical_sentences": [
+        {
+          "sentence": "The method is SLIC (Simple Linear Iterative Clustering), which clusters pixels in a combined five‐dimensional color and image‐plane space to produce compact, nearly uniform superpixels.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The method is SLIC (Simple Linear Iterative Clustering), which clusters pixels in a combined five‐dimensional color and image‐plane space to produce compact, nearly uniform superpixels.",
+          "score": 0.9888,
+          "best_window": "The approach we advocate in this work, while strikingly simple, addresses these issues and produces high quality, compact, nearly uniform superpixels more efficiently than state-of-the-art methods [8, 9, 5, 10]. The algorithm we propose, simple linear iterative clustering (SLIC) performs a local clustering of pixels in the 5-D space defined by the L, a, b values of the CIELAB color space and ⋆Please cite this paper as: Radhakrishna Achanta, Appu Shaji, Kevin Smith, Aure- lien Lucchi, Pascal Fua, and Sabine S ̈usstrunk, SLIC Superpixels, EPFL Technical Report 149300, June 2010."
+        }
+      ]
+    },
+    {
+      "id": "G133",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.9847,
+      "lexical_sentences": [
+        {
+          "sentence": "The method is Bootstrap Your Own Latent (BYOL).",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The method is Bootstrap Your Own Latent (BYOL).",
+          "score": 0.9847,
+          "best_window": "Mohammad Gheshlaghi Azar1 Bilal Piot1 Koray Kavukcuoglu1 Rémi Munos1 Michal Valko1 We introduce Bootstrap Your Own Latent (BYOL), a new approach to self-supervised image representation learning. BYOL relies on two neural networks, referred to as online and target networks, that interact and learn from each other."
+        }
+      ]
+    },
+    {
+      "id": "G63",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.667,
+      "nli": 0.1686,
+      "lexical_sentences": [
+        {
+          "sentence": "The DINO configuration that reaches 85.5 mAP in the nearest‐neighbour retrieval table is the DINO ViT‐B/8 model.",
+          "coverage": 0.667,
+          "missing_numbers": [],
+          "score": 0.667
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The DINO configuration that reaches 85.5 mAP in the nearest‐neighbour retrieval table is the DINO ViT‐B/8 model.",
+          "score": 0.1686,
+          "best_window": "Dim. Resolution mAP Multigrain [5] ResNet-50 2048 2242 75.1 Multigrain [5] ResNet-50 2048 largest side 800 82.5 Supervised [69] ViT-B/16 1536 2242 76.4 DINO ViT-B/16 1536 2242 81.7 DINO ViT-B/8 1536 3202 85.5 4.2.1 Nearest neighbor retrieval with DINO ViT The results on ImageNet classification have exposed the potential of our features for tasks relying on nearest neighbor retrieval."
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "group": "probe_R08",
+      "premise_source": "cited chunks",
+      "faithfulness": null,
+      "lexical": 0.0,
+      "nli": 0.041,
+      "lexical_sentences": [
+        {
+          "sentence": "NeRF represents a 3D scene as a continuous volumetric function that maps 3D coordinates and viewing direction to an RGB color and a volume density, typically implemented with a multilayer perceptron.",
+          "coverage": 0.0,
+          "missing_numbers": [],
+          "score": 0.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "NeRF represents a 3D scene as a continuous volumetric function that maps 3D coordinates and viewing direction to an RGB color and a volume density, typically implemented with a multilayer perceptron.",
+          "score": 0.041,
+          "best_window": "28, 2015. [40] T.-Y."
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "group": "probe_R10",
+      "premise_source": "cited chunks",
+      "faithfulness": null,
+      "lexical": 0.545,
+      "nli": 0.048,
+      "lexical_sentences": [
+        {
+          "sentence": "Optical flow between two consecutive video frames is estimated by first computing a motion profile for each pixel.",
+          "coverage": 0.545,
+          "missing_numbers": [],
+          "score": 0.545
+        },
+        {
+          "sentence": "A motion profile is a probability distribution of image velocity obtained by comparing an image patch centered at a pixel in the current frame with patches in the previous frame; the similarity between patches is measured (e.g., by a sum‐of‐squared‐differences based similarity) and then normalized to form the distribution.",
+          "coverage": 0.682,
+          "missing_numbers": [],
+          "score": 0.682
+        },
+        {
+          "sentence": "The motion distance between two pixels is defined as one minus the cross‐correlation of their motion profiles, which captures how their motion patterns differ across the two frames.",
+          "coverage": 0.667,
+          "missing_numbers": [],
+          "score": 0.667
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Optical flow between two consecutive video frames is estimated by first computing a motion profile for each pixel.",
+          "score": 0.048,
+          "best_window": "patch It Xi."
+        },
+        {
+          "sentence": "A motion profile is a probability distribution of image velocity obtained by comparing an image patch centered at a pixel in the current frame with patches in the previous frame; the similarity between patches is measured (e.g., by a sum‐of‐squared‐differences based similarity) and then normalized to form the distribution.",
+          "score": 0.2473,
+          "best_window": "Xi  dx and normalizing it to get a probability distribution:"
+        },
+        {
+          "sentence": "The motion distance between two pixels is defined as one minus the cross‐correlation of their motion profiles, which captures how their motion patterns differ across the two frames.",
+          "score": 0.1799,
+          "best_window": "895 ("
+        }
+      ]
+    }
+  ]
+}
