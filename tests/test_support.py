@@ -64,6 +64,7 @@ def test_api_refuses_an_unsupported_answer_and_logs_why(monkeypatch, tmp_path):
     assert body["refusal_reason"] == "unsupported" and body["support_score"] < 0.4
     record = json.loads((tmp_path / "requests.jsonl").read_text(encoding="utf-8").splitlines()[-1])
     assert record["refusal_reason"] == "unsupported" and record["status"] == 200
+    assert record["withheld_answer"].startswith("NeRF") and record["withheld_citation_ids"] == ["c1"]
 
 
 def test_api_keeps_a_supported_answer(monkeypatch):
