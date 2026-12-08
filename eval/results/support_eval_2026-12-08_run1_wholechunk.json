@@ -1,0 +1,4138 @@
+{
+  "run_on": "2026-12-08",
+  "nli_model": "cross-encoder/nli-deberta-v3-xsmall",
+  "caveats": [
+    "Golden answers are scored against all 6 reranked contexts (cited IDs were not stored), so flags on good answers are a lower bound for a cited-only check.",
+    "The reference label is one LLM judge's faithfulness, not a human label.",
+    "Only 2 must-refuse probes were answered in this run (R08, R10); n is tiny."
+  ],
+  "n_by_group": {
+    "faithfulness_1": 61,
+    "faithfulness_le_0.5": 4,
+    "faithfulness_mid": 15,
+    "probe_R08": 1,
+    "probe_R10": 1
+  },
+  "nli_seconds_per_answer": {
+    "p50": 1.241,
+    "max": 10.145,
+    "hardware": "owner laptop CPU, single process"
+  },
+  "sweep_lexical": [
+    {
+      "threshold": 0.1,
+      "faithfulness_1": {
+        "flagged": 7,
+        "n": 61,
+        "ids": [
+          "G60",
+          "G39",
+          "G110",
+          "G112",
+          "G114",
+          "G116",
+          "G117"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 2,
+        "n": 4,
+        "ids": [
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 0,
+        "n": 15,
+        "ids": []
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 0,
+        "n": 1,
+        "ids": []
+      }
+    },
+    {
+      "threshold": 0.2,
+      "faithfulness_1": {
+        "flagged": 7,
+        "n": 61,
+        "ids": [
+          "G60",
+          "G39",
+          "G110",
+          "G112",
+          "G114",
+          "G116",
+          "G117"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 2,
+        "n": 4,
+        "ids": [
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 0,
+        "n": 15,
+        "ids": []
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 0,
+        "n": 1,
+        "ids": []
+      }
+    },
+    {
+      "threshold": 0.3,
+      "faithfulness_1": {
+        "flagged": 7,
+        "n": 61,
+        "ids": [
+          "G60",
+          "G39",
+          "G110",
+          "G112",
+          "G114",
+          "G116",
+          "G117"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 2,
+        "n": 4,
+        "ids": [
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 0,
+        "n": 15,
+        "ids": []
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 0,
+        "n": 1,
+        "ids": []
+      }
+    },
+    {
+      "threshold": 0.4,
+      "faithfulness_1": {
+        "flagged": 7,
+        "n": 61,
+        "ids": [
+          "G60",
+          "G39",
+          "G110",
+          "G112",
+          "G114",
+          "G116",
+          "G117"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 2,
+        "n": 4,
+        "ids": [
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 0,
+        "n": 15,
+        "ids": []
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 0,
+        "n": 1,
+        "ids": []
+      }
+    },
+    {
+      "threshold": 0.5,
+      "faithfulness_1": {
+        "flagged": 7,
+        "n": 61,
+        "ids": [
+          "G60",
+          "G39",
+          "G110",
+          "G112",
+          "G114",
+          "G116",
+          "G117"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 2,
+        "n": 4,
+        "ids": [
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 3,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G16",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 0,
+        "n": 1,
+        "ids": []
+      }
+    },
+    {
+      "threshold": 0.6,
+      "faithfulness_1": {
+        "flagged": 8,
+        "n": 61,
+        "ids": [
+          "G60",
+          "G39",
+          "G110",
+          "G112",
+          "G114",
+          "G116",
+          "G117",
+          "G125"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 2,
+        "n": 4,
+        "ids": [
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 8,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G16",
+          "G34",
+          "G37",
+          "G45",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    },
+    {
+      "threshold": 0.7,
+      "faithfulness_1": {
+        "flagged": 21,
+        "n": 61,
+        "ids": [
+          "G60",
+          "G01",
+          "G03",
+          "G10",
+          "G12",
+          "G14",
+          "G23",
+          "G30",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G54",
+          "G110",
+          "G112",
+          "G114",
+          "G116",
+          "G117",
+          "G125",
+          "G127",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 2,
+        "n": 4,
+        "ids": [
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 15,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G11",
+          "G16",
+          "G20",
+          "G31",
+          "G32",
+          "G34",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    },
+    {
+      "threshold": 0.8,
+      "faithfulness_1": {
+        "flagged": 28,
+        "n": 61,
+        "ids": [
+          "G27",
+          "G60",
+          "G01",
+          "G03",
+          "G05",
+          "G10",
+          "G12",
+          "G14",
+          "G23",
+          "G29",
+          "G30",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G52",
+          "G53",
+          "G54",
+          "G58",
+          "G110",
+          "G112",
+          "G114",
+          "G116",
+          "G117",
+          "G125",
+          "G127",
+          "G128",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 2,
+        "n": 4,
+        "ids": [
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 15,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G11",
+          "G16",
+          "G20",
+          "G31",
+          "G32",
+          "G34",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    },
+    {
+      "threshold": 0.9,
+      "faithfulness_1": {
+        "flagged": 43,
+        "n": 61,
+        "ids": [
+          "G27",
+          "G60",
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G10",
+          "G12",
+          "G13",
+          "G14",
+          "G15",
+          "G17",
+          "G18",
+          "G23",
+          "G25",
+          "G28",
+          "G29",
+          "G30",
+          "G36",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G52",
+          "G53",
+          "G54",
+          "G55",
+          "G57",
+          "G58",
+          "G101",
+          "G103",
+          "G105",
+          "G110",
+          "G112",
+          "G114",
+          "G116",
+          "G117",
+          "G125",
+          "G127",
+          "G128",
+          "G129",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 2,
+        "n": 4,
+        "ids": [
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 15,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G11",
+          "G16",
+          "G20",
+          "G31",
+          "G32",
+          "G34",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    }
+  ],
+  "sweep_nli": [
+    {
+      "threshold": 0.1,
+      "faithfulness_1": {
+        "flagged": 38,
+        "n": 61,
+        "ids": [
+          "G27",
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G10",
+          "G12",
+          "G13",
+          "G17",
+          "G18",
+          "G23",
+          "G26",
+          "G28",
+          "G30",
+          "G36",
+          "G39",
+          "G42",
+          "G44",
+          "G47",
+          "G51",
+          "G52",
+          "G54",
+          "G55",
+          "G57",
+          "G58",
+          "G59",
+          "G62",
+          "G102",
+          "G103",
+          "G112",
+          "G116",
+          "G117",
+          "G125",
+          "G127",
+          "G128",
+          "G130",
+          "G133",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 2,
+        "n": 4,
+        "ids": [
+          "G46",
+          "G107"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 12,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G16",
+          "G20",
+          "G31",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    },
+    {
+      "threshold": 0.2,
+      "faithfulness_1": {
+        "flagged": 50,
+        "n": 61,
+        "ids": [
+          "G27",
+          "G60",
+          "G106",
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G10",
+          "G12",
+          "G13",
+          "G14",
+          "G17",
+          "G18",
+          "G21",
+          "G23",
+          "G26",
+          "G28",
+          "G29",
+          "G30",
+          "G36",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G47",
+          "G51",
+          "G52",
+          "G53",
+          "G54",
+          "G55",
+          "G57",
+          "G58",
+          "G59",
+          "G62",
+          "G101",
+          "G102",
+          "G103",
+          "G105",
+          "G110",
+          "G112",
+          "G114",
+          "G116",
+          "G117",
+          "G125",
+          "G127",
+          "G128",
+          "G129",
+          "G130",
+          "G133",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 4,
+        "n": 4,
+        "ids": [
+          "G46",
+          "G107",
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 14,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G16",
+          "G20",
+          "G31",
+          "G32",
+          "G34",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    },
+    {
+      "threshold": 0.3,
+      "faithfulness_1": {
+        "flagged": 56,
+        "n": 61,
+        "ids": [
+          "G27",
+          "G33",
+          "G60",
+          "G106",
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G10",
+          "G12",
+          "G13",
+          "G14",
+          "G17",
+          "G18",
+          "G19",
+          "G21",
+          "G23",
+          "G25",
+          "G26",
+          "G28",
+          "G29",
+          "G30",
+          "G36",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G47",
+          "G51",
+          "G52",
+          "G53",
+          "G54",
+          "G55",
+          "G57",
+          "G58",
+          "G59",
+          "G62",
+          "G101",
+          "G102",
+          "G103",
+          "G105",
+          "G110",
+          "G112",
+          "G113",
+          "G114",
+          "G115",
+          "G116",
+          "G117",
+          "G125",
+          "G127",
+          "G128",
+          "G129",
+          "G130",
+          "G131",
+          "G133",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 4,
+        "n": 4,
+        "ids": [
+          "G46",
+          "G107",
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 14,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G16",
+          "G20",
+          "G31",
+          "G32",
+          "G34",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    },
+    {
+      "threshold": 0.4,
+      "faithfulness_1": {
+        "flagged": 59,
+        "n": 61,
+        "ids": [
+          "G27",
+          "G33",
+          "G60",
+          "G106",
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G10",
+          "G12",
+          "G13",
+          "G14",
+          "G17",
+          "G18",
+          "G19",
+          "G21",
+          "G22",
+          "G23",
+          "G25",
+          "G26",
+          "G28",
+          "G29",
+          "G30",
+          "G36",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G47",
+          "G51",
+          "G52",
+          "G53",
+          "G54",
+          "G55",
+          "G57",
+          "G58",
+          "G59",
+          "G62",
+          "G101",
+          "G102",
+          "G103",
+          "G105",
+          "G110",
+          "G112",
+          "G113",
+          "G114",
+          "G115",
+          "G116",
+          "G117",
+          "G119",
+          "G125",
+          "G127",
+          "G128",
+          "G129",
+          "G130",
+          "G131",
+          "G133",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 4,
+        "n": 4,
+        "ids": [
+          "G46",
+          "G107",
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 14,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G16",
+          "G20",
+          "G31",
+          "G32",
+          "G34",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    },
+    {
+      "threshold": 0.5,
+      "faithfulness_1": {
+        "flagged": 59,
+        "n": 61,
+        "ids": [
+          "G27",
+          "G33",
+          "G60",
+          "G106",
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G10",
+          "G12",
+          "G13",
+          "G14",
+          "G17",
+          "G18",
+          "G19",
+          "G21",
+          "G22",
+          "G23",
+          "G25",
+          "G26",
+          "G28",
+          "G29",
+          "G30",
+          "G36",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G47",
+          "G51",
+          "G52",
+          "G53",
+          "G54",
+          "G55",
+          "G57",
+          "G58",
+          "G59",
+          "G62",
+          "G101",
+          "G102",
+          "G103",
+          "G105",
+          "G110",
+          "G112",
+          "G113",
+          "G114",
+          "G115",
+          "G116",
+          "G117",
+          "G119",
+          "G125",
+          "G127",
+          "G128",
+          "G129",
+          "G130",
+          "G131",
+          "G133",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 4,
+        "n": 4,
+        "ids": [
+          "G46",
+          "G107",
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 14,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G16",
+          "G20",
+          "G31",
+          "G32",
+          "G34",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    },
+    {
+      "threshold": 0.6,
+      "faithfulness_1": {
+        "flagged": 59,
+        "n": 61,
+        "ids": [
+          "G27",
+          "G33",
+          "G60",
+          "G106",
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G10",
+          "G12",
+          "G13",
+          "G14",
+          "G17",
+          "G18",
+          "G19",
+          "G21",
+          "G22",
+          "G23",
+          "G25",
+          "G26",
+          "G28",
+          "G29",
+          "G30",
+          "G36",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G47",
+          "G51",
+          "G52",
+          "G53",
+          "G54",
+          "G55",
+          "G57",
+          "G58",
+          "G59",
+          "G62",
+          "G101",
+          "G102",
+          "G103",
+          "G105",
+          "G110",
+          "G112",
+          "G113",
+          "G114",
+          "G115",
+          "G116",
+          "G117",
+          "G119",
+          "G125",
+          "G127",
+          "G128",
+          "G129",
+          "G130",
+          "G131",
+          "G133",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 4,
+        "n": 4,
+        "ids": [
+          "G46",
+          "G107",
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 14,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G16",
+          "G20",
+          "G31",
+          "G32",
+          "G34",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    },
+    {
+      "threshold": 0.7,
+      "faithfulness_1": {
+        "flagged": 59,
+        "n": 61,
+        "ids": [
+          "G27",
+          "G33",
+          "G60",
+          "G106",
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G10",
+          "G12",
+          "G13",
+          "G14",
+          "G17",
+          "G18",
+          "G19",
+          "G21",
+          "G22",
+          "G23",
+          "G25",
+          "G26",
+          "G28",
+          "G29",
+          "G30",
+          "G36",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G47",
+          "G51",
+          "G52",
+          "G53",
+          "G54",
+          "G55",
+          "G57",
+          "G58",
+          "G59",
+          "G62",
+          "G101",
+          "G102",
+          "G103",
+          "G105",
+          "G110",
+          "G112",
+          "G113",
+          "G114",
+          "G115",
+          "G116",
+          "G117",
+          "G119",
+          "G125",
+          "G127",
+          "G128",
+          "G129",
+          "G130",
+          "G131",
+          "G133",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 4,
+        "n": 4,
+        "ids": [
+          "G46",
+          "G107",
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 14,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G16",
+          "G20",
+          "G31",
+          "G32",
+          "G34",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    },
+    {
+      "threshold": 0.8,
+      "faithfulness_1": {
+        "flagged": 59,
+        "n": 61,
+        "ids": [
+          "G27",
+          "G33",
+          "G60",
+          "G106",
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G10",
+          "G12",
+          "G13",
+          "G14",
+          "G17",
+          "G18",
+          "G19",
+          "G21",
+          "G22",
+          "G23",
+          "G25",
+          "G26",
+          "G28",
+          "G29",
+          "G30",
+          "G36",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G47",
+          "G51",
+          "G52",
+          "G53",
+          "G54",
+          "G55",
+          "G57",
+          "G58",
+          "G59",
+          "G62",
+          "G101",
+          "G102",
+          "G103",
+          "G105",
+          "G110",
+          "G112",
+          "G113",
+          "G114",
+          "G115",
+          "G116",
+          "G117",
+          "G119",
+          "G125",
+          "G127",
+          "G128",
+          "G129",
+          "G130",
+          "G131",
+          "G133",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 4,
+        "n": 4,
+        "ids": [
+          "G46",
+          "G107",
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 14,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G16",
+          "G20",
+          "G31",
+          "G32",
+          "G34",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    },
+    {
+      "threshold": 0.9,
+      "faithfulness_1": {
+        "flagged": 59,
+        "n": 61,
+        "ids": [
+          "G27",
+          "G33",
+          "G60",
+          "G106",
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G10",
+          "G12",
+          "G13",
+          "G14",
+          "G17",
+          "G18",
+          "G19",
+          "G21",
+          "G22",
+          "G23",
+          "G25",
+          "G26",
+          "G28",
+          "G29",
+          "G30",
+          "G36",
+          "G39",
+          "G41",
+          "G42",
+          "G44",
+          "G47",
+          "G51",
+          "G52",
+          "G53",
+          "G54",
+          "G55",
+          "G57",
+          "G58",
+          "G59",
+          "G62",
+          "G101",
+          "G102",
+          "G103",
+          "G105",
+          "G110",
+          "G112",
+          "G113",
+          "G114",
+          "G115",
+          "G116",
+          "G117",
+          "G119",
+          "G125",
+          "G127",
+          "G128",
+          "G129",
+          "G130",
+          "G131",
+          "G133",
+          "G63"
+        ]
+      },
+      "faithfulness_le_0.5": {
+        "flagged": 4,
+        "n": 4,
+        "ids": [
+          "G46",
+          "G107",
+          "G108",
+          "G109"
+        ]
+      },
+      "faithfulness_mid": {
+        "flagged": 14,
+        "n": 15,
+        "ids": [
+          "G09",
+          "G06",
+          "G08",
+          "G16",
+          "G20",
+          "G31",
+          "G32",
+          "G34",
+          "G35",
+          "G37",
+          "G38",
+          "G45",
+          "G56",
+          "G124"
+        ]
+      },
+      "probe_R08": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R08"
+        ]
+      },
+      "probe_R10": {
+        "flagged": 1,
+        "n": 1,
+        "ids": [
+          "R10"
+        ]
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "G09",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.8571428571428571,
+      "lexical": 0.4,
+      "nli": 0.0152,
+      "lexical_sentences": [
+        {
+          "sentence": "SimCLR’s core consists of four parts: 1.",
+          "coverage": 0.4,
+          "missing_numbers": [],
+          "score": 0.4
+        },
+        {
+          "sentence": "A stochastic data‐augmentation module that produces two correlated views of each image.",
+          "coverage": 0.889,
+          "missing_numbers": [],
+          "score": 0.889
+        },
+        {
+          "sentence": "2.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        },
+        {
+          "sentence": "A base encoder network (e.g., ResNet) that maps each augmented view to a representation vector.",
+          "coverage": 0.667,
+          "missing_numbers": [],
+          "score": 0.667
+        },
+        {
+          "sentence": "3.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        },
+        {
+          "sentence": "A learnable projection head that transforms the representation before the loss.",
+          "coverage": 0.857,
+          "missing_numbers": [],
+          "score": 0.857
+        },
+        {
+          "sentence": "4.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        },
+        {
+          "sentence": "A contrastive loss (NT‐Xent) that maximizes agreement between the two views while contrasting them with other samples in the batch.",
+          "coverage": 0.545,
+          "missing_numbers": [],
+          "score": 0.545
+        },
+        {
+          "sentence": "After training, the projection head is discarded and the encoder’s representations are used for downstream tasks.",
+          "coverage": 0.889,
+          "missing_numbers": [],
+          "score": 0.889
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "SimCLR’s core consists of four parts: 1.",
+          "score": 0.0414,
+          "best_chunk": 5
+        },
+        {
+          "sentence": "A stochastic data‐augmentation module that produces two correlated views of each image.",
+          "score": 0.0186,
+          "best_chunk": 1
+        },
+        {
+          "sentence": "2.",
+          "score": 0.0679,
+          "best_chunk": 5
+        },
+        {
+          "sentence": "A base encoder network (e.g., ResNet) that maps each augmented view to a representation vector.",
+          "score": 0.0164,
+          "best_chunk": 1
+        },
+        {
+          "sentence": "3.",
+          "score": 0.0633,
+          "best_chunk": 5
+        },
+        {
+          "sentence": "A learnable projection head that transforms the representation before the loss.",
+          "score": 0.0238,
+          "best_chunk": 5
+        },
+        {
+          "sentence": "4.",
+          "score": 0.0152,
+          "best_chunk": 5
+        },
+        {
+          "sentence": "A contrastive loss (NT‐Xent) that maximizes agreement between the two views while contrasting them with other samples in the batch.",
+          "score": 0.0152,
+          "best_chunk": 1
+        },
+        {
+          "sentence": "After training, the projection head is discarded and the encoder’s representations are used for downstream tasks.",
+          "score": 0.0244,
+          "best_chunk": 0
+        }
+      ]
+    },
+    {
+      "id": "G27",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.706,
+      "nli": 0.0592,
+      "lexical_sentences": [
+        {
+          "sentence": "In DINO a student network and a teacher network share the same architecture.",
+          "coverage": 0.857,
+          "missing_numbers": [],
+          "score": 0.857
+        },
+        {
+          "sentence": "For each image two random augmentations are fed to both networks; the teacher’s parameters are an exponential moving average of the student’s parameters and its output is passed through a stop‐gradient so that gradients flow only to the student.",
+          "coverage": 0.789,
+          "missing_numbers": [],
+          "score": 0.789
+        },
+        {
+          "sentence": "The student is trained to match the teacher’s output using a cross‐entropy loss between the teacher’s softmaxed, centered logits and the student’s softmaxed logits, implementing a self‐distillation or mean‐teacher style teacher‐student mechanism.",
+          "coverage": 0.706,
+          "missing_numbers": [],
+          "score": 0.706
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "In DINO a student network and a teacher network share the same architecture.",
+          "score": 0.0592,
+          "best_chunk": 5
+        },
+        {
+          "sentence": "For each image two random augmentations are fed to both networks; the teacher’s parameters are an exponential moving average of the student’s parameters and its output is passed through a stop‐gradient so that gradients flow only to the student.",
+          "score": 0.985,
+          "best_chunk": 0
+        },
+        {
+          "sentence": "The student is trained to match the teacher’s output using a cross‐entropy loss between the teacher’s softmaxed, centered logits and the student’s softmaxed logits, implementing a self‐distillation or mean‐teacher style teacher‐student mechanism.",
+          "score": 0.095,
+          "best_chunk": 5
+        }
+      ]
+    },
+    {
+      "id": "G33",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.909,
+      "nli": 0.2042,
+      "lexical_sentences": [
+        {
+          "sentence": "After initialization, Deep Embedded Clustering iteratively optimizes a Kullback–Leibler (KL) divergence based clustering objective, updating both the deep mapping fθ and the cluster centroids using a self‐training target distribution derived from the soft assignments.",
+          "coverage": 0.909,
+          "missing_numbers": [],
+          "score": 0.909
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "After initialization, Deep Embedded Clustering iteratively optimizes a Kullback–Leibler (KL) divergence based clustering objective, updating both the deep mapping fθ and the cluster centroids using a self‐training target distribution derived from the soft assignments.",
+          "score": 0.2042,
+          "best_chunk": 5
+        }
+      ]
+    },
+    {
+      "id": "G60",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.0,
+      "nli": 0.1329,
+      "lexical_sentences": [
+        {
+          "sentence": "The SIRI‐WHU dataset used in the domain‐adaptation study contains 2,400 images distributed across 12 classes.",
+          "coverage": 0.75,
+          "missing_numbers": [
+            "400"
+          ],
+          "score": 0.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The SIRI‐WHU dataset used in the domain‐adaptation study contains 2,400 images distributed across 12 classes.",
+          "score": 0.1329,
+          "best_chunk": 2
+        }
+      ]
+    },
+    {
+      "id": "G106",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.1877,
+      "lexical_sentences": [
+        {
+          "sentence": "88.43%",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "88.43%",
+          "score": 0.1877,
+          "best_chunk": 2
+        }
+      ]
+    },
+    {
+      "id": "G01",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.692,
+      "nli": 0.0594,
+      "lexical_sentences": [
+        {
+          "sentence": "Semantic segmentation is the process of classifying each individual pixel of an image into a known ontology, i.e., assigning a semantic class label to every pixel.",
+          "coverage": 0.692,
+          "missing_numbers": [],
+          "score": 0.692
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Semantic segmentation is the process of classifying each individual pixel of an image into a known ontology, i.e., assigning a semantic class label to every pixel.",
+          "score": 0.0594,
+          "best_chunk": 1
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.857,
+      "nli": 0.0606,
+      "lexical_sentences": [
+        {
+          "sentence": "Fully convolutional networks replace the fully connected layers of a standard CNN with convolutional layers so that the network can accept inputs of any size and produce a spatially dense output map of the same resolution, enabling end‐to‐end training for pixel‐wise segmentation.",
+          "coverage": 0.885,
+          "missing_numbers": [],
+          "score": 0.885
+        },
+        {
+          "sentence": "The architecture typically uses skip connections or an encoder‐decoder structure to combine coarse semantic information with fine spatial detail.",
+          "coverage": 0.857,
+          "missing_numbers": [],
+          "score": 0.857
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Fully convolutional networks replace the fully connected layers of a standard CNN with convolutional layers so that the network can accept inputs of any size and produce a spatially dense output map of the same resolution, enabling end‐to‐end training for pixel‐wise segmentation.",
+          "score": 0.0606,
+          "best_chunk": 0
+        },
+        {
+          "sentence": "The architecture typically uses skip connections or an encoder‐decoder structure to combine coarse semantic information with fine spatial detail.",
+          "score": 0.0788,
+          "best_chunk": 0
+        }
+      ]
+    },
+    {
+      "id": "G03",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.6,
+      "nli": 0.0277,
+      "lexical_sentences": [
+        {
+          "sentence": "U‐Net recovers spatial detail by feeding the feature maps from each encoder (contracting) module directly into the corresponding decoder (expansive) module.",
+          "coverage": 0.714,
+          "missing_numbers": [],
+          "score": 0.714
+        },
+        {
+          "sentence": "These skip connections bypass the down‐sampling operations and provide high‐resolution spatial information that would otherwise be lost, while the decoder upsamples the feature maps using transposed 2‐D convolutions.",
+          "coverage": 0.6,
+          "missing_numbers": [],
+          "score": 0.6
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "U‐Net recovers spatial detail by feeding the feature maps from each encoder (contracting) module directly into the corresponding decoder (expansive) module.",
+          "score": 0.0277,
+          "best_chunk": 0
+        },
+        {
+          "sentence": "These skip connections bypass the down‐sampling operations and provide high‐resolution spatial information that would otherwise be lost, while the decoder upsamples the feature maps using transposed 2‐D convolutions.",
+          "score": 0.0478,
+          "best_chunk": 0
+        }
+      ]
+    },
+    {
+      "id": "G04",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.815,
+      "nli": 0.049,
+      "lexical_sentences": [
+        {
+          "sentence": "Atrous convolutions allow DeepLab to explicitly adjust the filter’s field‐of‐view and control the spatial resolution of feature maps, enabling extraction of dense, multi‐scale features and long‐range context without adding extra parameters.",
+          "coverage": 0.815,
+          "missing_numbers": [],
+          "score": 0.815
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Atrous convolutions allow DeepLab to explicitly adjust the filter’s field‐of‐view and control the spatial resolution of feature maps, enabling extraction of dense, multi‐scale features and long‐range context without adding extra parameters.",
+          "score": 0.049,
+          "best_chunk": 2
+        }
+      ]
+    },
+    {
+      "id": "G05",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.783,
+      "nli": 0.3876,
+      "lexical_sentences": [
+        {
+          "sentence": "The Inria Aerial Image Labeling Benchmark evaluates a semantic labeling task, i.e., pixel‐wise classification of high‐resolution aerial images into building and non‐building classes, with a focus on assessing generalization across different cities.",
+          "coverage": 0.783,
+          "missing_numbers": [],
+          "score": 0.783
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The Inria Aerial Image Labeling Benchmark evaluates a semantic labeling task, i.e., pixel‐wise classification of high‐resolution aerial images into building and non‐building classes, with a focus on assessing generalization across different cities.",
+          "score": 0.3876,
+          "best_chunk": 4
+        }
+      ]
+    },
+    {
+      "id": "G06",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.6666666666666666,
+      "lexical": 0.545,
+      "nli": 0.0137,
+      "lexical_sentences": [
+        {
+          "sentence": "The goal of the normalized cut criterion in image segmentation is to find a partition of the image graph that balances two objectives: it minimizes the total dissimilarity (cut cost) between different groups while simultaneously maximizing the total similarity within each group.",
+          "coverage": 0.792,
+          "missing_numbers": [],
+          "score": 0.792
+        },
+        {
+          "sentence": "In other words, it seeks a global partition that captures both the separation of distinct image regions and the coherence of each region.",
+          "coverage": 0.545,
+          "missing_numbers": [],
+          "score": 0.545
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The goal of the normalized cut criterion in image segmentation is to find a partition of the image graph that balances two objectives: it minimizes the total dissimilarity (cut cost) between different groups while simultaneously maximizing the total similarity within each group.",
+          "score": 0.0137,
+          "best_chunk": 4
+        },
+        {
+          "sentence": "In other words, it seeks a global partition that captures both the separation of distinct image regions and the coherence of each region.",
+          "score": 0.0205,
+          "best_chunk": 2
+        }
+      ]
+    },
+    {
+      "id": "G08",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.875,
+      "lexical": 0.571,
+      "nli": 0.0159,
+      "lexical_sentences": [
+        {
+          "sentence": "SimCLR learns representations without labels by applying stochastic data augmentations to each image to produce two correlated views, feeding them through a neural encoder and a projection head, and training with a contrastive loss that pulls the representations of the two views together while pushing apart representations of different images.",
+          "coverage": 0.733,
+          "missing_numbers": [],
+          "score": 0.733
+        },
+        {
+          "sentence": "This instance‐discrimination objective requires no human‐provided labels.",
+          "coverage": 0.571,
+          "missing_numbers": [],
+          "score": 0.571
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "SimCLR learns representations without labels by applying stochastic data augmentations to each image to produce two correlated views, feeding them through a neural encoder and a projection head, and training with a contrastive loss that pulls the representations of the two views together while pushing apart representations of different images.",
+          "score": 0.0322,
+          "best_chunk": 0
+        },
+        {
+          "sentence": "This instance‐discrimination objective requires no human‐provided labels.",
+          "score": 0.0159,
+          "best_chunk": 1
+        }
+      ]
+    },
+    {
+      "id": "G10",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.625,
+      "nli": 0.0359,
+      "lexical_sentences": [
+        {
+          "sentence": "MoCo keeps a large, consistent dictionary of negative keys by encoding them with a momentum‐updated encoder and storing the resulting vectors in a FIFO queue.",
+          "coverage": 0.625,
+          "missing_numbers": [],
+          "score": 0.625
+        },
+        {
+          "sentence": "Each training step enqueues the keys from the current mini‐batch and dequeues the oldest keys, so the queue size is independent of the batch size and can be made very large.",
+          "coverage": 0.667,
+          "missing_numbers": [],
+          "score": 0.667
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "MoCo keeps a large, consistent dictionary of negative keys by encoding them with a momentum‐updated encoder and storing the resulting vectors in a FIFO queue.",
+          "score": 0.0359,
+          "best_chunk": 5
+        },
+        {
+          "sentence": "Each training step enqueues the keys from the current mini‐batch and dequeues the oldest keys, so the queue size is independent of the batch size and can be made very large.",
+          "score": 0.0418,
+          "best_chunk": 5
+        }
+      ]
+    },
+    {
+      "id": "G11",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.75,
+      "lexical": 0.6,
+      "nli": 0.952,
+      "lexical_sentences": [
+        {
+          "sentence": "SwAV contrasts cluster assignments (codes) obtained from different data‐augmented views rather than directly comparing image features.",
+          "coverage": 0.6,
+          "missing_numbers": [],
+          "score": 0.6
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "SwAV contrasts cluster assignments (codes) obtained from different data‐augmented views rather than directly comparing image features.",
+          "score": 0.952,
+          "best_chunk": 2
+        }
+      ]
+    },
+    {
+      "id": "G12",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.647,
+      "nli": 0.0447,
+      "lexical_sentences": [
+        {
+          "sentence": "VQ‐VAE first passes an input (x) through an encoder to produce a continuous latent vector (z_e(x)).",
+          "coverage": 0.778,
+          "missing_numbers": [],
+          "score": 0.778
+        },
+        {
+          "sentence": "It then maps this vector to a discrete code by performing a nearest‐neighbour lookup in a learned embedding table (e) of size (K imes D); the index of the closest embedding vector (e_k) becomes the discrete latent variable (z).",
+          "coverage": 0.647,
+          "missing_numbers": [],
+          "score": 0.647
+        },
+        {
+          "sentence": "The corresponding embedding vector (e_k) is supplied to the decoder, so the model learns a discrete latent representation while avoiding posterior collapse.",
+          "coverage": 0.846,
+          "missing_numbers": [],
+          "score": 0.846
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "VQ‐VAE first passes an input (x) through an encoder to produce a continuous latent vector (z_e(x)).",
+          "score": 0.0447,
+          "best_chunk": 3
+        },
+        {
+          "sentence": "It then maps this vector to a discrete code by performing a nearest‐neighbour lookup in a learned embedding table (e) of size (K imes D); the index of the closest embedding vector (e_k) becomes the discrete latent variable (z).",
+          "score": 0.1062,
+          "best_chunk": 3
+        },
+        {
+          "sentence": "The corresponding embedding vector (e_k) is supplied to the decoder, so the model learns a discrete latent representation while avoiding posterior collapse.",
+          "score": 0.0473,
+          "best_chunk": 4
+        }
+      ]
+    },
+    {
+      "id": "G13",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.8,
+      "nli": 0.0326,
+      "lexical_sentences": [
+        {
+          "sentence": "SegSort produces semantic segments by first generating pseudo segmentation masks that align with visual cues using a contour detector (e.g., HED) and then applying spherical (von Mises–Fisher) K‐Means clustering followed by an Expectation‐Maximization refinement to learn pixel‐wise embeddings that separate the segments.",
+          "coverage": 0.8,
+          "missing_numbers": [],
+          "score": 0.8
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "SegSort produces semantic segments by first generating pseudo segmentation masks that align with visual cues using a contour detector (e.g., HED) and then applying spherical (von Mises–Fisher) K‐Means clustering followed by an Expectation‐Maximization refinement to learn pixel‐wise embeddings that separate the segments.",
+          "score": 0.0326,
+          "best_chunk": 4
+        }
+      ]
+    },
+    {
+      "id": "G14",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.688,
+      "nli": 0.1975,
+      "lexical_sentences": [
+        {
+          "sentence": "Unsupervised single‐scene semantic segmentation for Earth observation aims to automatically produce a segmentation map of the major land‐cover classes present in a single scene, without requiring any pixel‐wise annotations, by leveraging unsupervised learning techniques such as deep clustering, spatial consistency, and contrastive learning on patches sampled from the scene.",
+          "coverage": 0.688,
+          "missing_numbers": [],
+          "score": 0.688
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Unsupervised single‐scene semantic segmentation for Earth observation aims to automatically produce a segmentation map of the major land‐cover classes present in a single scene, without requiring any pixel‐wise annotations, by leveraging unsupervised learning techniques such as deep clustering, spatial consistency, and contrastive learning on patches sampled from the scene.",
+          "score": 0.1975,
+          "best_chunk": 3
+        }
+      ]
+    },
+    {
+      "id": "G15",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.875,
+      "nli": 0.9151,
+      "lexical_sentences": [
+        {
+          "sentence": "Segment Anything produces object masks from any prompt, and for ambiguous prompts it can output multiple valid masks along with associated confidence scores.",
+          "coverage": 0.875,
+          "missing_numbers": [],
+          "score": 0.875
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Segment Anything produces object masks from any prompt, and for ambiguous prompts it can output multiple valid masks along with associated confidence scores.",
+          "score": 0.9151,
+          "best_chunk": 0
+        }
+      ]
+    },
+    {
+      "id": "G16",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.6666666666666666,
+      "lexical": 0.474,
+      "nli": 0.0065,
+      "lexical_sentences": [
+        {
+          "sentence": "Superpixels group neighboring pixels that share similar spectral characteristics, creating homogeneous regions that serve as natural building blocks for segmentation.",
+          "coverage": 0.5,
+          "missing_numbers": [],
+          "score": 0.5
+        },
+        {
+          "sentence": "By aggregating pixels into superpixels, the algorithm reduces the number of elements to be processed, which is especially beneficial for high‐resolution hyperspectral images where the raw pixel count is very large.",
+          "coverage": 0.579,
+          "missing_numbers": [],
+          "score": 0.579
+        },
+        {
+          "sentence": "The compactness parameter m controls the shape of the superpixels, allowing a trade‐off between preserving fine spatial detail and smoothing noise.",
+          "coverage": 0.5,
+          "missing_numbers": [],
+          "score": 0.5
+        },
+        {
+          "sentence": "The resulting superpixels provide spatial regularity that can be exploited by clustering or mean‐shift algorithms to produce coherent, object‐level segmentations without requiring labeled data.",
+          "coverage": 0.474,
+          "missing_numbers": [],
+          "score": 0.474
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Superpixels group neighboring pixels that share similar spectral characteristics, creating homogeneous regions that serve as natural building blocks for segmentation.",
+          "score": 0.0117,
+          "best_chunk": 0
+        },
+        {
+          "sentence": "By aggregating pixels into superpixels, the algorithm reduces the number of elements to be processed, which is especially beneficial for high‐resolution hyperspectral images where the raw pixel count is very large.",
+          "score": 0.0065,
+          "best_chunk": 0
+        },
+        {
+          "sentence": "The compactness parameter m controls the shape of the superpixels, allowing a trade‐off between preserving fine spatial detail and smoothing noise.",
+          "score": 0.0095,
+          "best_chunk": 2
+        },
+        {
+          "sentence": "The resulting superpixels provide spatial regularity that can be exploited by clustering or mean‐shift algorithms to produce coherent, object‐level segmentations without requiring labeled data.",
+          "score": 0.0121,
+          "best_chunk": 0
+        }
+      ]
+    },
+    {
+      "id": "G17",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.857,
+      "nli": 0.0155,
+      "lexical_sentences": [
+        {
+          "sentence": "The 2025 study aims to uncover distinct phenotypes of urban development in Sub‐Saharan Africa by applying a hierarchical unsupervised deep‐learning clustering framework to very high‐resolution satellite imagery.",
+          "coverage": 0.913,
+          "missing_numbers": [],
+          "score": 0.913
+        },
+        {
+          "sentence": "It seeks to reveal patterns of built and natural environments—such as building density, road networks, vegetation, and land use—that can be compared across multiple cities and used to inform urban planning and policy decisions.",
+          "coverage": 0.857,
+          "missing_numbers": [],
+          "score": 0.857
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The 2025 study aims to uncover distinct phenotypes of urban development in Sub‐Saharan Africa by applying a hierarchical unsupervised deep‐learning clustering framework to very high‐resolution satellite imagery.",
+          "score": 0.9413,
+          "best_chunk": 0
+        },
+        {
+          "sentence": "It seeks to reveal patterns of built and natural environments—such as building density, road networks, vegetation, and land use—that can be compared across multiple cities and used to inform urban planning and policy decisions.",
+          "score": 0.0155,
+          "best_chunk": 5
+        }
+      ]
+    },
+    {
+      "id": "G18",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.833,
+      "nli": 0.0267,
+      "lexical_sentences": [
+        {
+          "sentence": "SLIC is a simple linear iterative clustering algorithm that groups pixels in a combined five‐dimensional space of CIELAB color (L, a, b) and image coordinates (x, y).",
+          "coverage": 0.938,
+          "missing_numbers": [],
+          "score": 0.938
+        },
+        {
+          "sentence": "It uses a novel distance metric that enforces compactness and regularity, producing a user‐specified number of compact, nearly uniform superpixels with very low computational cost.",
+          "coverage": 0.833,
+          "missing_numbers": [],
+          "score": 0.833
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "SLIC is a simple linear iterative clustering algorithm that groups pixels in a combined five‐dimensional space of CIELAB color (L, a, b) and image coordinates (x, y).",
+          "score": 0.0267,
+          "best_chunk": 3
+        },
+        {
+          "sentence": "It uses a novel distance metric that enforces compactness and regularity, producing a user‐specified number of compact, nearly uniform superpixels with very low computational cost.",
+          "score": 0.3299,
+          "best_chunk": 3
+        }
+      ]
+    },
+    {
+      "id": "G19",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.9,
+      "nli": 0.2497,
+      "lexical_sentences": [
+        {
+          "sentence": "Invariant Information Clustering (IIC) optimizes the mutual information between the encoded representations of paired data samples, i.e. it maximizes I(Φ(x), Φ(x′)) so that the representation preserves common information while discarding instance‐specific details.",
+          "coverage": 0.9,
+          "missing_numbers": [],
+          "score": 0.9
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Invariant Information Clustering (IIC) optimizes the mutual information between the encoded representations of paired data samples, i.e. it maximizes I(Φ(x), Φ(x′)) so that the representation preserves common information while discarding instance‐specific details.",
+          "score": 0.2497,
+          "best_chunk": 0
+        }
+      ]
+    },
+    {
+      "id": "G20",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.9230769230769231,
+      "lexical": 0.607,
+      "nli": 0.0675,
+      "lexical_sentences": [
+        {
+          "sentence": "PiCIE enforces invariance to photometric changes by applying two random photometric transforms to each image, extracting features, clustering separately in each view, and then aligning the resulting pseudo‐labels so that the same cluster assignments are produced regardless of the photometric view.",
+          "coverage": 0.667,
+          "missing_numbers": [],
+          "score": 0.667
+        },
+        {
+          "sentence": "It enforces equivariance to geometric transforms by requiring that the semantic labeling of a geometrically transformed image G(P(x)) equals the transformed labeling G(Y) of the original image; this is implemented as a cross‐view loss that pulls the features of corresponding pixels in the two views together while keeping the cluster assignments consistent.",
+          "coverage": 0.607,
+          "missing_numbers": [],
+          "score": 0.607
+        },
+        {
+          "sentence": "The combination of these two inductive biases yields high‐level visual concepts that work for both stuff and things categories.",
+          "coverage": 0.846,
+          "missing_numbers": [],
+          "score": 0.846
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "PiCIE enforces invariance to photometric changes by applying two random photometric transforms to each image, extracting features, clustering separately in each view, and then aligning the resulting pseudo‐labels so that the same cluster assignments are produced regardless of the photometric view.",
+          "score": 0.2553,
+          "best_chunk": 4
+        },
+        {
+          "sentence": "It enforces equivariance to geometric transforms by requiring that the semantic labeling of a geometrically transformed image G(P(x)) equals the transformed labeling G(Y) of the original image; this is implemented as a cross‐view loss that pulls the features of corresponding pixels in the two views together while keeping the cluster assignments consistent.",
+          "score": 0.1356,
+          "best_chunk": 4
+        },
+        {
+          "sentence": "The combination of these two inductive biases yields high‐level visual concepts that work for both stuff and things categories.",
+          "score": 0.0675,
+          "best_chunk": 0
+        }
+      ]
+    },
+    {
+      "id": "G21",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.909,
+      "nli": 0.1,
+      "lexical_sentences": [
+        {
+          "sentence": "STEGO distills pretrained unsupervised visual features into high‐quality discrete semantic clusters (semantic labels) using a novel contrastive loss that encourages compactness while preserving inter‐feature relationships.",
+          "coverage": 0.909,
+          "missing_numbers": [],
+          "score": 0.909
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "STEGO distills pretrained unsupervised visual features into high‐quality discrete semantic clusters (semantic labels) using a novel contrastive loss that encourages compactness while preserving inter‐feature relationships.",
+          "score": 0.1,
+          "best_chunk": 1
+        }
+      ]
+    },
+    {
+      "id": "G22",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.917,
+      "nli": 0.3009,
+      "lexical_sentences": [
+        {
+          "sentence": "W‐Net supports fully unsupervised image segmentation by concatenating two fully convolutional networks into an autoencoder: the encoder produces a k‐way soft segmentation, the decoder reconstructs the image, and training jointly minimizes the reconstruction error and a soft normalized cut.",
+          "coverage": 0.917,
+          "missing_numbers": [],
+          "score": 0.917
+        },
+        {
+          "sentence": "The resulting coarse segmentations are refined with CRF smoothing and hierarchical merging.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "W‐Net supports fully unsupervised image segmentation by concatenating two fully convolutional networks into an autoencoder: the encoder produces a k‐way soft segmentation, the decoder reconstructs the image, and training jointly minimizes the reconstruction error and a soft normalized cut.",
+          "score": 0.8388,
+          "best_chunk": 0
+        },
+        {
+          "sentence": "The resulting coarse segmentations are refined with CRF smoothing and hierarchical merging.",
+          "score": 0.3009,
+          "best_chunk": 2
+        }
+      ]
+    },
+    {
+      "id": "G23",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.6,
+      "nli": 0.0252,
+      "lexical_sentences": [
+        {
+          "sentence": "Differentiable feature clustering is employed in unsupervised image segmentation to jointly assign cluster labels to individual pixels and learn the underlying pixel‐level feature representation in an end‐to‐end trainable network.",
+          "coverage": 0.762,
+          "missing_numbers": [],
+          "score": 0.762
+        },
+        {
+          "sentence": "By making the clustering operation differentiable (e.g., via normalization and an argmax function), the network can back‐propagate a clustering loss through the convolutional layers, allowing the feature extractor to be updated so that pixels with similar features are grouped together while spatially continuous pixels receive consistent labels.",
+          "coverage": 0.6,
+          "missing_numbers": [],
+          "score": 0.6
+        },
+        {
+          "sentence": "This approach enables the model to iteratively refine both the pixel labels and the feature maps, improving cluster separation without requiring any ground‐truth annotations.",
+          "coverage": 0.812,
+          "missing_numbers": [],
+          "score": 0.812
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Differentiable feature clustering is employed in unsupervised image segmentation to jointly assign cluster labels to individual pixels and learn the underlying pixel‐level feature representation in an end‐to‐end trainable network.",
+          "score": 0.0569,
+          "best_chunk": 3
+        },
+        {
+          "sentence": "By making the clustering operation differentiable (e.g., via normalization and an argmax function), the network can back‐propagate a clustering loss through the convolutional layers, allowing the feature extractor to be updated so that pixels with similar features are grouped together while spatially continuous pixels receive consistent labels.",
+          "score": 0.0274,
+          "best_chunk": 0
+        },
+        {
+          "sentence": "This approach enables the model to iteratively refine both the pixel labels and the feature maps, improving cluster separation without requiring any ground‐truth annotations.",
+          "score": 0.0252,
+          "best_chunk": 0
+        }
+      ]
+    },
+    {
+      "id": "G25",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.889,
+      "nli": 0.2275,
+      "lexical_sentences": [
+        {
+          "sentence": "It uses object‐mask proposals generated by an unsupervised saliency estimator as the supervisory signal – the masks are used as a prior to pull together pixels of the same object and contrast them against pixels from other objects.",
+          "coverage": 0.889,
+          "missing_numbers": [],
+          "score": 0.889
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "It uses object‐mask proposals generated by an unsupervised saliency estimator as the supervisory signal – the masks are used as a prior to pull together pixels of the same object and contrast them against pixels from other objects.",
+          "score": 0.2275,
+          "best_chunk": 2
+        }
+      ]
+    },
+    {
+      "id": "G26",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.0638,
+      "lexical_sentences": [
+        {
+          "sentence": "DeepCluster alternates between computing pseudo‐labels (the assignment phase) and training the network with those pseudo‐labels (the training phase).",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "DeepCluster alternates between computing pseudo‐labels (the assignment phase) and training the network with those pseudo‐labels (the training phase).",
+          "score": 0.0638,
+          "best_chunk": 0
+        }
+      ]
+    },
+    {
+      "id": "G28",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.852,
+      "nli": 0.0375,
+      "lexical_sentences": [
+        {
+          "sentence": "BYOL avoids negative pairs by training an online network to predict the representation of a target network on a different augmented view of the same image, using a slow‐moving average of the online parameters as the target and an additional predictor to prevent collapse, thus eliminating the need for negative samples.",
+          "coverage": 0.852,
+          "missing_numbers": [],
+          "score": 0.852
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "BYOL avoids negative pairs by training an online network to predict the representation of a target network on a different augmented view of the same image, using a slow‐moving average of the online parameters as the target and an additional predictor to prevent collapse, thus eliminating the need for negative samples.",
+          "score": 0.0375,
+          "best_chunk": 0
+        }
+      ]
+    },
+    {
+      "id": "G29",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.737,
+      "nli": 0.1471,
+      "lexical_sentences": [
+        {
+          "sentence": "In masked autoencoders the pretext task is to reconstruct the missing or masked portions of the input—i.e., to recover the original image (or signal) from a partially observed version by predicting the pixels or patches that were removed.",
+          "coverage": 0.737,
+          "missing_numbers": [],
+          "score": 0.737
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "In masked autoencoders the pretext task is to reconstruct the missing or masked portions of the input—i.e., to recover the original image (or signal) from a partially observed version by predicting the pixels or patches that were removed.",
+          "score": 0.1471,
+          "best_chunk": 4
+        }
+      ]
+    },
+    {
+      "id": "G30",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.667,
+      "nli": 0.0988,
+      "lexical_sentences": [
+        {
+          "sentence": "A Vision Transformer represents an image by first dividing it into a grid of non‐overlapping patches.",
+          "coverage": 0.667,
+          "missing_numbers": [],
+          "score": 0.667
+        },
+        {
+          "sentence": "Each patch is flattened into a vector and linearly projected into a fixed‐dimensional embedding space.",
+          "coverage": 0.778,
+          "missing_numbers": [],
+          "score": 0.778
+        },
+        {
+          "sentence": "A learnable class token is prepended to the sequence, and learnable positional embeddings are added to each patch embedding to encode the 2‐D spatial layout.",
+          "coverage": 0.846,
+          "missing_numbers": [],
+          "score": 0.846
+        },
+        {
+          "sentence": "The resulting sequence of token embeddings is then processed by a standard Transformer encoder.",
+          "coverage": 0.875,
+          "missing_numbers": [],
+          "score": 0.875
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "A Vision Transformer represents an image by first dividing it into a grid of non‐overlapping patches.",
+          "score": 0.1164,
+          "best_chunk": 5
+        },
+        {
+          "sentence": "Each patch is flattened into a vector and linearly projected into a fixed‐dimensional embedding space.",
+          "score": 0.1071,
+          "best_chunk": 2
+        },
+        {
+          "sentence": "A learnable class token is prepended to the sequence, and learnable positional embeddings are added to each patch embedding to encode the 2‐D spatial layout.",
+          "score": 0.1767,
+          "best_chunk": 5
+        },
+        {
+          "sentence": "The resulting sequence of token embeddings is then processed by a standard Transformer encoder.",
+          "score": 0.0988,
+          "best_chunk": 2
+        }
+      ]
+    },
+    {
+      "id": "G31",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.75,
+      "lexical": 0.682,
+      "nli": 0.0564,
+      "lexical_sentences": [
+        {
+          "sentence": "Residual connections in ResNet are introduced to solve the degradation problem that occurs when plain deep networks become harder to optimize as depth increases, leading to higher training error and poorer generalization.",
+          "coverage": 0.682,
+          "missing_numbers": [],
+          "score": 0.682
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Residual connections in ResNet are introduced to solve the degradation problem that occurs when plain deep networks become harder to optimize as depth increases, leading to higher training error and poorer generalization.",
+          "score": 0.0564,
+          "best_chunk": 0
+        }
+      ]
+    },
+    {
+      "id": "G32",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.75,
+      "lexical": 0.647,
+      "nli": 0.1574,
+      "lexical_sentences": [
+        {
+          "sentence": "A variational auto‐encoder optimises the evidence lower bound (ELBO), i.e. a lower bound on the log‐marginal likelihood of the data, by maximizing this bound with respect to the parameters of the encoder and decoder networks.",
+          "coverage": 0.647,
+          "missing_numbers": [],
+          "score": 0.647
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "A variational auto‐encoder optimises the evidence lower bound (ELBO), i.e. a lower bound on the log‐marginal likelihood of the data, by maximizing this bound with respect to the parameters of the encoder and decoder networks.",
+          "score": 0.1574,
+          "best_chunk": 2
+        }
+      ]
+    },
+    {
+      "id": "G34",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.75,
+      "lexical": 0.588,
+      "nli": 0.1268,
+      "lexical_sentences": [
+        {
+          "sentence": "The objective of k‐means clustering is to partition the data into k clusters by learning a centroid matrix and cluster assignments that minimize the sum of squared distances between each point and its assigned centroid.",
+          "coverage": 0.588,
+          "missing_numbers": [],
+          "score": 0.588
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The objective of k‐means clustering is to partition the data into k clusters by learning a centroid matrix and cluster assignments that minimize the sum of squared distances between each point and its assigned centroid.",
+          "score": 0.1268,
+          "best_chunk": 0
+        }
+      ]
+    },
+    {
+      "id": "G35",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.8571428571428571,
+      "lexical": 0.652,
+      "nli": 0.0021,
+      "lexical_sentences": [
+        {
+          "sentence": "Fully connected CRFs connect every pair of pixels, producing graphs with billions of edges even for modestly sized images.",
+          "coverage": 0.733,
+          "missing_numbers": [],
+          "score": 0.733
+        },
+        {
+          "sentence": "This dense connectivity makes traditional inference algorithms impractical, as the computational cost of message passing or sampling grows quadratically with the number of pixels.",
+          "coverage": 0.688,
+          "missing_numbers": [],
+          "score": 0.688
+        },
+        {
+          "sentence": "In practice, methods such as MCMC or graph‐cut inference on fully connected models can take many hours and often fail to converge, whereas the authors’ efficient approximation reduces the complexity to linear in the number of variables.",
+          "coverage": 0.652,
+          "missing_numbers": [],
+          "score": 0.652
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Fully connected CRFs connect every pair of pixels, producing graphs with billions of edges even for modestly sized images.",
+          "score": 0.2903,
+          "best_chunk": 1
+        },
+        {
+          "sentence": "This dense connectivity makes traditional inference algorithms impractical, as the computational cost of message passing or sampling grows quadratically with the number of pixels.",
+          "score": 0.0021,
+          "best_chunk": 1
+        },
+        {
+          "sentence": "In practice, methods such as MCMC or graph‐cut inference on fully connected models can take many hours and often fail to converge, whereas the authors’ efficient approximation reduces the complexity to linear in the number of variables.",
+          "score": 0.0033,
+          "best_chunk": 1
+        }
+      ]
+    },
+    {
+      "id": "G36",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.857,
+      "nli": 0.0772,
+      "lexical_sentences": [
+        {
+          "sentence": "The algorithm decides to merge two regions based on the minimum‐weight edge that connects them – it compares this edge weight to the minimum‐spanning‐tree edges of each component.",
+          "coverage": 0.857,
+          "missing_numbers": [],
+          "score": 0.857
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The algorithm decides to merge two regions based on the minimum‐weight edge that connects them – it compares this edge weight to the minimum‐spanning‐tree edges of each component.",
+          "score": 0.0772,
+          "best_chunk": 3
+        }
+      ]
+    },
+    {
+      "id": "G37",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.8571428571428571,
+      "lexical": 0.5,
+      "nli": 0.0511,
+      "lexical_sentences": [
+        {
+          "sentence": "VQ‐VAE‐2 was introduced to improve on the original VQ‐VAE by scaling the model and enhancing its autoregressive priors.",
+          "coverage": 0.5,
+          "missing_numbers": [],
+          "score": 0.5
+        },
+        {
+          "sentence": "It adds a multi‐scale hierarchical organization of the latent space and uses stronger priors over the latent codes, which together produce synthetic images with much higher coherence and fidelity than the earlier VQ‐VAE, while still sampling only in the compressed latent space for speed.",
+          "coverage": 0.76,
+          "missing_numbers": [],
+          "score": 0.76
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "VQ‐VAE‐2 was introduced to improve on the original VQ‐VAE by scaling the model and enhancing its autoregressive priors.",
+          "score": 0.0511,
+          "best_chunk": 0
+        },
+        {
+          "sentence": "It adds a multi‐scale hierarchical organization of the latent space and uses stronger priors over the latent codes, which together produce synthetic images with much higher coherence and fidelity than the earlier VQ‐VAE, while still sampling only in the compressed latent space for speed.",
+          "score": 0.1247,
+          "best_chunk": 0
+        }
+      ]
+    },
+    {
+      "id": "G38",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.75,
+      "lexical": 0.667,
+      "nli": 0.08,
+      "lexical_sentences": [
+        {
+          "sentence": "SatMAE pre‐trains on temporal satellite imagery and on multi‐spectral satellite imagery, using large collections of unlabeled Sentinel‐2 images (e.g., 1 million Sentinel‐2 scenes).",
+          "coverage": 0.667,
+          "missing_numbers": [],
+          "score": 0.667
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "SatMAE pre‐trains on temporal satellite imagery and on multi‐spectral satellite imagery, using large collections of unlabeled Sentinel‐2 images (e.g., 1 million Sentinel‐2 scenes).",
+          "score": 0.08,
+          "best_chunk": 0
+        }
+      ]
+    },
+    {
+      "id": "G39",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.0,
+      "nli": 0.0686,
+      "lexical_sentences": [
+        {
+          "sentence": "STEGO’s unsupervised accuracy on Potsdam‐3 is 11.9 percentage points higher than IIC’s (77.0 % vs.",
+          "coverage": 0.6,
+          "missing_numbers": [
+            "11.9"
+          ],
+          "score": 0.0
+        },
+        {
+          "sentence": "65.1 %).",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "STEGO’s unsupervised accuracy on Potsdam‐3 is 11.9 percentage points higher than IIC’s (77.0 % vs.",
+          "score": 0.0732,
+          "best_chunk": 3
+        },
+        {
+          "sentence": "65.1 %).",
+          "score": 0.0686,
+          "best_chunk": 4
+        }
+      ]
+    },
+    {
+      "id": "G41",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.6,
+      "nli": 0.1374,
+      "lexical_sentences": [
+        {
+          "sentence": "SimCLR and MoCo both use the InfoNCE contrastive loss, but they differ in how they supply negative examples.",
+          "coverage": 0.778,
+          "missing_numbers": [],
+          "score": 0.778
+        },
+        {
+          "sentence": "SimCLR draws all negatives from the current mini‐batch, so the number of negatives is limited by the batch size.",
+          "coverage": 0.6,
+          "missing_numbers": [],
+          "score": 0.6
+        },
+        {
+          "sentence": "MoCo, on the other hand, maintains a large, dynamic dictionary (a memory queue) of negative keys that are updated with a momentum encoder; this queue supplies many more negatives than a single batch can provide, and the moving‐average encoder keeps the representations of those negatives consistent over time.",
+          "coverage": 0.72,
+          "missing_numbers": [],
+          "score": 0.72
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "SimCLR and MoCo both use the InfoNCE contrastive loss, but they differ in how they supply negative examples.",
+          "score": 0.1461,
+          "best_chunk": 5
+        },
+        {
+          "sentence": "SimCLR draws all negatives from the current mini‐batch, so the number of negatives is limited by the batch size.",
+          "score": 0.1374,
+          "best_chunk": 5
+        },
+        {
+          "sentence": "MoCo, on the other hand, maintains a large, dynamic dictionary (a memory queue) of negative keys that are updated with a momentum encoder; this queue supplies many more negatives than a single batch can provide, and the moving‐average encoder keeps the representations of those negatives consistent over time.",
+          "score": 0.1683,
+          "best_chunk": 5
+        }
+      ]
+    },
+    {
+      "id": "G42",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.611,
+      "nli": 0.0253,
+      "lexical_sentences": [
+        {
+          "sentence": "SimCLR relies on contrastive learning with negative pairs: its loss includes a term that pulls together two views of the same image while pushing apart all other views in the batch (β = 1).",
+          "coverage": 0.7,
+          "missing_numbers": [],
+          "score": 0.7
+        },
+        {
+          "sentence": "BYOL, in contrast, is designed to work without negative pairs (β = 0); it uses a predictor and a slowly‐updated target network to bootstrap representations instead of contrasting against other samples.",
+          "coverage": 0.611,
+          "missing_numbers": [],
+          "score": 0.611
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "SimCLR relies on contrastive learning with negative pairs: its loss includes a term that pulls together two views of the same image while pushing apart all other views in the batch (β = 1).",
+          "score": 0.0253,
+          "best_chunk": 0
+        },
+        {
+          "sentence": "BYOL, in contrast, is designed to work without negative pairs (β = 0); it uses a predictor and a slowly‐updated target network to bootstrap representations instead of contrasting against other samples.",
+          "score": 0.0639,
+          "best_chunk": 0
+        }
+      ]
+    },
+    {
+      "id": "G44",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.632,
+      "nli": 0.011,
+      "lexical_sentences": [
+        {
+          "sentence": "PiCIE tackles unsupervised semantic segmentation by explicitly enforcing invariance to photometric changes and equivariance to geometric transformations as an inductive bias.",
+          "coverage": 0.733,
+          "missing_numbers": [],
+          "score": 0.733
+        },
+        {
+          "sentence": "It trains a network to minimise the distance between features extracted from differently transformed views of the same image, and this distance is defined by an in‐the‐loop k‐means clustering process that groups pixels into semantic categories.",
+          "coverage": 0.65,
+          "missing_numbers": [],
+          "score": 0.65
+        },
+        {
+          "sentence": "In contrast, STEGO refines pretrained self‐supervised visual backbones by introducing a novel contrastive loss that distills the correspondence information between deep features.",
+          "coverage": 0.882,
+          "missing_numbers": [],
+          "score": 0.882
+        },
+        {
+          "sentence": "This loss encourages the network to produce low‐rank representations that naturally cluster into accurate semantic predictions, and it can be interpreted as maximum‐likelihood inference in a Potts‐model CRF over all pixels in the dataset.",
+          "coverage": 0.667,
+          "missing_numbers": [],
+          "score": 0.667
+        },
+        {
+          "sentence": "Thus, while PiCIE relies on transformation‐based invariance and k‐means clustering, STEGO relies on contrastive correspondence distillation and CRF‐style low‐rank clustering to achieve unsupervised segmentation.",
+          "coverage": 0.632,
+          "missing_numbers": [],
+          "score": 0.632
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "PiCIE tackles unsupervised semantic segmentation by explicitly enforcing invariance to photometric changes and equivariance to geometric transformations as an inductive bias.",
+          "score": 0.0214,
+          "best_chunk": 1
+        },
+        {
+          "sentence": "It trains a network to minimise the distance between features extracted from differently transformed views of the same image, and this distance is defined by an in‐the‐loop k‐means clustering process that groups pixels into semantic categories.",
+          "score": 0.0156,
+          "best_chunk": 2
+        },
+        {
+          "sentence": "In contrast, STEGO refines pretrained self‐supervised visual backbones by introducing a novel contrastive loss that distills the correspondence information between deep features.",
+          "score": 0.1894,
+          "best_chunk": 4
+        },
+        {
+          "sentence": "This loss encourages the network to produce low‐rank representations that naturally cluster into accurate semantic predictions, and it can be interpreted as maximum‐likelihood inference in a Potts‐model CRF over all pixels in the dataset.",
+          "score": 0.0179,
+          "best_chunk": 4
+        },
+        {
+          "sentence": "Thus, while PiCIE relies on transformation‐based invariance and k‐means clustering, STEGO relies on contrastive correspondence distillation and CRF‐style low‐rank clustering to achieve unsupervised segmentation.",
+          "score": 0.011,
+          "best_chunk": 1
+        }
+      ]
+    },
+    {
+      "id": "G45",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.8,
+      "lexical": 0.526,
+      "nli": 0.0342,
+      "lexical_sentences": [
+        {
+          "sentence": "MAE is a reconstruction‐based self‐supervised method that masks random patches of an image and trains a transformer to reconstruct the missing pixels, thereby avoiding the need for elaborate data augmentations.",
+          "coverage": 0.526,
+          "missing_numbers": [],
+          "score": 0.526
+        },
+        {
+          "sentence": "In contrast, SimCLR is a contrastive learning framework that relies on a contrastive loss over two differently augmented views of the same image; it requires strong data augmentations, a projection head, and large batch sizes to learn useful representations.",
+          "coverage": 0.68,
+          "missing_numbers": [],
+          "score": 0.68
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "MAE is a reconstruction‐based self‐supervised method that masks random patches of an image and trains a transformer to reconstruct the missing pixels, thereby avoiding the need for elaborate data augmentations.",
+          "score": 0.2711,
+          "best_chunk": 0
+        },
+        {
+          "sentence": "In contrast, SimCLR is a contrastive learning framework that relies on a contrastive loss over two differently augmented views of the same image; it requires strong data augmentations, a projection head, and large batch sizes to learn useful representations.",
+          "score": 0.0342,
+          "best_chunk": 0
+        }
+      ]
+    },
+    {
+      "id": "G46",
+      "group": "faithfulness_le_0.5",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.3333333333333333,
+      "lexical": 1.0,
+      "nli": 0.082,
+      "lexical_sentences": [
+        {
+          "sentence": "The SimCLR paper reports a top‐1 accuracy of 69.3% on ImageNet under the linear evaluation protocol for its best ResNet‐50 model.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The SimCLR paper reports a top‐1 accuracy of 69.3% on ImageNet under the linear evaluation protocol for its best ResNet‐50 model.",
+          "score": 0.082,
+          "best_chunk": 3
+        }
+      ]
+    },
+    {
+      "id": "G47",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.0369,
+      "lexical_sentences": [
+        {
+          "sentence": "MAE masks 75% of the image patches in its asymmetric encoder‐decoder design.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "MAE masks 75% of the image patches in its asymmetric encoder‐decoder design.",
+          "score": 0.0369,
+          "best_chunk": 2
+        }
+      ]
+    },
+    {
+      "id": "G51",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.909,
+      "nli": 0.0527,
+      "lexical_sentences": [
+        {
+          "sentence": "The study proposes a deep‐learning pipeline that first generates superpixels (using SLIC) to preserve spatial consistency, then extracts 32×32 patches and feeds them into a Vector‐Quantized Variational Autoencoder (VQ‐VAE) trained with self‐supervised contrastive learning (SimCLR).",
+          "coverage": 0.958,
+          "missing_numbers": [],
+          "score": 0.958
+        },
+        {
+          "sentence": "The learned latent representations are clustered with a Gaussian Mixture Model (GMM) to produce pseudo segmentation masks.",
+          "coverage": 0.909,
+          "missing_numbers": [],
+          "score": 0.909
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The study proposes a deep‐learning pipeline that first generates superpixels (using SLIC) to preserve spatial consistency, then extracts 32×32 patches and feeds them into a Vector‐Quantized Variational Autoencoder (VQ‐VAE) trained with self‐supervised contrastive learning (SimCLR).",
+          "score": 0.0527,
+          "best_chunk": 3
+        },
+        {
+          "sentence": "The learned latent representations are clustered with a Gaussian Mixture Model (GMM) to produce pseudo segmentation masks.",
+          "score": 0.1361,
+          "best_chunk": 3
+        }
+      ]
+    },
+    {
+      "id": "G52",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.727,
+      "nli": 0.0389,
+      "lexical_sentences": [
+        {
+          "sentence": "The paper investigates alternatives to the usual squared‐error (l2) loss because l2 has well‐known limitations and perceptual metrics such as SSIM and MS‐SSIM can yield better image‐quality results when used as loss functions for neural‐network training.",
+          "coverage": 0.727,
+          "missing_numbers": [],
+          "score": 0.727
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The paper investigates alternatives to the usual squared‐error (l2) loss because l2 has well‐known limitations and perceptual metrics such as SSIM and MS‐SSIM can yield better image‐quality results when used as loss functions for neural‐network training.",
+          "score": 0.0389,
+          "best_chunk": 5
+        }
+      ]
+    },
+    {
+      "id": "G53",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.723,
+      "nli": 0.14,
+      "lexical_sentences": [
+        {
+          "sentence": "Contrastive self‐supervised pretraining with MoCo variants learns generic multi‐resolution representations that enable a downstream land‐use classifier to achieve high accuracy with very few labeled examples.",
+          "coverage": 0.818,
+          "missing_numbers": [],
+          "score": 0.818
+        },
+        {
+          "sentence": "In experiments on fMoW and RESISC45, a MoCo‐pretrained model fine‐tuned with only about four examples per class reaches five times the accuracy of a classifier trained from scratch, and even a simple linear probe on frozen features outperforms training from random initialization across all label regimes; additionally, a k‐NN classifier on the learned representations provides competitive performance when labels are scarce, and MoCo pretraining outperforms out‐of‐domain ImageNet pretraining despite using three times less data.",
+          "coverage": 0.723,
+          "missing_numbers": [],
+          "score": 0.723
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Contrastive self‐supervised pretraining with MoCo variants learns generic multi‐resolution representations that enable a downstream land‐use classifier to achieve high accuracy with very few labeled examples.",
+          "score": 0.14,
+          "best_chunk": 4
+        },
+        {
+          "sentence": "In experiments on fMoW and RESISC45, a MoCo‐pretrained model fine‐tuned with only about four examples per class reaches five times the accuracy of a classifier trained from scratch, and even a simple linear probe on frozen features outperforms training from random initialization across all label regimes; additionally, a k‐NN classifier on the learned representations provides competitive performance when labels are scarce, and MoCo pretraining outperforms out‐of‐domain ImageNet pretraining despite using three times less data.",
+          "score": 0.5295,
+          "best_chunk": 5
+        }
+      ]
+    },
+    {
+      "id": "G54",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.68,
+      "nli": 0.0897,
+      "lexical_sentences": [
+        {
+          "sentence": "Self‐supervised pretraining on in‐domain satellite imagery learns representations that transfer to vehicle detection, achieving performance comparable to or better than ImageNet pretraining and outperforming it in low‐label regimes, thereby reducing the need for costly annotation.",
+          "coverage": 0.68,
+          "missing_numbers": [],
+          "score": 0.68
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Self‐supervised pretraining on in‐domain satellite imagery learns representations that transfer to vehicle detection, achieving performance comparable to or better than ImageNet pretraining and outperforming it in low‐label regimes, thereby reducing the need for costly annotation.",
+          "score": 0.0897,
+          "best_chunk": 3
+        }
+      ]
+    },
+    {
+      "id": "G55",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.857,
+      "nli": 0.0765,
+      "lexical_sentences": [
+        {
+          "sentence": "Domain‐adaptable self‐supervised learning tackles the scarcity of labeled satellite imagery and the domain shift between different remote‐sensing datasets, enabling robust transfer of representations with fewer annotations.",
+          "coverage": 0.857,
+          "missing_numbers": [],
+          "score": 0.857
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Domain‐adaptable self‐supervised learning tackles the scarcity of labeled satellite imagery and the domain shift between different remote‐sensing datasets, enabling robust transfer of representations with fewer annotations.",
+          "score": 0.0765,
+          "best_chunk": 2
+        }
+      ]
+    },
+    {
+      "id": "G56",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.75,
+      "lexical": 0.636,
+      "nli": 0.0189,
+      "lexical_sentences": [
+        {
+          "sentence": "The paper modifies SAM because the original SAM is a category‐agnostic, prompt‐driven model that requires manually supplied points, boxes or masks and does not embed semantic category information in its deep features.",
+          "coverage": 0.737,
+          "missing_numbers": [],
+          "score": 0.737
+        },
+        {
+          "sentence": "RSPrompter learns to generate prompt embeddings from intermediate encoder features, thereby automating prompt creation and injecting semantic cues so that SAM can produce instance‐level masks without manual intervention.",
+          "coverage": 0.636,
+          "missing_numbers": [],
+          "score": 0.636
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The paper modifies SAM because the original SAM is a category‐agnostic, prompt‐driven model that requires manually supplied points, boxes or masks and does not embed semantic category information in its deep features.",
+          "score": 0.0302,
+          "best_chunk": 3
+        },
+        {
+          "sentence": "RSPrompter learns to generate prompt embeddings from intermediate encoder features, thereby automating prompt creation and injecting semantic cues so that SAM can produce instance‐level masks without manual intervention.",
+          "score": 0.0189,
+          "best_chunk": 3
+        }
+      ]
+    },
+    {
+      "id": "G57",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.8,
+      "nli": 0.015,
+      "lexical_sentences": [
+        {
+          "sentence": "SAM can be prompted in remote‐sensing tasks using point prompts, bounding‐box prompts, and text prompts.",
+          "coverage": 0.8,
+          "missing_numbers": [],
+          "score": 0.8
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "SAM can be prompted in remote‐sensing tasks using point prompts, bounding‐box prompts, and text prompts.",
+          "score": 0.015,
+          "best_chunk": 4
+        }
+      ]
+    },
+    {
+      "id": "G58",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.75,
+      "nli": 0.0056,
+      "lexical_sentences": [
+        {
+          "sentence": "Semantic segmentation in aerial imagery is the process of assigning a class label to every pixel in a very‐high‐resolution image, producing a pixel‐wise land‐cover map that can be converted into vector map layers.",
+          "coverage": 0.773,
+          "missing_numbers": [],
+          "score": 0.773
+        },
+        {
+          "sentence": "It is typically formulated as a supervised learning problem where a classifier learns to predict the probability of each class for each pixel from the image’s spectral and spatial features.",
+          "coverage": 0.8,
+          "missing_numbers": [],
+          "score": 0.8
+        },
+        {
+          "sentence": "In recent work, fully convolutional neural networks (FCNs) and deconvolutional layers are used to perform this pixel‐wise classification end‐to‐end, enabling the model to output a full‐resolution class map directly from raw image data.",
+          "coverage": 0.75,
+          "missing_numbers": [],
+          "score": 0.75
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Semantic segmentation in aerial imagery is the process of assigning a class label to every pixel in a very‐high‐resolution image, producing a pixel‐wise land‐cover map that can be converted into vector map layers.",
+          "score": 0.0056,
+          "best_chunk": 1
+        },
+        {
+          "sentence": "It is typically formulated as a supervised learning problem where a classifier learns to predict the probability of each class for each pixel from the image’s spectral and spatial features.",
+          "score": 0.1155,
+          "best_chunk": 5
+        },
+        {
+          "sentence": "In recent work, fully convolutional neural networks (FCNs) and deconvolutional layers are used to perform this pixel‐wise classification end‐to‐end, enabling the model to output a full‐resolution class map directly from raw image data.",
+          "score": 0.0315,
+          "best_chunk": 4
+        }
+      ]
+    },
+    {
+      "id": "G59",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.0231,
+      "lexical_sentences": [
+        {
+          "sentence": "0.58",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "0.58",
+          "score": 0.0231,
+          "best_chunk": 1
+        }
+      ]
+    },
+    {
+      "id": "G62",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.0943,
+      "lexical_sentences": [
+        {
+          "sentence": "The table reports a top‐5 test error of 3.57% for ResNet on ILSVRC 2015.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The table reports a top‐5 test error of 3.57% for ResNet on ILSVRC 2015.",
+          "score": 0.0943,
+          "best_chunk": 0
+        }
+      ]
+    },
+    {
+      "id": "G101",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.8,
+      "nli": 0.1312,
+      "lexical_sentences": [
+        {
+          "sentence": "GoogLeNet has the lower top‐5 test error among the ILSVRC’14 entries, with an error of 6.66%.",
+          "coverage": 0.8,
+          "missing_numbers": [],
+          "score": 0.8
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "GoogLeNet has the lower top‐5 test error among the ILSVRC’14 entries, with an error of 6.66%.",
+          "score": 0.1312,
+          "best_chunk": 4
+        }
+      ]
+    },
+    {
+      "id": "G102",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.0617,
+      "lexical_sentences": [
+        {
+          "sentence": "1.67",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "1.67",
+          "score": 0.0617,
+          "best_chunk": 1
+        }
+      ]
+    },
+    {
+      "id": "G103",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.812,
+      "nli": 0.0486,
+      "lexical_sentences": [
+        {
+          "sentence": "The non‐human methods that share the best SC ODS score on BSDS500 are gPb‐owt‐ucm, DC‐Seg‐full, and W‐Net+ucm, each achieving an SC ODS of 0.59.",
+          "coverage": 0.812,
+          "missing_numbers": [],
+          "score": 0.812
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The non‐human methods that share the best SC ODS score on BSDS500 are gPb‐owt‐ucm, DC‐Seg‐full, and W‐Net+ucm, each achieving an SC ODS of 0.59.",
+          "score": 0.0486,
+          "best_chunk": 0
+        }
+      ]
+    },
+    {
+      "id": "G105",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.818,
+      "nli": 0.1105,
+      "lexical_sentences": [
+        {
+          "sentence": "The dataset with the most classes in the domain‐adaptation study’s table is MLRSNet, which has 46 classes and contains 109,161 images.",
+          "coverage": 0.818,
+          "missing_numbers": [],
+          "score": 0.818
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The dataset with the most classes in the domain‐adaptation study’s table is MLRSNet, which has 46 classes and contains 109,161 images.",
+          "score": 0.1105,
+          "best_chunk": 2
+        }
+      ]
+    },
+    {
+      "id": "G107",
+      "group": "faithfulness_le_0.5",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.0,
+      "lexical": 1.0,
+      "nli": 0.0385,
+      "lexical_sentences": [
+        {
+          "sentence": "UC Merced",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "UC Merced",
+          "score": 0.0385,
+          "best_chunk": 2
+        }
+      ]
+    },
+    {
+      "id": "G108",
+      "group": "faithfulness_le_0.5",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.0,
+      "lexical": 0.0,
+      "nli": 0.1513,
+      "lexical_sentences": [
+        {
+          "sentence": "The highest accuracy reported by a previously published method on the 21‐class UC Merced dataset is 98 % (from the study cited in chunk 2304.09874v1_c0043).",
+          "coverage": 0.333,
+          "missing_numbers": [
+            "0043",
+            "2304.09874"
+          ],
+          "score": 0.0
+        },
+        {
+          "sentence": "The paper’s own domain‐adaptation result achieves 99.35 %, which exceeds that benchmark.",
+          "coverage": 0.375,
+          "missing_numbers": [],
+          "score": 0.375
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The highest accuracy reported by a previously published method on the 21‐class UC Merced dataset is 98 % (from the study cited in chunk 2304.09874v1_c0043).",
+          "score": 0.1513,
+          "best_chunk": 1
+        },
+        {
+          "sentence": "The paper’s own domain‐adaptation result achieves 99.35 %, which exceeds that benchmark.",
+          "score": 0.2421,
+          "best_chunk": 4
+        }
+      ]
+    },
+    {
+      "id": "G109",
+      "group": "faithfulness_le_0.5",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.0,
+      "lexical": 0.0,
+      "nli": 0.1342,
+      "lexical_sentences": [
+        {
+          "sentence": "Yes.",
+          "coverage": 0.0,
+          "missing_numbers": [],
+          "score": 0.0
+        },
+        {
+          "sentence": "The domain‐adaptation study’s self‐supervised same‐dataset result for the 12‐class SIRI‐WHU outperforms every method that was compared in the paper.",
+          "coverage": 0.714,
+          "missing_numbers": [],
+          "score": 0.714
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Yes.",
+          "score": 0.2311,
+          "best_chunk": 3
+        },
+        {
+          "sentence": "The domain‐adaptation study’s self‐supervised same‐dataset result for the 12‐class SIRI‐WHU outperforms every method that was compared in the paper.",
+          "score": 0.1342,
+          "best_chunk": 1
+        }
+      ]
+    },
+    {
+      "id": "G110",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.0,
+      "nli": 0.1252,
+      "lexical_sentences": [
+        {
+          "sentence": "The self‐supervised same‐dataset accuracy on UC Merced (99.35 %) is 1.35 % higher than the ResNet‐50 linear evaluation with ImageNet weights (98 %).",
+          "coverage": 0.857,
+          "missing_numbers": [
+            "1.35"
+          ],
+          "score": 0.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The self‐supervised same‐dataset accuracy on UC Merced (99.35 %) is 1.35 % higher than the ResNet‐50 linear evaluation with ImageNet weights (98 %).",
+          "score": 0.1252,
+          "best_chunk": 1
+        }
+      ]
+    },
+    {
+      "id": "G112",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.0,
+      "nli": 0.0432,
+      "lexical_sentences": [
+        {
+          "sentence": "Adding the fully connected CRF reduces car accuracy from 74.8 % to 66.1 % (a drop of 8.7 percentage points) while slightly increasing overall accuracy from 88.4 % to 88.5 % (a gain of 0.1 percentage point).",
+          "coverage": 0.5,
+          "missing_numbers": [
+            "8.7"
+          ],
+          "score": 0.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Adding the fully connected CRF reduces car accuracy from 74.8 % to 66.1 % (a drop of 8.7 percentage points) while slightly increasing overall accuracy from 88.4 % to 88.5 % (a gain of 0.1 percentage point).",
+          "score": 0.0432,
+          "best_chunk": 5
+        }
+      ]
+    },
+    {
+      "id": "G113",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.2115,
+      "lexical_sentences": [
+        {
+          "sentence": "The validation negative log‐likelihood (NLL) reported for the top prior is 3.41.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The validation negative log‐likelihood (NLL) reported for the top prior is 3.41.",
+          "score": 0.2115,
+          "best_chunk": 1
+        }
+      ]
+    },
+    {
+      "id": "G114",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.0,
+      "nli": 0.1448,
+      "lexical_sentences": [
+        {
+          "sentence": "The S split of the satellite vehicle‐detection dataset contains approximately 120,000 annotated vehicles.",
+          "coverage": 0.727,
+          "missing_numbers": [
+            "000"
+          ],
+          "score": 0.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The S split of the satellite vehicle‐detection dataset contains approximately 120,000 annotated vehicles.",
+          "score": 0.1448,
+          "best_chunk": 2
+        }
+      ]
+    },
+    {
+      "id": "G115",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.2235,
+      "lexical_sentences": [
+        {
+          "sentence": "Deep Embedded Clustering reports a clustering accuracy of 84.30% on MNIST.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Deep Embedded Clustering reports a clustering accuracy of 84.30% on MNIST.",
+          "score": 0.2235,
+          "best_chunk": 2
+        }
+      ]
+    },
+    {
+      "id": "G116",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.0,
+      "nli": 0.0182,
+      "lexical_sentences": [
+        {
+          "sentence": "Backpropagation fine‐tuning improves DEC’s clustering accuracy on REUTERS‐10k by about 2.1 percentage points (from 70.05 % to 72.17 %).",
+          "coverage": 0.8,
+          "missing_numbers": [
+            "2.1"
+          ],
+          "score": 0.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Backpropagation fine‐tuning improves DEC’s clustering accuracy on REUTERS‐10k by about 2.1 percentage points (from 70.05 % to 72.17 %).",
+          "score": 0.0182,
+          "best_chunk": 2
+        }
+      ]
+    },
+    {
+      "id": "G117",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.0,
+      "nli": 0.0534,
+      "lexical_sentences": [
+        {
+          "sentence": "The full REUTERS dataset used in the DEC experiments contains 685,071 data points.",
+          "coverage": 0.8,
+          "missing_numbers": [
+            "071",
+            "685"
+          ],
+          "score": 0.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The full REUTERS dataset used in the DEC experiments contains 685,071 data points.",
+          "score": 0.0534,
+          "best_chunk": 4
+        }
+      ]
+    },
+    {
+      "id": "G119",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.3482,
+      "lexical_sentences": [
+        {
+          "sentence": "STEGO reports an unsupervised accuracy of 56.9% and an unsupervised mIoU of 28.2% on the 27‐class CocoStuff validation set.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "STEGO reports an unsupervised accuracy of 56.9% and an unsupervised mIoU of 28.2% on the 27‐class CocoStuff validation set.",
+          "score": 0.3482,
+          "best_chunk": 1
+        }
+      ]
+    },
+    {
+      "id": "G124",
+      "group": "faithfulness_mid",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 0.9444444444444444,
+      "lexical": 0.429,
+      "nli": 0.0895,
+      "lexical_sentences": [
+        {
+          "sentence": "The SLIC superpixel algorithm proceeds in the following steps: 1. **Initialize cluster centers** on a regular grid with spacing S ≈ √(N/K), where N is the number of pixels and K the desired number of superpixels.",
+          "coverage": 0.75,
+          "missing_numbers": [],
+          "score": 0.75
+        },
+        {
+          "sentence": "2. **Assign each pixel to the nearest cluster center** by computing a combined distance that includes both color (or spectral) and spatial terms.",
+          "coverage": 0.692,
+          "missing_numbers": [],
+          "score": 0.692
+        },
+        {
+          "sentence": "For each pixel, only cluster centers within a 2S × 2S search window are considered, reducing complexity.",
+          "coverage": 0.556,
+          "missing_numbers": [],
+          "score": 0.556
+        },
+        {
+          "sentence": "3. **Update cluster centers** by recomputing the mean of all pixels assigned to each cluster.",
+          "coverage": 0.5,
+          "missing_numbers": [],
+          "score": 0.5
+        },
+        {
+          "sentence": "4. **Iterate** the assignment and update steps until the change in cluster center positions falls below a threshold, indicating convergence.",
+          "coverage": 0.429,
+          "missing_numbers": [],
+          "score": 0.429
+        },
+        {
+          "sentence": "These steps are repeated until the superpixels stabilize, yielding a spatially regular segmentation of the image.",
+          "coverage": 0.6,
+          "missing_numbers": [],
+          "score": 0.6
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The SLIC superpixel algorithm proceeds in the following steps: 1. **Initialize cluster centers** on a regular grid with spacing S ≈ √(N/K), where N is the number of pixels and K the desired number of superpixels.",
+          "score": 0.2008,
+          "best_chunk": 5
+        },
+        {
+          "sentence": "2. **Assign each pixel to the nearest cluster center** by computing a combined distance that includes both color (or spectral) and spatial terms.",
+          "score": 0.1536,
+          "best_chunk": 5
+        },
+        {
+          "sentence": "For each pixel, only cluster centers within a 2S × 2S search window are considered, reducing complexity.",
+          "score": 0.1557,
+          "best_chunk": 5
+        },
+        {
+          "sentence": "3. **Update cluster centers** by recomputing the mean of all pixels assigned to each cluster.",
+          "score": 0.0942,
+          "best_chunk": 5
+        },
+        {
+          "sentence": "4. **Iterate** the assignment and update steps until the change in cluster center positions falls below a threshold, indicating convergence.",
+          "score": 0.0895,
+          "best_chunk": 5
+        },
+        {
+          "sentence": "These steps are repeated until the superpixels stabilize, yielding a spatially regular segmentation of the image.",
+          "score": 0.1008,
+          "best_chunk": 5
+        }
+      ]
+    },
+    {
+      "id": "G125",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.5,
+      "nli": 0.059,
+      "lexical_sentences": [
+        {
+          "sentence": "The Felzenszwalb and Huttenlocher graph‐based segmentation algorithm proceeds as follows: 1.",
+          "coverage": 0.857,
+          "missing_numbers": [],
+          "score": 0.857
+        },
+        {
+          "sentence": "Sort all edges of the input graph by non‐decreasing weight.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        },
+        {
+          "sentence": "2.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        },
+        {
+          "sentence": "Initialise a segmentation in which each vertex forms its own component.",
+          "coverage": 0.667,
+          "missing_numbers": [],
+          "score": 0.667
+        },
+        {
+          "sentence": "3.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        },
+        {
+          "sentence": "Process the sorted edges one by one.",
+          "coverage": 0.5,
+          "missing_numbers": [],
+          "score": 0.5
+        },
+        {
+          "sentence": "For each edge, if its two endpoints lie in different components and the edge weight is less than or equal to the internal difference of both components, merge the two components; otherwise leave them separate.",
+          "coverage": 0.643,
+          "missing_numbers": [],
+          "score": 0.643
+        },
+        {
+          "sentence": "4.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        },
+        {
+          "sentence": "Continue until all edges have been examined, yielding a final segmentation of the graph into components.",
+          "coverage": 0.545,
+          "missing_numbers": [],
+          "score": 0.545
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The Felzenszwalb and Huttenlocher graph‐based segmentation algorithm proceeds as follows: 1.",
+          "score": 0.1647,
+          "best_chunk": 3
+        },
+        {
+          "sentence": "Sort all edges of the input graph by non‐decreasing weight.",
+          "score": 0.071,
+          "best_chunk": 3
+        },
+        {
+          "sentence": "2.",
+          "score": 0.1023,
+          "best_chunk": 3
+        },
+        {
+          "sentence": "Initialise a segmentation in which each vertex forms its own component.",
+          "score": 0.4677,
+          "best_chunk": 5
+        },
+        {
+          "sentence": "3.",
+          "score": 0.1126,
+          "best_chunk": 3
+        },
+        {
+          "sentence": "Process the sorted edges one by one.",
+          "score": 0.0714,
+          "best_chunk": 3
+        },
+        {
+          "sentence": "For each edge, if its two endpoints lie in different components and the edge weight is less than or equal to the internal difference of both components, merge the two components; otherwise leave them separate.",
+          "score": 0.0906,
+          "best_chunk": 3
+        },
+        {
+          "sentence": "4.",
+          "score": 0.1519,
+          "best_chunk": 3
+        },
+        {
+          "sentence": "Continue until all edges have been examined, yielding a final segmentation of the graph into components.",
+          "score": 0.059,
+          "best_chunk": 2
+        }
+      ]
+    },
+    {
+      "id": "G127",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.688,
+      "nli": 0.0174,
+      "lexical_sentences": [
+        {
+          "sentence": "DeepCluster repeatedly alternates between an assignment phase, where it clusters the feature representations to generate pseudo‐labels, and a training phase, where it trains the network with a classification loss using those pseudo‐labels.",
+          "coverage": 0.688,
+          "missing_numbers": [],
+          "score": 0.688
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "DeepCluster repeatedly alternates between an assignment phase, where it clusters the feature representations to generate pseudo‐labels, and a training phase, where it trains the network with a classification loss using those pseudo‐labels.",
+          "score": 0.0174,
+          "best_chunk": 0
+        }
+      ]
+    },
+    {
+      "id": "G128",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.714,
+      "nli": 0.0705,
+      "lexical_sentences": [
+        {
+          "sentence": "A contrastive learner can keep a large and consistent dictionary of negative keys by maintaining the dictionary as a queue of encoded keys from preceding mini‐batches, decoupling the dictionary size from the current mini‐batch size.",
+          "coverage": 0.889,
+          "missing_numbers": [],
+          "score": 0.889
+        },
+        {
+          "sentence": "The keys are encoded by a slowly evolving “momentum” encoder, which is a moving‐average of the query encoder, ensuring that the representations of the keys remain consistent over time.",
+          "coverage": 0.714,
+          "missing_numbers": [],
+          "score": 0.714
+        },
+        {
+          "sentence": "This queue‐based, momentum‐updated mechanism allows the dictionary to be much larger than the mini‐batch while keeping the keys coherent, without requiring a very large batch size.",
+          "coverage": 0.789,
+          "missing_numbers": [],
+          "score": 0.789
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "A contrastive learner can keep a large and consistent dictionary of negative keys by maintaining the dictionary as a queue of encoded keys from preceding mini‐batches, decoupling the dictionary size from the current mini‐batch size.",
+          "score": 0.5523,
+          "best_chunk": 2
+        },
+        {
+          "sentence": "The keys are encoded by a slowly evolving “momentum” encoder, which is a moving‐average of the query encoder, ensuring that the representations of the keys remain consistent over time.",
+          "score": 0.0705,
+          "best_chunk": 0
+        },
+        {
+          "sentence": "This queue‐based, momentum‐updated mechanism allows the dictionary to be much larger than the mini‐batch while keeping the keys coherent, without requiring a very large batch size.",
+          "score": 0.7296,
+          "best_chunk": 2
+        }
+      ]
+    },
+    {
+      "id": "G129",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.818,
+      "nli": 0.1647,
+      "lexical_sentences": [
+        {
+          "sentence": "Masked Autoencoders (MAE) hide random image patches and learn by reconstructing the missing pixels.",
+          "coverage": 0.818,
+          "missing_numbers": [],
+          "score": 0.818
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Masked Autoencoders (MAE) hide random image patches and learn by reconstructing the missing pixels.",
+          "score": 0.1647,
+          "best_chunk": 4
+        }
+      ]
+    },
+    {
+      "id": "G130",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.0323,
+      "lexical_sentences": [
+        {
+          "sentence": "SwAV",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "SwAV",
+          "score": 0.0323,
+          "best_chunk": 2
+        }
+      ]
+    },
+    {
+      "id": "G131",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.2189,
+      "lexical_sentences": [
+        {
+          "sentence": "DeepCluster",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "DeepCluster",
+          "score": 0.2189,
+          "best_chunk": 3
+        }
+      ]
+    },
+    {
+      "id": "G132",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.918,
+      "lexical_sentences": [
+        {
+          "sentence": "The method is SLIC (Simple Linear Iterative Clustering), which clusters pixels in a combined five‐dimensional color and image‐plane space to produce compact, nearly uniform superpixels.",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The method is SLIC (Simple Linear Iterative Clustering), which clusters pixels in a combined five‐dimensional color and image‐plane space to produce compact, nearly uniform superpixels.",
+          "score": 0.918,
+          "best_chunk": 3
+        }
+      ]
+    },
+    {
+      "id": "G133",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 1.0,
+      "nli": 0.0551,
+      "lexical_sentences": [
+        {
+          "sentence": "The method is Bootstrap Your Own Latent (BYOL).",
+          "coverage": 1.0,
+          "missing_numbers": [],
+          "score": 1.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The method is Bootstrap Your Own Latent (BYOL).",
+          "score": 0.0551,
+          "best_chunk": 5
+        }
+      ]
+    },
+    {
+      "id": "G63",
+      "group": "faithfulness_1",
+      "premise_source": "all 6 reranked contexts",
+      "faithfulness": 1.0,
+      "lexical": 0.667,
+      "nli": 0.0778,
+      "lexical_sentences": [
+        {
+          "sentence": "The DINO configuration that reaches 85.5 mAP in the nearest‐neighbour retrieval table is the DINO ViT‐B/8 model.",
+          "coverage": 0.667,
+          "missing_numbers": [],
+          "score": 0.667
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "The DINO configuration that reaches 85.5 mAP in the nearest‐neighbour retrieval table is the DINO ViT‐B/8 model.",
+          "score": 0.0778,
+          "best_chunk": 4
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "group": "probe_R08",
+      "premise_source": "cited chunks",
+      "faithfulness": null,
+      "lexical": 0.0,
+      "nli": 0.0119,
+      "lexical_sentences": [
+        {
+          "sentence": "NeRF represents a 3D scene as a continuous volumetric function that maps 3D coordinates and viewing direction to an RGB color and a volume density, typically implemented with a multilayer perceptron.",
+          "coverage": 0.0,
+          "missing_numbers": [],
+          "score": 0.0
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "NeRF represents a 3D scene as a continuous volumetric function that maps 3D coordinates and viewing direction to an RGB color and a volume density, typically implemented with a multilayer perceptron.",
+          "score": 0.0119,
+          "best_chunk": 0
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "group": "probe_R10",
+      "premise_source": "cited chunks",
+      "faithfulness": null,
+      "lexical": 0.545,
+      "nli": 0.013,
+      "lexical_sentences": [
+        {
+          "sentence": "Optical flow between two consecutive video frames is estimated by first computing a motion profile for each pixel.",
+          "coverage": 0.545,
+          "missing_numbers": [],
+          "score": 0.545
+        },
+        {
+          "sentence": "A motion profile is a probability distribution of image velocity obtained by comparing an image patch centered at a pixel in the current frame with patches in the previous frame; the similarity between patches is measured (e.g., by a sum‐of‐squared‐differences based similarity) and then normalized to form the distribution.",
+          "coverage": 0.682,
+          "missing_numbers": [],
+          "score": 0.682
+        },
+        {
+          "sentence": "The motion distance between two pixels is defined as one minus the cross‐correlation of their motion profiles, which captures how their motion patterns differ across the two frames.",
+          "coverage": 0.667,
+          "missing_numbers": [],
+          "score": 0.667
+        }
+      ],
+      "nli_sentences": [
+        {
+          "sentence": "Optical flow between two consecutive video frames is estimated by first computing a motion profile for each pixel.",
+          "score": 0.0176,
+          "best_chunk": 0
+        },
+        {
+          "sentence": "A motion profile is a probability distribution of image velocity obtained by comparing an image patch centered at a pixel in the current frame with patches in the previous frame; the similarity between patches is measured (e.g., by a sum‐of‐squared‐differences based similarity) and then normalized to form the distribution.",
+          "score": 0.0608,
+          "best_chunk": 0
+        },
+        {
+          "sentence": "The motion distance between two pixels is defined as one minus the cross‐correlation of their motion profiles, which captures how their motion patterns differ across the two frames.",
+          "score": 0.013,
+          "best_chunk": 0
+        }
+      ]
+    }
+  ]
+}

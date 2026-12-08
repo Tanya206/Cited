@@ -103,6 +103,7 @@ def main() -> None:
                 **case, "outcome": outcome, "correct": is_correct(case["expected"], outcome),
                 # Answers to must-refuse questions are kept (truncated) so failures can be read.
                 "answer": payload.get("answer", "")[:300], "citations": len(payload.get("citations", [])),
+                "cited_chunk_ids": [c["chunk_id"] for c in payload.get("citations", [])],
                 "prompt_version": payload.get("prompt_version"), "generator_model": payload.get("generator_model"),
                 "usage": payload.get("usage", {}), "server_timings_ms": payload.get("timings_ms", {}),
                 "client": client, "run_on": date.today().isoformat(),

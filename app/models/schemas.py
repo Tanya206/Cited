@@ -42,3 +42,10 @@ class AnswerResponse(BaseModel):
     # Server-side stage latency in ms: validate_ms, retrieve_ms, rerank_ms, generate_ms,
     # total_ms. One provider attempt per call, so no rate-limit wait is inside generate_ms.
     timings_ms: dict[str, float] = Field(default_factory=dict)
+    # Why the answer is a refusal (gap M3 kept these apart): "validation" (not a question),
+    # "generator" (the model refused, or its citations could not be repaired) or
+    # "unsupported" (the cited text does not support the answer, gap S20). None if answered.
+    refusal_reason: str | None = None
+    # Lexical support of the generated answer by the chunks it cites, 0-1 (app/core/support.py).
+    # Computed before the support refusal, so an "unsupported" refusal still shows its score.
+    support_score: float | None = None
