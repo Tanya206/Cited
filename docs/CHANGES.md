@@ -461,3 +461,46 @@ Tables stay weakest: `numeric_table` faithfulness 0.765, context recall 0.706 (n
 ### Caveats
 Golden set and probes written by the author and Claude Code; one judge, one run; answers
 collected on two dates (2026-11-24 and 2026-12-07) with identical config. Not an accuracy claim.
+
+## 2026-12-08: G63 fixed; citation support check (S20); refusal reasons (M3); request log; Langfuse default (M4) (branch `ws/5d-finish`)
+
+Owner decisions taken at the start of the session (chat, 2026-12-08): G63 wording approved (G4);
+S20 "measure both, pick"; 5F download, rebuild and decision rule approved (G2, G3, G6: Docling
+default only if the table-answer metric improves by at least 3 of 29 and v1 page hit drops by no
+more than 1 of 60); 5G = local Docker plus an AWS checklist; if late, cut polish (gemma, prompt v2)
+and keep the README.
+
+### G63 (golden v2 only; v1 frozen)
+- **Problem:** the question called 85.5 an "accuracy"; it is mAP in DINO's nearest-neighbour
+  retrieval table (chunk `2104.14294v2_c0025`: columns Method, Arch., Dim., Resolution, mAP).
+- **Decision:** question and reference reworded; evidence quote for the table heading added;
+  `changed_in_v2` and owner review recorded on the item. v2 hash is now `bcc4b6e5...`.
+- **Verification:** `python -m eval.validate_golden --dataset eval/golden_v2.json`: 101 items, 0 errors.
+  Re-collected (1 Groq call, 1,851 tokens): "DINO ViT-B/8, 85.5 mAP". Re-judged (nemotron, 10
+  judge calls): faithfulness 1.0 (was 0.0), context precision 0.45, answer relevancy 1.0, context
+  recall 1.0 (`eval/results/ragas_g63_rescore_2026-12-08.jsonl`). The n=80 file stays as measured
+  on the old hash; G63's new scores are reported beside it, not merged into it.
+
+### S20: citation support (ADR `docs/decisions/002-citation-support-check.md`)
+- **Problem:** R08 (NeRF; not in the corpus) answered from model knowledge with 2 valid IDs.
+- **Options measured** (`python -m eval.support_eval`, no LLM calls; 80 golden answers labelled
+  by Ragas faithfulness, plus R08 and R10 re-asked to get their cited IDs, 3 Groq calls):
+  NLI `nli-deberta-v3-xsmall` (283 MB download, Apache-2.0) flagged 59/61 judge-faithful answers
+  with whole chunks as premise and 46/61 with 2-sentence premises (3.8 s per answer on CPU);
+  lexical support at 0.4 flags 0/61 and catches R08, G108, G109.
+- **Decision:** lexical, threshold 0.4 (`SUPPORT_MIN_SCORE`), on cited chunks only. Below it the
+  API returns the refusal with `refusal_reason: "unsupported"`.
+- **Verification:** live API: R08 refused, support 0.0, check 0.8 ms. `pytest`: 97 passed.
+- **Invalidates / caveats:** rules were written after reading these answers (in-sample); golden
+  premises were 6 contexts, not cited ones. Out-of-sample check: the 5F table answers. The
+  refusal-rate and false-refusal numbers of 2026-12-07 were measured without the check.
+- Side finding: G121 refused when re-asked today; on 2026-12-07 it answered. Temperature 0 is
+  not fully deterministic on this provider.
+
+### Also
+- Collectors (`collect_answer_runs`, `run_refusals`) now store `cited_chunk_ids`.
+- M3: responses carry `refusal_reason` (validation, generator, unsupported); validation refusals
+  are now traced.
+- M4: Langfuse is off unless `LANGFUSE_ENABLED=true` (code defaulted to on).
+- Request log (`app/core/request_log.py`, `REQUEST_LOG_PATH`, default `logs/requests.jsonl`,
+  gitignored): one JSON line per request including failures; query truncated to 200 characters.
