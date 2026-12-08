@@ -8,7 +8,7 @@ command that produced them.
 
 | Signal | Where | Healthy |
 |---|---|---|
-| Liveness and index | `GET /health` | `{"status":"ok","chunks":"2771"}`. A different count means a different or partial index is loaded |
+| Liveness and index | `GET /health` | `{"status":"ok","chunks":"3133"}` (2,771 before Docling tables, 2026-12-08). A different count means a different or partial index is loaded |
 | Every request | `logs/requests.jsonl` (`REQUEST_LOG_PATH`), one JSON line: `ts`, `status`, `error`, `refusal_reason`, `support_score`, `citations`, `cited_chunk_ids`, `reranked_chunk_ids`, `usage`, `timings_ms`, `prompt_version`, `generator_model` | `status` 200 |
 | Summary over a window | `python -m eval.request_report --log logs/requests.jsonl --since <UTC ISO time>` | see baselines below |
 | Traces (optional) | Langfuse, only if `LANGFUSE_ENABLED=true` and keys are set | |
@@ -63,7 +63,7 @@ Rerank is 95% of local latency. It is CPU-bound and scales with candidates (20) 
 | HTTP 503 with `Retry-After`; log `error: provider_rate_limit` | Groq per-minute or per-day token limit (200K tokens/day on the free tier) | `request_report` `failures_by_error`; Groq console usage | Wait for the window; the demo's rate limit caps traffic (5G). Do not add retries that multiply calls |
 | HTTP 502; log `error: generation` | Provider 5xx, network failure, or the model returned no valid JSON | `error_detail` in the log line | Provider: wait or switch `LLM_BASE_URL`/`LLM_MODEL` to the fallback provider. JSON: check the prompt version |
 | Server does not start; `PromptConfigError: no prompt file for version ...` | `PROMPT_VERSION` names a missing or invalid prompt file | startup log | Set `PROMPT_VERSION` back to a committed file (`prompts/answer_v1.yaml`). Fails at startup on purpose, so a bad config never serves traffic |
-| `/health` chunk count is not 2,771 | Wrong or half-built index (`data/chroma_db`, `data/bm25_index`) | `/health`; file times of `data/` | Restore the last good copy of `data/chunks.jsonl`, `chroma_db`, `bm25_index` together; never mix them |
+| `/health` chunk count is not 3,133 | Wrong or half-built index (`data/chroma_db`, `data/bm25_index`) | `/health`; file times of `data/` | Restore the last good copy of `data/chunks.jsonl`, `chroma_db`, `bm25_index` together; never mix them |
 | Refusal rate jumps; `refusal_reason: unsupported` dominates | Generator answering from outside the evidence, or a support-check regression | `support_score` values in the log | Compare prompt version and model with the last good window |
 | Refusal rate jumps; `refusal_reason: generator` dominates | Retrieval returning the wrong chunks (index), or a prompt change | `reranked_chunk_ids` for a known golden question | Run `python -m eval.run_retrieval_eval` against the golden set |
 | p95 latency up, all stages | CPU contention (rerank is CPU-bound, about 1.1 s per request) | `timings_ms.rerank_ms` | Reduce concurrency, or a bigger instance |
