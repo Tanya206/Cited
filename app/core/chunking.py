@@ -18,6 +18,7 @@ TOKENIZER = AutoTokenizer.from_pretrained("BAAI/bge-small-en-v1.5")
 
 CHUNK_SIZE_TOKENS = 400
 CHUNK_OVERLAP_TOKENS = 70  # ~17% of chunk size, within bge-small's 512-token limit
+DEFAULT_DOCLING_DIR = "data/docling_tables"  # written by scripts/docling_tables.py (Docling venv)
 
 
 def token_len(text: str) -> int:
@@ -206,11 +207,14 @@ def chunk_all(structured_dir: str, output_path: str, docling_dir: str | None = N
     """Chunk every paper, write all chunks to one JSONL file, print a
     per-type summary for a sanity check before embedding.
 
-    ``docling_dir`` (or env DOCLING_TABLES_DIR) adds Docling table chunks from sidecar files;
-    off by default (workstream 5F decides whether it becomes the default)."""
+    ``docling_dir`` (or env DOCLING_TABLES_DIR) adds Docling table chunks from sidecar files.
+    On by default since 2026-12-08: the 5F rule was met (table answers 15/29 -> 21/29, v1 page
+    hit unchanged at 48/60; docs/decisions/003-docling-tables.md). Set DOCLING_TABLES_DIR to an
+    empty value to build the PyMuPDF-only index. Missing sidecar files are skipped."""
     all_chunks = []
     total_skipped = 0
-    docling_dir = docling_dir if docling_dir is not None else os.getenv("DOCLING_TABLES_DIR") or None
+    if docling_dir is None:
+        docling_dir = os.getenv("DOCLING_TABLES_DIR", DEFAULT_DOCLING_DIR) or None
     files = [f for f in os.listdir(structured_dir) if f.endswith(".json")]
 
     for fname in sorted(files):
