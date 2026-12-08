@@ -44,6 +44,10 @@ _STOPWORDS = frozenset(
 )
 
 
+# Words that carry no checkable claim on their own.
+_NOTHING_TO_CHECK = frozenset({"yes", "no", "correct", "incorrect", "true", "false"})
+
+
 def _fold(text: str) -> str:
     folded = _THOUSANDS.sub("", unicodedata.normalize("NFKC", text).casefold())
     return _KILO.sub(lambda match: f"{float(match.group(1)) * 1000:g}", folded)
@@ -88,9 +92,14 @@ def lexical_support(answer: str, cited_texts: list[str]) -> dict:
     evidence_words = _content_words(evidence) | evidence_numbers
     sentences = []
     for sentence in split_sentences(answer):
-        words = _content_words(sentence)
-        coverage = len(words & evidence_words) / len(words) if words else 1.0
+        words = _content_words(sentence) - _NOTHING_TO_CHECK
         stated = _numbers(sentence)
+        if not words and not stated:
+            # "Yes." states nothing checkable; the sentences around it carry the claim (G104
+            # was refused for its leading "Yes." on 2026-12-08). Skipped, not scored.
+            sentences.append({"sentence": sentence, "coverage": None, "missing_numbers": [], "score": None})
+            continue
+        coverage = len(words & evidence_words) / len(words) if words else 1.0
         missing_numbers = sorted(
             number for number in stated - evidence_numbers
             if not _derived(number, stated & evidence_numbers)
@@ -101,8 +110,9 @@ def lexical_support(answer: str, cited_texts: list[str]) -> dict:
             "missing_numbers": missing_numbers,
             "score": 0.0 if missing_numbers else round(coverage, 3),
         })
-    score = min((entry["score"] for entry in sentences), default=0.0)
-    return {"score": score, "sentences": sentences}
+    scored = [entry["score"] for entry in sentences if entry["score"] is not None]
+    # An answer with nothing checkable at all (a bare "Yes.") cannot be verified: score 0.
+    return {"score": min(scored, default=0.0), "sentences": sentences}
 
 
 def premise_windows(text: str, size: int = 2) -> list[str]:
