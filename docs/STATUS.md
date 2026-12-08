@@ -17,8 +17,8 @@ keep the README.
 
 | Day | Work | State |
 |---|---|---|
-| 1 (8 Dec) | G63; S20; rest of 5D (load run, report, runbook, drill); 5F export and baseline | done except the 5F comparison |
-| 2 (9 Dec) | 5F comparison and decision; 5E CI (lint, lock, synthetic fixture gate, red-build proof) | |
+| 1 (8 Dec) | G63; S20; rest of 5D (load run, report, runbook, drill); 5F Docling | done: Docling default (table answers 15/29 -> 21/29, v1 page hit 48/60 unchanged, p = 0.109) |
+| 2 (9 Dec) | 5E CI (lint, lock, synthetic fixture gate, red-build proof) | |
 | 3 (10 Dec) | 5G Docker (non-root, health check, rate limit, no PDFs, AWS checklist); 5I README and docs | |
 
 ## Done today (evidence in `docs/CHANGES.md`)
