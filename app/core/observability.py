@@ -50,7 +50,8 @@ class _LangfuseSpan:
 
 
 def answer_trace(query: str):
-    if os.getenv("LANGFUSE_ENABLED", "true").lower() not in {"1", "true", "yes"}:
+    # Off unless enabled explicitly, matching .env.example (gap M4: the code defaulted to on).
+    if os.getenv("LANGFUSE_ENABLED", "false").lower() not in {"1", "true", "yes"}:
         return _NoopSpan()
     if not os.getenv("LANGFUSE_PUBLIC_KEY") or not os.getenv("LANGFUSE_SECRET_KEY"):
         return _NoopSpan()

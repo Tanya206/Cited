@@ -137,7 +137,7 @@ def test_answer_reports_stage_timings(monkeypatch):
         collection=None, embed_model=None, bm25_retriever=None, chunk_id_map=[], reranker=reranker
     )
     timings = TestClient(app).post("/answer", json={"query": "What does SimCLR use?"}).json()["timings_ms"]
-    assert set(timings) == {"validate_ms", "retrieve_ms", "rerank_ms", "generate_ms", "total_ms"}
+    assert set(timings) == {"validate_ms", "retrieve_ms", "rerank_ms", "generate_ms", "support_ms", "total_ms"}
     assert timings["total_ms"] >= timings["retrieve_ms"] + timings["rerank_ms"] + timings["generate_ms"]
 
 

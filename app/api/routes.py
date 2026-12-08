@@ -1,6 +1,7 @@
 """HTTP route for the complete retrieve, rerank, and cited-answer flow."""
 
 from dataclasses import dataclass
+import os
 from pathlib import Path
 import re
 import time
@@ -18,7 +19,9 @@ from app.core.observability import answer_trace, flush_traces
 from app.core.llm_client import get_llm_settings
 from app.core.prompts import load_prompt
 from app.core.query_validation import is_actionable_question
+from app.core.request_log import log_request
 from app.core.reranker import Reranker
+from app.core.support import lexical_support
 from app.core.retrieval import (
     BM25_INDEX_DIR,
     CHROMA_PATH,
@@ -143,6 +146,16 @@ def highlight_evidence(chunk_id: str, request: Request, q: str = "") -> Response
         return Response(content=pixmap.tobytes("png"), media_type="image/png")
 
 
+def _support_min_score() -> float:
+    """Answers whose cited text supports them less than this are refused (0 turns it off).
+
+    0.4 was chosen on 2026-12-08 (eval/results/support_eval_2026-12-08_run3_lexical.json):
+    it refused R08 (NeRF, answered from model knowledge) and the misread table answers G108
+    and G109, and none of the 61 answers the judge rated fully faithful.
+    """
+    return float(os.getenv("SUPPORT_MIN_SCORE", "0.4"))
+
+
 @router.post("/answer", response_model=AnswerResponse)
 def answer(payload: AnswerRequest, request: Request) -> AnswerResponse:
     # Server-side stage timings in milliseconds. A provider call is one attempt
@@ -150,37 +163,46 @@ def answer(payload: AnswerRequest, request: Request) -> AnswerResponse:
     # or retries; those happen in the client and are recorded there.
     started = time.perf_counter()
     timings: dict[str, float] = {}
+    # Everything the request log records; filled in as the request proceeds and written in
+    # the finally block, so failures are logged too.
+    log: dict = {"query": payload.query, "retrieve_k": payload.retrieve_k, "rerank_k": payload.rerank_k,
+                 "status": 200, "timings_ms": timings}
 
     def lap(stage: str, since: float) -> float:
         now = time.perf_counter()
         timings[stage] = round((now - since) * 1000, 1)
         return now
 
-    actionable = is_actionable_question(payload.query)
-    mark = lap("validate_ms", started)
-    if not actionable:
-        timings["total_ms"] = round((time.perf_counter() - started) * 1000, 1)
-        return AnswerResponse(
-            answer=(
-                "Please ask a complete research question so I can retrieve "
-                "the right evidence. For example: 'What is image segmentation?'"
-            ),
-            citations=[],
-            retrieved_count=0,
-            reranked_count=0,
-            refused=True,
-            timings_ms=timings,
-        )
-
     trace = answer_trace(payload.query)
     trace.__enter__()
     try:
+        actionable = is_actionable_question(payload.query)
+        mark = lap("validate_ms", started)
+        if not actionable:
+            timings["total_ms"] = round((time.perf_counter() - started) * 1000, 1)
+            log.update(refused=True, refusal_reason="validation", citations=0)
+            # Traced too (gap M3: validation refusals used to return before the trace began).
+            trace.update(output={"refused": True, "refusal_reason": "validation", "timings_ms": timings})
+            return AnswerResponse(
+                answer=(
+                    "Please ask a complete research question so I can retrieve "
+                    "the right evidence. For example: 'What is image segmentation?'"
+                ),
+                citations=[],
+                retrieved_count=0,
+                reranked_count=0,
+                refused=True,
+                refusal_reason="validation",
+                timings_ms=timings,
+            )
+
         prompt = load_prompt()
         prompt_info = {
             "prompt_version": prompt.version,
             "prompt_sha256": prompt.sha256,
             "generator_model": get_llm_settings().model,
         }
+        log.update(prompt_info)
         trace.update(metadata=prompt_info)
         services: Services = request.app.state.services
         mark = time.perf_counter()
@@ -197,25 +219,40 @@ def answer(payload: AnswerRequest, request: Request) -> AnswerResponse:
         trace.update(metadata={"retrieved_count": len(retrieved)})
         reranked = services.reranker.rerank(payload.query, retrieved, payload.rerank_k)
         mark = lap("rerank_ms", mark)
-        trace.update(metadata={"reranked_count": len(reranked), "chunk_ids": [c["chunk_id"] for c in reranked]})
+        reranked_ids = [c["chunk_id"] for c in reranked]
+        log["reranked_chunk_ids"] = reranked_ids
+        trace.update(metadata={"reranked_count": len(reranked), "chunk_ids": reranked_ids})
 
         usage: dict[str, int] = {}
+        log["usage"] = usage
         try:
             answer_text, citation_ids, refused = generate_cited_answer(payload.query, reranked, usage)
         except ProviderRateLimitError as error:
             # Our dependency is temporarily unavailable, not broken: 503, and pass on
             # the provider's Retry-After so clients wait instead of hammering it.
             lap("generate_ms", mark)
+            log.update(status=503, error="provider_rate_limit", error_detail=str(error)[:300])
             trace.update(output={"error": str(error), **prompt_info, "timings_ms": timings}, level="ERROR")
             headers = {"Retry-After": str(error.retry_after)} if error.retry_after else None
             raise HTTPException(status_code=503, detail=str(error), headers=headers) from error
         except GenerationError as error:
             lap("generate_ms", mark)
+            log.update(status=502, error="generation", error_detail=str(error)[:300])
             trace.update(output={"error": str(error), **prompt_info, "timings_ms": timings}, level="ERROR")
             raise HTTPException(status_code=502, detail=str(error)) from error
+        mark = lap("generate_ms", mark)
 
-        lap("generate_ms", mark)
         by_id = {chunk["chunk_id"]: chunk for chunk in reranked}
+        refusal_reason = "generator" if refused else None
+        support_score = None
+        if not refused:
+            # Gap S20: valid IDs are not enough; the cited text must support the answer.
+            support_score = lexical_support(answer_text, [by_id[cid]["text"] for cid in citation_ids])["score"]
+            if support_score < _support_min_score():
+                answer_text, citation_ids, refused = prompt.refusal, [], True
+                refusal_reason = "unsupported"
+        lap("support_ms", mark)
+
         citations = [
             Citation(
                 chunk_id=chunk_id,
@@ -229,6 +266,8 @@ def answer(payload: AnswerRequest, request: Request) -> AnswerResponse:
             for chunk_id in citation_ids
         ]
         timings["total_ms"] = round((time.perf_counter() - started) * 1000, 1)
+        log.update(refused=refused, refusal_reason=refusal_reason, support_score=support_score,
+                   citations=len(citation_ids), cited_chunk_ids=citation_ids)
         response = AnswerResponse(
             answer=answer_text,
             citations=citations,
@@ -236,19 +275,30 @@ def answer(payload: AnswerRequest, request: Request) -> AnswerResponse:
             reranked_count=len(reranked),
             refused=refused,
             retrieved_chunk_ids=[chunk["chunk_id"] for chunk in retrieved],
-            reranked_chunk_ids=[chunk["chunk_id"] for chunk in reranked],
+            reranked_chunk_ids=reranked_ids,
             **prompt_info,
             usage=usage,
             timings_ms=timings,
+            refusal_reason=refusal_reason,
+            support_score=support_score,
         )
         # The prompt version is also in the output, so it is recorded even if the tracing
         # backend replaces rather than merges metadata between updates.
         trace.update(output={
             "answer": answer_text, "citation_ids": citation_ids, "refused": refused, **prompt_info,
+            "refusal_reason": refusal_reason, "support_score": support_score,
             "usage": usage,
             "timings_ms": timings,
         })
         return response
+    except HTTPException:
+        raise
+    except Exception as error:
+        # Anything unexpected (a broken index, a missing file) is a 500; log its type.
+        log.update(status=500, error=type(error).__name__, error_detail=str(error)[:300])
+        raise
     finally:
+        timings.setdefault("total_ms", round((time.perf_counter() - started) * 1000, 1))
+        log_request(log)
         trace.__exit__(None, None, None)
         flush_traces()
