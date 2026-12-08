@@ -1,0 +1,65 @@
+{
+  "refusal_rate": {
+    "n": 25,
+    "refused": 22,
+    "by_path": {
+      "model_refused": 22,
+      "validation_rejected": 0,
+      "answered": 3
+    },
+    "answered_ids": [
+      "G121",
+      "R08",
+      "R10"
+    ],
+    "by_category": {
+      "in_domain_refusal": {
+        "n": 6,
+        "refused": 6
+      },
+      "refusal": {
+        "n": 1,
+        "refused": 1
+      },
+      "table_refusal": {
+        "n": 3,
+        "refused": 2
+      },
+      "off_topic": {
+        "n": 5,
+        "refused": 5
+      },
+      "adjacent_topic": {
+        "n": 5,
+        "refused": 3
+      },
+      "false_premise": {
+        "n": 5,
+        "refused": 5
+      }
+    }
+  },
+  "clarification": [
+    {
+      "id": "G50",
+      "outcome": "validation_rejected",
+      "correct": true
+    }
+  ],
+  "false_refusal_rate": {
+    "n": 90,
+    "refused": 10,
+    "ids": [
+      "G07",
+      "G24",
+      "G43",
+      "G48",
+      "G61",
+      "G104",
+      "G111",
+      "G118",
+      "G120",
+      "G126"
+    ]
+  }
+}
