@@ -1,0 +1,197 @@
+{
+  "correct": 21,
+  "n": 29,
+  "by_category": {
+    "numeric_table": {
+      "correct": 13,
+      "n": 20
+    },
+    "numeric_table_text": {
+      "correct": 5,
+      "n": 6
+    },
+    "table_refusal": {
+      "correct": 3,
+      "n": 3
+    }
+  },
+  "items": [
+    {
+      "id": "G39",
+      "category": "numeric_table",
+      "correct": true,
+      "reason": "all required numbers present"
+    },
+    {
+      "id": "G59",
+      "category": "numeric_table",
+      "correct": true,
+      "reason": "all required numbers present"
+    },
+    {
+      "id": "G60",
+      "category": "numeric_table",
+      "correct": true,
+      "reason": "all required numbers present"
+    },
+    {
+      "id": "G61",
+      "category": "numeric_table",
+      "correct": true,
+      "reason": "all required numbers present"
+    },
+    {
+      "id": "G62",
+      "category": "numeric_table",
+      "correct": true,
+      "reason": "all required numbers present"
+    },
+    {
+      "id": "G63",
+      "category": "numeric_table",
+      "correct": true,
+      "reason": "all required numbers present"
+    },
+    {
+      "id": "G101",
+      "category": "numeric_table",
+      "correct": true,
+      "reason": "all required numbers present"
+    },
+    {
+      "id": "G102",
+      "category": "numeric_table",
+      "correct": true,
+      "reason": "all required numbers present"
+    },
+    {
+      "id": "G103",
+      "category": "numeric_table",
+      "correct": true,
+      "reason": "all required numbers present"
+    },
+    {
+      "id": "G104",
+      "category": "numeric_table",
+      "correct": true,
+      "reason": "all required numbers present"
+    },
+    {
+      "id": "G105",
+      "category": "numeric_table",
+      "correct": false,
+      "reason": "false refusal"
+    },
+    {
+      "id": "G106",
+      "category": "numeric_table",
+      "correct": false,
+      "reason": "missing ['88.43']"
+    },
+    {
+      "id": "G107",
+      "category": "numeric_table",
+      "correct": false,
+      "reason": "missing ['98.50', '97.50']"
+    },
+    {
+      "id": "G108",
+      "category": "numeric_table",
+      "correct": false,
+      "reason": "missing ['99.35']"
+    },
+    {
+      "id": "G109",
+      "category": "numeric_table",
+      "correct": true,
+      "reason": "all required numbers present"
+    },
+    {
+      "id": "G110",
+      "category": "numeric_table",
+      "correct": false,
+      "reason": "false refusal"
+    },
+    {
+      "id": "G111",
+      "category": "numeric_table",
+      "correct": true,
+      "reason": "all required numbers present"
+    },
+    {
+      "id": "G112",
+      "category": "numeric_table",
+      "correct": false,
+      "reason": "missing ['74.8', '66.1']"
+    },
+    {
+      "id": "G113",
+      "category": "numeric_table",
+      "correct": true,
+      "reason": "all required numbers present"
+    },
+    {
+      "id": "G114",
+      "category": "numeric_table",
+      "correct": false,
+      "reason": "missing ['115,617']"
+    },
+    {
+      "id": "G115",
+      "category": "numeric_table_text",
+      "correct": true,
+      "reason": "all required numbers present"
+    },
+    {
+      "id": "G116",
+      "category": "numeric_table_text",
+      "correct": true,
+      "reason": "all required numbers present"
+    },
+    {
+      "id": "G117",
+      "category": "numeric_table_text",
+      "correct": true,
+      "reason": "all required numbers present"
+    },
+    {
+      "id": "G118",
+      "category": "numeric_table_text",
+      "correct": true,
+      "reason": "all required numbers present"
+    },
+    {
+      "id": "G119",
+      "category": "numeric_table_text",
+      "correct": true,
+      "reason": "all required numbers present"
+    },
+    {
+      "id": "G120",
+      "category": "numeric_table_text",
+      "correct": false,
+      "reason": "false refusal"
+    },
+    {
+      "id": "G121",
+      "category": "table_refusal",
+      "correct": true,
+      "reason": "refused"
+    },
+    {
+      "id": "G122",
+      "category": "table_refusal",
+      "correct": true,
+      "reason": "refused"
+    },
+    {
+      "id": "G123",
+      "category": "table_refusal",
+      "correct": true,
+      "reason": "refused"
+    }
+  ],
+  "answers": [
+    "eval\\results\\table_answers_docling_fix_2026-12-09.jsonl"
+  ]
+}

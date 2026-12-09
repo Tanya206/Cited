@@ -57,3 +57,30 @@ Both table scores, item by item:
 first one produced, filtered the second one's known failure modes, and decided with a metric I
 fixed in advance. The gain was +6 of 29 table answers with no retrieval regression, and I say
 plainly that 29 questions can't make it significant."
+
+## Follow-up 2026-12-09: no Docling chunk is cut off any more
+
+The owner asked whether the 49 truncated chunks lost information. Measured: only the vector
+search lost the ends (BM25 and the generator had the full text), no table question's numbers
+were in a cut-off part, and most of the loss came from one bad table. The real causes were in
+our chunker, not in the model's 512-token limit:
+
+- Every dash in a markdown separator row (`|------|`) is a token. A third of all Docling table
+  tokens were dashes. Now compacted to `|---|`.
+- The caption was added after the row budget. Now it counts, and long captions are shortened
+  (the full caption is still its own PyMuPDF caption chunk).
+- MAE Table 1 was six tables merged under an empty header row. Now flagged and not embedded.
+
+See it yourself (the tokenizer splitting dashes, then the new chunk sizes):
+
+```powershell
+.\venv\Scripts\python.exe -c "from app.core.chunking import TOKENIZER; print(TOKENIZER.tokenize('|------|---|'))"
+```
+
+```powershell
+.\venv\Scripts\python.exe -c "import json; c=[json.loads(l) for l in open('data/chunks.jsonl',encoding='utf-8')]; d=[x for x in c if x.get('table_source')=='docling']; print(len(c), len(d), max(x['token_count'] for x in d))"
+```
+
+Expect `3031 260 505`. Results did not move: table answers 21/29, v1 page hit 48/60
+(ADR 003 addendum). Interview point: "Before switching to a long-context embedder, I checked
+where the tokens went. A third were markdown dashes."

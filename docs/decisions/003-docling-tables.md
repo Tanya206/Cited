@@ -56,9 +56,56 @@ turns it off).
   improves table accuracy by 21%".
 - The generator is not fully deterministic at temperature 0 (G121 answered on 2026-12-07 and
   refused on 2026-12-08 on the same index), so some of the 10 flips are noise.
-- 49 of 362 Docling chunks exceed bge-small's 512 tokens and are truncated when embedded (still
-  complete in BM25 and in the text sent to the generator).
+- ~~49 of 362 Docling chunks exceed bge-small's 512 tokens and are truncated when embedded.~~
+  Fixed 2026-12-09, see the addendum below.
 - Selection bias (S10): 20 of the table questions were written from tables PyMuPDF detected.
 - Index build now needs the sidecar files (about 60 min of Docling on CPU, once) for the default
   index; without them the build silently falls back to PyMuPDF only for those papers.
 - The 5D latency baselines were measured on the 2,771-chunk index.
+
+## Addendum 2026-12-09: chunks fit the embedding limit (gap S25 closed)
+
+**Problem.** 49 of 362 Docling chunks were longer than bge-small's 512-token input, so the
+vector search never saw their ends (BM25 and the generator still got the full text). Measured
+with the bge tokenizer on `data/chunks.jsonl`: median 25 tokens cut, 11,398 in total, most of
+them from one table. Three causes:
+
+1. Docling pads the markdown separator row (`|------|`) to the column width, and the tokenizer
+   counts every dash. Separator rows were 25,037 of the 74,200 tokens in embeddable Docling
+   tables (34%), and each split piece repeated them.
+2. The caption (up to 166 tokens) was added after the 440-token row budget.
+3. MAE Table 1 is six side-by-side ablation tables that Docling merged under a header row with
+   no text. The duplicate-header flag could not fire (no names to compare), so 13 chunks of
+   1,200-1,529 tokens, one giant row each, were embedded.
+
+**Options.** (a) A long-context embedder (8K tokens): re-embeds all chunks, makes the image
+larger, and does not touch the reranker's own 512 limit or the junk table. (b) Fix the chunker.
+Chose (b): the overflow was our own sizing bug, not a model limit.
+
+**Change** (`app/core/chunking.py`, `scripts/docling_tables.py`): separator rows compacted to
+`|---|`; the caption counts against a 510-token limit (512 minus `[CLS]`/`[SEP]`) and is
+shortened to 100 tokens if longer (its full text stays in the PyMuPDF caption chunk); tables
+with an empty header row are flagged (`empty_header`) and not embedded. A header with numbers
+but no words is still allowed (IIC Table 1 lists lambda values in its header and is valid).
+
+**Verification** (rebuilt chunks -> embeddings -> BM25; previous index kept in
+`data/baseline_docling_v1_2026-12-08/`):
+
+| | 2026-12-08 | 2026-12-09 |
+|---|---|---|
+| index chunks / Docling chunks | 3,133 / 362 | 3,031 / 260 |
+| Docling chunks over 510 tokens | 49 | 0 (largest 505) |
+| PyMuPDF chunk IDs and texts unchanged | 2,771 / 2,771 | 2,771 / 2,771 |
+| v1 page hit, hybrid + expansion + rerank @6 (n=60) | 48 | 48 |
+| table answers correct (n=29) | 21 | 21 |
+
+Versus PyMuPDF only: 8 gained (G59, G61, G102, G104, G109, G111, G118, G121), 2 lost (G105,
+G106); exact McNemar p = 0.109, the same as before. Versus the 2026-12-08 Docling run, four items
+flipped (gained G102, G104; lost G108, G112). In all four the required numbers were in the
+retrieved context on both days, so the flips come from generation, not from the index: G104 from
+the support-check "Yes." fix made after the 12-08 run, the others from generator variation
+(G108 named 99.35 on 12-08 and not on 12-09; G112 quoted other rows of the same table).
+The rule's outcome is unchanged.
+
+Commands: `python -m eval.run_ladder --dataset eval/golden_v1.json --out-dir eval/results/ladder_docling_fix_2026-12-09`;
+`python -m eval.table_answer_metric --answers eval/results/table_answers_docling_fix_2026-12-09.jsonl`.

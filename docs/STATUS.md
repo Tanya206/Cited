@@ -3,7 +3,7 @@
 Rewritten at the end of every session. Read this first, then the last entries of
 `docs/CHANGES.md` and `docs/GAPS.md`.
 
-**Last updated:** 2026-12-08 (day 1 of the 3-day finish)
+**Last updated:** 2026-12-09 (day 2 of the 3-day finish)
 **Branches (committed, not pushed):** `ws/5d-finish` (from main after PR #11) and
 `ws/5f-docling` stacked on it. Push and merge `ws/5d-finish` first.
 
@@ -18,7 +18,7 @@ keep the README.
 | Day | Work | State |
 |---|---|---|
 | 1 (8 Dec) | G63; S20; rest of 5D (load run, report, runbook, drill); 5F Docling | done: Docling default (table answers 15/29 -> 21/29, v1 page hit 48/60 unchanged, p = 0.109) |
-| 2 (9 Dec) | 5E CI (lint, lock, synthetic fixture gate, red-build proof) | |
+| 2 (9 Dec) | S25 fix on `ws/5f-docling` (owner asked before opening the 5F PR); then 5E CI (lint, lock, synthetic fixture gate, red-build proof) | S25 done: 0 truncated chunks, index 3,031, table answers 21/29, v1 page hit 48/60. 5E next |
 | 3 (10 Dec) | 5G Docker (non-root, health check, rate limit, no PDFs, AWS checklist); 5I README and docs | |
 
 ## Done today (evidence in `docs/CHANGES.md`)
@@ -31,6 +31,12 @@ keep the README.
   $0.52 per 1,000 requests at paid prices; outage drill and postmortem in `docs/RUNBOOK.md`.
 - 5F: sidecar exporter, `_d` chunks behind `DOCLING_TABLES_DIR`, table answer metric;
   same-day PyMuPDF baseline 15/29 table answers; v1 ladder reproduces (48/60 page hit at rerank@6).
+
+## Done 2026-12-09
+
+- S25: Docling chunks fit the 510-token embedding limit (separator rows compacted, caption
+  counted, MAE Table 1 flagged). Rebuilt; results unchanged (ADR 003 addendum). Long-context
+  embedder considered and not pursued; reranker removal deferred (owner chose fix-only).
 
 ## Open decisions for the owner
 

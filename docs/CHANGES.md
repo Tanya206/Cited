@@ -538,3 +538,25 @@ and keep the README.
   rerank@6 48/60 -> 48/60 (allowed drop 1). Docling is now the default. Paired: 8 gained, 2 lost,
   exact McNemar p = 0.109: not significant, reported as such.
 - Groq use today: about 160K tokens (G63, 3 probes, 2 x 29 table answers).
+
+## 2026-12-09: Docling chunks fit the embedding limit (S25) (branch `ws/5f-docling`)
+
+- Problem: 49 of 362 Docling chunks exceeded bge-small's 512 tokens (median 25 tokens cut,
+  11,398 in total). Only dense retrieval lost the ends; BM25 and the generator had full text; no
+  table question's required numbers were in a cut part. Causes: separator-row dashes (25,037 of
+  74,200 Docling table tokens), caption outside the row budget, and MAE Table 1 (six merged
+  tables, empty header) embedded as 13 one-row chunks of 1,200-1,529 tokens.
+- Options: long-context embedder (full re-embed, larger image, reranker still capped at 512,
+  junk table stays) versus fixing the chunker. Chose the chunker. Owner chose fix-only; the
+  reranker question (H4) stays open.
+- Change: `compact_separator`, caption counted against `EMBED_LIMIT = 510` and shortened to 100
+  tokens, `header_is_empty` at chunk time plus `empty_header` in the exporter's flags. 3 new tests
+  (106 pass).
+- Verification: previous index copied to `data/baseline_docling_v1_2026-12-08/`; rebuilt chunks
+  -> embeddings -> BM25: 3,031 chunks (260 Docling), 0 over 510 (max 505), all 2,771 PyMuPDF IDs
+  and texts unchanged; golden v1 and v2 validate (0 errors). v1 page hit at rerank@6 48/60
+  (`eval/results/ladder_docling_fix_2026-12-09/`). Table answers 21/29 re-collected (29 Groq
+  calls, `eval/results/table_answers_docling_fix_2026-12-09.jsonl`, metric in
+  `table_metric_docling_fix_2026-12-09.json`). Versus PyMuPDF: 8 gained, 2 lost, p = 0.109.
+  Four items flipped versus the 12-08 Docling run, all with the numbers present in context both
+  days (generation, not index).
