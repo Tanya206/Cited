@@ -7,6 +7,7 @@ Docling. The main pipeline reads the sidecar files in app/core/chunking.py.
 
 Each table gets flags for the failure modes found in the 2026-11 experiment; flagged tables
 are kept in the sidecar for inspection but are not embedded:
+- empty_header: no header cell has text (side-by-side tables merged with no header, MAE);
 - duplicate_header: two header cells with the same text (side-by-side tables merged, BYOL);
 - multi_value_cells: share of data cells holding two or more numbers (merged cells collapsed);
 - pseudocode: algorithm boxes read as tables (keywords such as "for", "return", "end");
@@ -36,12 +37,13 @@ def table_flags(grid: list[list[str]]) -> dict:
     multi = sum(len(NUMBER.findall(cell)) >= 2 for cell in cells) / len(cells) if cells else 0.0
     code = sum(bool(PSEUDOCODE.search(cell)) for cell in cells) / len(cells) if cells else 0.0
     flags = {
+        "empty_header": bool(grid) and not names,
         "duplicate_header": len(names) != len(set(names)),
         "multi_value_cells": round(multi, 3),
         "pseudocode": round(code, 3),
         "tiny": len(rows) < 2 or max((len(r) for r in grid), default=0) < 2,
     }
-    flags["embed"] = not (flags["duplicate_header"] or multi > MULTI_VALUE_LIMIT
+    flags["embed"] = not (flags["empty_header"] or flags["duplicate_header"] or multi > MULTI_VALUE_LIMIT
                           or code > PSEUDOCODE_LIMIT or flags["tiny"])
     return flags
 

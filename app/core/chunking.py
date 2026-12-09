@@ -158,6 +158,34 @@ def chunk_document(structured_path: str) -> tuple[list[dict], int]:
     return all_chunks, total_skipped
 
 
+EMBED_LIMIT = 510  # bge-small reads 512 tokens including [CLS] and [SEP]
+CAPTION_LIMIT = 100  # longest caption prefix carried into a Docling chunk
+
+
+def _head(text: str, max_tokens: int) -> str:
+    """The longest prefix of ``text`` that fits in ``max_tokens`` tokens, cut at a token
+    boundary in the original text (decoding would lowercase it; bge is uncased)."""
+    enc = TOKENIZER(text, add_special_tokens=False, return_offsets_mapping=True)
+    if len(enc["input_ids"]) <= max_tokens:
+        return text
+    return text[: enc["offset_mapping"][max_tokens - 1][1]].rstrip() + " ..."
+
+
+def compact_separator(line: str) -> str:
+    """Docling pads the markdown separator row with one dash per character of column width,
+    and the tokenizer counts every dash: separators were 25,037 of 74,200 Docling table tokens
+    (2026-12-09). Three dashes per column is still valid markdown."""
+    columns = line.strip().strip("|").split("|")
+    return "|" + "|".join("---" for _ in columns) + "|"
+
+
+def header_is_empty(rows: list[str]) -> bool:
+    """True when the table's header row has no text in any cell. Docling produces this when it
+    merges several side-by-side tables into one grid (MAE Table 1: six ablation tables), and
+    the duplicate-header flag cannot fire because there are no names to compare."""
+    return not any(cell.strip() for cell in rows[0].strip().strip("|").split("|"))
+
+
 def chunk_docling_tables(sidecar_path: str) -> tuple[list[dict], int]:
     """Docling tables as ADDITIONAL chunks (decision D1; workstream 5F).
 
@@ -178,14 +206,21 @@ def chunk_docling_tables(sidecar_path: str) -> tuple[list[dict], int]:
         # Docling's markdown starts with the caption; keep only the table rows and put the
         # caption in front once, so a split piece still starts with its header row.
         lines = [line for line in table["markdown"].split("\n") if line.startswith("|")]
-        if len(lines) < 3:
+        # The empty-header check runs here as well as in the exporter, so sidecars written
+        # before it existed need no Docling re-run.
+        if len(lines) < 3 or header_is_empty(lines):
             skipped += 1
             continue
+        lines[1] = compact_separator(lines[1])
         rows = "\n".join(lines)
-        prefix = f"{table['caption']}\n\n" if table["caption"] else ""
+        # The caption counts against the embedding limit. A long caption is shortened here;
+        # its full text stays searchable in the PyMuPDF caption chunk.
+        caption = _head(table["caption"], CAPTION_LIMIT) if table["caption"] else ""
+        prefix = f"{caption}\n\n" if caption else ""
         text = prefix + rows
-        pieces = [text] if token_len(text) <= 512 else [
-            prefix + piece for piece in split_large_table(rows, max_tokens=440)
+        pieces = [text] if token_len(text) <= EMBED_LIMIT else [
+            prefix + piece
+            for piece in split_large_table(rows, max_tokens=EMBED_LIMIT - token_len(prefix) - 4)
         ]
         for part_num, piece_text in enumerate(pieces, start=1):
             chunks.append({
@@ -237,7 +272,7 @@ def chunk_all(structured_dir: str, output_path: str, docling_dir: str | None = N
     for c in all_chunks:
         by_type[c["chunk_type"]] = by_type.get(c["chunk_type"], 0) + 1
 
-    over_limit = [c for c in all_chunks if c["token_count"] > 512]
+    over_limit = [c for c in all_chunks if c["token_count"] > EMBED_LIMIT]
 
     print(f"\nTotal: {len(all_chunks)} chunks across {len(files)} papers")
     print(f"By type: {by_type}")
