@@ -53,7 +53,7 @@ def paired_bootstrap_ci(
     """
     if len(before) != len(after) or not before:
         raise ValueError("paired lists must be non-empty and the same length")
-    diffs = [b - a for a, b in zip(before, after)]
+    diffs = [b - a for a, b in zip(before, after, strict=True)]
     rng = random.Random(seed)
     n = len(diffs)
     means = sorted(mean(diffs[rng.randrange(n)] for _ in range(n)) for _ in range(resamples))

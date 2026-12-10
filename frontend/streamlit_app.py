@@ -5,7 +5,6 @@ from collections import defaultdict
 
 import requests
 import streamlit as st
-
 from render import answer_card_html  # streamlit puts this file's folder on sys.path
 
 API_URL = os.getenv("CITED_API_URL", "http://127.0.0.1:8000")

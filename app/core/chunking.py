@@ -9,10 +9,11 @@ the source JSON and crop for manual inspection, but never cited as
 answer evidence.
 """
 
-import os
 import json
-from transformers import AutoTokenizer
+import os
+
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from transformers import AutoTokenizer
 
 TOKENIZER = AutoTokenizer.from_pretrained("BAAI/bge-small-en-v1.5")
 
@@ -134,7 +135,7 @@ def chunk_captions(captions: list[dict], doc_id: str, page_number: int, start_id
 def chunk_document(structured_path: str) -> tuple[list[dict], int]:
     """Chunk one paper's structured JSON into embeddable chunks.
     Returns (chunks, suspicious_tables_skipped)."""
-    with open(structured_path, "r", encoding="utf-8") as f:
+    with open(structured_path, encoding="utf-8") as f:
         doc = json.load(f)
 
     doc_id = doc["doc_id"]
@@ -195,7 +196,7 @@ def chunk_docling_tables(sidecar_path: str) -> tuple[list[dict], int]:
     side-by-side tables, collapsed merged cells, pseudocode, tiny) are not embedded.
     Returns (chunks, flagged_tables_skipped).
     """
-    with open(sidecar_path, "r", encoding="utf-8") as f:
+    with open(sidecar_path, encoding="utf-8") as f:
         sidecar = json.load(f)
     doc_id = sidecar["doc_id"]
     chunks, skipped, idx = [], 0, 0

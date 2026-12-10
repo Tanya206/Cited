@@ -204,7 +204,7 @@ def main() -> None:
     # Verify every emitted quote against the validator's own test.
     all_proposals = [propose(i, chunks_by_page) for i in todo]
     failures = [
-        i["id"] for i, props in zip(todo, all_proposals)
+        i["id"] for i, props in zip(todo, all_proposals, strict=True)
         if any(not p.get("verified", False) for p in props)
     ]
     print(f"Containment-verification failures: {len(failures)} {failures}")

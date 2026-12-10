@@ -8,7 +8,6 @@ from openai import APIConnectionError, APIStatusError, BadRequestError, OpenAI, 
 from app.core.llm_client import create_llm_client
 from app.core.prompts import load_prompt
 
-
 # The model is configured in app/core/llm_client.py (LLM_MODEL, legacy GROQ_MODEL).
 # The prompt and refusal text live in prompts/<version>.yaml (PROMPT_VERSION).
 NO_ANSWER = load_prompt().refusal

@@ -1,4 +1,5 @@
 import sys
+
 from docling.document_converter import DocumentConverter
 
 pdf = sys.argv[1]

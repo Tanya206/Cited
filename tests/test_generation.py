@@ -1,6 +1,6 @@
 import pytest
 
-from app.core.generation import GenerationError, NO_ANSWER, _parse_json
+from app.core.generation import NO_ANSWER, GenerationError, _parse_json
 
 
 def test_parse_json_accepts_a_fenced_response() -> None:

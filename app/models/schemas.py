@@ -1,6 +1,7 @@
 """Pydantic contracts for the public cited-answer API."""
 
 from pydantic import BaseModel, Field
+
 #Pydantic ensures that the data entering your Python application follows the structure and data types you expect.
 
 class AnswerRequest(BaseModel): #This protects the service from invalid input and unbounded resource usage.

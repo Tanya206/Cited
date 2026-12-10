@@ -79,9 +79,9 @@ def main() -> None:
     parser.add_argument("--only", default="", help="comma-separated doc_ids (for a pilot)")
     args = parser.parse_args()
 
-    import docling
-    from docling.document_converter import DocumentConverter
     from importlib.metadata import version
+
+    from docling.document_converter import DocumentConverter
 
     converter = DocumentConverter()
     args.out.mkdir(parents=True, exist_ok=True)

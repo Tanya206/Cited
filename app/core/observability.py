@@ -4,7 +4,6 @@ Tracing must never be required for the product to answer.  Missing keys,
 missing package, or a tracing failure therefore degrade to a no-op span.
 """
 
-from contextlib import nullcontext
 import os
 
 

@@ -1,27 +1,26 @@
 """HTTP route for the complete retrieve, rerank, and cited-answer flow."""
 
-from dataclasses import dataclass
 import os
-from pathlib import Path
 import re
 import time
+from dataclasses import dataclass
+from pathlib import Path
 from urllib.parse import quote
 
 import chromadb
+import pymupdf
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse, Response
-import pymupdf
 from sentence_transformers import SentenceTransformer
 
 from app.core.bm25_index import load_index
 from app.core.generation import GenerationError, ProviderRateLimitError, generate_cited_answer
-from app.core.observability import answer_trace, flush_traces
 from app.core.llm_client import get_llm_settings
+from app.core.observability import answer_trace, flush_traces
 from app.core.prompts import load_prompt
 from app.core.query_validation import is_actionable_question
 from app.core.request_log import log_request
 from app.core.reranker import Reranker
-from app.core.support import lexical_support
 from app.core.retrieval import (
     BM25_INDEX_DIR,
     CHROMA_PATH,
@@ -29,6 +28,7 @@ from app.core.retrieval import (
     MODEL_NAME,
     hybrid_retrieve,
 )
+from app.core.support import lexical_support
 from app.models.schemas import AnswerRequest, AnswerResponse, Citation
 
 router = APIRouter(tags=["answers"])

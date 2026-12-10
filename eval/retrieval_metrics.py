@@ -6,7 +6,7 @@ expected document page.  This makes the regression gate cheap and repeatable.
 """
 
 from collections import defaultdict
-from typing import Iterable
+from collections.abc import Iterable
 
 
 def _key(item: dict) -> tuple[str, int]:

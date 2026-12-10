@@ -13,6 +13,7 @@ from pathlib import Path
 
 from app.core.text_utils import match_key
 
+
 def load_chunks(path: Path) -> dict[str, dict]:
     chunks: dict[str, dict] = {}
     for line in path.read_text(encoding="utf-8").splitlines():

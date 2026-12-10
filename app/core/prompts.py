@@ -7,7 +7,7 @@ and that version (plus a hash of the file) is recorded in every trace and eval r
 import hashlib
 import os
 from dataclasses import dataclass
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 from string import Template
 
@@ -83,7 +83,7 @@ def _template(data: dict, key: str) -> Template:
     return template
 
 
-@lru_cache(maxsize=None)
+@cache
 def load_prompt(version: str | None = None) -> AnswerPrompt:
     """Load a prompt by version; default from PROMPT_VERSION, else answer_v1."""
     name = version or os.getenv("PROMPT_VERSION") or DEFAULT_PROMPT_VERSION

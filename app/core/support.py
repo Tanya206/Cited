@@ -152,6 +152,6 @@ class NliSupport:
         entailment = probabilities[:, self.entailment_index].reshape(len(sentences), len(windows))
         per_sentence = [
             {"sentence": sentence, "score": round(float(row.max()), 4), "best_window": windows[int(row.argmax())]}
-            for sentence, row in zip(sentences, entailment)
+            for sentence, row in zip(sentences, entailment, strict=True)
         ]
         return {"score": min(entry["score"] for entry in per_sentence), "sentences": per_sentence}

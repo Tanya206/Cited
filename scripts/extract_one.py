@@ -1,4 +1,5 @@
 import sys
+
 from app.ingestion.extract import extract_document
 
 doc_id = sys.argv[1]

@@ -9,7 +9,6 @@ import pymupdf
 
 from app.ingestion.extract import TABLE_BLOCK_INSIDE_RATIO, overlap_fraction
 
-
 risky = 0
 for path in sorted(glob.glob("data/extracted_structured/*.json")):
     doc = json.load(open(path, encoding="utf-8"))

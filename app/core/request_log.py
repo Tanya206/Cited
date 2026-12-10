@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 import os
 import threading
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 DEFAULT_PATH = "logs/requests.jsonl"
@@ -31,7 +31,7 @@ def log_request(record: dict) -> None:
     path = log_path()
     if path is None:
         return
-    entry = {"ts": datetime.now(timezone.utc).isoformat(timespec="milliseconds"), **record}
+    entry = {"ts": datetime.now(UTC).isoformat(timespec="milliseconds"), **record}
     if isinstance(entry.get("query"), str):
         entry["query"] = entry["query"][:QUERY_CHARS]
     try:

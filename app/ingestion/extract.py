@@ -218,7 +218,7 @@ def expand_multiline_rows(rows: list[list[Any]]) -> tuple[list[list[Any]], bool]
 
         non_empty_line_counts = [
             len(lines)
-            for cell, lines in zip(row, cell_lines)
+            for cell, lines in zip(row, cell_lines, strict=True)
             if str(cell or "").strip()
         ]
 
@@ -310,7 +310,7 @@ def extract_tables(
             or row_repair_applied
             or header_is_numeric
         )
-        #Importantly, we do not reject suspicious tables. It keeps them but records a warning. 
+        #Importantly, we do not reject suspicious tables. It keeps them but records a warning.
         if is_suspicious:
             warnings.append(
                 f"page {page_number}, candidate {extraction_index}: "
@@ -324,10 +324,10 @@ def extract_tables(
             f"{doc_id}_p{page_number}_table{extraction_index}.png",
         )
         page.get_pixmap(
-            clip=pymupdf.Rect(table.bbox), #table.bbox gives table's coordinates on the page. 
+            clip=pymupdf.Rect(table.bbox), #table.bbox gives table's coordinates on the page.
             dpi=150,
         ).save(crop_path)
-        #storing the final table information in a dictionary. 
+        #storing the final table information in a dictionary.
         tables.append(
             {
                 "element_type": "table",
@@ -390,7 +390,7 @@ def has_equation_hint(body_text: str) -> bool:
         and MATH_TOKEN_RE.search(body_text)
     )
 
-#detects whether a PDF page might be a scanned page that needs OCR review. 
+#detects whether a PDF page might be a scanned page that needs OCR review.
 def is_likely_scanned(
     page: pymupdf.Page,
     body_blocks: list[tuple[Any, ...]],
@@ -518,7 +518,6 @@ def sanity_check(structured_dir: str) -> None:
 
         with open(
             os.path.join(structured_dir, filename),
-            "r",
             encoding="utf-8",
         ) as input_file:
             document = json.load(input_file)

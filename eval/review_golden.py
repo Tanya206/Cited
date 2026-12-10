@@ -7,6 +7,7 @@ from pathlib import Path
 
 from app.core.text_utils import match_key, normalize
 
+
 def load_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 

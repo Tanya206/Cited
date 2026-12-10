@@ -22,7 +22,13 @@ from app.core import reranker as reranker_module
 from app.core.bm25_index import bm25_search, load_index
 from app.core.reranker import Reranker
 from app.core.retrieval import (
-    BM25_INDEX_DIR, CHROMA_PATH, COLLECTION_NAME, MODEL_NAME, expand_query, hybrid_retrieve, vector_search,
+    BM25_INDEX_DIR,
+    CHROMA_PATH,
+    COLLECTION_NAME,
+    MODEL_NAME,
+    expand_query,
+    hybrid_retrieve,
+    vector_search,
 )
 from eval.golden import GOLDEN_V1, answerable_items, content_sha256
 from eval.ladder import STEP_NAMES, STEPS, aggregate, compare, score_lists

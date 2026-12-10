@@ -146,14 +146,14 @@ def main() -> None:
 
     try:
         _install_optional_vertex_shims()
+        import openai
         import ragas
+        from langchain_openai import ChatOpenAI
         from ragas import EvaluationDataset, SingleTurnSample, evaluate
         from ragas.embeddings import HuggingFaceEmbeddings
         from ragas.llms import LangchainLLMWrapper
         from ragas.metrics import Faithfulness, LLMContextPrecisionWithoutReference, LLMContextRecall, ResponseRelevancy
         from ragas.run_config import RunConfig
-        from langchain_openai import ChatOpenAI
-        import openai
     except ImportError as error:
         raise SystemExit("Ragas could not load its evaluator dependencies: " + str(error)) from error
 

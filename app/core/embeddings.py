@@ -8,6 +8,7 @@ metadata intact for citation traceability.
 """
 
 import json
+
 import chromadb
 from sentence_transformers import SentenceTransformer
 
@@ -19,7 +20,7 @@ BATCH_SIZE = 64
 
 def load_chunks(path: str) -> list[dict]:
     chunks = []
-    with open(path, "r", encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         for line in f:
             chunks.append(json.loads(line))
     return chunks
@@ -103,6 +104,7 @@ def sanity_check(chroma_path: str, collection_name: str) -> None:
             [m["chunk_type"] for m in results["metadatas"][0]],
             [m["page_number"] for m in results["metadatas"][0]],
             results["documents"][0],
+            strict=True,
         ):
             print(f"  [{chunk_type}] {doc_id[:40]} p.{page}: {text[:100]}...")
 

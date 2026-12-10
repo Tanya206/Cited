@@ -9,7 +9,7 @@ import re
 import chromadb
 from sentence_transformers import SentenceTransformer
 
-from app.core.bm25_index import load_index, bm25_search
+from app.core.bm25_index import bm25_search, load_index
 
 MODEL_NAME = "BAAI/bge-small-en-v1.5"
 CHROMA_PATH = "data/chroma_db"
@@ -43,7 +43,7 @@ def vector_search(collection, model: SentenceTransformer, query: str, k: int = 2
 
     output = []
     for rank, (cid, meta, doc, dist) in enumerate(zip(
-        results["ids"][0], results["metadatas"][0], results["documents"][0], results["distances"][0]
+        results["ids"][0], results["metadatas"][0], results["documents"][0], results["distances"][0], strict=True
     ), start=1):
         output.append({
             **meta,
@@ -60,7 +60,7 @@ def reciprocal_rank_fusion(result_lists: list[list[dict]], k: int = 10) -> list[
     chunk_data: dict[str, dict] = {}
     ranks: dict[str, dict] = {}
 
-    for label, results in zip(["vector", "bm25"], result_lists):
+    for label, results in zip(["vector", "bm25"], result_lists, strict=True):
         for item in results:
             cid = item["chunk_id"]
             scores[cid] = scores.get(cid, 0.0) + 1.0 / (k + item["rank"])

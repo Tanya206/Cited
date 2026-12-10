@@ -3,6 +3,7 @@ import json
 import os
 import sys
 
+
 def inspect(doc_id, page_number, table_index):
     path = f"data/extracted_structured/{doc_id}.json"
     doc = json.load(open(path, encoding="utf-8"))

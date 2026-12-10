@@ -8,6 +8,7 @@ is the exact-term half of hybrid retrieval, catching cases like
 
 import json
 import os
+
 import bm25s
 import Stemmer
 
@@ -18,7 +19,7 @@ INDEX_DIR = "data/bm25_index"
 
 def load_chunks(path: str) -> list[dict]:
     chunks = []
-    with open(path, "r", encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         for line in f:
             chunks.append(json.loads(line))
     return chunks
@@ -29,7 +30,6 @@ def build_index(chunks_path: str, index_dir: str) -> None:
     print(f"Loaded {len(chunks)} chunks")
 
     texts = [c["text"] for c in chunks]
-    chunk_ids = [c["chunk_id"] for c in chunks]
 
     corpus_tokens = bm25s.tokenize(texts, stopwords="en", stemmer=STEMMER)
     retriever = bm25s.BM25()
@@ -55,7 +55,7 @@ def build_index(chunks_path: str, index_dir: str) -> None:
 def load_index(index_dir: str) -> tuple:
     retriever = bm25s.BM25.load(index_dir)
     id_map_path = os.path.join(index_dir, "chunk_id_map.json")
-    with open(id_map_path, "r", encoding="utf-8") as f:
+    with open(id_map_path, encoding="utf-8") as f:
         chunk_id_map = json.load(f)
     return retriever, chunk_id_map
 
@@ -66,7 +66,7 @@ def bm25_search(retriever, chunk_id_map: list[dict], query: str, k: int = 10) ->
     positions, scores = retriever.retrieve(query_tokens, k=k)
 
     results = []
-    for rank, (pos, score) in enumerate(zip(positions[0], scores[0]), start=1):
+    for rank, (pos, score) in enumerate(zip(positions[0], scores[0], strict=True), start=1):
         chunk = chunk_id_map[pos]
         results.append({**chunk, "rank": rank, "bm25_score": float(score)})
     return results

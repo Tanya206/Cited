@@ -23,7 +23,7 @@ def main() -> None:
     with args.out.open("a", encoding="utf-8") as handle:
         for item_id in args.ids.split(","):
             body = json.dumps({"query": items[item_id]["question"]}).encode()
-            for attempt in range(6):
+            for _attempt in range(6):
                 try:
                     request = urllib.request.Request(f"{args.base_url}/answer", data=body,
                                                      headers={"Content-Type": "application/json"})
@@ -33,6 +33,8 @@ def main() -> None:
                     if error.code != 503:
                         raise
                     time.sleep(int(error.headers.get("Retry-After") or 15))
+            else:  # six 503s in a row: stop rather than save the previous item's payload
+                raise SystemExit(f"{item_id}: still rate limited after 6 attempts")
             record = {"id": item_id, "response": payload["answer"], "refused": payload["refused"],
                       "refusal_reason": payload.get("refusal_reason"), "support_score": payload.get("support_score"),
                       "cited_chunk_ids": [c["chunk_id"] for c in payload["citations"]],
