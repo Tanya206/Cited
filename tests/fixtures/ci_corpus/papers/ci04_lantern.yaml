@@ -1,0 +1,89 @@
+title: "Lantern: Self-Distilled Vision Transformer Features Light the Way to Unsupervised Segmentation"
+layout: onecol
+caption_style: arabic
+abstract: >-
+  Vision transformers trained by self-distillation produce patch features whose similarity already
+  reflects object boundaries. Lantern turns these features into segments with a correspondence objective:
+  a light projection head is trained so that patches with similar backbone features also receive similar
+  segment codes, while the backbone stays frozen. With a ViT-S/8 backbone Lantern reaches 66.1% accuracy
+  and 31.8% mIoU on Kestrel-6, and 49.7% accuracy and 17.4% mIoU on Meridian-27.
+sections:
+  - heading: "1 Introduction"
+    blocks:
+      - >-
+        Methods such as Corvid and Thistle train an encoder from scratch for segmentation. Since then,
+        self-supervised vision transformers have become widely available, and their patch features carry
+        surprisingly clean semantic information. The question is how to turn general-purpose features into
+        a segmentation without labels and without fine-tuning the backbone.
+      - >-
+        Lantern answers with a correspondence objective. We keep the self-distilled backbone frozen and
+        train only a two-layer projection head. The head is rewarded when the similarity of its outputs
+        for two patches agrees with the similarity of the backbone features for the same patches.
+  - heading: "2 Related Work"
+    blocks:
+      - >-
+        Thistle contrasts patches with a spatial jitter and reports 58.9% accuracy on Kestrel-6. It
+        learns features from scratch and therefore needs a large unlabeled archive of the target domain.
+        Feature-clustering approaches run k-means directly on frozen backbone features; they are fast but
+        sensitive to the scale of each feature dimension.
+  - heading: "3 Method"
+    blocks:
+      - subheading: "3.1 Feature correspondence"
+      - >-
+        For two images x and y, let F be the cosine similarity between every patch feature of x and every
+        patch feature of y from the frozen backbone, and S the same similarity computed on the projection
+        head outputs. We call F the feature correspondence tensor. Lantern minimises the loss below, which
+        pulls together segment codes of patches whose backbone features correspond.
+      - equation: "L_corr = - sum over (i, j) of (F_ij - b) * max(S_ij, 0)      (1)"
+      - >-
+        The shift b controls how similar two patches must be before they attract each other. We use
+        b = 0.18 for pairs of different images and b = 0.12 for two crops of the same image, because
+        patches inside one image are more likely to share a class.
+      - subheading: "3.2 Inference"
+      - >-
+        At test time we run k-means with as many clusters as classes on the head outputs of all test
+        images, then match clusters to classes with the Hungarian algorithm.
+  - heading: "4 Experiments"
+    blocks:
+      - >-
+        We evaluate on Kestrel-6 and Meridian-27 with the standard splits. All methods in Table 1 use the
+        same evaluation code. Lantern's head trains for 30 epochs, which takes 3 hours on one GPU.
+      - table:
+          caption: "Comparison with earlier methods. Lantern uses a frozen ViT-S/8 backbone."
+          style: booktabs
+          header: ["Method", "Kestrel-6 Acc", "Kestrel-6 mIoU", "Meridian-27 Acc", "Meridian-27 mIoU"]
+          rows:
+            - ["Corvid", "52.4", "21.7", "38.1", "9.6"]
+            - ["Thistle", "58.9", "26.3", "41.0", "11.5"]
+            - ["Frozen features + k-means", "61.7", "28.4", "44.2", "14.0"]
+            - ["Lantern", "66.1", "31.8", "49.7", "17.4"]
+      - >-
+        Lantern improves on k-means over the same frozen features by 4.4 points of accuracy on Kestrel-6
+        and 5.5 points on Meridian-27, which isolates the effect of the correspondence objective.
+      - table:
+          caption: "Effect of the backbone on Kestrel-6."
+          style: grid
+          header: ["Backbone", "Patch size", "Acc", "mIoU"]
+          rows:
+            - ["ViT-S", "16", "62.8", "29.0"]
+            - ["ViT-S", "8", "66.1", "31.8"]
+            - ["ViT-B", "8", "66.9", "32.5"]
+      - >-
+        A smaller patch size helps more than a larger backbone: moving from ViT-S/16 to ViT-S/8 adds 3.3
+        points of accuracy, while moving from ViT-S/8 to ViT-B/8 adds only 0.8 points at twice the cost.
+  - heading: "5 Conclusion"
+    blocks:
+      - >-
+        Lantern shows that a frozen self-distilled backbone and a small trained head are enough for strong
+        unsupervised segmentation. Its predictions are blocky because each patch covers 8 by 8 pixels.
+references:
+  - "Anonymous. Corvid: unsupervised segmentation by maximising invariant information. Synthetic Conference on Vision, 2019."
+  - "Anonymous. Thistle: contrastive patch learning with spatial jitter. Synthetic Conference on Vision, 2020."
+  - "Anonymous. Self-distillation without labels for vision transformers. Synthetic Conference on Learning, 2021."
+appendix:
+  - heading: "A Implementation details"
+    blocks:
+      - >-
+        The projection head has two layers with a hidden width of 384 and an output dimension of 90. We
+        train it with AdamW at a learning rate of 0.0005, a weight decay of 0.05 and a batch size of 64
+        images. Input crops are 224 by 224 pixels. We use five-crop augmentation at test time.

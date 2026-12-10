@@ -1,0 +1,30 @@
+{
+ "doc_id": "ci09_fennel",
+ "source": "docling",
+ "tables": [
+  {
+   "table_index": 1,
+   "page_number": 2,
+   "bbox": [
+    83.75070190429688,
+    588.5661163330078,
+    418.93212890625,
+    683.3322448730469
+   ],
+   "caption": "Table 1: Transfer from Meridian-27 to Kestrel-6.",
+   "markdown": "Table 1: Transfer from Meridian-27 to Kestrel-6.\n\n| Setting                         |   Kestrel-6 Acc |   Kestrel-6 mIoU |   Domain gap index |\n|---------------------------------|-----------------|------------------|--------------------|\n| Source only                     |            48.2 |             19.5 |               0.32 |\n| + moment alignment              |            56.9 |             25.8 |               0.20 |\n| + rotation consistency (Fennel) |            60.7 |             28.4 |               0.15 |\n| Target-trained (Saffron)        |            71.4 |             36.2 |               0.00 |",
+   "n_rows": 4,
+   "n_cols": 4,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  }
+ ],
+ "docling_version": "2.150.0",
+ "seconds": 5.6
+}

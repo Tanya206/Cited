@@ -1,0 +1,101 @@
+title: "Thistle: Contrastive Patch Learning with Spatial Jitter for Label-Free Segmentation"
+layout: twocol
+caption_style: roman
+abstract: >-
+  Thistle learns dense features for unsupervised segmentation by contrasting small image patches. Two
+  patches are positives when they come from the same location of two augmented views, after a random
+  spatial jitter of up to eight pixels; all other patches in the batch are negatives. Clustering Thistle
+  features with k-means reaches 58.9% accuracy and 26.3% mIoU on Kestrel-6 and 14.2% mIoU on
+  Cobblestone-19, improving on Corvid by 6.5 points of accuracy on Kestrel-6.
+sections:
+  - heading: "1 Introduction"
+    blocks:
+      - >-
+        Contrastive learning has become the standard way to pretrain image encoders without labels, but
+        most methods contrast whole images. A whole-image objective tells the encoder that two crops show
+        the same scene; it says nothing about which parts of the scene belong together. For segmentation
+        we need features that are similar for pixels of the same class and different across classes.
+      - >-
+        Thistle moves the contrastive objective to the patch level. The difficulty is choosing positives:
+        if positives are exactly aligned, the encoder can match them by low-level pixel statistics. We
+        add a spatial jitter so that positives overlap only partially and must be matched by content.
+  - heading: "2 Related Work"
+    blocks:
+      - >-
+        Corvid maximises the mutual information between cluster assignments of two views and reports
+        52.4% accuracy on Kestrel-6. It learns clusters directly, which ties the number of clusters to
+        training. Thistle instead learns features and leaves the number of clusters to a k-means step
+        after training, so one encoder serves several label granularities.
+  - heading: "3 Method"
+    blocks:
+      - >-
+        Each image is augmented twice with colour distortion, blur and random resized cropping. The
+        encoder produces a feature map at stride 4. We sample patch locations on a regular grid and, for
+        each location in the first view, take the feature at the same location in the second view shifted
+        by a random offset drawn uniformly from [-8, 8] pixels in each direction. This shifted feature is
+        the positive; features at all other sampled locations are negatives.
+      - equation: "L_patch = - log [ exp(s(a, p) / t) / sum over n of exp(s(a, n) / t) ]      (1)"
+      - >-
+        Here s is the cosine similarity between an anchor a and a candidate, p is the positive and t is a
+        temperature. We use t = 0.1 throughout. At test time we run k-means on the stride-4 features of
+        all test images with as many clusters as classes and upsample the assignments to full resolution.
+  - heading: "4 Experiments"
+    blocks:
+      - >-
+        We evaluate on Kestrel-6 and on Cobblestone-19, a street-scene benchmark with 19 classes, 3,100
+        training images and 500 test images. All numbers use Hungarian matching between clusters and
+        classes.
+      - table:
+          caption: "Results on Kestrel-6."
+          style: grid
+          header: ["Method", "Acc", "mIoU"]
+          rows:
+            - ["Corvid", "52.4", "21.7"]
+            - ["Image-level contrast", "54.1", "22.9"]
+            - ["Thistle", "58.9", "26.3"]
+      - table:
+          caption: "Results on Cobblestone-19."
+          style: grid
+          header: ["Method", "Acc", "mIoU"]
+          rows:
+            - ["Image-level contrast", "55.6", "11.8"]
+            - ["Thistle", "61.0", "14.2"]
+      - >-
+        The gain over image-level contrast is larger on Kestrel-6 than on Cobblestone-19. Street scenes
+        contain many thin classes such as poles and signs, which the stride-4 feature map cannot resolve.
+      - table:
+          caption: "Effect of the maximum jitter on Kestrel-6."
+          style: booktabs
+          header: ["Jitter (px)", "Acc", "mIoU"]
+          rows:
+            - ["0", "55.3", "23.4"]
+            - ["4", "57.6", "25.2"]
+            - ["8", "58.9", "26.3"]
+            - ["16", "56.8", "24.7"]
+      - >-
+        Without jitter the encoder matches positives by pixel statistics and accuracy drops to 55.3%. A
+        jitter of 16 pixels makes many positives lie on different objects, which also hurts.
+  - heading: "4.1 Implementation details"
+    blocks:
+      - >-
+        The encoder is a ResNet-50 with dilated final blocks, trained from scratch for 200 epochs on the
+        union of the Kestrel-6 and Cobblestone-19 training images. We use SGD with a learning rate of 0.05,
+        cosine decay and a batch size of 128 image pairs. Patch locations are sampled on a 16 by 16 grid,
+        giving 256 anchors per view. Training takes 31 hours on eight GPUs.
+      - figure:
+          caption: "Feature similarity to a query patch on a roof, without jitter (left) and with an 8-pixel jitter (right)."
+          height: 120
+  - heading: "4.2 Limitations"
+    blocks:
+      - >-
+        Thistle needs a large number of negatives per batch, which ties its memory use to the batch size.
+        Its k-means step also assumes the number of classes is known, the same assumption made by Corvid.
+        Classes that are rare in the training set, such as cars on Kestrel-6, are often merged into clutter.
+  - heading: "5 Conclusion"
+    blocks:
+      - >-
+        Patch-level contrast with a moderate spatial jitter is a simple and effective objective for
+        label-free segmentation. Thistle's main weakness is thin structures, which need a finer feature map.
+references:
+  - "Anonymous. Corvid: unsupervised segmentation by maximising invariant information between pixel views. Synthetic Conference on Vision, 2019."
+  - "Anonymous. The Cobblestone-19 street scene benchmark. Synthetic Data Track, 2019."

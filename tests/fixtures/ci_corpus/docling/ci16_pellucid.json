@@ -1,0 +1,52 @@
+{
+ "doc_id": "ci16_pellucid",
+ "source": "docling",
+ "tables": [
+  {
+   "table_index": 1,
+   "page_number": 2,
+   "bbox": [
+    83.32769775390625,
+    518.1584777832031,
+    285.5005798339844,
+    581.98681640625
+   ],
+   "caption": "Table 1: Accuracy on Kestrel-6 under three matching protocols.",
+   "markdown": "Table 1: Accuracy on Kestrel-6 under three matching protocols.\n\n| Method   |   Hungarian |   Majority vote |   Per-image |\n|----------|-------------|-----------------|-------------|\n| Corvid   |        52.4 |            55.1 |        60.8 |\n| Saffron  |        71.4 |            74.9 |        78.2 |\n| Halcyon  |        73.0 |            79.4 |        80.1 |",
+   "n_rows": 3,
+   "n_cols": 4,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 2,
+   "page_number": 2,
+   "bbox": [
+    83.25333404541016,
+    355.3312683105469,
+    245.2550811767578,
+    421.1387939453125
+   ],
+   "caption": "Table 2: Cluster purity and over-clustering ratio on Kestrel-6.",
+   "markdown": "Table 2: Cluster purity and over-clustering ratio on Kestrel-6.\n\n| Method   |   Purity |   Over-clustering ratio |\n|----------|----------|-------------------------|\n| Corvid   |     0.58 |                     1.0 |\n| Saffron  |     0.76 |                     1.0 |\n| Halcyon  |     0.83 |                     1.5 |",
+   "n_rows": 3,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  }
+ ],
+ "docling_version": "2.150.0",
+ "seconds": 9.0
+}

@@ -1,0 +1,52 @@
+{
+ "doc_id": "ci08_halcyon",
+ "source": "docling",
+ "tables": [
+  {
+   "table_index": 1,
+   "page_number": 2,
+   "bbox": [
+    83.68449401855469,
+    410.3726806640625,
+    402.4661560058594,
+    489.50994873046875
+   ],
+   "caption": "Table 1: Main results with Hungarian matching.",
+   "markdown": "Table 1: Main results with Hungarian matching.\n\n| Method   |   Kestrel-6 Acc |   Kestrel-6 mIoU |   Meridian-27 Acc |   Meridian-27 mIoU |\n|----------|-----------------|------------------|-------------------|--------------------|\n| Lantern  |            66.1 |             31.8 |              49.7 |               17.4 |\n| Saffron  |            71.4 |             36.2 |              56.3 |               24.5 |\n| Halcyon  |            73.0 |             37.5 |              58.0 |               26.1 |",
+   "n_rows": 3,
+   "n_cols": 5,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 2,
+   "page_number": 2,
+   "bbox": [
+    83.27348327636719,
+    324.45953369140625,
+    226.37745666503906,
+    389.7998962402344
+   ],
+   "caption": "Table 2: Fixed versus learned number of prototypes on Kestrel-6.",
+   "markdown": "Table 2: Fixed versus learned number of prototypes on Kestrel-6.\n\n| Prototypes             |   Acc |   mIoU |\n|------------------------|-------|--------|\n| Fixed, K = 6           |  70.4 |   35.0 |\n| Fixed, K = 12          |  71.8 |   36.1 |\n| Learned (settles at 9) |  73.0 |   37.5 |",
+   "n_rows": 3,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  }
+ ],
+ "docling_version": "2.150.0",
+ "seconds": 10.7
+}

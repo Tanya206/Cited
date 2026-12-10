@@ -1,0 +1,114 @@
+title: "Corvid: Unsupervised Segmentation by Maximising Invariant Information Between Pixel Views"
+layout: onecol
+caption_style: arabic
+abstract: >-
+  We present Corvid, a method for semantic segmentation without any labels. Corvid trains a small
+  convolutional encoder to output a soft cluster assignment for every pixel, and maximises the mutual
+  information between the assignments of two randomly transformed views of the same image. The objective
+  needs no reconstruction and no pretrained features, and it cannot collapse to a single cluster because
+  the entropy of the marginal assignment is part of the objective. On the Kestrel-6 aerial benchmark
+  Corvid reaches 52.4% pixel accuracy, and on the Meridian-27 natural image benchmark it reaches 38.1%.
+sections:
+  - heading: "1 Introduction"
+    blocks:
+      - >-
+        Dense labels are expensive. Annotating a single 512 by 512 aerial tile at the pixel level takes
+        an experienced annotator around forty minutes, and the label set changes from one mapping agency
+        to the next. Unsupervised segmentation asks whether a model can discover consistent regions in
+        images without any annotation, so that a few labels, or none, are enough to name the regions
+        afterwards.
+      - >-
+        Earlier approaches cluster hand-crafted features such as colour histograms and texture filters,
+        or they run k-means on features from an encoder trained for a different task. Both inherit the
+        biases of the features: colour clustering splits a single roof into sunlit and shaded parts, and
+        features trained for classification discard the spatial detail needed for boundaries.
+      - >-
+        We take a different route and learn the clustering directly. Our contributions are an objective
+        that maximises invariant information between pixel-level assignments of two views, a simple
+        over-clustering head that stabilises training, and an evaluation on two benchmarks with
+        different statistics: Kestrel-6 for aerial imagery and Meridian-27 for natural images.
+  - heading: "2 Related Work"
+    blocks:
+      - >-
+        Deep clustering methods alternate between assigning samples to clusters and updating the encoder
+        with the assignments as targets. They work well for whole images but are unstable at the pixel
+        level, where most pixels belong to a few large classes such as road or sky. Information-based
+        objectives avoid explicit pseudo-labels: they reward assignments that are both confident for
+        each sample and balanced across the dataset.
+  - heading: "3 Method"
+    blocks:
+      - >-
+        Let x be an image and g(x) a random photometric and geometric transformation. The encoder f maps
+        each pixel u of an image to a probability vector over C clusters. For a pixel u in x and the
+        corresponding pixel in g(x), we form the joint distribution P over cluster pairs by averaging the
+        outer products of the two assignment vectors across all pixels in the batch.
+      - subheading: "3.1 Invariant information"
+      - >-
+        We define invariant information as the mutual information between the cluster assignment of a
+        pixel and the assignment of the same pixel after a transformation. Corvid maximises it with the
+        objective below, where P_c and P_c' are the marginals of the joint distribution P.
+      - equation: "L_Corvid = - sum over c, c' of P(c, c') log [ P(c, c') / (P_c P_c') ]      (1)"
+      - >-
+        Maximising Equation 1 pushes the two views towards the same cluster while keeping the marginal
+        distribution over clusters close to uniform, which prevents the trivial solution in which every
+        pixel joins one cluster.
+      - subheading: "3.2 Over-clustering head"
+      - >-
+        In addition to the main head with C outputs, we train an auxiliary head with five times as many
+        clusters. The over-clustering head is discarded at test time. It gives the encoder a finer
+        target early in training, when the main head is still close to uniform.
+  - heading: "4 Experiments"
+    blocks:
+      - >-
+        Kestrel-6 contains 2,400 training tiles and 600 test tiles of aerial imagery at 9 cm ground
+        sampling distance, labelled with six classes: road, building, low vegetation, tree, car and
+        clutter. Meridian-27 contains 48,000 training images and 2,500 test images of everyday scenes
+        with 27 classes. Following common practice, the predicted clusters are matched one to one to
+        the ground-truth classes with the Hungarian algorithm before computing pixel accuracy (Acc) and
+        mean intersection over union (mIoU).
+      - table:
+          caption: "Unsupervised segmentation results. Clusters are matched to classes with the Hungarian algorithm."
+          style: grid
+          header: ["Method", "Kestrel-6 Acc", "Kestrel-6 mIoU", "Meridian-27 Acc", "Meridian-27 mIoU"]
+          rows:
+            - ["Colour k-means", "34.8", "12.0", "22.5", "4.1"]
+            - ["Pretrained features + k-means", "44.6", "17.3", "31.9", "7.2"]
+            - ["Corvid (ours)", "52.4", "21.7", "38.1", "9.6"]
+      - >-
+        Corvid improves over k-means on pretrained features by 7.8 points of accuracy on Kestrel-6 and by
+        6.2 points on Meridian-27. The largest gains are on the building and road classes, whose texture
+        varies strongly with illumination but whose shape is preserved under the transformations.
+      - figure:
+          caption: "Example predictions on Kestrel-6. Left: input tile. Middle: Corvid clusters. Right: ground truth."
+          height: 90
+      - table:
+          caption: "Ablation on Kestrel-6. Each row removes one component from the full model."
+          style: grid
+          header: ["Variant", "Acc", "mIoU"]
+          rows:
+            - ["Full model", "52.4", "21.7"]
+            - ["Without over-clustering head", "49.0", "19.8"]
+            - ["Without geometric transformations", "45.3", "17.6"]
+            - ["Without marginal entropy term", "18.2", "3.1"]
+      - >-
+        Removing the marginal entropy term collapses training: most pixels end in one cluster and the
+        accuracy falls to 18.2%. Geometric transformations matter more than photometric ones, because
+        they force the encoder to rely on structure rather than on absolute position.
+  - heading: "5 Conclusion"
+    blocks:
+      - >-
+        Corvid shows that pixel-level clustering can be learned end to end with an information objective.
+        Its main limitation is the small receptive field of the encoder, which makes large homogeneous
+        regions such as low vegetation fragment into several clusters.
+references:
+  - "Anonymous. Colour and texture clustering for aerial mapping. Synthetic Workshop on Remote Sensing, 2016."
+  - "Anonymous. Deep clustering of image collections. Synthetic Conference on Vision, 2018."
+  - "Anonymous. The Kestrel-6 aerial benchmark. Synthetic Data Track, 2018."
+appendix:
+  - heading: "A Training details"
+    blocks:
+      - >-
+        We train for 60 epochs with the Adam optimiser at a learning rate of 0.0001 and a batch size of
+        32 image pairs. Random crops of 256 by 256 pixels are taken from each tile. The main head has six
+        outputs on Kestrel-6 and 27 on Meridian-27; the over-clustering head has 30 and 135 outputs.
+        Training takes 9 hours on a single GPU.

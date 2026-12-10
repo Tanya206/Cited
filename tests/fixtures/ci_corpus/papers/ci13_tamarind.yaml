@@ -1,0 +1,79 @@
+title: "Tamarind: A Unified Re-evaluation of Unsupervised Semantic Segmentation"
+layout: onecol
+caption_style: arabic
+abstract: >-
+  Reported numbers in unsupervised segmentation are hard to compare: papers differ in crop size, test-time
+  augmentation, post-processing and the number of random seeds. We re-run seven methods under one protocol
+  with three seeds each and no post-processing. Most methods lose between one and two points of accuracy
+  relative to their papers; Saffron loses 1.5 points on Kestrel-6, most of which its CRF step explains. The
+  ranking of methods is largely, but not entirely, preserved.
+sections:
+  - heading: "1 Introduction"
+    blocks:
+      - >-
+        Progress on Kestrel-6 accuracy has been steady, from Corvid's 52.4% to Halcyon's 73.0%. But the
+        protocols behind these numbers vary. Some methods apply a dense CRF at test time, some average five
+        crops, and most report a single seed. A gain of one point can come from any of these choices.
+      - >-
+        We define the unified protocol as follows: full-tile inference without test-time augmentation,
+        no CRF or other post-processing, Hungarian matching on the whole test set, and the mean of three
+        training seeds. Every method is run from its public description with its reported
+        hyperparameters.
+  - heading: "2 Methods re-evaluated"
+    blocks:
+      - >-
+        We re-evaluate Corvid, Thistle, Quill, Lantern, Saffron, Orrery and Halcyon. Quill is training-free
+        and deterministic, so its three seeds are identical. Basalt is excluded because it evaluates with a
+        supervised linear probe, and Gossamer appeared after our experiments were complete.
+  - heading: "3 Results"
+    blocks:
+      - table:
+          caption: "Unified protocol versus reported numbers. Mean over three seeds; std is the standard deviation of accuracy across seeds."
+          style: grid
+          header: ["Method", "K6 Acc reported", "K6 Acc unified", "K6 Acc std", "K6 mIoU unified", "M27 Acc reported", "M27 Acc unified", "M27 mIoU unified"]
+          rows:
+            - ["Corvid", "52.4", "51.0", "1.9", "20.9", "38.1", "36.9", "9.1"]
+            - ["Thistle", "58.9", "57.1", "1.2", "25.1", "41.0", "40.2", "11.0"]
+            - ["Quill", "55.0", "55.0", "0.0", "24.1", "n/r", "33.8", "8.7"]
+            - ["Lantern", "66.1", "64.8", "0.7", "30.9", "49.7", "48.5", "16.8"]
+            - ["Saffron", "71.4", "69.9", "0.6", "35.1", "56.3", "54.8", "23.6"]
+            - ["Orrery", "69.8", "68.7", "0.9", "33.2", "n/r", "52.1", "21.9"]
+            - ["Halcyon", "73.0", "71.2", "0.8", "36.4", "58.0", "56.9", "25.2"]
+      - >-
+        Under the unified protocol, Saffron's accuracy on Kestrel-6 falls from 71.4% to 69.9%. Its CRF step
+        accounts for 1.2 of the 1.5 points; the remaining 0.3 points are within one seed standard deviation.
+        Orrery is a distilled copy of Saffron and loses 1.1 points, consistent with its teacher.
+      - >-
+        Corvid shows the largest seed variance, a standard deviation of 1.9 points, because its training
+        occasionally converges to a solution that merges road and building. Methods built on frozen
+        backbones are far more stable, with standard deviations below one point.
+      - subheading: "3.1 Ranking stability"
+      - >-
+        The ranking on Kestrel-6 is unchanged except for one swap: under the unified protocol Quill is
+        ahead of Corvid by 4.0 points instead of 2.6, because Corvid loses accuracy and Quill does not. On
+        Meridian-27 the order of the five methods with reported numbers is preserved.
+      - figure:
+          caption: "Reported minus unified accuracy for each method on Kestrel-6."
+          height: 90
+  - heading: "4 Recommendations"
+    blocks:
+      - >-
+        We recommend that papers report at least three seeds with their standard deviation, state whether
+        post-processing is used, and report numbers with and without it. A difference smaller than twice the
+        seed standard deviation should not be called an improvement.
+  - heading: "5 Conclusion"
+    blocks:
+      - >-
+        Most of the field's progress survives a unified protocol, but individual gains of one or two points
+        often do not. Unified re-evaluation should be routine, not exceptional.
+references:
+  - "Anonymous. Corvid: unsupervised segmentation by maximising invariant information. Synthetic Conference on Vision, 2019."
+  - "Anonymous. Saffron: correspondence distillation with CRF refinement. Synthetic Conference on Vision, 2022."
+  - "Anonymous. Halcyon: learning the number of segments with drifting prototypes. Synthetic Conference on Vision, 2023."
+appendix:
+  - heading: "A Compute"
+    blocks:
+      - >-
+        The 63 training runs (seven methods, three seeds, three datasets) took 1,410 GPU hours in total.
+        Saffron's runs were the most expensive at 64 GPU hours each, because of the nearest-neighbour
+        mining step over the training set.

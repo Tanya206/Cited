@@ -1,0 +1,104 @@
+title: "Gossamer: Hierarchical Unsupervised Segmentation at Three Granularities"
+layout: onecol
+caption_style: arabic
+abstract: >-
+  What counts as one segment depends on the task: a city block, a building, or a single roof plane.
+  Gossamer learns a hierarchy of segments at three granularities from one model, with 6, 12 and 24
+  clusters, tied together by a consistency loss that makes every fine segment belong to exactly one coarse
+  segment. At the granularity matching the class count, Gossamer reaches 74.6% accuracy and 39.2% mIoU on
+  Kestrel-6, and 60.4% accuracy and 28.9% mIoU on Meridian-27.
+sections:
+  - heading: "1 Introduction"
+    blocks:
+      - >-
+        Flat clustering forces one granularity. Halcyon learns how many clusters to use, but still
+        produces a single partition. Users of segmentation maps often want to move between levels of
+        detail, as cartographers do when they generalise a map for a smaller scale.
+      - >-
+        Gossamer produces three nested partitions from shared features. Our contributions are a nesting
+        loss, an analysis of which granularity best matches each benchmark, and per-class results that show
+        where the hierarchy helps.
+  - heading: "2 Related Work"
+    blocks:
+      - >-
+        Halcyon reaches 73.0% accuracy on Kestrel-6 with drifting prototypes and settles on 9 prototypes.
+        Saffron reaches 71.4% with correspondence distillation. Hierarchical clustering of pixels has been
+        studied with hand-crafted features, but not with learned dense features.
+  - heading: "3 Method"
+    blocks:
+      - >-
+        A shared projection head on a frozen ViT-B/8 feeds three cluster heads with 6, 12 and 24 outputs.
+        Each head is trained with the Saffron correspondence objective. The nesting loss asks the fine
+        assignment, mapped through a learned soft parent matrix, to reproduce the coarse assignment.
+      - equation: "L_nest = sum over levels l of KL( p_l || A_l p_(l+1) )      (1)"
+      - >-
+        We define a granularity level as one of the three cluster heads. Each row of the parent matrix A
+        is pushed towards a one-hot vector with an entropy penalty, so that every fine segment ends with
+        a single parent.
+  - heading: "4 Experiments"
+    blocks:
+      - >-
+        For Hungarian matching we use the level whose cluster count is closest to the class count:
+        6 clusters for Kestrel-6 and 24 clusters for Meridian-27.
+      - table:
+          caption: "Main results."
+          style: booktabs
+          header: ["Method", "Kestrel-6 Acc", "Kestrel-6 mIoU", "Meridian-27 Acc", "Meridian-27 mIoU"]
+          rows:
+            - ["Saffron", "71.4", "36.2", "56.3", "24.5"]
+            - ["Halcyon", "73.0", "37.5", "58.0", "26.1"]
+            - ["Gossamer", "74.6", "39.2", "60.4", "28.9"]
+      - >-
+        Without the nesting loss, the three heads are trained independently and the 6-cluster head reaches
+        72.1% accuracy on Kestrel-6, so the hierarchy itself contributes 2.5 points. The 12-cluster level
+        separates the two roof types and the two vegetation types that Halcyon also discovered.
+      - figure:
+          caption: "The three granularity levels on one Kestrel-6 tile."
+          height: 100
+  - heading: "5 Conclusion"
+    blocks:
+      - >-
+        A single model can serve several granularities, and training them together improves each of them.
+        The fixed cluster counts 6, 12 and 24 are a limitation; combining Gossamer with Halcyon's learned
+        counts is future work.
+references:
+  - "Anonymous. Halcyon: learning the number of segments with drifting prototypes. Synthetic Conference on Vision, 2023."
+  - "Anonymous. Saffron: correspondence distillation with CRF refinement. Synthetic Conference on Vision, 2022."
+appendix:
+  - heading: "A Per-class results on Meridian-27"
+    blocks:
+      - >-
+        Table 3 lists per-class IoU for the three methods at the class-count granularity. Gossamer gains
+        most on stuff classes with large extent, such as sky, water and grass, and least on small objects.
+      - table:
+          caption: "Per-class IoU on Meridian-27."
+          style: grid
+          header: ["Class", "Saffron IoU", "Halcyon IoU", "Gossamer IoU"]
+          rows:
+            - ["sky", "76.5", "77.9", "84.7"]
+            - ["grass", "60.5", "62.8", "69.2"]
+            - ["tree", "53.7", "55.1", "59.8"]
+            - ["water", "51.4", "53.7", "61.7"]
+            - ["road", "50.0", "51.0", "56.0"]
+            - ["building", "40.2", "42.5", "45.6"]
+            - ["sand", "31.7", "33.0", "36.4"]
+            - ["mountain", "30.5", "32.8", "35.9"]
+            - ["snow", "29.8", "31.2", "34.7"]
+            - ["floor", "27.4", "29.0", "31.8"]
+            - ["wall", "25.9", "27.7", "30.2"]
+            - ["ceiling", "24.1", "25.6", "28.0"]
+            - ["fence", "18.7", "20.4", "22.1"]
+            - ["person", "17.5", "19.8", "21.6"]
+            - ["car", "16.9", "18.5", "20.2"]
+            - ["bus", "15.2", "17.1", "19.4"]
+            - ["boat", "13.8", "15.9", "17.7"]
+            - ["dog", "12.6", "14.0", "16.3"]
+            - ["cat", "11.9", "13.7", "15.5"]
+            - ["horse", "11.0", "12.4", "14.8"]
+            - ["bird", "9.7", "11.3", "13.0"]
+            - ["chair", "8.4", "9.9", "11.2"]
+            - ["table", "7.9", "9.6", "10.8"]
+            - ["bottle", "5.1", "6.0", "7.4"]
+            - ["bicycle", "4.8", "5.9", "6.9"]
+            - ["sign", "4.2", "5.3", "6.1"]
+            - ["kite", "2.1", "2.6", "3.3"]

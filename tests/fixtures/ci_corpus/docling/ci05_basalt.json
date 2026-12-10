@@ -1,0 +1,52 @@
+{
+ "doc_id": "ci05_basalt",
+ "source": "docling",
+ "tables": [
+  {
+   "table_index": 1,
+   "page_number": 2,
+   "bbox": [
+    83.41757202148438,
+    581.1980590820312,
+    216.94747924804688,
+    663.8525238037109
+   ],
+   "caption": "Table 1: Effect of the mask ratio on Kestrel-6 (linear probe mIoU).",
+   "markdown": "Table 1: Effect of the mask ratio on Kestrel-6 (linear probe mIoU).\n\n|   Mask ratio |   Linear probe mIoU |\n|--------------|---------------------|\n|         0.40 |                41.2 |\n|         0.60 |                44.0 |\n|         0.75 |                42.6 |\n|         0.90 |                37.9 |",
+   "n_rows": 4,
+   "n_cols": 2,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 2,
+   "page_number": 2,
+   "bbox": [
+    83.67805480957031,
+    360.11932373046875,
+    225.32704162597656,
+    425.9551696777344
+   ],
+   "caption": "Table 2: Label-free clustering of frozen features on Kestrel-6.",
+   "markdown": "Table 2: Label-free clustering of frozen features on Kestrel-6.\n\n| Features              |   Acc |   mIoU |\n|-----------------------|-------|--------|\n| Random initialisation |  31.5 |   10.8 |\n| Natural-image MAE     |  57.4 |   25.6 |\n| Basalt                |  63.5 |   29.9 |",
+   "n_rows": 3,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  }
+ ],
+ "docling_version": "2.150.0",
+ "seconds": 6.8
+}

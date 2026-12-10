@@ -1,0 +1,74 @@
+{
+ "doc_id": "ci15_marrow",
+ "source": "docling",
+ "tables": [
+  {
+   "table_index": 1,
+   "page_number": 1,
+   "bbox": [
+    63.170936584472656,
+    60.06134033203125,
+    201.3374481201172,
+    76.577392578125
+   ],
+   "caption": "TABLE I: Results on Tidewater-4 time series (6 dates per site).",
+   "markdown": "TABLE I: Results on Tidewater-4 time series (6 dates per site).\n\n| Method   | Acc   | mIoU   |\n|----------|-------|--------|",
+   "n_rows": 1,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": true,
+    "embed": false
+   }
+  },
+  {
+   "table_index": 2,
+   "page_number": 1,
+   "bbox": [
+    322.21099853515625,
+    526.0391845703125,
+    460.4378967285156,
+    584.6569061279297
+   ],
+   "caption": "",
+   "markdown": "| Quill                 |   71.3 |   48.6 |\n|-----------------------|--------|--------|\n| Juniper (single date) |   78.9 |   57.2 |\n| Marrow                |   81.5 |   60.3 |",
+   "n_rows": 2,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 3,
+   "page_number": 1,
+   "bbox": [
+    322.4696960449219,
+    446.0508117675781,
+    404.6709289550781,
+    508.2354736328125
+   ],
+   "caption": "TABLE II: Number of dates in the stack.",
+   "markdown": "TABLE II: Number of dates in the stack.\n\n|   Dates |   Acc |   mIoU |\n|---------|-------|--------|\n|       1 |  77.0 |   55.8 |\n|       3 |  80.4 |   59.1 |\n|       6 |  81.5 |   60.3 |",
+   "n_rows": 4,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  }
+ ],
+ "docling_version": "2.150.0",
+ "seconds": 9.9
+}

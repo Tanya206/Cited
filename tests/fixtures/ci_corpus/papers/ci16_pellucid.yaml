@@ -1,0 +1,75 @@
+title: "Pellucid: What Hungarian Matching Hides in Unsupervised Segmentation Metrics"
+layout: onecol
+caption_style: arabic
+abstract: >-
+  Unsupervised segmentation is scored by matching predicted clusters to ground-truth classes. The matching
+  rule matters: majority-vote matching lets several clusters map to the same class and inflates accuracy,
+  while Hungarian matching enforces a one-to-one assignment. We compare three matching protocols on
+  Kestrel-6 and show that majority-vote matching raises Halcyon's accuracy from 73.0% to 79.4%. We propose
+  reporting cluster purity and the over-clustering ratio alongside accuracy.
+sections:
+  - heading: "1 Introduction"
+    blocks:
+      - >-
+        An unsupervised model outputs cluster indices, not class names, so every evaluation must decide
+        which cluster means which class. This decision is usually described in one sentence, yet it can
+        change the reported accuracy by several points.
+      - >-
+        We make the matching explicit, compare the protocols in use, and propose two additional numbers
+        that make results harder to inflate.
+  - heading: "2 Matching protocols"
+    blocks:
+      - >-
+        Hungarian matching finds the one-to-one assignment between clusters and classes that maximises the
+        number of correctly labelled pixels over the whole test set. It requires as many clusters as classes,
+        and every cluster left without a class counts as wrong.
+      - >-
+        Majority-vote matching assigns each cluster to the class that most of its pixels belong to. Several
+        clusters may receive the same class, so a model with many small clusters can reach high accuracy
+        without discovering the classes as wholes.
+      - >-
+        Per-image matching computes a separate Hungarian assignment for every test image. It hides
+        inconsistency: a cluster may mean road in one image and building in the next.
+  - heading: "3 Proposed measures"
+    blocks:
+      - >-
+        We define cluster purity as the fraction of pixels in a cluster that belong to its most frequent
+        class, averaged over clusters weighted by size. Purity rewards clean clusters regardless of how many
+        there are.
+      - >-
+        We define the over-clustering ratio as the number of predicted clusters divided by the number of
+        ground-truth classes. A ratio of 1.0 means as many clusters as classes; Halcyon on Kestrel-6, with 9
+        prototypes for 6 classes, has a ratio of 1.5.
+      - equation: "purity = sum over clusters c of (|c| / N) * max over classes y of |c intersect y| / |c|      (1)"
+  - heading: "4 Experiments"
+    blocks:
+      - table:
+          caption: "Accuracy on Kestrel-6 under three matching protocols."
+          style: booktabs
+          header: ["Method", "Hungarian", "Majority vote", "Per-image"]
+          rows:
+            - ["Corvid", "52.4", "55.1", "60.8"]
+            - ["Saffron", "71.4", "74.9", "78.2"]
+            - ["Halcyon", "73.0", "79.4", "80.1"]
+      - >-
+        Majority-vote matching favours methods with more clusters. Halcyon gains 6.4 points over its
+        Hungarian accuracy because its 9 prototypes can all be used, while Saffron, with 6 clusters, gains
+        3.5 points. Per-image matching inflates every method by 7 to 8 points.
+      - table:
+          caption: "Cluster purity and over-clustering ratio on Kestrel-6."
+          style: grid
+          header: ["Method", "Purity", "Over-clustering ratio"]
+          rows:
+            - ["Corvid", "0.58", "1.0"]
+            - ["Saffron", "0.76", "1.0"]
+            - ["Halcyon", "0.83", "1.5"]
+  - heading: "5 Conclusion"
+    blocks:
+      - >-
+        Papers should state the matching protocol, use Hungarian matching on the whole test set for the
+        headline number, and report purity and the over-clustering ratio when the cluster count differs
+        from the class count.
+references:
+  - "Anonymous. Corvid: unsupervised segmentation by maximising invariant information. Synthetic Conference on Vision, 2019."
+  - "Anonymous. Halcyon: learning the number of segments with drifting prototypes. Synthetic Conference on Vision, 2023."
+  - "Anonymous. The Hungarian method for the assignment problem. Synthetic Journal of Optimisation, 1955."

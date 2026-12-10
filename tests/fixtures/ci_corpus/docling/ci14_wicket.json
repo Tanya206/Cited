@@ -1,0 +1,30 @@
+{
+ "doc_id": "ci14_wicket",
+ "source": "docling",
+ "tables": [
+  {
+   "table_index": 1,
+   "page_number": 1,
+   "bbox": [
+    83.3787612915039,
+    130.3699951171875,
+    282.66058349609375,
+    242.5751953125
+   ],
+   "caption": "Table 1: Kestrel-6 mIoU versus fraction of training labels.",
+   "markdown": "Table 1: Kestrel-6 mIoU versus fraction of training labels.\n\n| Labels   |   From scratch |   Basalt |   Halcyon features |\n|----------|----------------|----------|--------------------|\n| 1%       |           21.4 |     40.7 |               52.3 |\n| 5%       |           33.0 |     52.6 |               61.8 |\n| 10%      |           41.5 |     58.0 |               66.0 |\n| 25%      |           52.9 |     64.1 |               69.4 |\n| 100%     |           68.2 |     70.6 |               71.9 |",
+   "n_rows": 5,
+   "n_cols": 4,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  }
+ ],
+ "docling_version": "2.150.0",
+ "seconds": 7.8
+}

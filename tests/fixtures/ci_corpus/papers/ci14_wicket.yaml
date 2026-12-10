@@ -1,0 +1,58 @@
+title: "Wicket: How Many Labels Does Unsupervised Pretraining Save?"
+layout: onecol
+caption_style: arabic
+abstract: >-
+  Unsupervised segmentation is often motivated by label cost, yet few papers measure how many labels it
+  actually saves. Wicket fine-tunes Halcyon features with 1%, 5% and 10% of the Kestrel-6 training labels
+  and compares against a model trained from scratch and against full supervision. With 1% of the labels,
+  Halcyon features reach 52.3% mIoU, which a model without pretraining needs 25% of the labels to match.
+sections:
+  - heading: "1 Introduction"
+    blocks:
+      - >-
+        A typical unsupervised segmentation paper reports Hungarian-matched accuracy, which assumes an
+        oracle that names each cluster. Practitioners instead label a few tiles and fine-tune. We measure
+        what unsupervised pretraining is worth in that setting.
+      - >-
+        We define the label saving factor as the ratio between the fraction of labels a baseline needs to
+        reach a given mIoU and the fraction the pretrained model needs for the same mIoU.
+  - heading: "2 Setup"
+    blocks:
+      - >-
+        Labelled subsets of Kestrel-6 are sampled at the tile level with five different random draws per
+        fraction; we report the mean. The pretrained model is Halcyon's projection head on a frozen ViT-B/8,
+        followed by a linear classifier and fine-tuning of the head. The baseline trains the same
+        architecture from random initialisation.
+  - heading: "3 Results"
+    blocks:
+      - table:
+          caption: "Kestrel-6 mIoU versus fraction of training labels."
+          style: grid
+          header: ["Labels", "From scratch", "Basalt", "Halcyon features"]
+          rows:
+            - ["1%", "21.4", "40.7", "52.3"]
+            - ["5%", "33.0", "52.6", "61.8"]
+            - ["10%", "41.5", "58.0", "66.0"]
+            - ["25%", "52.9", "64.1", "69.4"]
+            - ["100%", "68.2", "70.6", "71.9"]
+      - >-
+        With 1% of the labels, Halcyon features reach 52.3% mIoU. Training from scratch needs 25% of the
+        labels for a similar value, 52.9%, so the label saving factor at this operating point is 25. At full
+        supervision the advantage shrinks to 3.7 points over training from scratch.
+      - >-
+        Basalt, pretrained by masked autoencoding on 1.2 million aerial tiles, sits between the two:
+        unsupervised segmentation features are more label-efficient than reconstruction features at every
+        fraction below 100%.
+      - subheading: "3.1 Which tiles to label"
+      - >-
+        Choosing the 1% of tiles that cover the most Halcyon prototypes, instead of sampling at random,
+        raises mIoU from 52.3% to 55.9%. Unsupervised segments are therefore useful not only as features but
+        also for deciding what to annotate.
+  - heading: "4 Conclusion"
+    blocks:
+      - >-
+        Unsupervised pretraining saves most labels when labels are scarcest. Reporting fine-tuning curves
+        alongside Hungarian-matched accuracy would make the practical value of new methods clearer.
+references:
+  - "Anonymous. Halcyon: learning the number of segments with drifting prototypes. Synthetic Conference on Vision, 2023."
+  - "Anonymous. Basalt: masked autoencoding pretraining for aerial imagery. Synthetic Conference on Remote Sensing, 2022."

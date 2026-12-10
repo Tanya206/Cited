@@ -1,0 +1,88 @@
+title: "Juniper: Band-Aware Clustering for Unsupervised Coastal Land-Cover Mapping"
+layout: twocol
+caption_style: roman
+abstract: >-
+  Coastal mapping relies on multispectral sensors whose near-infrared and shortwave bands separate water,
+  wet sand and vegetation far better than colour does. Juniper learns label-free segments from all ten
+  bands of the Tidewater-4 benchmark with a band-aware encoder that embeds each band separately before
+  fusion. Juniper reaches 78.9% accuracy and 57.2% mIoU on Tidewater-4, against 71.3% accuracy for the
+  training-free Quill.
+sections:
+  - heading: "1 Introduction"
+    blocks:
+      - >-
+        Most unsupervised segmentation methods are designed for three-band images. Applying them to
+        multispectral data usually means dropping bands or stacking all bands as input channels of a
+        network pretrained on colour images, which discards what is special about each band.
+      - >-
+        Juniper keeps the bands apart until late in the network. Each band is embedded by its own small
+        stem, and a learned band attention decides how much each band contributes at each location.
+  - heading: "2 Related Work"
+    blocks:
+      - >-
+        Quill segments Tidewater-4 without training and reports 71.3% accuracy and 48.6% mIoU. Learned
+        methods for optical imagery such as Thistle and Lantern have not been evaluated on multispectral
+        coastal data.
+  - heading: "3 Method"
+    blocks:
+      - >-
+        Every band passes through a separate convolutional stem with 32 output channels. We define band
+        attention as a softmax over bands, computed per pixel from the concatenated stems, that weights
+        each band's features before they are summed. The fused features feed a patch-contrastive objective
+        similar to Thistle's, with a jitter of 4 pixels because Tidewater-4 pixels cover 10 m.
+      - equation: "h(u) = sum over b of a_b(u) * stem_b(x_b)(u),  with sum over b of a_b(u) = 1      (1)"
+      - >-
+        After training, k-means with four clusters on the fused features gives the segmentation.
+  - heading: "4 Experiments"
+    blocks:
+      - table:
+          caption: "Results on Tidewater-4."
+          style: grid
+          header: ["Method", "Acc", "mIoU"]
+          rows:
+            - ["Quill", "71.3", "48.6"]
+            - ["Stacked bands + Thistle", "74.0", "51.1"]
+            - ["Juniper", "78.9", "57.2"]
+      - table:
+          caption: "Band subsets used by Juniper on Tidewater-4."
+          style: grid
+          header: ["Bands", "Acc", "mIoU"]
+          rows:
+            - ["RGB only", "70.2", "45.9"]
+            - ["RGB + NIR", "76.4", "53.8"]
+            - ["All 10 bands", "78.9", "57.2"]
+      - >-
+        The near-infrared band brings the largest single gain, 6.2 points of accuracy over RGB alone,
+        because it separates vegetation from wet sand. The shortwave infrared bands add the remaining 2.5
+        points, mostly on the boundary between water and built surface.
+      - >-
+        Band attention is interpretable: over water the NIR weight is close to 0.5, while over built
+        surface the two shortwave bands together receive 0.6 of the weight.
+  - heading: "4.1 Implementation details"
+    blocks:
+      - >-
+        The ten band stems are two-layer convolutions with 32 channels each. The fused features have 256
+        channels at stride 2, because Tidewater-4 objects are small at 10 m resolution. We train for 150
+        epochs with Adam at a learning rate of 0.0003 and a batch size of 24 scenes cropped to 256 by 256
+        pixels. Bands with 20 m resolution are upsampled to 10 m with bilinear interpolation before the
+        stems.
+      - figure:
+          caption: "Band attention maps over a river mouth: NIR (left), shortwave infrared 1 (middle) and red (right)."
+          height: 130
+      - >-
+        Training on Tidewater-4 takes 14 hours on one GPU. Inference processes a full 10,980 by 10,980 pixel
+        scene in 41 seconds with tiling.
+  - heading: "4.2 Limitations"
+    blocks:
+      - >-
+        Juniper assumes all ten bands are present and co-registered. Scenes with missing bands, which occur
+        when a detector fails, cannot be processed without retraining a reduced model. Clouds are treated as
+        an additional implicit cluster and are not masked.
+  - heading: "5 Conclusion"
+    blocks:
+      - >-
+        Treating bands separately is a simple and effective way to bring multispectral information into
+        unsupervised segmentation. Juniper does not yet use the temporal dimension of satellite archives.
+references:
+  - "Anonymous. Quill: training-free segmentation with superpixel graphs. Synthetic Conference on Remote Sensing, 2021."
+  - "Anonymous. The Tidewater-4 coastal multispectral benchmark. Synthetic Data Track, 2020."

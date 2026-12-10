@@ -1,0 +1,77 @@
+title: "Orrery: Fast Unsupervised Segmentation for Onboard Processing"
+layout: twocol
+caption_style: roman
+abstract: >-
+  Satellites and drones increasingly process imagery onboard, where memory and power are tight. Orrery
+  distils a large unsupervised segmentation model into a compact convolutional student with 8.4 million
+  parameters that segments a 512 by 512 tile in 12 ms. On Kestrel-6 Orrery reaches 69.8% accuracy and
+  34.0% mIoU, within 1.6 points of its Saffron teacher, while running eight times faster.
+sections:
+  - heading: "1 Introduction"
+    blocks:
+      - >-
+        State-of-the-art unsupervised segmentation relies on vision transformers with patch size 8, whose
+        cost grows quadratically with the number of patches. On a 512 by 512 tile, Saffron needs 95 ms on
+        a data-centre GPU before CRF refinement. Onboard processors are slower by an order of magnitude.
+      - >-
+        Orrery trains a small student network to reproduce the teacher's cluster assignments. No labels
+        are used at any stage: the teacher itself is unsupervised.
+  - heading: "2 Method"
+    blocks:
+      - >-
+        The student is a MobileNet-style encoder with a lightweight decoder that outputs features at
+        stride 4. It is trained on unlabeled tiles to match the teacher's soft cluster assignments with a
+        KL divergence, at a temperature of 2.
+      - equation: "L_KD = KL( softmax(z_teacher / 2) || softmax(z_student / 2) )      (1)"
+      - >-
+        We also distil the teacher's feature correspondences, which keeps the student's features useful
+        for clustering with a different number of clusters.
+  - heading: "3 Experiments"
+    blocks:
+      - table:
+          caption: "Accuracy and cost on Kestrel-6. Time per 512 x 512 tile on one GPU."
+          style: grid
+          header: ["Method", "Params (M)", "ms", "Acc"]
+          rows:
+            - ["Saffron (teacher)", "22.6", "95", "71.4"]
+            - ["Lantern", "21.7", "61", "66.1"]
+            - ["Orrery", "8.4", "12", "69.8"]
+      - >-
+        Orrery's mIoU on Kestrel-6 is 34.0%, compared with 36.2% for the teacher. The difference is
+        mostly on the car class, whose small objects suffer from the student's stride-4 output.
+      - table:
+          caption: "Onboard runtime on an embedded processor."
+          style: grid
+          header: ["Method", "ms per tile", "Watts"]
+          rows:
+            - ["Saffron", "1,840", "15"]
+            - ["Orrery", "96", "15"]
+      - >-
+        On the embedded processor Orrery processes a tile in 96 ms, which allows real-time segmentation
+        of a 10-frame-per-second drone stream after downsampling.
+  - heading: "3.1 Implementation details"
+    blocks:
+      - >-
+        The student has 8.4 million parameters: 3.9 million in the encoder and 4.5 million in the decoder.
+        It is trained for 90 epochs on 60,000 unlabeled aerial tiles with AdamW, a learning rate of 0.001 and
+        a batch size of 96. The teacher's assignments are computed once and cached, which makes student
+        training eleven times cheaper than training the teacher.
+      - figure:
+          caption: "Teacher (Saffron) and student (Orrery) predictions on the same Kestrel-6 tile."
+          height: 130
+      - >-
+        Quantising the student to 8-bit integers reduces its size to 9 MB and its embedded runtime from 96 ms
+        to 58 ms per tile, at a cost of 0.4 points of accuracy on Kestrel-6.
+  - heading: "3.2 Limitations"
+    blocks:
+      - >-
+        Orrery copies one teacher. When a better unsupervised model appears, the student must be distilled
+        again. The student also inherits the teacher's fixed number of clusters.
+  - heading: "4 Conclusion"
+    blocks:
+      - >-
+        Distillation makes unsupervised segmentation practical onboard with a small loss in accuracy.
+        Orrery inherits its teacher's errors; it cannot be better than the model it copies.
+references:
+  - "Anonymous. Saffron: correspondence distillation with CRF refinement. Synthetic Conference on Vision, 2022."
+  - "Anonymous. Mobile convolutional networks for embedded vision. Synthetic Conference on Systems, 2019."

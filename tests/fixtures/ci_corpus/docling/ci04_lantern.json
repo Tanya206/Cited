@@ -1,0 +1,52 @@
+{
+ "doc_id": "ci04_lantern",
+ "source": "docling",
+ "tables": [
+  {
+   "table_index": 1,
+   "page_number": 2,
+   "bbox": [
+    82.95880126953125,
+    403.434814453125,
+    479.79888916015625,
+    485.21685791015625
+   ],
+   "caption": "Table 1: Comparison with earlier methods. Lantern uses a frozen ViT-S/8 backbone.",
+   "markdown": "Table 1: Comparison with earlier methods. Lantern uses a frozen ViT-S/8 backbone.\n\n| Method                    |   Kestrel-6 Acc |   Kestrel-6 mIoU |   Meridian-27 Acc |   Meridian-27 mIoU |\n|---------------------------|-----------------|------------------|-------------------|--------------------|\n| Corvid                    |            52.4 |             21.7 |              38.1 |                9.6 |\n| Thistle                   |            58.9 |             26.3 |              41.0 |               11.5 |\n| Frozen features + k-means |            61.7 |             28.4 |              44.2 |               14.0 |\n| Lantern                   |            66.1 |             31.8 |              49.7 |               17.4 |",
+   "n_rows": 4,
+   "n_cols": 5,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 2,
+   "page_number": 2,
+   "bbox": [
+    83.50300598144531,
+    259.10101318359375,
+    229.8534698486328,
+    326.2179870605469
+   ],
+   "caption": "Table 2: Effect of the backbone on Kestrel-6.",
+   "markdown": "Table 2: Effect of the backbone on Kestrel-6.\n\n| Backbone   |   Patch size |   Acc |   mIoU |\n|------------|--------------|-------|--------|\n| ViT-S      |           16 |  62.8 |   29.0 |\n| ViT-S      |            8 |  66.1 |   31.8 |\n| ViT-B      |            8 |  66.9 |   32.5 |",
+   "n_rows": 3,
+   "n_cols": 4,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  }
+ ],
+ "docling_version": "2.150.0",
+ "seconds": 11.2
+}

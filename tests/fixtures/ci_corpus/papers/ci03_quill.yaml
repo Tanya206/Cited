@@ -1,0 +1,99 @@
+title: "Quill: Training-Free Segmentation of Aerial and Coastal Imagery with Superpixel Graphs"
+layout: twocol
+caption_style: roman
+abstract: >-
+  Quill segments remote sensing images without any training. It over-segments a tile into superpixels,
+  builds a graph whose edge weights combine spectral similarity and shared boundary length, and cuts the
+  graph with spectral clustering. Because nothing is learned, Quill runs on a CPU in 2.3 seconds per tile
+  and transfers to new sensors without retraining. It reaches 55.0% accuracy on Kestrel-6 and 71.3%
+  accuracy with 48.6% mIoU on the multispectral Tidewater-4 benchmark.
+sections:
+  - heading: "1 Introduction"
+    blocks:
+      - >-
+        Learned unsupervised segmentation needs a GPU, days of training, and a large unlabeled archive
+        from the same sensor. Many mapping teams have none of these: they receive a few hundred scenes
+        from a new satellite and need a first segmentation the same week. We ask how far a training-free
+        method can go on such data.
+      - >-
+        Quill is a classical pipeline assembled with care. Our contribution is not a new component but
+        an edge weighting that works across optical and multispectral sensors, and a careful evaluation
+        against learned methods on two benchmarks.
+  - heading: "2 Related Work"
+    blocks:
+      - >-
+        Graph-based segmentation has a long history in remote sensing. Normalised cuts on pixel grids
+        are too expensive for large tiles, which is why superpixels are used as graph nodes. Learned
+        methods such as Corvid and Thistle reach higher accuracy on optical imagery, but they must be
+        retrained for each sensor.
+  - heading: "3 Method"
+    blocks:
+      - >-
+        We first compute 1,200 SLIC superpixels per tile with a compactness of 20. Each superpixel is
+        described by the mean and standard deviation of every spectral band. Two superpixels are
+        connected if they share a boundary.
+      - subheading: "3.1 Edge weights"
+      - >-
+        We define the boundary-weighted affinity of two neighbouring superpixels as their spectral
+        similarity multiplied by the fraction of the smaller superpixel's perimeter that they share.
+        The boundary term stops thin superpixels along roads from linking unrelated regions.
+      - equation: "w(i, j) = exp( -||m_i - m_j||^2 / sigma^2 ) * b(i, j) / min(perim_i, perim_j)      (1)"
+      - >-
+        The graph Laplacian is decomposed, and k-means on the first K eigenvectors gives the final
+        segments, with K equal to the number of classes. Sigma is set to the median distance between
+        neighbouring superpixels in the tile.
+  - heading: "4 Experiments"
+    blocks:
+      - >-
+        Tidewater-4 contains 900 coastal scenes from a ten-band multispectral sensor, labelled with four
+        classes: water, sand, vegetation and built surface. We use all ten bands for Quill on Tidewater-4
+        and the three optical bands on Kestrel-6.
+      - table:
+          caption: "Results on Kestrel-6 and Tidewater-4."
+          style: grid
+          header: ["Dataset", "Acc", "mIoU"]
+          rows:
+            - ["Kestrel-6", "55.0", "24.1"]
+            - ["Tidewater-4", "71.3", "48.6"]
+      - >-
+        On Kestrel-6 Quill is 2.6 points of accuracy above Corvid but 3.9 points below Thistle. On
+        Tidewater-4, where the four classes are spectrally distinct, the training-free pipeline is
+        competitive with learned methods.
+      - table:
+          caption: "Runtime per 512 x 512 tile on one CPU core."
+          style: grid
+          header: ["Stage", "Seconds"]
+          rows:
+            - ["SLIC superpixels", "0.9"]
+            - ["Graph construction", "0.4"]
+            - ["Eigen-decomposition", "0.8"]
+            - ["k-means", "0.2"]
+            - ["Total", "2.3"]
+      - >-
+        The number of superpixels trades detail against speed. With 600 superpixels the total time falls
+        to 1.1 seconds but accuracy on Kestrel-6 drops to 52.7%; with 2,400 superpixels accuracy rises
+        only to 55.4% while the time grows to 6.8 seconds.
+  - heading: "4.1 Implementation details"
+    blocks:
+      - >-
+        Quill is implemented in NumPy and SciPy. The eigen-decomposition uses a sparse Lanczos solver for
+        the first K + 1 eigenvectors. The SLIC compactness of 20 was chosen on 50 Kestrel-6 training tiles
+        and kept fixed for Tidewater-4. No other parameter is tuned per dataset.
+      - figure:
+          caption: "Superpixels (left), graph edges weighted by boundary-weighted affinity (middle) and final segments (right)."
+          height: 130
+  - heading: "4.2 Failure cases"
+    blocks:
+      - >-
+        Shadows cast by tall buildings are the most frequent error on Kestrel-6: a shadowed road and a
+        shadowed roof have nearly identical spectra and share long boundaries with each other. On
+        Tidewater-4, turbid water near river mouths is sometimes assigned to sand.
+  - heading: "5 Conclusion"
+    blocks:
+      - >-
+        Quill is a strong training-free baseline, especially for multispectral data with few, spectrally
+        separable classes. It fails on classes defined by shape rather than spectrum, such as cars.
+references:
+  - "Anonymous. SLIC-style superpixels for large aerial tiles. Synthetic Workshop on Remote Sensing, 2017."
+  - "Anonymous. The Tidewater-4 coastal multispectral benchmark. Synthetic Data Track, 2020."
+  - "Anonymous. Thistle: contrastive patch learning with spatial jitter. Synthetic Conference on Vision, 2020."

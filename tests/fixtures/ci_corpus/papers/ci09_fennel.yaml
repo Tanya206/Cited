@@ -1,0 +1,63 @@
+title: "Fennel: Closing the Domain Gap Between Natural and Aerial Images for Unsupervised Segmentation"
+layout: onecol
+caption_style: arabic
+abstract: >-
+  Unsupervised segmentation models are usually trained on the domain they are tested on. In practice a
+  model pretrained on natural images is often applied to aerial tiles. Fennel measures and reduces this
+  domain gap with a feature alignment step that matches the statistics of the segmentation head's inputs
+  across domains, using unlabeled target images only. A model trained on Meridian-27 and applied to
+  Kestrel-6 rises from 48.2% to 60.7% accuracy with Fennel.
+sections:
+  - heading: "1 Introduction"
+    blocks:
+      - >-
+        A segmentation head trained on natural images sees sky at the top and ground at the bottom of
+        every image. Aerial tiles have no horizon, and their classes appear at all orientations. Applied
+        across this gap, an unsupervised model's clusters lose their meaning.
+      - >-
+        We make three contributions: a measure of the gap, an alignment method that needs no target
+        labels, and a study of when alignment is worth it compared with training on the target domain.
+  - heading: "2 Measuring the gap"
+    blocks:
+      - >-
+        We define the domain gap index as the drop in Hungarian-matched accuracy when a model trained on
+        a source domain is evaluated on a target domain, divided by the accuracy of the same method trained
+        on the target domain. A value of 0 means no loss; a value of 1 means the transferred model is no
+        better than chance assignments.
+      - equation: "DGI = (Acc_target-trained - Acc_transferred) / Acc_target-trained      (1)"
+  - heading: "3 Method"
+    blocks:
+      - >-
+        Fennel aligns the first and second moments of the head's input features between source and
+        target batches, and adds a rotation-consistency loss on target images: predictions for a tile and
+        its 90-degree rotation must agree after rotating back. The backbone stays frozen.
+  - heading: "4 Experiments"
+    blocks:
+      - >-
+        All models use the Saffron recipe for the head. The source domain is Meridian-27 and the target
+        is Kestrel-6. Saffron trained directly on Kestrel-6 reaches 71.4% accuracy, which we use as the
+        target-trained reference.
+      - table:
+          caption: "Transfer from Meridian-27 to Kestrel-6."
+          style: grid
+          header: ["Setting", "Kestrel-6 Acc", "Kestrel-6 mIoU", "Domain gap index"]
+          rows:
+            - ["Source only", "48.2", "19.5", "0.32"]
+            - ["+ moment alignment", "56.9", "25.8", "0.20"]
+            - ["+ rotation consistency (Fennel)", "60.7", "28.4", "0.15"]
+            - ["Target-trained (Saffron)", "71.4", "36.2", "0.00"]
+      - >-
+        Fennel recovers more than half of the gap: the domain gap index falls from 0.32 to 0.15. The
+        remaining gap is concentrated on the car and clutter classes, which have no counterpart in
+        natural images.
+      - >-
+        Rotation consistency alone, without moment alignment, gives 53.1% accuracy. The two components
+        are complementary.
+  - heading: "5 Conclusion"
+    blocks:
+      - >-
+        When a few hundred unlabeled target tiles are available, Fennel is a cheap way to reuse a natural-
+        image model. When thousands are available, training on the target domain remains better.
+references:
+  - "Anonymous. Saffron: correspondence distillation with CRF refinement. Synthetic Conference on Vision, 2022."
+  - "Anonymous. Moment matching for unsupervised domain adaptation. Synthetic Conference on Learning, 2019."

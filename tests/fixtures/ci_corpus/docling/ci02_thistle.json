@@ -1,0 +1,74 @@
+{
+ "doc_id": "ci02_thistle",
+ "source": "docling",
+ "tables": [
+  {
+   "table_index": 1,
+   "page_number": 1,
+   "bbox": [
+    322.3913269042969,
+    288.3974914550781,
+    458.4957275390625,
+    361.6432189941406
+   ],
+   "caption": "TABLE I: Results on Kestrel-6.",
+   "markdown": "TABLE I: Results on Kestrel-6.\n\n| Method               |   Acc |   mIoU |\n|----------------------|-------|--------|\n| Corvid               |  52.4 |   21.7 |\n| Image-level contrast |  54.1 |   22.9 |\n| Thistle              |  58.9 |   26.3 |",
+   "n_rows": 3,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 2,
+   "page_number": 1,
+   "bbox": [
+    322.4186706542969,
+    211.88055419921875,
+    458.9189758300781,
+    270.20928955078125
+   ],
+   "caption": "TABLE II: Results on Cobblestone-19.",
+   "markdown": "TABLE II: Results on Cobblestone-19.\n\n| Method               |   Acc |   mIoU |\n|----------------------|-------|--------|\n| Image-level contrast |  55.6 |   11.8 |\n| Thistle              |  61.0 |   14.2 |",
+   "n_rows": 2,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 3,
+   "page_number": 1,
+   "bbox": [
+    322.2653503417969,
+    59.89111328125,
+    426.7686462402344,
+    135.2918701171875
+   ],
+   "caption": "TABLE III: Effect of the maximum jitter on Kestrel-6.",
+   "markdown": "TABLE III: Effect of the maximum jitter on Kestrel-6.\n\n|   Jitter (px) |   Acc |   mIoU |\n|---------------|-------|--------|\n|             0 |  55.3 |   23.4 |\n|             4 |  57.6 |   25.2 |\n|             8 |  58.9 |   26.3 |\n|            16 |  56.8 |   24.7 |",
+   "n_rows": 4,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  }
+ ],
+ "docling_version": "2.150.0",
+ "seconds": 10.9
+}

@@ -1,0 +1,52 @@
+{
+ "doc_id": "ci10_orrery",
+ "source": "docling",
+ "tables": [
+  {
+   "table_index": 1,
+   "page_number": 1,
+   "bbox": [
+    63.52140426635742,
+    141.13818359375,
+    230.18995666503906,
+    202.44244384765625
+   ],
+   "caption": "",
+   "markdown": "| Method            |   Params (M) |   ms |   Acc |\n|-------------------|--------------|------|-------|\n| Saffron (teacher) |         22.6 |   95 |  71.4 |\n| Lantern           |         21.7 |   61 |  66.1 |\n| Orrery            |          8.4 |   12 |  69.8 |",
+   "n_rows": 3,
+   "n_cols": 4,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 2,
+   "page_number": 1,
+   "bbox": [
+    322.1953430175781,
+    559.3796997070312,
+    441.0083312988281,
+    617.4600219726562
+   ],
+   "caption": "",
+   "markdown": "| Method   |   ms per tile |   Watts |\n|----------|---------------|---------|\n| Saffron  |         1,840 |      15 |\n| Orrery   |            96 |      15 |",
+   "n_rows": 3,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.111,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  }
+ ],
+ "docling_version": "2.150.0",
+ "seconds": 8.3
+}
