@@ -504,3 +504,59 @@ and keep the README.
 - M4: Langfuse is off unless `LANGFUSE_ENABLED=true` (code defaulted to on).
 - Request log (`app/core/request_log.py`, `REQUEST_LOG_PATH`, default `logs/requests.jsonl`,
   gitignored): one JSON line per request including failures; query truncated to 200 characters.
+
+## 2026-12-08: 5D finished; 5F Docling tables made default (branches `ws/5d-finish`, `ws/5f-docling`)
+
+### 5D (details in `docs/RUNBOOK.md`, `docs/walkthrough/5d-observability.md`)
+- Load: 1,000 sequential requests with a stubbed model (`scripts/fake_llm_server.py`), 0 failures;
+  server p50 1,167, p95 1,386, p99 1,515 ms; rerank p50 1,106 ms (95% of it). Real Groq generate
+  p50 1,102, p95 1,694 ms (n=85); end to end p50 2,536, p95 3,272 ms.
+- Tokens per request 2,184 in, 411 out (n=90). Estimated $0.00052 per request at Groq's
+  $0.17/$0.36 per million (console.groq.com/docs/models, read 2026-12-08); $0 on the free tier.
+- Drill: provider forced to HTTP 500 for one minute; 30/30 requests 502 `generation`, detected
+  and diagnosed from the request log; recovered without restart. Gaps S23 (no fail-fast), S24
+  (health ignores the provider, by design). A bad `PROMPT_VERSION` stops startup.
+- The request log now keeps the withheld answer when the support check refuses.
+
+### Support check: second out-of-sample fix
+- **Problem:** on the Docling run G104 ("Yes. W-Net ... 0.81 ... 0.78") was refused, support 0.0:
+  the sentence "Yes." has a content word that is never in evidence.
+- **Decision:** sentences with nothing checkable (yes/no, no numbers) are skipped; an answer that
+  is only such sentences scores 0.
+- **Verification:** `python -m eval.support_eval --no-nli` (run 4): 0/61 good answers flagged; R08
+  and G108 caught; G109 no longer caught (its "Yes." was an accidental catch; a lexical check
+  cannot judge whether a comparison is right). 103 tests pass.
+- Out of sample so far (table runs, 2026-12-08): G109 correctly refused, G112 and G104 wrongly
+  refused (G104 fixed by this change; G112 not re-asked).
+
+### 5F (ADR `docs/decisions/003-docling-tables.md`)
+- G3: index copied to `data/baseline_pymupdf_2026-12-08/` (2,771 chunks, sha256 efeac9dc...).
+- Docling 2.150.0 sidecars for 44/44 papers (models already cached; no new download): 308
+  tables, 229 embeddable. Rebuilt chunks -> embeddings -> BM25 (7 min): 3,133 chunks; all 2,771
+  baseline IDs unchanged.
+- Rule (approved before the run): table answers 15/29 -> 21/29 (+6; need +3); v1 page hit at
+  rerank@6 48/60 -> 48/60 (allowed drop 1). Docling is now the default. Paired: 8 gained, 2 lost,
+  exact McNemar p = 0.109: not significant, reported as such.
+- Groq use today: about 160K tokens (G63, 3 probes, 2 x 29 table answers).
+
+## 2026-12-09: Docling chunks fit the embedding limit (S25) (branch `ws/5f-docling`)
+
+- Problem: 49 of 362 Docling chunks exceeded bge-small's 512 tokens (median 25 tokens cut,
+  11,398 in total). Only dense retrieval lost the ends; BM25 and the generator had full text; no
+  table question's required numbers were in a cut part. Causes: separator-row dashes (25,037 of
+  74,200 Docling table tokens), caption outside the row budget, and MAE Table 1 (six merged
+  tables, empty header) embedded as 13 one-row chunks of 1,200-1,529 tokens.
+- Options: long-context embedder (full re-embed, larger image, reranker still capped at 512,
+  junk table stays) versus fixing the chunker. Chose the chunker. Owner chose fix-only; the
+  reranker question (H4) stays open.
+- Change: `compact_separator`, caption counted against `EMBED_LIMIT = 510` and shortened to 100
+  tokens, `header_is_empty` at chunk time plus `empty_header` in the exporter's flags. 3 new tests
+  (106 pass).
+- Verification: previous index copied to `data/baseline_docling_v1_2026-12-08/`; rebuilt chunks
+  -> embeddings -> BM25: 3,031 chunks (260 Docling), 0 over 510 (max 505), all 2,771 PyMuPDF IDs
+  and texts unchanged; golden v1 and v2 validate (0 errors). v1 page hit at rerank@6 48/60
+  (`eval/results/ladder_docling_fix_2026-12-09/`). Table answers 21/29 re-collected (29 Groq
+  calls, `eval/results/table_answers_docling_fix_2026-12-09.jsonl`, metric in
+  `table_metric_docling_fix_2026-12-09.json`). Versus PyMuPDF: 8 gained, 2 lost, p = 0.109.
+  Four items flipped versus the 12-08 Docling run, all with the numbers present in context both
+  days (generation, not index).

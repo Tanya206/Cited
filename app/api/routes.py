@@ -249,6 +249,8 @@ def answer(payload: AnswerRequest, request: Request) -> AnswerResponse:
             # Gap S20: valid IDs are not enough; the cited text must support the answer.
             support_score = lexical_support(answer_text, [by_id[cid]["text"] for cid in citation_ids])["score"]
             if support_score < _support_min_score():
+                # Keep what was withheld, for diagnosing false refusals (the client never sees it).
+                log.update(withheld_answer=answer_text[:500], withheld_citation_ids=citation_ids)
                 answer_text, citation_ids, refused = prompt.refusal, [], True
                 refusal_reason = "unsupported"
         lap("support_ms", mark)

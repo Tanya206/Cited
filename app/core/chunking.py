@@ -18,6 +18,7 @@ TOKENIZER = AutoTokenizer.from_pretrained("BAAI/bge-small-en-v1.5")
 
 CHUNK_SIZE_TOKENS = 400
 CHUNK_OVERLAP_TOKENS = 70  # ~17% of chunk size, within bge-small's 512-token limit
+DEFAULT_DOCLING_DIR = "data/docling_tables"  # written by scripts/docling_tables.py (Docling venv)
 
 
 def token_len(text: str) -> int:
@@ -157,11 +158,98 @@ def chunk_document(structured_path: str) -> tuple[list[dict], int]:
     return all_chunks, total_skipped
 
 
-def chunk_all(structured_dir: str, output_path: str) -> None:
+EMBED_LIMIT = 510  # bge-small reads 512 tokens including [CLS] and [SEP]
+CAPTION_LIMIT = 100  # longest caption prefix carried into a Docling chunk
+
+
+def _head(text: str, max_tokens: int) -> str:
+    """The longest prefix of ``text`` that fits in ``max_tokens`` tokens, cut at a token
+    boundary in the original text (decoding would lowercase it; bge is uncased)."""
+    enc = TOKENIZER(text, add_special_tokens=False, return_offsets_mapping=True)
+    if len(enc["input_ids"]) <= max_tokens:
+        return text
+    return text[: enc["offset_mapping"][max_tokens - 1][1]].rstrip() + " ..."
+
+
+def compact_separator(line: str) -> str:
+    """Docling pads the markdown separator row with one dash per character of column width,
+    and the tokenizer counts every dash: separators were 25,037 of 74,200 Docling table tokens
+    (2026-12-09). Three dashes per column is still valid markdown."""
+    columns = line.strip().strip("|").split("|")
+    return "|" + "|".join("---" for _ in columns) + "|"
+
+
+def header_is_empty(rows: list[str]) -> bool:
+    """True when the table's header row has no text in any cell. Docling produces this when it
+    merges several side-by-side tables into one grid (MAE Table 1: six ablation tables), and
+    the duplicate-header flag cannot fire because there are no names to compare."""
+    return not any(cell.strip() for cell in rows[0].strip().strip("|").split("|"))
+
+
+def chunk_docling_tables(sidecar_path: str) -> tuple[list[dict], int]:
+    """Docling tables as ADDITIONAL chunks (decision D1; workstream 5F).
+
+    Read from the sidecar JSON written by scripts/docling_tables.py in the separate Docling
+    venv. Body text and PyMuPDF chunks are untouched. IDs use a separate ``_d`` series so the
+    positional PyMuPDF IDs (``_c``) do not shift. Tables flagged by the sidecar (merged
+    side-by-side tables, collapsed merged cells, pseudocode, tiny) are not embedded.
+    Returns (chunks, flagged_tables_skipped).
+    """
+    with open(sidecar_path, "r", encoding="utf-8") as f:
+        sidecar = json.load(f)
+    doc_id = sidecar["doc_id"]
+    chunks, skipped, idx = [], 0, 0
+    for table in sidecar["tables"]:
+        if not table["flags"]["embed"] or not table["page_number"]:
+            skipped += 1
+            continue
+        # Docling's markdown starts with the caption; keep only the table rows and put the
+        # caption in front once, so a split piece still starts with its header row.
+        lines = [line for line in table["markdown"].split("\n") if line.startswith("|")]
+        # The empty-header check runs here as well as in the exporter, so sidecars written
+        # before it existed need no Docling re-run.
+        if len(lines) < 3 or header_is_empty(lines):
+            skipped += 1
+            continue
+        lines[1] = compact_separator(lines[1])
+        rows = "\n".join(lines)
+        # The caption counts against the embedding limit. A long caption is shortened here;
+        # its full text stays searchable in the PyMuPDF caption chunk.
+        caption = _head(table["caption"], CAPTION_LIMIT) if table["caption"] else ""
+        prefix = f"{caption}\n\n" if caption else ""
+        text = prefix + rows
+        pieces = [text] if token_len(text) <= EMBED_LIMIT else [
+            prefix + piece
+            for piece in split_large_table(rows, max_tokens=EMBED_LIMIT - token_len(prefix) - 4)
+        ]
+        for part_num, piece_text in enumerate(pieces, start=1):
+            chunks.append({
+                "chunk_id": f"{doc_id}_d{idx:03d}",
+                "doc_id": doc_id,
+                "page_number": table["page_number"],
+                "chunk_type": "table",
+                "table_source": "docling",
+                "text": piece_text,
+                "token_count": token_len(piece_text),
+                "table_part": part_num,
+                "table_part_total": len(pieces),
+            })
+            idx += 1
+    return chunks, skipped
+
+
+def chunk_all(structured_dir: str, output_path: str, docling_dir: str | None = None) -> None:
     """Chunk every paper, write all chunks to one JSONL file, print a
-    per-type summary for a sanity check before embedding."""
+    per-type summary for a sanity check before embedding.
+
+    ``docling_dir`` (or env DOCLING_TABLES_DIR) adds Docling table chunks from sidecar files.
+    On by default since 2026-12-08: the 5F rule was met (table answers 15/29 -> 21/29, v1 page
+    hit unchanged at 48/60; docs/decisions/003-docling-tables.md). Set DOCLING_TABLES_DIR to an
+    empty value to build the PyMuPDF-only index. Missing sidecar files are skipped."""
     all_chunks = []
     total_skipped = 0
+    if docling_dir is None:
+        docling_dir = os.getenv("DOCLING_TABLES_DIR", DEFAULT_DOCLING_DIR) or None
     files = [f for f in os.listdir(structured_dir) if f.endswith(".json")]
 
     for fname in sorted(files):
@@ -170,6 +258,11 @@ def chunk_all(structured_dir: str, output_path: str) -> None:
         all_chunks.extend(chunks)
         total_skipped += skipped
         print(f"{fname[:-5]}: {len(chunks)} chunks ({skipped} suspicious tables skipped)")
+        sidecar = os.path.join(docling_dir, fname) if docling_dir else None
+        if sidecar and os.path.exists(sidecar):
+            extra, flagged = chunk_docling_tables(sidecar)
+            all_chunks.extend(extra)
+            print(f"  + docling: {len(extra)} table chunks ({flagged} flagged tables skipped)")
 
     with open(output_path, "w", encoding="utf-8") as f:
         for chunk in all_chunks:
@@ -179,7 +272,7 @@ def chunk_all(structured_dir: str, output_path: str) -> None:
     for c in all_chunks:
         by_type[c["chunk_type"]] = by_type.get(c["chunk_type"], 0) + 1
 
-    over_limit = [c for c in all_chunks if c["token_count"] > 512]
+    over_limit = [c for c in all_chunks if c["token_count"] > EMBED_LIMIT]
 
     print(f"\nTotal: {len(all_chunks)} chunks across {len(files)} papers")
     print(f"By type: {by_type}")

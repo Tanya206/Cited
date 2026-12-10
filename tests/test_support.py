@@ -41,6 +41,12 @@ def test_splitting_keeps_decimals_and_abbreviations_and_drops_chunk_ids():
     assert len(sentences) == 2 and "85.5" in sentences[0] and "_c0043" not in sentences[0]
 
 
+def test_a_leading_yes_is_skipped_but_a_bare_yes_is_unverifiable():
+    evidence = ["W-Net PRI 0.81; Mean Shift PRI 0.78 on BSDS300"]
+    assert lexical_support("Yes. W-Net PRI is 0.81 versus Mean Shift 0.78.", evidence)["score"] >= 0.4
+    assert lexical_support("Yes.", evidence)["score"] == 0.0
+
+
 def test_premise_windows_are_short():
     assert premise_windows("One. Two. Three.") == ["One. Two.", "Two. Three."]
 
@@ -64,6 +70,7 @@ def test_api_refuses_an_unsupported_answer_and_logs_why(monkeypatch, tmp_path):
     assert body["refusal_reason"] == "unsupported" and body["support_score"] < 0.4
     record = json.loads((tmp_path / "requests.jsonl").read_text(encoding="utf-8").splitlines()[-1])
     assert record["refusal_reason"] == "unsupported" and record["status"] == 200
+    assert record["withheld_answer"].startswith("NeRF") and record["withheld_citation_ids"] == ["c1"]
 
 
 def test_api_keeps_a_supported_answer(monkeypatch):
