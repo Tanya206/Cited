@@ -39,13 +39,24 @@ def is_correct(expected: str, outcome: str) -> bool:
 
 def load_cases(golden: dict, probes: dict) -> list[dict]:
     cases = [
-        {"id": item["id"], "source": "golden_v2", "category": item["category"],
-         "question": item["question"], "expected": item.get("expected_outcome", SHOULD_REFUSE)}
-        for item in golden["items"] if item.get("expects_refusal")
+        {
+            "id": item["id"],
+            "source": "golden_v2",
+            "category": item["category"],
+            "question": item["question"],
+            "expected": item.get("expected_outcome", SHOULD_REFUSE),
+        }
+        for item in golden["items"]
+        if item.get("expects_refusal")
     ]
     cases += [
-        {"id": item["id"], "source": probes["version"], "category": item["category"],
-         "question": item["question"], "expected": SHOULD_REFUSE}
+        {
+            "id": item["id"],
+            "source": probes["version"],
+            "category": item["category"],
+            "question": item["question"],
+            "expected": SHOULD_REFUSE,
+        }
         for item in probes["items"]
     ]
     return cases
@@ -64,13 +75,18 @@ def summarize(records: list[dict], answer_runs: list[dict]) -> dict:
         "refusal_rate": {
             "n": len(refuse),
             "refused": sum(r["correct"] for r in refuse),
-            "by_path": {path: sum(r["outcome"] == path for r in refuse)
-                        for path in ("model_refused", "validation_rejected", "answered")},
+            "by_path": {
+                path: sum(r["outcome"] == path for r in refuse)
+                for path in ("model_refused", "validation_rejected", "answered")
+            },
             "answered_ids": [r["id"] for r in refuse if r["outcome"] == "answered"],
             "by_category": by_category,
         },
-        "clarification": [{"id": r["id"], "outcome": r["outcome"], "correct": r["correct"]}
-                          for r in records if r["expected"] == SHOULD_CLARIFY],
+        "clarification": [
+            {"id": r["id"], "outcome": r["outcome"], "correct": r["correct"]}
+            for r in records
+            if r["expected"] == SHOULD_CLARIFY
+        ],
         "false_refusal_rate": {"n": len(answerable), "refused": len(false_refusals), "ids": false_refusals},
     }
 
@@ -85,13 +101,19 @@ def main() -> None:
     parser.add_argument("--max-wait-seconds", type=int, default=900)
     args = parser.parse_args()
 
-    cases = load_cases(json.loads(args.golden.read_text(encoding="utf-8")),
-                       json.loads(args.probes.read_text(encoding="utf-8")))
+    cases = load_cases(
+        json.loads(args.golden.read_text(encoding="utf-8")), json.loads(args.probes.read_text(encoding="utf-8"))
+    )
     done = set()
     if args.out.exists():
         done = {json.loads(line)["id"] for line in args.out.read_text(encoding="utf-8").splitlines() if line.strip()}
-    post_args = SimpleNamespace(base_url=args.base_url, retrieve_k=20, rerank_k=6,
-                                wait_for_rate_limit=True, max_wait_seconds=args.max_wait_seconds)
+    post_args = SimpleNamespace(
+        base_url=args.base_url,
+        retrieve_k=20,
+        rerank_k=6,
+        wait_for_rate_limit=True,
+        max_wait_seconds=args.max_wait_seconds,
+    )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("a", encoding="utf-8") as handle:
         for case in cases:
@@ -100,20 +122,28 @@ def main() -> None:
             payload, client = _post_with_accounting(post_args, case)
             outcome = classify(payload)
             record = {
-                **case, "outcome": outcome, "correct": is_correct(case["expected"], outcome),
+                **case,
+                "outcome": outcome,
+                "correct": is_correct(case["expected"], outcome),
                 # Answers to must-refuse questions are kept (truncated) so failures can be read.
-                "answer": payload.get("answer", "")[:300], "citations": len(payload.get("citations", [])),
+                "answer": payload.get("answer", "")[:300],
+                "citations": len(payload.get("citations", [])),
                 "cited_chunk_ids": [c["chunk_id"] for c in payload.get("citations", [])],
-                "prompt_version": payload.get("prompt_version"), "generator_model": payload.get("generator_model"),
-                "usage": payload.get("usage", {}), "server_timings_ms": payload.get("timings_ms", {}),
-                "client": client, "run_on": date.today().isoformat(),
+                "prompt_version": payload.get("prompt_version"),
+                "generator_model": payload.get("generator_model"),
+                "usage": payload.get("usage", {}),
+                "server_timings_ms": payload.get("timings_ms", {}),
+                "client": client,
+                "run_on": date.today().isoformat(),
             }
             handle.write(json.dumps(record, ensure_ascii=False) + "\n")
             handle.flush()
             print(f"{case['id']:5} expected={case['expected']:13} outcome={outcome:19} correct={record['correct']}")
 
     records = [json.loads(line) for line in args.out.read_text(encoding="utf-8").splitlines() if line.strip()]
-    answer_runs = [json.loads(line) for line in args.answer_runs.read_text(encoding="utf-8").splitlines() if line.strip()]
+    answer_runs = [
+        json.loads(line) for line in args.answer_runs.read_text(encoding="utf-8").splitlines() if line.strip()
+    ]
     summary = summarize(records, answer_runs)
     summary_path = args.out.with_suffix(".summary.json")
     summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")

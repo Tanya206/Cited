@@ -65,8 +65,14 @@ def _post_with_accounting(args, item: dict) -> tuple[dict, dict]:
     than --max-wait-seconds (a daily cap, not a per-minute limit) stops the run; everything
     collected so far is already on disk, so --resume continues later.
     """
-    client = {"attempts": 0, "rate_limit_waits": 0, "rate_limit_wait_s": 0.0,
-              "error_retries": 0, "error_backoff_s": 0.0, "failed_attempts_s": 0.0}
+    client = {
+        "attempts": 0,
+        "rate_limit_waits": 0,
+        "rate_limit_wait_s": 0.0,
+        "error_retries": 0,
+        "error_backoff_s": 0.0,
+        "failed_attempts_s": 0.0,
+    }
     while True:
         client["attempts"] += 1
         started = time.perf_counter()
@@ -167,8 +173,12 @@ def main() -> None:
     # configuration nobody serves (gap H3).
     parser.add_argument("--retrieve-k", type=int, default=20)
     parser.add_argument("--rerank-k", type=int, default=6)
-    parser.add_argument("--max-wait-seconds", type=int, default=900,
-                        help="stop instead of waiting longer than this (a daily cap, not a per-minute limit)")
+    parser.add_argument(
+        "--max-wait-seconds",
+        type=int,
+        default=900,
+        help="stop instead of waiting longer than this (a daily cap, not a per-minute limit)",
+    )
     parser.add_argument(
         "--resume",
         action="store_true",
@@ -213,11 +223,7 @@ def main() -> None:
             if payload is None:
                 raise RuntimeError(f"{item['id']} returned no answer payload")
 
-            contexts = [
-                chunks[cid]["text"]
-                for cid in payload.get("reranked_chunk_ids", [])
-                if cid in chunks
-            ]
+            contexts = [chunks[cid]["text"] for cid in payload.get("reranked_chunk_ids", []) if cid in chunks]
             expected_contexts = [entry["quote"] for entry in item.get("evidence", [])]
             record = {
                 "id": item["id"],

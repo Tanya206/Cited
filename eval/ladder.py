@@ -23,7 +23,10 @@ def score_lists(lists_by_k: dict[int, list[dict]], item: dict) -> dict[int, dict
     """Score one item's ranked list at each k."""
     return {
         k: score_query(
-            ranked, item["expected_doc_ids"], item["expected_pages"], k,
+            ranked,
+            item["expected_doc_ids"],
+            item["expected_pages"],
+            k,
             item.get("expected_locations"),
         )
         for k, ranked in lists_by_k.items()
@@ -72,13 +75,11 @@ def exact_mcnemar_p(gained: int, lost: int) -> float:
     n = gained + lost
     if n == 0:
         return 1.0
-    tail = sum(math.comb(n, i) for i in range(0, min(gained, lost) + 1)) / 2 ** n
+    tail = sum(math.comb(n, i) for i in range(0, min(gained, lost) + 1)) / 2**n
     return round(min(1.0, 2 * tail), 4)
 
 
-def compare(
-    per_item: list[dict], before: str, after: str, k: int
-) -> dict:
+def compare(per_item: list[dict], before: str, after: str, k: int) -> dict:
     """Paired comparison of two steps at one k: items gained and lost, and the MRR change."""
     pairs = [(row["scores"][before][k], row["scores"][after][k], row["id"]) for row in per_item]
     gained = [item_id for b, a, item_id in pairs if not b["page_hit"] and a["page_hit"]]

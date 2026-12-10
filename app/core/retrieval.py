@@ -32,6 +32,7 @@ def expand_query(query: str) -> str:
         additions.extend(["graph", "affinity matrix", "eigenvectors", "laplacian", "k-means"])
     return f"{query} {' '.join(dict.fromkeys(additions))}" if additions else query
 
+
 def embed_query(text: str, model: SentenceTransformer):
     prefixed = QUERY_INSTRUCTION + text
     return model.encode([prefixed], normalize_embeddings=True).tolist()
@@ -42,16 +43,19 @@ def vector_search(collection, model: SentenceTransformer, query: str, k: int = 2
     results = collection.query(query_embeddings=query_embedding, n_results=k)
 
     output = []
-    for rank, (cid, meta, doc, dist) in enumerate(zip(
-        results["ids"][0], results["metadatas"][0], results["documents"][0], results["distances"][0], strict=True
-    ), start=1):
-        output.append({
-            **meta,
-            "chunk_id": cid,
-            "text": doc,
-            "rank": rank,
-            "vector_distance": float(dist),
-        })
+    for rank, (cid, meta, doc, dist) in enumerate(
+        zip(results["ids"][0], results["metadatas"][0], results["documents"][0], results["distances"][0], strict=True),
+        start=1,
+    ):
+        output.append(
+            {
+                **meta,
+                "chunk_id": cid,
+                "text": doc,
+                "rank": rank,
+                "vector_distance": float(dist),
+            }
+        )
     return output
 
 
@@ -68,9 +72,7 @@ def reciprocal_rank_fusion(result_lists: list[list[dict]], k: int = 10) -> list[
 
             if cid not in chunk_data:
                 chunk_data[cid] = {
-                    key: value
-                    for key, value in item.items()
-                    if key not in {"rank", "vector_distance", "bm25_score"}
+                    key: value for key, value in item.items() if key not in {"rank", "vector_distance", "bm25_score"}
                 }
             if "vector_distance" in item:
                 chunk_data[cid]["vector_distance"] = item["vector_distance"]
@@ -116,11 +118,13 @@ def sanity_check() -> None:
     ]
 
     for query in test_queries:
-        print(f"\nQuery: \"{query}\"")
+        print(f'\nQuery: "{query}"')
         results = hybrid_retrieve(query, collection, embed_model, bm25_retriever, chunk_id_map, k_final=5)
         for i, r in enumerate(results, start=1):
-            print(f"  {i}. [{r['chunk_type']}] {r['doc_id'][:40]} p.{r['page_number']} "
-                  f"(rrf={r['rrf_score']}, ranks={r['ranks']}): {r['text'][:80]}...")
+            print(
+                f"  {i}. [{r['chunk_type']}] {r['doc_id'][:40]} p.{r['page_number']} "
+                f"(rrf={r['rrf_score']}, ranks={r['ranks']}): {r['text'][:80]}..."
+            )
 
 
 if __name__ == "__main__":

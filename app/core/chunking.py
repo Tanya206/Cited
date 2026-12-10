@@ -43,14 +43,16 @@ def chunk_body_text(page_text: str, doc_id: str, page_number: int, start_idx: in
     chunks = []
     idx = start_idx
     for chunk_text in splitter.split_text(page_text):
-        chunks.append({
-            "chunk_id": f"{doc_id}_c{idx:04d}",
-            "doc_id": doc_id,
-            "page_number": page_number,
-            "chunk_type": "body_text",
-            "text": chunk_text,
-            "token_count": token_len(chunk_text),
-        })
+        chunks.append(
+            {
+                "chunk_id": f"{doc_id}_c{idx:04d}",
+                "doc_id": doc_id,
+                "page_number": page_number,
+                "chunk_type": "body_text",
+                "text": chunk_text,
+                "token_count": token_len(chunk_text),
+            }
+        )
         idx += 1
     return chunks, idx
 
@@ -98,36 +100,42 @@ def chunk_tables(tables: list[dict], doc_id: str, page_number: int, start_idx: i
             pieces = split_large_table(table["markdown"])
 
         for part_num, piece_text in enumerate(pieces, start=1):
-            chunks.append({
-                "chunk_id": f"{doc_id}_c{idx:04d}",
-                "doc_id": doc_id,
-                "page_number": page_number,
-                "chunk_type": "table",
-                "text": piece_text,
-                "token_count": token_len(piece_text),
-                "source_image_path": table["source_image_path"],
-                "empty_cell_ratio": table["empty_cell_ratio"],
-                "table_part": part_num,
-                "table_part_total": len(pieces),
-            })
+            chunks.append(
+                {
+                    "chunk_id": f"{doc_id}_c{idx:04d}",
+                    "doc_id": doc_id,
+                    "page_number": page_number,
+                    "chunk_type": "table",
+                    "text": piece_text,
+                    "token_count": token_len(piece_text),
+                    "source_image_path": table["source_image_path"],
+                    "empty_cell_ratio": table["empty_cell_ratio"],
+                    "table_part": part_num,
+                    "table_part_total": len(pieces),
+                }
+            )
             idx += 1
 
     return chunks, idx, skipped
+
+
 def chunk_captions(captions: list[dict], doc_id: str, page_number: int, start_idx: int) -> tuple[list[dict], int]:
     """One chunk per caption."""
     chunks = []
     idx = start_idx
     for caption in captions:
-        chunks.append({
-            "chunk_id": f"{doc_id}_c{idx:04d}",
-            "doc_id": doc_id,
-            "page_number": page_number,
-            "chunk_type": "caption",
-            "text": caption["text"],
-            "token_count": token_len(caption["text"]),
-            "refers_to": caption["refers_to"],
-            "number": caption["number"],
-        })
+        chunks.append(
+            {
+                "chunk_id": f"{doc_id}_c{idx:04d}",
+                "doc_id": doc_id,
+                "page_number": page_number,
+                "chunk_type": "caption",
+                "text": caption["text"],
+                "token_count": token_len(caption["text"]),
+                "refers_to": caption["refers_to"],
+                "number": caption["number"],
+            }
+        )
         idx += 1
     return chunks, idx
 
@@ -219,22 +227,25 @@ def chunk_docling_tables(sidecar_path: str) -> tuple[list[dict], int]:
         caption = _head(table["caption"], CAPTION_LIMIT) if table["caption"] else ""
         prefix = f"{caption}\n\n" if caption else ""
         text = prefix + rows
-        pieces = [text] if token_len(text) <= EMBED_LIMIT else [
-            prefix + piece
-            for piece in split_large_table(rows, max_tokens=EMBED_LIMIT - token_len(prefix) - 4)
-        ]
+        pieces = (
+            [text]
+            if token_len(text) <= EMBED_LIMIT
+            else [prefix + piece for piece in split_large_table(rows, max_tokens=EMBED_LIMIT - token_len(prefix) - 4)]
+        )
         for part_num, piece_text in enumerate(pieces, start=1):
-            chunks.append({
-                "chunk_id": f"{doc_id}_d{idx:03d}",
-                "doc_id": doc_id,
-                "page_number": table["page_number"],
-                "chunk_type": "table",
-                "table_source": "docling",
-                "text": piece_text,
-                "token_count": token_len(piece_text),
-                "table_part": part_num,
-                "table_part_total": len(pieces),
-            })
+            chunks.append(
+                {
+                    "chunk_id": f"{doc_id}_d{idx:03d}",
+                    "doc_id": doc_id,
+                    "page_number": table["page_number"],
+                    "chunk_type": "table",
+                    "table_source": "docling",
+                    "text": piece_text,
+                    "token_count": token_len(piece_text),
+                    "table_part": part_num,
+                    "table_part_total": len(pieces),
+                }
+            )
             idx += 1
     return chunks, skipped
 

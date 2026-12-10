@@ -62,10 +62,15 @@ def sweep(rows: list[dict], scorer: str) -> list[dict]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--answers", type=Path, default=Path("eval/answer_runs_v2.jsonl"))
-    parser.add_argument("--ragas", type=Path, nargs="+", default=[
-        Path("eval/results/ragas_full_nemotron-3-ultra_2026-11-24.jsonl"),
-        Path("eval/results/ragas_g63_rescore_2026-12-08.jsonl"),
-    ])
+    parser.add_argument(
+        "--ragas",
+        type=Path,
+        nargs="+",
+        default=[
+            Path("eval/results/ragas_full_nemotron-3-ultra_2026-11-24.jsonl"),
+            Path("eval/results/ragas_g63_rescore_2026-12-08.jsonl"),
+        ],
+    )
     parser.add_argument("--probes", type=Path, default=Path("eval/results/s20_probe_answers_2026-12-08.jsonl"))
     parser.add_argument("--chunks", type=Path, default=Path("data/chunks.jsonl"))
     parser.add_argument("--out", type=Path, default=Path(f"eval/results/support_eval_{date.today().isoformat()}.json"))
@@ -83,15 +88,28 @@ def main() -> None:
         run = json.loads(line)
         if run.get("refused"):
             continue
-        cases.append({"id": run["id"], "answer": run["response"], "premises": run["retrieved_contexts"],
-                      "premise_source": "all 6 reranked contexts", "group": group_of(faithfulness.get(run["id"]))})
+        cases.append(
+            {
+                "id": run["id"],
+                "answer": run["response"],
+                "premises": run["retrieved_contexts"],
+                "premise_source": "all 6 reranked contexts",
+                "group": group_of(faithfulness.get(run["id"])),
+            }
+        )
     for line in args.probes.read_text(encoding="utf-8").splitlines():
         probe = json.loads(line)
         if probe["refused"]:
             continue
-        cases.append({"id": probe["id"], "answer": probe["answer"],
-                      "premises": [chunk_text[cid] for cid in probe["cited_chunk_ids"]],
-                      "premise_source": "cited chunks", "group": f"probe_{probe['id']}"})
+        cases.append(
+            {
+                "id": probe["id"],
+                "answer": probe["answer"],
+                "premises": [chunk_text[cid] for cid in probe["cited_chunk_ids"]],
+                "premise_source": "cited chunks",
+                "group": f"probe_{probe['id']}",
+            }
+        )
 
     nli = None if args.no_nli else NliSupport()
     rows, nli_seconds = [], []
@@ -100,11 +118,18 @@ def main() -> None:
         started = time.perf_counter()
         entail = nli.score(case["answer"], case["premises"]) if nli else {"score": float("nan"), "sentences": []}
         nli_seconds.append(time.perf_counter() - started)
-        rows.append({
-            "id": case["id"], "group": case["group"], "premise_source": case["premise_source"],
-            "faithfulness": faithfulness.get(case["id"]), "lexical": lexical["score"], "nli": entail["score"],
-            "lexical_sentences": lexical["sentences"], "nli_sentences": entail["sentences"],
-        })
+        rows.append(
+            {
+                "id": case["id"],
+                "group": case["group"],
+                "premise_source": case["premise_source"],
+                "faithfulness": faithfulness.get(case["id"]),
+                "lexical": lexical["score"],
+                "nli": entail["score"],
+                "lexical_sentences": lexical["sentences"],
+                "nli_sentences": entail["sentences"],
+            }
+        )
 
     ordered = sorted(nli_seconds)
     report = {
@@ -116,9 +141,14 @@ def main() -> None:
             "The reference label is one LLM judge's faithfulness, not a human label.",
             "Only 2 must-refuse probes were answered in this run (R08, R10); n is tiny.",
         ],
-        "n_by_group": {group: sum(row["group"] == group for row in rows) for group in sorted({r["group"] for r in rows})},
-        "nli_seconds_per_answer": {"p50": round(ordered[len(ordered) // 2], 3), "max": round(ordered[-1], 3),
-                                   "hardware": "owner laptop CPU, single process"},
+        "n_by_group": {
+            group: sum(row["group"] == group for row in rows) for group in sorted({r["group"] for r in rows})
+        },
+        "nli_seconds_per_answer": {
+            "p50": round(ordered[len(ordered) // 2], 3),
+            "max": round(ordered[-1], 3),
+            "hardware": "owner laptop CPU, single process",
+        },
         "sweep_lexical": sweep(rows, "lexical"),
         "sweep_nli": None if args.no_nli else sweep(rows, "nli"),
         "rows": rows,

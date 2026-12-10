@@ -11,5 +11,5 @@ for table in doc.tables:
     print(f"\n=== page {page_no} ===")
     try:
         print(table.export_to_markdown(doc=doc))
-    except TypeError:            # older versions take no argument
+    except TypeError:  # older versions take no argument
         print(table.export_to_markdown())

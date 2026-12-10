@@ -46,10 +46,7 @@ def main() -> None:
     print(f"\nCandidate chunks: {len(candidates)}")
     for chunk in candidates:
         excerpt = normalize(chunk["text"])[: args.max_chars]
-        print(
-            f"\n[{chunk['chunk_id']}] {chunk['doc_id']} p.{chunk['page_number']} "
-            f"({chunk['chunk_type']})\n{excerpt}"
-        )
+        print(f"\n[{chunk['chunk_id']}] {chunk['doc_id']} p.{chunk['page_number']} ({chunk['chunk_type']})\n{excerpt}")
 
 
 if __name__ == "__main__":

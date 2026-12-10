@@ -84,11 +84,13 @@ def sanity_check(index_dir: str) -> None:
     ]
 
     for query in test_queries:
-        print(f"\nQuery: \"{query}\"")
+        print(f'\nQuery: "{query}"')
         results = bm25_search(retriever, chunk_id_map, query, k=5)
         for r in results:
-            print(f"  {r['rank']}. [{r['chunk_type']}] {r['doc_id'][:40]} p.{r['page_number']} "
-                  f"(score={r['bm25_score']:.2f}): {r['text'][:80]}...")
+            print(
+                f"  {r['rank']}. [{r['chunk_type']}] {r['doc_id'][:40]} p.{r['page_number']} "
+                f"(score={r['bm25_score']:.2f}): {r['text'][:80]}..."
+            )
 
 
 if __name__ == "__main__":

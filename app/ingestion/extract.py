@@ -37,6 +37,7 @@ ROMAN_VALUES = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
 # (captions, neighbouring rows, cut-off columns) stay in the body.
 TABLE_BLOCK_INSIDE_RATIO = 0.8
 
+
 def parse_caption_number(label: str) -> int:
     """Convert '3' or 'IV' to an int."""
     if label.isdigit():
@@ -45,11 +46,12 @@ def parse_caption_number(label: str) -> int:
     for character in reversed(label.upper()):
         value = ROMAN_VALUES[character]
         if value < previous:
-            total -= value      # the I in IV
+            total -= value  # the I in IV
         else:
             total += value
             previous = value
     return total
+
 
 def boxes_overlap(
     first: tuple[float, float, float, float],
@@ -59,12 +61,8 @@ def boxes_overlap(
     ax0, ay0, ax1, ay1 = first
     bx0, by0, bx1, by1 = second
 
-    return not (
-        ax1 <= bx0
-        or bx1 <= ax0
-        or ay1 <= by0
-        or by1 <= ay0
-    )
+    return not (ax1 <= bx0 or bx1 <= ax0 or ay1 <= by0 or by1 <= ay0)
+
 
 def overlap_fraction(
     block_box: tuple[float, float, float, float],
@@ -78,6 +76,7 @@ def overlap_fraction(
     if width <= 0 or height <= 0:
         return 0.0
     return (width * height) / max((ax1 - ax0) * (ay1 - ay0), 1e-6)
+
 
 def is_header_numeric(header_row: list[Any]) -> bool:
     """True when no header cell contains a word (two or more letters).
@@ -104,8 +103,7 @@ def remove_table_blocks(
         block
         for block in blocks
         if not any(
-            overlap_fraction((block[0], block[1], block[2], block[3]), table_bbox)
-            >= TABLE_BLOCK_INSIDE_RATIO
+            overlap_fraction((block[0], block[1], block[2], block[3]), table_bbox) >= TABLE_BLOCK_INSIDE_RATIO
             for table_bbox in table_bboxes
         )
     ]
@@ -113,11 +111,7 @@ def remove_table_blocks(
 
 def clean_text(text: str) -> str:
     """Remove unprintable control characters while preserving line breaks."""
-    return "".join(
-        character
-        for character in text
-        if character == "\n" or ord(character) >= 0x20
-    )
+    return "".join(character for character in text if character == "\n" or ord(character) >= 0x20)
 
 
 def order_blocks(blocks: list[tuple[Any, ...]], page_width: float) -> list[tuple[Any, ...]]:
@@ -131,10 +125,7 @@ def order_blocks(blocks: list[tuple[Any, ...]], page_width: float) -> list[tuple
         return []
 
     midpoint = page_width / 2
-    wide_blocks = [
-        block for block in blocks
-        if (block[2] - block[0]) > 0.6 * page_width
-    ]
+    wide_blocks = [block for block in blocks if (block[2] - block[0]) > 0.6 * page_width]
 
     # A page dominated by wide blocks is treated as single-column.
     if len(wide_blocks) > len(blocks) * 0.5:
@@ -146,14 +137,8 @@ def order_blocks(blocks: list[tuple[Any, ...]], page_width: float) -> list[tuple
 
     first_column_y = min(block[1] for block in narrow_blocks)
 
-    top_wide_blocks = [
-        block for block in wide_blocks
-        if block[3] <= first_column_y
-    ]
-    remaining_wide_blocks = [
-        block for block in wide_blocks
-        if block not in top_wide_blocks
-    ]
+    top_wide_blocks = [block for block in wide_blocks if block[3] <= first_column_y]
+    remaining_wide_blocks = [block for block in wide_blocks if block not in top_wide_blocks]
 
     left_column = sorted(
         [block for block in narrow_blocks if block[0] < midpoint],
@@ -181,10 +166,7 @@ def escape_markdown_cell(value: Any) -> str:
 def rows_to_markdown(rows: list[list[Any]]) -> str:
     """Convert extracted table rows into a rectangular Markdown table."""
     column_count = max(len(row) for row in rows)
-    normalized_rows = [
-        list(row) + [""] * (column_count - len(row))
-        for row in rows
-    ]
+    normalized_rows = [list(row) + [""] * (column_count - len(row)) for row in rows]
 
     header = normalized_rows[0]
     lines = [
@@ -193,11 +175,10 @@ def rows_to_markdown(rows: list[list[Any]]) -> str:
     ]
 
     for row in normalized_rows[1:]:
-        lines.append(
-            "| " + " | ".join(escape_markdown_cell(cell) for cell in row) + " |"
-        )
+        lines.append("| " + " | ".join(escape_markdown_cell(cell) for cell in row) + " |")
 
     return "\n".join(lines)
+
 
 def expand_multiline_rows(rows: list[list[Any]]) -> tuple[list[list[Any]], bool]:
     """
@@ -211,21 +192,14 @@ def expand_multiline_rows(rows: list[list[Any]]) -> tuple[list[list[Any]], bool]
     repair_applied = False
 
     for row in rows:
-        cell_lines = [
-            str(cell or "").splitlines() or [""]
-            for cell in row
-        ]
+        cell_lines = [str(cell or "").splitlines() or [""] for cell in row]
 
         non_empty_line_counts = [
-            len(lines)
-            for cell, lines in zip(row, cell_lines, strict=True)
-            if str(cell or "").strip()
+            len(lines) for cell, lines in zip(row, cell_lines, strict=True) if str(cell or "").strip()
         ]
 
         should_expand = (
-            len(non_empty_line_counts) >= 3
-            and len(set(non_empty_line_counts)) == 1
-            and non_empty_line_counts[0] > 1
+            len(non_empty_line_counts) >= 3 and len(set(non_empty_line_counts)) == 1 and non_empty_line_counts[0] > 1
         )
 
         if not should_expand:
@@ -235,12 +209,7 @@ def expand_multiline_rows(rows: list[list[Any]]) -> tuple[list[list[Any]], bool]
         row_count = non_empty_line_counts[0]
 
         for row_index in range(row_count):
-            repaired_rows.append(
-                [
-                    lines[row_index] if row_index < len(lines) else ""
-                    for lines in cell_lines
-                ]
-            )
+            repaired_rows.append([lines[row_index] if row_index < len(lines) else "" for lines in cell_lines])
 
         repair_applied = True
 
@@ -273,44 +242,33 @@ def extract_tables(
         try:
             rows = table.extract()
         except Exception as error:
-            message = (
-                f"page {page_number}, candidate {extraction_index}: "
-                f"table extraction failed: {error}"
-            )
+            message = f"page {page_number}, candidate {extraction_index}: table extraction failed: {error}"
             logger.warning(message)
             warnings.append(message)
             continue
 
         if not rows or len(rows) < 2:
             warnings.append(
-                f"page {page_number}, candidate {extraction_index}: "
-                "ignored because fewer than two rows were extracted"
+                f"page {page_number}, candidate {extraction_index}: ignored because fewer than two rows were extracted"
             )
             continue
 
         rows, row_repair_applied = expand_multiline_rows(rows)
         header_is_numeric = is_header_numeric(rows[0])
 
-
-
         all_cells = [cell for row in rows for cell in row]
-        #what percentage of cells are empty or whitespace only
-        empty_cell_ratio = sum(
-            1 for cell in all_cells if not cell or not str(cell).strip()
-        ) / max(len(all_cells), 1)
-        #does any cell contain unusually many lines, which may indicate a multi-row cell that was not split
-        max_lines_in_cell = max(
-            str(cell or "").count("\n") + 1
-            for cell in all_cells
-        )
-        #decides whether extraction looks suspicious based on empty cell ratio, max lines in a cell, or whether row repair was applied
+        # what percentage of cells are empty or whitespace only
+        empty_cell_ratio = sum(1 for cell in all_cells if not cell or not str(cell).strip()) / max(len(all_cells), 1)
+        # does any cell contain unusually many lines, which may indicate a multi-row cell that was not split
+        max_lines_in_cell = max(str(cell or "").count("\n") + 1 for cell in all_cells)
+        # decides whether extraction looks suspicious based on empty cell ratio, max lines in a cell, or whether row repair was applied
         is_suspicious = (
             empty_cell_ratio > TABLE_EMPTY_CELL_THRESHOLD
             or max_lines_in_cell > 3
             or row_repair_applied
             or header_is_numeric
         )
-        #Importantly, we do not reject suspicious tables. It keeps them but records a warning.
+        # Importantly, we do not reject suspicious tables. It keeps them but records a warning.
         if is_suspicious:
             warnings.append(
                 f"page {page_number}, candidate {extraction_index}: "
@@ -324,10 +282,10 @@ def extract_tables(
             f"{doc_id}_p{page_number}_table{extraction_index}.png",
         )
         page.get_pixmap(
-            clip=pymupdf.Rect(table.bbox), #table.bbox gives table's coordinates on the page.
+            clip=pymupdf.Rect(table.bbox),  # table.bbox gives table's coordinates on the page.
             dpi=150,
         ).save(crop_path)
-        #storing the final table information in a dictionary.
+        # storing the final table information in a dictionary.
         tables.append(
             {
                 "element_type": "table",
@@ -364,11 +322,7 @@ def extract_captions_and_body(
         captions.append(
             {
                 "element_type": "caption",
-                "refers_to": (
-                    "figure"
-                    if match.group(1).lower().startswith("fig")
-                    else "table"
-                ),
+                "refers_to": ("figure" if match.group(1).lower().startswith("fig") else "table"),
                 "number": parse_caption_number(match.group(2)),
                 "text": text,
                 "bbox": [block[0], block[1], block[2], block[3]],
@@ -385,24 +339,19 @@ def has_equation_hint(body_text: str) -> bool:
     This is not equation extraction. It only determines whether retaining a
     full-page crop may help a user inspect an equation in the original layout.
     """
-    return bool(
-        EQUATION_NUMBER_RE.search(body_text)
-        and MATH_TOKEN_RE.search(body_text)
-    )
+    return bool(EQUATION_NUMBER_RE.search(body_text) and MATH_TOKEN_RE.search(body_text))
 
-#detects whether a PDF page might be a scanned page that needs OCR review.
+
+# detects whether a PDF page might be a scanned page that needs OCR review.
 def is_likely_scanned(
     page: pymupdf.Page,
     body_blocks: list[tuple[Any, ...]],
 ) -> bool:
     """Flag, but do not reject, pages that may require later OCR review."""
-    text_character_count = sum(
-        len(clean_text(block[4])) for block in body_blocks
-    )
+    text_character_count = sum(len(clean_text(block[4])) for block in body_blocks)
 
     has_large_image = any(
-        rectangle.width * rectangle.height
-        > 0.5 * page.rect.width * page.rect.height
+        rectangle.width * rectangle.height > 0.5 * page.rect.width * page.rect.height
         for image in page.get_images(full=True)
         for rectangle in page.get_image_rects(image[0])
     )
@@ -436,15 +385,10 @@ def extract_document(
             # Embedded image objects are often figure fragments, not logical figures.
             # Keep captions and preserve the complete source page instead.
             figures = []
-            has_figure_caption = any(
-                caption["refers_to"] == "figure"
-                for caption in captions
-            )
+            has_figure_caption = any(caption["refers_to"] == "figure" for caption in captions)
 
             ordered_body_blocks = order_blocks(body_blocks, page.rect.width)
-            body_text = "\n".join(
-                clean_text(block[4]) for block in ordered_body_blocks
-            ).strip()
+            body_text = "\n".join(clean_text(block[4]) for block in ordered_body_blocks).strip()
 
             equation_hint = has_equation_hint(body_text)
             scanned_hint = is_likely_scanned(page, body_blocks)
@@ -522,14 +466,8 @@ def sanity_check(structured_dir: str) -> None:
         ) as input_file:
             document = json.load(input_file)
 
-        word_count = sum(
-            len(page["body_text"].split())
-            for page in document["pages"]
-        )
-        table_count = sum(
-            len(page["tables"])
-            for page in document["pages"]
-        )
+        word_count = sum(len(page["body_text"].split()) for page in document["pages"])
+        table_count = sum(len(page["tables"]) for page in document["pages"])
         suspicious_tables = [
             (
                 page["page_number"],
@@ -540,15 +478,8 @@ def sanity_check(structured_dir: str) -> None:
             for table in page["tables"]
             if table["is_suspicious"]
         ]
-        scanned_pages = [
-            page["page_number"]
-            for page in document["pages"]
-            if page["is_likely_scanned"]
-        ]
-        warning_count = sum(
-            len(page["extraction_warnings"])
-            for page in document["pages"]
-        )
+        scanned_pages = [page["page_number"] for page in document["pages"] if page["is_likely_scanned"]]
+        warning_count = sum(len(page["extraction_warnings"]) for page in document["pages"])
 
         flags = []
         if word_count < 500:
@@ -604,5 +535,3 @@ if __name__ == "__main__":
 
     print()
     sanity_check("data/extracted_structured")
-
-

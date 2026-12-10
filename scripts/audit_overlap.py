@@ -2,6 +2,7 @@
 
 Run from the repo root: python -m scripts.audit_overlap
 """
+
 import glob
 import json
 
@@ -20,12 +21,11 @@ for path in sorted(glob.glob("data/extracted_structured/*.json")):
         blocks = pdf[page_data["page_number"] - 1].get_text("blocks")
         for table in usable:
             for block in blocks:
-                if block[6] != 0:          # skip image blocks
+                if block[6] != 0:  # skip image blocks
                     continue
                 fraction = overlap_fraction(block[:4], table["bbox"])
                 if 0 < fraction < TABLE_BLOCK_INSIDE_RATIO:  # touches the table but is kept in the body
                     risky += 1
                     text = " ".join(block[4].split())[:110]
-                    print(f"{doc['doc_id'][:30]:<30} p{page_data['page_number']:<3} "
-                          f"{fraction:.2f}  {text}")
+                    print(f"{doc['doc_id'][:30]:<30} p{page_data['page_number']:<3} {fraction:.2f}  {text}")
 print(f"\nPartially overlapping blocks (kept in the body since the 2026-11-12 fix): {risky}")

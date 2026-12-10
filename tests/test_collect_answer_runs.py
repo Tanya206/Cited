@@ -11,9 +11,7 @@ def _response(body: str) -> requests.Response:
 
 
 def test_rate_limit_delay_is_parsed() -> None:
-    response = _response(
-        "rate_limit_exceeded: Please try again in 2m31.632s."
-    )
+    response = _response("rate_limit_exceeded: Please try again in 2m31.632s.")
 
     # 151.632 s rounds up: waiting less than the provider asked for just earns another 429.
     assert _rate_limit_wait_seconds(response) == 152
@@ -65,8 +63,9 @@ def _run(monkeypatch, responses, wait=True, max_wait=900):
     slept = []
     monkeypatch.setattr(collector.requests, "post", lambda *a, **k: queue.pop(0))
     monkeypatch.setattr(collector.time, "sleep", slept.append)
-    args = SimpleNamespace(base_url="http://x", retrieve_k=20, rerank_k=6,
-                           wait_for_rate_limit=wait, max_wait_seconds=max_wait)
+    args = SimpleNamespace(
+        base_url="http://x", retrieve_k=20, rerank_k=6, wait_for_rate_limit=wait, max_wait_seconds=max_wait
+    )
     payload, client = collector._post_with_accounting(args, {"id": "G1", "question": "q?"})
     return payload, client, slept
 

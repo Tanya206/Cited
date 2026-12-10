@@ -10,8 +10,10 @@ from app.api import routes
 from app.core.support import lexical_support, premise_windows, split_sentences
 
 NERF_CHUNK = "We compare against PointNet on ScanNet semantic segmentation of indoor point clouds."
-NERF_ANSWER = ("NeRF represents a 3D scene as a continuous volumetric function that maps 3D coordinates "
-               "and viewing direction to color and density.")
+NERF_ANSWER = (
+    "NeRF represents a 3D scene as a continuous volumetric function that maps 3D coordinates "
+    "and viewing direction to color and density."
+)
 
 
 def test_answer_from_model_knowledge_scores_low():
@@ -58,7 +60,10 @@ def _app(monkeypatch, answer_text, chunk_text):
     app = FastAPI()
     app.include_router(routes.router)
     app.state.services = SimpleNamespace(
-        collection=None, embed_model=None, bm25_retriever=None, chunk_id_map=[],
+        collection=None,
+        embed_model=None,
+        bm25_retriever=None,
+        chunk_id_map=[],
         reranker=SimpleNamespace(rerank=lambda query, candidates, top_k: candidates),
     )
     return TestClient(app)
@@ -75,8 +80,11 @@ def test_api_refuses_an_unsupported_answer_and_logs_why(monkeypatch, tmp_path):
 
 def test_api_keeps_a_supported_answer(monkeypatch):
     chunk = "SimCLR uses a contrastive loss between two augmented views of the same image."
-    body = _app(monkeypatch, "SimCLR uses a contrastive loss between two augmented views.", chunk).post(
-        "/answer", json={"query": "What loss does SimCLR use?"}).json()
+    body = (
+        _app(monkeypatch, "SimCLR uses a contrastive loss between two augmented views.", chunk)
+        .post("/answer", json={"query": "What loss does SimCLR use?"})
+        .json()
+    )
     assert body["refused"] is False and body["refusal_reason"] is None and body["support_score"] >= 0.4
 
 

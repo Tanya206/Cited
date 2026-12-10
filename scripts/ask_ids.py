@@ -25,8 +25,9 @@ def main() -> None:
             body = json.dumps({"query": items[item_id]["question"]}).encode()
             for _attempt in range(6):
                 try:
-                    request = urllib.request.Request(f"{args.base_url}/answer", data=body,
-                                                     headers={"Content-Type": "application/json"})
+                    request = urllib.request.Request(
+                        f"{args.base_url}/answer", data=body, headers={"Content-Type": "application/json"}
+                    )
                     payload = json.load(urllib.request.urlopen(request, timeout=120))
                     break
                 except urllib.error.HTTPError as error:
@@ -35,11 +36,18 @@ def main() -> None:
                     time.sleep(int(error.headers.get("Retry-After") or 15))
             else:  # six 503s in a row: stop rather than save the previous item's payload
                 raise SystemExit(f"{item_id}: still rate limited after 6 attempts")
-            record = {"id": item_id, "response": payload["answer"], "refused": payload["refused"],
-                      "refusal_reason": payload.get("refusal_reason"), "support_score": payload.get("support_score"),
-                      "cited_chunk_ids": [c["chunk_id"] for c in payload["citations"]],
-                      "generator_model": payload.get("generator_model"), "prompt_version": payload.get("prompt_version"),
-                      "usage": payload.get("usage"), "collected_on": date.today().isoformat()}
+            record = {
+                "id": item_id,
+                "response": payload["answer"],
+                "refused": payload["refused"],
+                "refusal_reason": payload.get("refusal_reason"),
+                "support_score": payload.get("support_score"),
+                "cited_chunk_ids": [c["chunk_id"] for c in payload["citations"]],
+                "generator_model": payload.get("generator_model"),
+                "prompt_version": payload.get("prompt_version"),
+                "usage": payload.get("usage"),
+                "collected_on": date.today().isoformat(),
+            }
             handle.write(json.dumps(record, ensure_ascii=False) + "\n")
             print(item_id, record["refused"], record["refusal_reason"], record["response"][:100])
 

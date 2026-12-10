@@ -16,5 +16,6 @@ def inspect(doc_id, page_number, table_index):
     print(f"\nMarkdown:\n{table['markdown']}")
     os.startfile(table["source_image_path"])
 
+
 if __name__ == "__main__":
     inspect(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]))

@@ -18,16 +18,36 @@ def test_p99_only_with_enough_requests():
 
 
 def _row(item_id, generate_ms, wait_s=0.0, timed=True):
-    row = {"id": item_id, "generator_model": "m", "prompt_version": "answer_v1",
-           "generator_usage": {"prompt_tokens": 2500, "completion_tokens": 300, "reasoning_tokens": 200,
-                               "total_tokens": 2800, "provider_calls": 1},
-           "load": {"pattern": "sequential"}}
+    row = {
+        "id": item_id,
+        "generator_model": "m",
+        "prompt_version": "answer_v1",
+        "generator_usage": {
+            "prompt_tokens": 2500,
+            "completion_tokens": 300,
+            "reasoning_tokens": 200,
+            "total_tokens": 2800,
+            "provider_calls": 1,
+        },
+        "load": {"pattern": "sequential"},
+    }
     if timed:
-        row["server_timings_ms"] = {"validate_ms": 0.1, "retrieve_ms": 80.0, "rerank_ms": 300.0,
-                                    "generate_ms": generate_ms, "total_ms": generate_ms + 381}
-        row["client"] = {"attempts": 2 if wait_s else 1, "rate_limit_waits": 1 if wait_s else 0,
-                         "rate_limit_wait_s": wait_s, "error_retries": 0, "error_backoff_s": 0.0,
-                         "failed_attempts_s": 0.0, "successful_request_ms": generate_ms + 400}
+        row["server_timings_ms"] = {
+            "validate_ms": 0.1,
+            "retrieve_ms": 80.0,
+            "rerank_ms": 300.0,
+            "generate_ms": generate_ms,
+            "total_ms": generate_ms + 381,
+        }
+        row["client"] = {
+            "attempts": 2 if wait_s else 1,
+            "rate_limit_waits": 1 if wait_s else 0,
+            "rate_limit_wait_s": wait_s,
+            "error_retries": 0,
+            "error_backoff_s": 0.0,
+            "failed_attempts_s": 0.0,
+            "successful_request_ms": generate_ms + 400,
+        }
     return row
 
 

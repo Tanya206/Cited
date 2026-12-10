@@ -55,10 +55,18 @@ def resolve_judge(env: Mapping[str, str], generator) -> dict:
             "A partial judge configuration could send one provider's key to another provider."
         )
     if present:
-        return {"api_key": env["RAGAS_API_KEY"], "base_url": env["RAGAS_BASE_URL"],
-                "model": env["RAGAS_MODEL"], "shares_generator_quota": False}
-    return {"api_key": generator.api_key, "base_url": generator.base_url,
-            "model": generator.model, "shares_generator_quota": True}
+        return {
+            "api_key": env["RAGAS_API_KEY"],
+            "base_url": env["RAGAS_BASE_URL"],
+            "model": env["RAGAS_MODEL"],
+            "shares_generator_quota": False,
+        }
+    return {
+        "api_key": generator.api_key,
+        "base_url": generator.base_url,
+        "model": generator.model,
+        "shares_generator_quota": True,
+    }
 
 
 def completed_pairs(path: Path) -> set[tuple[str, str]]:
@@ -179,8 +187,12 @@ def main() -> None:
 
     counter = _usage_counter()
     evaluator = ChatOpenAI(
-        model=judge["model"], api_key=judge["api_key"], base_url=judge["base_url"], temperature=0,
-        max_tokens=int(os.getenv("RAGAS_MAX_TOKENS", "4096")), callbacks=[counter],
+        model=judge["model"],
+        api_key=judge["api_key"],
+        base_url=judge["base_url"],
+        temperature=0,
+        max_tokens=int(os.getenv("RAGAS_MAX_TOKENS", "4096")),
+        callbacks=[counter],
     )
     llm = LangchainLLMWrapper(evaluator)
     embedding_model = os.getenv("RAGAS_EMBEDDING_MODEL", EMBEDDING_MODEL_DEFAULT)
@@ -188,9 +200,7 @@ def main() -> None:
     metrics = {
         "faithfulness": Faithfulness(llm=llm),
         "llm_context_precision_without_reference": LLMContextPrecisionWithoutReference(llm=llm),
-        "answer_relevancy": ResponseRelevancy(
-            llm=llm, strictness=int(os.getenv("RAGAS_RELEVANCY_STRICTNESS", "1"))
-        ),
+        "answer_relevancy": ResponseRelevancy(llm=llm, strictness=int(os.getenv("RAGAS_RELEVANCY_STRICTNESS", "1"))),
         "context_recall": LLMContextRecall(llm=llm),
     }
     run_config = RunConfig(
@@ -217,8 +227,12 @@ def main() -> None:
                 # become a NaN that looks like a score. Finished pairs are already saved.
                 try:
                     result = evaluate(
-                        dataset=EvaluationDataset(samples=[sample]), metrics=[metrics[name]], llm=llm,
-                        embeddings=embeddings, run_config=run_config, raise_exceptions=True,
+                        dataset=EvaluationDataset(samples=[sample]),
+                        metrics=[metrics[name]],
+                        llm=llm,
+                        embeddings=embeddings,
+                        run_config=run_config,
+                        raise_exceptions=True,
                         show_progress=False,
                     )
                 except openai.NotFoundError as error:
@@ -245,8 +259,10 @@ def main() -> None:
                 }
                 handle.write(json.dumps(record, ensure_ascii=False) + "\n")
                 handle.flush()
-                print(f"{row['id']} {name}: {score:.3f} ({counter.calls} calls, "
-                      f"{counter.prompt_tokens}+{counter.completion_tokens} tokens)")
+                print(
+                    f"{row['id']} {name}: {score:.3f} ({counter.calls} calls, "
+                    f"{counter.prompt_tokens}+{counter.completion_tokens} tokens)"
+                )
 
 
 if __name__ == "__main__":

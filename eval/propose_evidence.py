@@ -29,10 +29,7 @@ COVERAGE_FLOOR = 0.30
 
 
 def content_words(text: str) -> set[str]:
-    return {
-        word for word in re.findall(r"[a-z0-9]+", text.lower())
-        if len(word) > 2 and word not in STOP_WORDS
-    }
+    return {word for word in re.findall(r"[a-z0-9]+", text.lower()) if len(word) > 2 and word not in STOP_WORDS}
 
 
 def target_numbers(text: str) -> list[str]:
@@ -111,9 +108,7 @@ def propose(item: dict, chunks_by_page: dict, min_length: int = 40) -> list[dict
                 "page_number": int(page),
                 "verified": verified,
                 # A numeric answer is only evidenced if the figure is present.
-                "missing_numbers": [
-                    n for n in ref_numbers if n not in quote
-                ],
+                "missing_numbers": [n for n in ref_numbers if n not in quote],
             }
         )
     return results
@@ -133,10 +128,7 @@ def main() -> None:
     for chunk in chunks:
         chunks_by_page[(chunk["doc_id"], chunk["page_number"])].append(chunk)
 
-    todo = [
-        item for item in dataset["items"]
-        if not item["expects_refusal"] and not item.get("evidence")
-    ]
+    todo = [item for item in dataset["items"] if not item["expects_refusal"] and not item.get("evidence")]
 
     lines = [
         "# Evidence Review — golden dataset",
@@ -155,9 +147,7 @@ def main() -> None:
     for item in todo:
         proposals = propose(item, chunks_by_page)
         ref_numbers = target_numbers(item["reference_answer"])
-        numbers_present = bool(ref_numbers) and not any(
-            p.get("missing_numbers") for p in proposals
-        )
+        numbers_present = bool(ref_numbers) and not any(p.get("missing_numbers") for p in proposals)
         verdict = "ok"
         if any(p["quote"] is None for p in proposals):
             verdict = "NO-CANDIDATE"
@@ -204,7 +194,8 @@ def main() -> None:
     # Verify every emitted quote against the validator's own test.
     all_proposals = [propose(i, chunks_by_page) for i in todo]
     failures = [
-        i["id"] for i, props in zip(todo, all_proposals, strict=True)
+        i["id"]
+        for i, props in zip(todo, all_proposals, strict=True)
         if any(not p.get("verified", False) for p in props)
     ]
     print(f"Containment-verification failures: {len(failures)} {failures}")

@@ -8,8 +8,16 @@ def test_nearest_rank_percentiles():
 
 
 def _rec(status=200, refused=False, reason=None, citations=1, total=100.0, usage=None, error=None):
-    return {"ts": "2026-12-08T00:00:00", "status": status, "refused": refused, "refusal_reason": reason,
-            "citations": citations, "timings_ms": {"total_ms": total}, "usage": usage or {}, "error": error}
+    return {
+        "ts": "2026-12-08T00:00:00",
+        "status": status,
+        "refused": refused,
+        "refusal_reason": reason,
+        "citations": citations,
+        "timings_ms": {"total_ms": total},
+        "usage": usage or {},
+        "error": error,
+    }
 
 
 def test_rates_are_computed_over_the_right_denominators():

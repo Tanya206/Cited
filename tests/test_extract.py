@@ -11,6 +11,7 @@ def test_ieee_table_caption_matches():
     assert CAPTION_RE.match("TABLE III: Ablation studies on Lcon.")
     assert CAPTION_RE.match("Fig. 2: Effect of continuity loss.")
 
+
 # --- Overlap rule and decision D4: never silently remove text -------------------
 
 from app.ingestion.extract import (  # noqa: E402

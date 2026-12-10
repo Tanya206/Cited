@@ -56,9 +56,7 @@ class AnswerPrompt:
         return self.evidence_separator.join(parts)
 
     def render_answer(self, question: str, chunks: list[dict]) -> str:
-        return self.answer.substitute(
-            refusal=self.refusal, question=question, evidence=self.render_evidence(chunks)
-        )
+        return self.answer.substitute(refusal=self.refusal, question=question, evidence=self.render_evidence(chunks))
 
     def render_repair(self, prompt: str, allowed_ids: str) -> str:
         return self.repair.substitute(prompt=prompt, allowed_ids=allowed_ids, refusal=self.refusal)
