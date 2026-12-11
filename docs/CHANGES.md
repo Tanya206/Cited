@@ -595,3 +595,40 @@ and keep the README.
   - Not verified: the first Linux CI run (owner pushes).
 - **Found:** S27 ligatures in half the real index (High), S28 abstract order on two-column first
   pages.
+
+## 2026-12-11: 5E CI corpus v2: longer papers, answers deeper in the paper, per-retriever checks
+
+- **Problem:** the owner declined to push the first corpus. Papers were 2-4 pages (39 pages), 21 of
+  40 answers were on page 1, and the served pipeline scored 38/40, against 48/60 on the real corpus.
+  That was too easy to measure change.
+  Also, the bge query-prefix break passed the gate (S29).
+- **Options:**
+  - Keep the corpus and document the limits. Rejected by the owner.
+  - Add more papers. Rejected: more short papers keeps the page-1 skew.
+  - Lengthen each paper with the parts real papers have, and move questions deeper. Chosen.
+- **Change, papers:**
+  - every paper now has ablation, per-class, analysis and discussion sections;
+  - appendices with hyperparameter tables;
+  - reference lists of 14-36 entries;
+  - one page-1 overview figure in four two-column papers;
+  - 4-5 pages each, 65 pages in total;
+  - 66 tables: 57 grid, 9 booktabs;
+  - 26 figures;
+  - 76 Docling tables (66 embeddable).
+- **Change, questions:** 15 of 40 replaced (same IDs and categories) by questions on pages 2-5.
+  - Several avoid the paper's name or wording.
+  - Several have a trap where another paper repeats the number.
+  - Answer pages 1/2/3/4/5: 7/13/9/9/2 (was 21/13/6/0/0).
+- **Change, gate:**
+  - new vector@6 and bm25@6 page-hit checks;
+  - `scripts/ci_gate_breaks.py` commits the red-build script;
+  - `make_ci_corpus.py --check` compares page text, not bytes.
+- **Verification (Windows 11, Python 3.14):**
+  - Baseline: served @6 33/40 page hits, MRR 0.563; pool @20 36/40; vector @6 31/40; BM25 @6
+    34/40; 332 chunks, mean 133.6 tokens.
+  - Two runs gave identical per-item scores.
+  - All four deliberate breaks fail: shuffled RRF 28/40; BM25 dropped 29/40; 50-token chunks fail
+    on index shape (page hits rose to 35/40); prefix removed fails on vector@6 (27/40).
+  - `pytest`: 115 passed. `ruff check` and `ruff format --check` clean.
+- **Invalidates:** the 2026-12-10 baseline and red-build numbers (kept as history).
+- **Not verified:** the first Linux CI run.

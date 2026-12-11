@@ -3,7 +3,7 @@
 Rewritten at the end of every session. Read this first, then the last entries of
 `docs/CHANGES.md` and `docs/GAPS.md`.
 
-**Last updated:** 2026-12-10 (day 3 of the 3-day plan; behind by about a day)
+**Last updated:** 2026-12-11 (behind the 3-day plan by about a day and a half)
 **Branches (committed, not pushed):** `ws/5d-finish` (from main after PR #11) and
 `ws/5f-docling` stacked on it. Push and merge `ws/5d-finish` first.
 
@@ -19,7 +19,7 @@ keep the README.
 |---|---|---|
 | 1 (8 Dec) | G63; S20; rest of 5D (load run, report, runbook, drill); 5F Docling | done: Docling default (table answers 15/29 -> 21/29, v1 page hit 48/60 unchanged, p = 0.109) |
 | 2 (9 Dec) | S25 fix on `ws/5f-docling` (owner asked before opening the 5F PR); then 5E CI (lint, lock, synthetic fixture gate, red-build proof) | S25 done: 0 truncated chunks, index 3,031, table answers 21/29, v1 page hit 48/60. 5E next |
-| 3 (10 Dec) | 5E CI (moved from day 2): ruff, synthetic-corpus retrieval gate, red-build proof | done on `ws/5e-ci`, not pushed; tolerance and first Linux run pending |
+| 3 (10-11 Dec) | 5E CI (moved from day 2): ruff, synthetic-corpus retrieval gate, red-build proof; corpus v2 (4-5 page papers, answers spread over pages) after owner review | done on `ws/5e-ci`, not pushed; tolerance and first Linux run pending |
 | 4 (11 Dec) | S27 ligature fix (proposal, G3); 5G Docker and AWS checklist; 5I README | |
 
 ## Done today (evidence in `docs/CHANGES.md`)
