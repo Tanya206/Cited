@@ -65,7 +65,35 @@ sections:
       - figure:
           caption: "Qualitative results on Meridian-27 before and after CRF refinement."
           height: 110
-  - heading: "5 Conclusion"
+  - heading: "5 Analysis"
+    blocks:
+      - subheading: "5.1 Loss weights"
+      - >-
+        Equation 1 weights the three correspondence terms. Table 3 shows that the nearest-neighbour term
+        carries most of the gain, but a small weight on random pairs still helps: random partners supply
+        negatives that keep segment codes of different classes apart.
+      - table:
+          caption: "Weights of the self, neighbour and random terms on Kestrel-6."
+          style: grid
+          header: ["Self", "Neighbour", "Random", "Acc"]
+          rows:
+            - ["1.0", "0.0", "0.0", "66.2"]
+            - ["1.0", "1.0", "0.0", "70.6"]
+            - ["1.0", "0.7", "0.3", "71.4"]
+            - ["1.0", "0.5", "0.5", "70.9"]
+      - subheading: "5.2 Runtime"
+      - >-
+        On a data-centre GPU, Saffron processes a 512 by 512 tile in 95 ms before refinement: 88 ms in the
+        frozen ViT-B/8 backbone, 5 ms in the head and 2 ms for cluster assignment. The CRF adds 40 ms with
+        10 iterations. With 5 iterations it adds 21 ms and accuracy is 71.2%; with 20 iterations accuracy
+        does not change.
+      - subheading: "5.3 CRF parameters"
+      - >-
+        The pairwise term uses a colour bandwidth of 13 and a position bandwidth of 80 pixels, tuned on 100
+        Kestrel-6 training tiles. The same values are used for Meridian-27 and Cobblestone-19. Refinement
+        helps most where the head's 8-pixel patches straddle a boundary, and slightly hurts thin classes
+        such as poles, which the CRF tends to absorb into their surroundings.
+  - heading: "6 Conclusion"
     blocks:
       - >-
         Mining neighbours for cross-image correspondence is a simple change with a large effect. The CRF
@@ -74,6 +102,19 @@ references:
   - "Anonymous. Lantern: self-distilled vision transformer features for unsupervised segmentation. Synthetic Conference on Vision, 2021."
   - "Anonymous. Basalt: masked autoencoding pretraining for aerial imagery. Synthetic Conference on Remote Sensing, 2022."
   - "Anonymous. Efficient inference in fully connected CRFs. Synthetic Conference on Learning, 2011."
+  - "Anonymous. Self-supervised region proposals for satellite time series. Synthetic Workshop on Learning, 2010."
+  - "Anonymous. Hierarchical region proposals for street scene understanding. Synthetic Workshop on Learning, 2012."
+  - "Anonymous. Multi-scale pixel embeddings for satellite time series. Synthetic Conference on Vision, 2012."
+  - "Anonymous. Scalable attention for object discovery. Synthetic Data Track, 2011."
+  - "Anonymous. Contrastive knowledge distillation for natural image segmentation. Synthetic Journal of Remote Sensing, 2014."
+  - "Anonymous. Dense superpixel grouping for multispectral imagery. Synthetic Conference on Vision, 2014."
+  - "Anonymous. Multi-scale representation learning for remote sensing. Synthetic Journal of Remote Sensing, 2017."
+  - "Anonymous. Spectral superpixel grouping for land-cover mapping. Synthetic Symposium on Imaging, 2014."
+  - "Anonymous. Contrastive region proposals for object discovery. Synthetic Journal of Remote Sensing, 2015."
+  - "Anonymous. Adaptive region proposals for change detection. Synthetic Conference on Vision, 2015."
+  - "Anonymous. Adaptive texture analysis for coastal monitoring. Synthetic Symposium on Imaging, 2020."
+  - "Anonymous. Hierarchical domain adaptation for remote sensing. Synthetic Data Track, 2013."
+  - "Anonymous. Weakly supervised attention for aerial scene parsing. Synthetic Conference on Vision, 2014."
 appendix:
   - heading: "A Hyperparameters"
     blocks:
@@ -89,3 +130,11 @@ appendix:
             - ["Training steps", "7,000"]
             - ["Nearest neighbours k", "7"]
             - ["CRF iterations", "10"]
+  - heading: "B Neighbour mining"
+    blocks:
+      - >-
+        Neighbours are mined once before training. For Meridian-27, computing the class token of all 48,000
+        training images takes 25 minutes on one GPU, and exact cosine search over all pairs takes a further
+        6 minutes. Neighbours are never recomputed during training, because the backbone is frozen. Images
+        whose nearest neighbour has a similarity above 0.97 are treated as near-duplicates and that
+        neighbour is skipped.

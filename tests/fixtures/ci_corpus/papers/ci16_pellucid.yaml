@@ -63,7 +63,37 @@ sections:
             - ["Corvid", "0.58", "1.0"]
             - ["Saffron", "0.76", "1.0"]
             - ["Halcyon", "0.83", "1.5"]
-  - heading: "5 Conclusion"
+  - heading: "5 Analysis"
+    blocks:
+      - subheading: "5.1 More clusters under majority vote"
+      - >-
+        To show how majority-vote matching rewards over-clustering, we run k-means on Saffron's head outputs
+        with increasing cluster counts. Accuracy under majority vote keeps rising, while Hungarian matching
+        cannot even be computed without discarding clusters.
+      - table:
+          caption: "Saffron on Kestrel-6 with more k-means clusters, majority-vote matching."
+          style: grid
+          header: ["Clusters", "Over-clustering ratio", "Majority-vote Acc", "Purity"]
+          rows:
+            - ["6", "1.0", "74.9", "0.76"]
+            - ["12", "2.0", "78.6", "0.81"]
+            - ["24", "4.0", "81.9", "0.86"]
+            - ["48", "8.0", "84.0", "0.89"]
+      - >-
+        With 48 clusters, majority-vote accuracy is 9.1 points above the 6-cluster value although nothing
+        about the model has changed. Reporting the over-clustering ratio makes such gains visible.
+      - subheading: "5.2 Cobblestone-19"
+      - >-
+        On Cobblestone-19, with 19 classes, the protocols diverge further. Saffron reaches 73.5% accuracy
+        with Hungarian matching, 76.0% with majority vote and 82.4% with per-image matching. Per-image
+        matching helps most on street scenes because each image contains only a few of the 19 classes, which
+        makes the per-image assignment easy.
+      - subheading: "5.3 A reporting checklist"
+      - >-
+        We suggest that every paper states: the matching protocol; whether matching is computed over the
+        whole test set or per image; the number of clusters and the over-clustering ratio; cluster purity
+        when the ratio is above 1.0; and any post-processing applied before matching.
+  - heading: "6 Conclusion"
     blocks:
       - >-
         Papers should state the matching protocol, use Hungarian matching on the whole test set for the
@@ -73,3 +103,25 @@ references:
   - "Anonymous. Corvid: unsupervised segmentation by maximising invariant information. Synthetic Conference on Vision, 2019."
   - "Anonymous. Halcyon: learning the number of segments with drifting prototypes. Synthetic Conference on Vision, 2023."
   - "Anonymous. The Hungarian method for the assignment problem. Synthetic Journal of Optimisation, 1955."
+  - "Anonymous. Adaptive attention for natural image segmentation. Synthetic Symposium on Imaging, 2010."
+  - "Anonymous. Lightweight pretraining for satellite time series. Synthetic Symposium on Imaging, 2020."
+  - "Anonymous. Robust feature pyramids for object discovery. Synthetic Symposium on Imaging, 2017."
+  - "Anonymous. Contrastive clustering for natural image segmentation. Synthetic Data Track, 2010."
+  - "Anonymous. Contrastive region proposals for multispectral imagery. Synthetic Symposium on Imaging, 2012."
+  - "Anonymous. Adaptive texture analysis for land-cover mapping. Synthetic Conference on Vision, 2011."
+  - "Anonymous. Hierarchical clustering for aerial scene parsing. Synthetic Conference on Vision, 2020."
+  - "Anonymous. Contrastive label propagation for object discovery. Synthetic Workshop on Learning, 2011."
+  - "Anonymous. Scalable pretraining for satellite time series. Synthetic Symposium on Imaging, 2009."
+  - "Anonymous. Scalable representation learning for aerial scene parsing. Synthetic Symposium on Imaging, 2012."
+  - "Anonymous. Multi-scale label propagation for land-cover mapping. Synthetic Conference on Vision, 2015."
+appendix:
+  - heading: "A Implementation"
+    blocks:
+      - >-
+        Hungarian matching uses the linear sum assignment solver on the 6 by 6 confusion matrix accumulated
+        over all 600 Kestrel-6 test tiles. Per-image matching computes a separate confusion matrix for each
+        tile. Purity is computed from the same confusion matrices, so all three numbers in a row of Table 1
+        come from one set of predictions.
+      - figure:
+          caption: "Majority-vote accuracy and purity against the number of clusters for Saffron on Kestrel-6."
+          height: 120

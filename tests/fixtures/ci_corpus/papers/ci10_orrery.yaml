@@ -16,6 +16,18 @@ sections:
       - >-
         Orrery trains a small student network to reproduce the teacher's cluster assignments. No labels
         are used at any stage: the teacher itself is unsupervised.
+      - >-
+        Knowledge distillation trains a small student to imitate a large teacher's output distribution. For
+        segmentation, students usually imitate per-pixel class probabilities of a supervised teacher. Here
+        the teacher's outputs are cluster assignments rather than classes, and their order is arbitrary, so
+        the student must reproduce the partition rather than named labels.
+      - >-
+        Onboard processing is attractive for satellites because downlink bandwidth is limited: sending a
+        segmentation map instead of raw imagery reduces the data volume by two orders of magnitude. Earlier
+        onboard systems used fixed spectral thresholds, which do not adapt to new scenes.
+      - figure:
+          caption: "Orrery overview: the teacher labels unlabeled tiles once on the ground; the student runs onboard."
+          height: 150
   - heading: "2 Method"
     blocks:
       - >-
@@ -49,7 +61,64 @@ sections:
       - >-
         On the embedded processor Orrery processes a tile in 96 ms, which allows real-time segmentation
         of a 10-frame-per-second drone stream after downsampling.
-  - heading: "3.1 Implementation details"
+  - heading: "3.1 Distillation temperature"
+    blocks:
+      - >-
+        The temperature in Equation 1 softens the teacher's assignments. At a temperature of 1 the student
+        copies the teacher's confident errors; at 4 the targets become too flat to separate road from low
+        vegetation. Table III shows that 2 is best.
+      - table:
+          caption: "Distillation temperature on Kestrel-6."
+          style: booktabs
+          header: ["Temperature", "Acc", "mIoU"]
+          rows:
+            - ["1", "68.6", "33.1"]
+            - ["2", "69.8", "34.0"]
+            - ["4", "69.3", "33.6"]
+  - heading: "3.2 Student size"
+    blocks:
+      - >-
+        We scale the student's width. Table IV shows that the half-width student loses 3.6 points of
+        accuracy, while a wider student gains only 0.6 points at almost twice the latency. The default width
+        is a reasonable trade-off for onboard use.
+      - table:
+          caption: "Student width on Kestrel-6. Time per tile on one GPU."
+          style: grid
+          header: ["Width", "Params (M)", "ms", "Acc"]
+          rows:
+            - ["0.5x", "3.1", "6", "66.2"]
+            - ["1.0x", "8.4", "12", "69.8"]
+            - ["1.5x", "17.9", "21", "70.4"]
+  - heading: "3.3 Correspondence distillation"
+    blocks:
+      - >-
+        Without the correspondence term, the student matches the teacher's assignments almost as well,
+        reaching 69.1% accuracy, but its features cluster poorly at other cluster counts: with 12 clusters
+        and majority-vote matching it is 3.2 points below the student trained with the term. Keeping the
+        feature geometry makes the student reusable when the class set changes.
+  - heading: "3.4 Amount of unlabeled data"
+    blocks:
+      - >-
+        Distillation needs only unlabeled tiles. With 15,000 tiles the student reaches 67.4% accuracy and
+        with 30,000 tiles 68.9%; the full 60,000 tiles give 69.8%. Tiles from cities outside Kestrel-6 help
+        as much as tiles from the same region.
+      - figure:
+          caption: "Student accuracy on Kestrel-6 against the number of unlabeled tiles."
+          height: 110
+      - subheading: "Other benchmarks"
+      - >-
+        We distil Saffron teachers trained on Meridian-27 and Cobblestone-19 with the same recipe. Table V
+        shows that the student stays within 2.6 points of its teacher on all three benchmarks. The gap is
+        largest on Cobblestone-19, whose thin classes suffer most from the student's stride.
+      - table:
+          caption: "Teacher and student accuracy on three benchmarks."
+          style: grid
+          header: ["Benchmark", "Saffron", "Orrery"]
+          rows:
+            - ["Kestrel-6", "71.4", "69.8"]
+            - ["Meridian-27", "56.3", "54.0"]
+            - ["Cobblestone-19", "73.5", "70.9"]
+  - heading: "3.5 Implementation details"
     blocks:
       - >-
         The student has 8.4 million parameters: 3.9 million in the encoder and 4.5 million in the decoder.
@@ -62,11 +131,20 @@ sections:
       - >-
         Quantising the student to 8-bit integers reduces its size to 9 MB and its embedded runtime from 96 ms
         to 58 ms per tile, at a cost of 0.4 points of accuracy on Kestrel-6.
-  - heading: "3.2 Limitations"
+  - heading: "3.6 Limitations"
     blocks:
       - >-
         Orrery copies one teacher. When a better unsupervised model appears, the student must be distilled
         again. The student also inherits the teacher's fixed number of clusters.
+  - heading: "3.7 Discussion"
+    blocks:
+      - >-
+        Distillation separates two concerns: the teacher can be as large and slow as needed, since it runs
+        once on the ground, while the student is designed for the target hardware. The cost is a second
+        training run each time the teacher improves.
+      - >-
+        The 1.6-point gap to the teacher is smaller than the differences between recent methods reported in
+        the literature, which suggests that onboard models need not lag far behind the state of the art.
   - heading: "4 Conclusion"
     blocks:
       - >-
@@ -75,3 +153,63 @@ sections:
 references:
   - "Anonymous. Saffron: correspondence distillation with CRF refinement. Synthetic Conference on Vision, 2022."
   - "Anonymous. Mobile convolutional networks for embedded vision. Synthetic Conference on Systems, 2019."
+  - "Anonymous. Adaptive region proposals for object discovery. Synthetic Workshop on Learning, 2019."
+  - "Anonymous. Weakly supervised domain adaptation for satellite time series. Synthetic Data Track, 2017."
+  - "Anonymous. Hierarchical pretraining for coastal monitoring. Synthetic Workshop on Learning, 2012."
+  - "Anonymous. Contrastive pretraining for aerial scene parsing. Synthetic Journal of Remote Sensing, 2011."
+  - "Anonymous. Probabilistic domain adaptation for land-cover mapping. Synthetic Conference on Vision, 2017."
+  - "Anonymous. Multi-scale superpixel grouping for image retrieval. Synthetic Data Track, 2018."
+  - "Anonymous. Hierarchical label propagation for dense prediction. Synthetic Conference on Vision, 2018."
+  - "Anonymous. Robust knowledge distillation for image retrieval. Synthetic Symposium on Imaging, 2014."
+  - "Anonymous. Robust knowledge distillation for aerial scene parsing. Synthetic Journal of Remote Sensing, 2009."
+  - "Anonymous. Lightweight superpixel grouping for satellite time series. Synthetic Workshop on Learning, 2009."
+  - "Anonymous. Spectral attention for dense prediction. Synthetic Data Track, 2016."
+  - "Anonymous. Robust metric learning for natural image segmentation. Synthetic Journal of Remote Sensing, 2018."
+  - "Anonymous. Efficient superpixel grouping for natural image segmentation. Synthetic Conference on Vision, 2015."
+  - "Anonymous. Efficient knowledge distillation for image retrieval. Synthetic Symposium on Imaging, 2014."
+  - "Anonymous. Weakly supervised pretraining for remote sensing. Synthetic Conference on Vision, 2013."
+  - "Anonymous. Robust pixel embeddings for natural image segmentation. Synthetic Journal of Remote Sensing, 2012."
+  - "Anonymous. Adaptive knowledge distillation for aerial scene parsing. Synthetic Data Track, 2018."
+  - "Anonymous. Adaptive feature pyramids for multispectral imagery. Synthetic Journal of Remote Sensing, 2010."
+  - "Anonymous. Contrastive representation learning for street scene understanding. Synthetic Journal of Remote Sensing, 2016."
+  - "Anonymous. Adaptive boundary detection for object discovery. Synthetic Symposium on Imaging, 2013."
+  - "Anonymous. Graph-based knowledge distillation for aerial scene parsing. Synthetic Symposium on Imaging, 2012."
+  - "Anonymous. Adaptive pixel embeddings for natural image segmentation. Synthetic Journal of Remote Sensing, 2010."
+  - "Anonymous. Adaptive clustering for dense prediction. Synthetic Conference on Vision, 2019."
+  - "Anonymous. Multi-scale metric learning for natural image segmentation. Synthetic Workshop on Learning, 2010."
+  - "Anonymous. Graph-based region proposals for object discovery. Synthetic Symposium on Imaging, 2015."
+  - "Anonymous. Hierarchical boundary detection for aerial scene parsing. Synthetic Data Track, 2017."
+  - "Anonymous. Dense domain adaptation for street scene understanding. Synthetic Data Track, 2020."
+  - "Anonymous. Hierarchical label propagation for remote sensing. Synthetic Conference on Vision, 2014."
+  - "Anonymous. Robust metric learning for object discovery. Synthetic Data Track, 2016."
+  - "Anonymous. Hierarchical clustering for change detection. Synthetic Journal of Remote Sensing, 2020."
+  - "Anonymous. Robust domain adaptation for street scene understanding. Synthetic Data Track, 2020."
+  - "Anonymous. Probabilistic metric learning for coastal monitoring. Synthetic Data Track, 2016."
+  - "Anonymous. Probabilistic domain adaptation for dense prediction. Synthetic Journal of Remote Sensing, 2011."
+  - "Anonymous. Probabilistic knowledge distillation for object discovery. Synthetic Conference on Vision, 2020."
+appendix:
+  - heading: "A Embedded platform"
+    blocks:
+      - >-
+        The embedded processor is an 8-core ARM CPU with a neural processing unit and 8 GB of shared memory,
+        operated under a 15 W power budget. Integer quantisation is calibrated on 500 unlabeled tiles. Tiles
+        are processed one at a time; batching does not reduce latency on this platform because the neural
+        processing unit is already saturated by a single tile.
+  - heading: "B Energy per tile"
+    blocks:
+      - >-
+        Energy per tile is the product of latency and the measured power draw of the embedded board. At 15
+        W, Saffron needs 27.6 J per tile, Orrery 1.44 J and the 8-bit Orrery 0.87 J. For a satellite that
+        images 20,000 tiles per orbit, the 8-bit student needs about 17 kJ per orbit, against 552 kJ for the
+        teacher, which exceeds the energy budget of a small satellite's payload.
+      - table:
+          caption: "Energy per 512 x 512 tile on the embedded processor."
+          style: grid
+          header: ["Model", "ms", "Joules"]
+          rows:
+            - ["Saffron", "1,840", "27.6"]
+            - ["Orrery", "96", "1.44"]
+            - ["Orrery, 8-bit", "58", "0.87"]
+      - figure:
+          caption: "Latency and energy per tile for the teacher and the two students."
+          height: 130

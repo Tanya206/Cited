@@ -26,6 +26,16 @@ sections:
         52.4% accuracy on Kestrel-6. It learns clusters directly, which ties the number of clusters to
         training. Thistle instead learns features and leaves the number of clusters to a k-means step
         after training, so one encoder serves several label granularities.
+      - >-
+        Patch-level objectives predate deep learning: texture descriptors were clustered with bag-of-words
+        models, and early convolutional methods predicted the relative position of two patches as a pretext
+        task. Relative-position prediction learns spatial layout but not semantic similarity, because two
+        patches of grass in different images never form a training pair.
+      - >-
+        Dense contrastive methods for natural images match features of corresponding locations across two
+        views without any offset. We find that exact alignment lets the encoder solve the task with colour
+        statistics alone on aerial tiles, whose textures repeat over large areas; the jitter in Thistle is
+        the smallest change we found that removes this shortcut.
   - heading: "3 Method"
     blocks:
       - >-
@@ -75,7 +85,74 @@ sections:
       - >-
         Without jitter the encoder matches positives by pixel statistics and accuracy drops to 55.3%. A
         jitter of 16 pixels makes many positives lie on different objects, which also hurts.
-  - heading: "4.1 Implementation details"
+  - heading: "4.1 Negatives and batch size"
+    blocks:
+      - >-
+        Every patch in the batch that is not the positive acts as a negative, so the batch size sets the
+        number of negatives. Table IV shows that accuracy grows with the batch size up to 128 image pairs
+        and saturates afterwards. Memory grows linearly: 128 pairs need 38 GB across the eight GPUs, and 256
+        pairs need gradient checkpointing.
+      - table:
+          caption: "Effect of the batch size on Kestrel-6."
+          style: grid
+          header: ["Image pairs", "Acc", "mIoU"]
+          rows:
+            - ["32", "55.9", "24.1"]
+            - ["64", "57.5", "25.3"]
+            - ["128", "58.9", "26.3"]
+            - ["256", "59.2", "26.5"]
+  - heading: "4.2 Grid density and temperature"
+    blocks:
+      - >-
+        Anchors are sampled on a regular grid. A coarse 8 by 8 grid gives 64 anchors per view and 56.7%
+        accuracy; the default 16 by 16 grid gives 58.9%; a 32 by 32 grid gives 59.0% at 3.1 times the
+        memory. Neighbouring anchors on a dense grid overlap and add little new information.
+      - >-
+        The temperature t scales the similarities before the softmax in Equation 1. A low temperature
+        concentrates the gradient on the hardest negatives, which on aerial tiles are often patches of the
+        same class elsewhere in the image. Table V shows that t = 0.1 is a clear optimum.
+      - table:
+          caption: "Effect of the temperature t on Kestrel-6."
+          style: booktabs
+          header: ["t", "Acc", "mIoU"]
+          rows:
+            - ["0.05", "57.0", "25.0"]
+            - ["0.1", "58.9", "26.3"]
+            - ["0.2", "57.8", "25.6"]
+            - ["0.5", "53.6", "22.2"]
+  - heading: "4.3 Per-class results"
+    blocks:
+      - >-
+        Table VI lists the per-class IoU on Kestrel-6. Building and tree gain the most over Corvid; car
+        remains the weakest class for both methods, although Thistle more than doubles its IoU. Clutter is a
+        mixture of small objects and is unlikely to form a single cluster under any objective.
+      - table:
+          caption: "Per-class IoU on Kestrel-6."
+          style: grid
+          header: ["Class", "Corvid", "Thistle"]
+          rows:
+            - ["road", "31.2", "34.0"]
+            - ["building", "35.6", "41.2"]
+            - ["low vegetation", "24.8", "27.5"]
+            - ["tree", "27.9", "36.1"]
+            - ["car", "3.4", "8.9"]
+            - ["clutter", "7.3", "10.1"]
+  - heading: "4.4 Feature analysis"
+    blocks:
+      - >-
+        We probe what the features encode by training a linear classifier on frozen Thistle features with
+        all Kestrel-6 labels. The probe reaches 39.8% mIoU, against 33.5% for image-level contrast features,
+        which confirms that the patch objective improves the features themselves rather than only the
+        clustering step. Nearest-neighbour retrieval of patches shows the same effect: for a query patch on
+        a tree crown, 81% of the 20 nearest patches in other tiles are also tree, compared with 64% for
+        image-level features.
+      - figure:
+          caption: "Nearest patches in other tiles for query patches on a tree crown, a road marking and a car."
+          height: 120
+      - >-
+        Thistle features also transfer to Cobblestone-19 when the encoder is trained on Kestrel-6 alone:
+        k-means then reaches 12.6% mIoU, 1.6 points below the encoder trained on both datasets.
+  - heading: "4.5 Implementation details"
     blocks:
       - >-
         The encoder is a ResNet-50 with dilated final blocks, trained from scratch for 200 epochs on the
@@ -85,12 +162,23 @@ sections:
       - figure:
           caption: "Feature similarity to a query patch on a roof, without jitter (left) and with an 8-pixel jitter (right)."
           height: 120
-  - heading: "4.2 Limitations"
+  - heading: "4.6 Limitations"
     blocks:
       - >-
         Thistle needs a large number of negatives per batch, which ties its memory use to the batch size.
         Its k-means step also assumes the number of classes is known, the same assumption made by Corvid.
         Classes that are rare in the training set, such as cars on Kestrel-6, are often merged into clutter.
+  - heading: "4.7 Discussion"
+    blocks:
+      - >-
+        Thistle's jitter plays the same role as the geometric transformations in Corvid: both stop the model
+        from matching views by position or pixel statistics alone. The difference is where the objective
+        acts. Corvid constrains cluster assignments, so it must know the number of clusters during training;
+        Thistle constrains features, so the number of clusters can be chosen afterwards.
+      - >-
+        Two directions look promising. A finer output stride would address thin classes, at a quadratic cost
+        in the number of negatives. Mining negatives across images, rather than within the batch, could
+        reduce the memory cost of large batches.
   - heading: "5 Conclusion"
     blocks:
       - >-
@@ -99,3 +187,53 @@ sections:
 references:
   - "Anonymous. Corvid: unsupervised segmentation by maximising invariant information between pixel views. Synthetic Conference on Vision, 2019."
   - "Anonymous. The Cobblestone-19 street scene benchmark. Synthetic Data Track, 2019."
+  - "Anonymous. Weakly supervised metric learning for dense prediction. Synthetic Workshop on Learning, 2019."
+  - "Anonymous. Hierarchical metric learning for satellite time series. Synthetic Data Track, 2018."
+  - "Anonymous. Lightweight clustering for multispectral imagery. Synthetic Symposium on Imaging, 2013."
+  - "Anonymous. Lightweight boundary detection for aerial scene parsing. Synthetic Journal of Remote Sensing, 2011."
+  - "Anonymous. Multi-scale pretraining for object discovery. Synthetic Workshop on Learning, 2011."
+  - "Anonymous. Contrastive superpixel grouping for street scene understanding. Synthetic Symposium on Imaging, 2010."
+  - "Anonymous. Graph-based superpixel grouping for coastal monitoring. Synthetic Workshop on Learning, 2012."
+  - "Anonymous. Probabilistic feature pyramids for image retrieval. Synthetic Symposium on Imaging, 2015."
+  - "Anonymous. Spectral representation learning for land-cover mapping. Synthetic Workshop on Learning, 2019."
+  - "Anonymous. Multi-scale metric learning for satellite time series. Synthetic Symposium on Imaging, 2015."
+  - "Anonymous. Probabilistic feature pyramids for natural image segmentation. Synthetic Symposium on Imaging, 2015."
+  - "Anonymous. Graph-based feature pyramids for natural image segmentation. Synthetic Symposium on Imaging, 2014."
+  - "Anonymous. Multi-scale pixel embeddings for object discovery. Synthetic Conference on Vision, 2010."
+  - "Anonymous. Spectral texture analysis for multispectral imagery. Synthetic Data Track, 2014."
+  - "Anonymous. Probabilistic domain adaptation for change detection. Synthetic Conference on Vision, 2012."
+  - "Anonymous. Lightweight superpixel grouping for natural image segmentation. Synthetic Data Track, 2011."
+  - "Anonymous. Weakly supervised texture analysis for object discovery. Synthetic Conference on Vision, 2012."
+  - "Anonymous. Spectral feature pyramids for land-cover mapping. Synthetic Data Track, 2017."
+  - "Anonymous. Dense pretraining for multispectral imagery. Synthetic Data Track, 2011."
+  - "Anonymous. Hierarchical boundary detection for aerial scene parsing. Synthetic Data Track, 2020."
+  - "Anonymous. Graph-based representation learning for multispectral imagery. Synthetic Workshop on Learning, 2016."
+  - "Anonymous. Dense metric learning for street scene understanding. Synthetic Conference on Vision, 2018."
+  - "Anonymous. Adaptive label propagation for aerial scene parsing. Synthetic Journal of Remote Sensing, 2010."
+  - "Anonymous. Adaptive pixel embeddings for natural image segmentation. Synthetic Data Track, 2015."
+  - "Anonymous. Lightweight clustering for aerial scene parsing. Synthetic Journal of Remote Sensing, 2017."
+  - "Anonymous. Multi-scale clustering for street scene understanding. Synthetic Workshop on Learning, 2015."
+  - "Anonymous. Dense clustering for street scene understanding. Synthetic Workshop on Learning, 2020."
+  - "Anonymous. Lightweight metric learning for object discovery. Synthetic Workshop on Learning, 2013."
+  - "Anonymous. Contrastive label propagation for coastal monitoring. Synthetic Conference on Vision, 2016."
+  - "Anonymous. Efficient attention for object discovery. Synthetic Conference on Vision, 2014."
+  - "Anonymous. Self-supervised pixel embeddings for remote sensing. Synthetic Conference on Vision, 2013."
+  - "Anonymous. Lightweight attention for remote sensing. Synthetic Journal of Remote Sensing, 2014."
+appendix:
+  - heading: "A Augmentation details"
+    blocks:
+      - >-
+        Colour distortion changes brightness, contrast and saturation by up to 0.4 and hue by up to 0.1, and
+        is applied with probability 0.8. Gaussian blur with a kernel of 23 pixels is applied with
+        probability 0.5. Random resized crops cover between 30% and 100% of the tile and are resized to 320
+        by 320 pixels. Both views are cropped from overlapping regions so that every anchor has a valid
+        positive after the jitter.
+      - table:
+          caption: "Augmentation probabilities."
+          style: grid
+          header: ["Augmentation", "Probability"]
+          rows:
+            - ["Colour distortion", "0.8"]
+            - ["Grayscale", "0.2"]
+            - ["Gaussian blur", "0.5"]
+            - ["Horizontal flip", "0.5"]

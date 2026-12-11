@@ -6,10 +6,10 @@
    "table_index": 1,
    "page_number": 2,
    "bbox": [
-    83.41757202148438,
-    581.1980590820312,
-    216.94747924804688,
-    663.8525238037109
+    83.4785385131836,
+    581.2216339111328,
+    216.8831329345703,
+    663.8665771484375
    ],
    "caption": "Table 1: Effect of the mask ratio on Kestrel-6 (linear probe mIoU).",
    "markdown": "Table 1: Effect of the mask ratio on Kestrel-6 (linear probe mIoU).\n\n|   Mask ratio |   Linear probe mIoU |\n|--------------|---------------------|\n|         0.40 |                41.2 |\n|         0.60 |                44.0 |\n|         0.75 |                42.6 |\n|         0.90 |                37.9 |",
@@ -28,10 +28,10 @@
    "table_index": 2,
    "page_number": 2,
    "bbox": [
-    83.67805480957031,
-    360.11932373046875,
-    225.32704162597656,
-    425.9551696777344
+    83.68991088867188,
+    360.18865966796875,
+    225.2693634033203,
+    425.9654235839844
    ],
    "caption": "Table 2: Label-free clustering of frozen features on Kestrel-6.",
    "markdown": "Table 2: Label-free clustering of frozen features on Kestrel-6.\n\n| Features              |   Acc |   mIoU |\n|-----------------------|-------|--------|\n| Random initialisation |  31.5 |   10.8 |\n| Natural-image MAE     |  57.4 |   25.6 |\n| Basalt                |  63.5 |   29.9 |",
@@ -45,8 +45,96 @@
     "tiny": false,
     "embed": true
    }
+  },
+  {
+   "table_index": 3,
+   "page_number": 2,
+   "bbox": [
+    83.58256530761719,
+    83.401123046875,
+    308.8954772949219,
+    161.9298095703125
+   ],
+   "caption": "Table 3: Decoder depth versus linear probe mIoU on Kestrel-6.",
+   "markdown": "Table 3: Decoder depth versus linear probe mIoU on Kestrel-6.\n\n|   Decoder blocks |   Linear probe mIoU |   Pretraining days |\n|------------------|---------------------|--------------------|\n|                1 |                42.1 |                4.8 |\n|                2 |                43.2 |                5.2 |\n|                4 |                44.0 |                6.0 |",
+   "n_rows": 3,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 4,
+   "page_number": 3,
+   "bbox": [
+    83.51164245605469,
+    703.1019668579102,
+    309.3971252441406,
+    721.1801681518555
+   ],
+   "caption": "",
+   "markdown": "| 8   | 44.1   | 7.9   |\n|-----|--------|-------|",
+   "n_rows": 1,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": true,
+    "embed": false
+   }
+  },
+  {
+   "table_index": 5,
+   "page_number": 3,
+   "bbox": [
+    83.45712280273438,
+    525.1531677246094,
+    212.00115966796875,
+    607.8677062988281
+   ],
+   "caption": "Table 4: Archive size versus linear probe mIoU on Kestrel-6.",
+   "markdown": "Table 4: Archive size versus linear probe mIoU on Kestrel-6.\n\n|     Tiles |   Linear probe mIoU |\n|-----------|---------------------|\n|   100,000 |                39.6 |\n|   300,000 |                41.8 |\n|   600,000 |                43.1 |\n| 1,200,000 |                44.0 |",
+   "n_rows": 4,
+   "n_cols": 2,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.5,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": false
+   }
+  },
+  {
+   "table_index": 6,
+   "page_number": 4,
+   "bbox": [
+    83.5029067993164,
+    442.3031921386719,
+    205.19261169433594,
+    590.1542510986328
+   ],
+   "caption": "",
+   "markdown": "| Setting            | Value       |\n|--------------------|-------------|\n| Encoder            | ViT-B/16    |\n| Optimiser          | AdamW       |\n| Base learning rate | 0.00015     |\n| Batch size         | 4,096 tiles |\n| Warm-up            | 40 epochs   |\n| Weight decay       | 0.05        |\n| Input size         | 224 x 224   |\n| Mask ratio         | 0.6         |",
+   "n_rows": 8,
+   "n_cols": 2,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.125,
+    "pseudocode": 0.062,
+    "tiny": false,
+    "embed": true
+   }
   }
  ],
  "docling_version": "2.150.0",
- "seconds": 6.8
+ "seconds": 8.0
 }

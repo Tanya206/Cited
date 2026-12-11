@@ -6,10 +6,10 @@
    "table_index": 1,
    "page_number": 2,
    "bbox": [
-    83.75070190429688,
-    588.5661163330078,
-    418.93212890625,
-    683.3322448730469
+    83.58802795410156,
+    506.852783203125,
+    418.9239196777344,
+    602.1853942871094
    ],
    "caption": "Table 1: Transfer from Meridian-27 to Kestrel-6.",
    "markdown": "Table 1: Transfer from Meridian-27 to Kestrel-6.\n\n| Setting                         |   Kestrel-6 Acc |   Kestrel-6 mIoU |   Domain gap index |\n|---------------------------------|-----------------|------------------|--------------------|\n| Source only                     |            48.2 |             19.5 |               0.32 |\n| + moment alignment              |            56.9 |             25.8 |               0.20 |\n| + rotation consistency (Fennel) |            60.7 |             28.4 |               0.15 |\n| Target-trained (Saffron)        |            71.4 |             36.2 |               0.00 |",
@@ -23,8 +23,74 @@
     "tiny": false,
     "embed": true
    }
+  },
+  {
+   "table_index": 2,
+   "page_number": 2,
+   "bbox": [
+    83.4073257446289,
+    221.9515380859375,
+    240.88833618164062,
+    305.671142578125
+   ],
+   "caption": "Table 2: Number of unlabeled Kestrel-6 tiles used by Fennel.",
+   "markdown": "Table 2: Number of unlabeled Kestrel-6 tiles used by Fennel.\n\n|   Target tiles |   Acc |   Domain gap index |\n|----------------|-------|--------------------|\n|             50 |  55.2 |               0.23 |\n|            200 |  59.1 |               0.17 |\n|            600 |  60.7 |               0.15 |\n|          2,400 |  61.0 |               0.15 |",
+   "n_rows": 4,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.083,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 3,
+   "page_number": 2,
+   "bbox": [
+    83.47647094726562,
+    79.3743896484375,
+    296.7622375488281,
+    109.4954833984375
+   ],
+   "caption": "Table 3: Domain gap index for three transfer directions.",
+   "markdown": "Table 3: Domain gap index for three transfer directions.\n\n| Source to target   | Source only   | Fennel   |\n|--------------------|---------------|----------|",
+   "n_rows": 1,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": true,
+    "embed": false
+   }
+  },
+  {
+   "table_index": 4,
+   "page_number": 3,
+   "bbox": [
+    83.43421173095703,
+    670.0383529663086,
+    297.02972412109375,
+    720.7579498291016
+   ],
+   "caption": "",
+   "markdown": "| Meridian-27 to Kestrel-6      |   0.32 |   0.15 |\n|-------------------------------|--------|--------|\n| Kestrel-6 to Meridian-27      |   0.47 |   0.31 |\n| Meridian-27 to Cobblestone-19 |   0.29 |   0.16 |",
+   "n_rows": 3,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.333,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": false
+   }
   }
  ],
  "docling_version": "2.150.0",
- "seconds": 5.6
+ "seconds": 8.4
 }

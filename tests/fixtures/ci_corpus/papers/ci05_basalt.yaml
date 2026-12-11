@@ -67,7 +67,47 @@ sections:
         Pretraining on aerial data rather than natural images adds 6.1 points of accuracy in the
         label-free setting. Clustering alone, however, remains below methods designed for unsupervised
         segmentation, such as Lantern at 66.1%.
-  - heading: "5 Conclusion"
+  - heading: "5 Further experiments"
+    blocks:
+      - subheading: "5.1 Decoder depth"
+      - >-
+        The decoder is discarded after pretraining, but its depth changes what the encoder learns. With a
+        single decoder block, the encoder must spend capacity on pixel reconstruction and the linear probe
+        drops to 42.1% mIoU. Beyond four blocks there is no further gain.
+      - table:
+          caption: "Decoder depth versus linear probe mIoU on Kestrel-6."
+          style: grid
+          header: ["Decoder blocks", "Linear probe mIoU", "Pretraining days"]
+          rows:
+            - ["1", "42.1", "4.8"]
+            - ["2", "43.2", "5.2"]
+            - ["4", "44.0", "6.0"]
+            - ["8", "44.1", "7.9"]
+      - subheading: "5.2 Archive size"
+      - >-
+        We pretrain on random subsets of the archive for the same number of iterations. The probe keeps
+        improving with more data, but gains diminish: doubling from 0.6 to 1.2 million tiles adds 0.9 points
+        of mIoU.
+      - table:
+          caption: "Archive size versus linear probe mIoU on Kestrel-6."
+          style: grid
+          header: ["Tiles", "Linear probe mIoU"]
+          rows:
+            - ["100,000", "39.6"]
+            - ["300,000", "41.8"]
+            - ["600,000", "43.1"]
+            - ["1,200,000", "44.0"]
+      - subheading: "5.3 Reconstruction target"
+      - >-
+        Reconstructing raw pixels instead of per-patch normalised pixels lowers the linear probe to 42.3%
+        mIoU. Normalisation removes the overall brightness of each patch, which in aerial imagery depends
+        mostly on the sun angle and the sensor rather than on the land cover.
+      - subheading: "5.4 Full fine-tuning"
+      - >-
+        When the whole encoder is fine-tuned with all Kestrel-6 labels, Basalt reaches 70.6% mIoU, against
+        68.2% for the same architecture trained from random initialisation. The gap between pretraining and
+        no pretraining is much larger with few labels, a regime we leave to future work.
+  - heading: "6 Conclusion"
     blocks:
       - >-
         Domain-specific masked pretraining helps aerial segmentation, but the mask ratio must be tuned to
@@ -76,3 +116,40 @@ sections:
 references:
   - "Anonymous. Masked autoencoders for scalable vision pretraining. Synthetic Conference on Vision, 2021."
   - "Anonymous. Lantern: self-distilled vision transformer features for unsupervised segmentation. Synthetic Conference on Vision, 2021."
+  - "Anonymous. Multi-scale representation learning for object discovery. Synthetic Conference on Vision, 2010."
+  - "Anonymous. Probabilistic attention for natural image segmentation. Synthetic Conference on Vision, 2010."
+  - "Anonymous. Scalable label propagation for dense prediction. Synthetic Journal of Remote Sensing, 2009."
+  - "Anonymous. Efficient knowledge distillation for street scene understanding. Synthetic Symposium on Imaging, 2018."
+  - "Anonymous. Lightweight pretraining for remote sensing. Synthetic Symposium on Imaging, 2015."
+  - "Anonymous. Lightweight region proposals for land-cover mapping. Synthetic Symposium on Imaging, 2016."
+  - "Anonymous. Weakly supervised domain adaptation for coastal monitoring. Synthetic Conference on Vision, 2017."
+  - "Anonymous. Graph-based metric learning for land-cover mapping. Synthetic Workshop on Learning, 2014."
+  - "Anonymous. Lightweight superpixel grouping for remote sensing. Synthetic Journal of Remote Sensing, 2012."
+  - "Anonymous. Lightweight region proposals for aerial scene parsing. Synthetic Conference on Vision, 2010."
+  - "Anonymous. Multi-scale boundary detection for image retrieval. Synthetic Conference on Vision, 2010."
+  - "Anonymous. Dense label propagation for coastal monitoring. Synthetic Conference on Vision, 2009."
+appendix:
+  - heading: "A Pretraining hyperparameters"
+    blocks:
+      - table:
+          caption: "Pretraining hyperparameters."
+          style: grid
+          header: ["Setting", "Value"]
+          rows:
+            - ["Encoder", "ViT-B/16"]
+            - ["Optimiser", "AdamW"]
+            - ["Base learning rate", "0.00015"]
+            - ["Batch size", "4,096 tiles"]
+            - ["Warm-up", "40 epochs"]
+            - ["Weight decay", "0.05"]
+            - ["Input size", "224 x 224"]
+            - ["Mask ratio", "0.6"]
+      - >-
+        Tiles are randomly cropped and resized to 224 by 224 pixels. We use no colour augmentation, because
+        colour carries land-cover information in aerial imagery.
+  - heading: "B Archive composition"
+    blocks:
+      - >-
+        The 140 cities are spread over five continents: 52 in Europe, 38 in North America, 26 in Asia, 14 in
+        South America and 10 in Africa. Rural tiles make up 41% of the archive. Tiles with more than 20%
+        cloud or no-data pixels were removed before pretraining.

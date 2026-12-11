@@ -17,12 +17,24 @@ sections:
       - >-
         Juniper keeps the bands apart until late in the network. Each band is embedded by its own small
         stem, and a learned band attention decides how much each band contributes at each location.
+      - figure:
+          caption: "Juniper on a Tidewater-4 scene: false-colour input, band attention and segments."
+          height: 150
   - heading: "2 Related Work"
     blocks:
       - >-
         Quill segments Tidewater-4 without training and reports 71.3% accuracy and 48.6% mIoU. Learned
         methods for optical imagery such as Thistle and Lantern have not been evaluated on multispectral
         coastal data.
+      - >-
+        Multispectral land-cover mapping has relied on spectral indices, such as normalised differences of
+        near-infrared and red reflectance, followed by thresholds or clustering. Indices are interpretable
+        but each one is designed for a single class, and combining them requires labelled data.
+      - >-
+        Band-wise encoders have been proposed for supervised classification of hyperspectral pixels, where
+        hundreds of narrow bands make channel stacking impractical. We adapt the idea to unsupervised dense
+        prediction with ten broad bands, and add attention so that the contribution of each band can vary
+        between land-cover types.
   - heading: "3 Method"
     blocks:
       - >-
@@ -58,7 +70,69 @@ sections:
       - >-
         Band attention is interpretable: over water the NIR weight is close to 0.5, while over built
         surface the two shortwave bands together receive 0.6 of the weight.
-  - heading: "4.1 Implementation details"
+  - heading: "4.1 Per-class results"
+    blocks:
+      - >-
+        Table III compares per-class IoU with Quill. Juniper gains on every class, most on built surface,
+        where the shortwave bands separate concrete from dry sand, and least on water, which Quill already
+        segments well.
+      - table:
+          caption: "Per-class IoU on Tidewater-4."
+          style: grid
+          header: ["Class", "Quill", "Juniper"]
+          rows:
+            - ["water", "78.2", "84.0"]
+            - ["sand", "37.5", "46.3"]
+            - ["vegetation", "52.9", "62.5"]
+            - ["built surface", "25.8", "36.0"]
+  - heading: "4.2 Stem width and jitter"
+    blocks:
+      - >-
+        Narrow stems of 16 channels per band give 77.6% accuracy and wide stems of 64 channels give 79.0%,
+        only 0.1 points above the default 32 channels at twice the memory. The patch jitter matters more.
+        Table IV shows that the 8-pixel jitter used by Thistle on 9 cm imagery is too large at 10 m, where 8
+        pixels span 80 m and often cross the shoreline.
+      - table:
+          caption: "Effect of the patch jitter on Tidewater-4."
+          style: booktabs
+          header: ["Jitter (px)", "Acc", "mIoU"]
+          rows:
+            - ["0", "75.1", "53.0"]
+            - ["2", "77.8", "55.9"]
+            - ["4", "78.9", "57.2"]
+            - ["8", "76.3", "54.0"]
+  - heading: "4.3 Band attention versus stacking"
+    blocks:
+      - >-
+        Replacing band attention by a plain sum of the band stems lowers accuracy to 76.8%; concatenating
+        the stems and mixing them with a 1 by 1 convolution gives 77.5%. Band attention is both better and
+        easier to interpret, since its weights can be read per pixel.
+  - heading: "4.4 Missing bands at test time"
+    blocks:
+      - >-
+        When the two shortwave bands are removed at test time and their stems are fed zeros, accuracy falls
+        to 61.4%, below the RGB-only model. The attention has learned to rely on these bands for built
+        surface and cannot redistribute its weight without training. Training with random band dropout at a
+        rate of 0.2 recovers 74.6% accuracy with missing shortwave bands, at a cost of 0.7 points when all
+        bands are present.
+      - figure:
+          caption: "Predictions with all bands (left) and with the shortwave bands removed (right)."
+          height: 120
+      - subheading: "Comparison with spectral indices"
+      - >-
+        A common label-free baseline in coastal mapping clusters spectral indices. We compute four
+        normalised-difference indices for vegetation, water, built-up area and modified water, and run
+        k-means with four clusters. Table V shows that indices alone reach 68.5% accuracy, and adding the
+        RGB bands raises this to 72.3%, still 6.6 points below Juniper.
+      - table:
+          caption: "Spectral indices versus Juniper on Tidewater-4."
+          style: grid
+          header: ["Input", "Acc", "mIoU"]
+          rows:
+            - ["Four spectral indices", "68.5", "44.2"]
+            - ["Indices + RGB", "72.3", "49.0"]
+            - ["Juniper", "78.9", "57.2"]
+  - heading: "4.5 Implementation details"
     blocks:
       - >-
         The ten band stems are two-layer convolutions with 32 channels each. The fused features have 256
@@ -72,12 +146,22 @@ sections:
       - >-
         Training on Tidewater-4 takes 14 hours on one GPU. Inference processes a full 10,980 by 10,980 pixel
         scene in 41 seconds with tiling.
-  - heading: "4.2 Limitations"
+  - heading: "4.6 Limitations"
     blocks:
       - >-
         Juniper assumes all ten bands are present and co-registered. Scenes with missing bands, which occur
         when a detector fails, cannot be processed without retraining a reduced model. Clouds are treated as
         an additional implicit cluster and are not masked.
+  - heading: "4.7 Discussion"
+    blocks:
+      - >-
+        Band attention makes the model's use of the spectrum visible. In our experiments its weights agree
+        with domain knowledge: near-infrared over water and vegetation, shortwave infrared over built
+        surface. Such agreement is not guaranteed, and we recommend inspecting the weights when applying
+        Juniper to a new sensor.
+      - >-
+        The main practical obstacle is missing data. Band dropout during training is a partial remedy; a
+        model that can accept any subset of bands at test time would make Juniper usable with older sensors.
   - heading: "5 Conclusion"
     blocks:
       - >-
@@ -86,3 +170,56 @@ sections:
 references:
   - "Anonymous. Quill: training-free segmentation with superpixel graphs. Synthetic Conference on Remote Sensing, 2021."
   - "Anonymous. The Tidewater-4 coastal multispectral benchmark. Synthetic Data Track, 2020."
+  - "Anonymous. Graph-based representation learning for image retrieval. Synthetic Data Track, 2013."
+  - "Anonymous. Robust pixel embeddings for satellite time series. Synthetic Workshop on Learning, 2018."
+  - "Anonymous. Self-supervised representation learning for aerial scene parsing. Synthetic Conference on Vision, 2015."
+  - "Anonymous. Robust region proposals for coastal monitoring. Synthetic Workshop on Learning, 2016."
+  - "Anonymous. Self-supervised superpixel grouping for image retrieval. Synthetic Symposium on Imaging, 2010."
+  - "Anonymous. Lightweight texture analysis for object discovery. Synthetic Symposium on Imaging, 2013."
+  - "Anonymous. Graph-based pretraining for natural image segmentation. Synthetic Journal of Remote Sensing, 2013."
+  - "Anonymous. Scalable representation learning for natural image segmentation. Synthetic Workshop on Learning, 2019."
+  - "Anonymous. Graph-based pixel embeddings for dense prediction. Synthetic Conference on Vision, 2015."
+  - "Anonymous. Adaptive texture analysis for object discovery. Synthetic Symposium on Imaging, 2009."
+  - "Anonymous. Efficient attention for multispectral imagery. Synthetic Data Track, 2015."
+  - "Anonymous. Lightweight domain adaptation for aerial scene parsing. Synthetic Conference on Vision, 2013."
+  - "Anonymous. Dense superpixel grouping for remote sensing. Synthetic Data Track, 2009."
+  - "Anonymous. Multi-scale label propagation for aerial scene parsing. Synthetic Workshop on Learning, 2011."
+  - "Anonymous. Probabilistic pretraining for image retrieval. Synthetic Data Track, 2013."
+  - "Anonymous. Robust representation learning for change detection. Synthetic Workshop on Learning, 2009."
+  - "Anonymous. Probabilistic metric learning for land-cover mapping. Synthetic Journal of Remote Sensing, 2012."
+  - "Anonymous. Self-supervised superpixel grouping for dense prediction. Synthetic Journal of Remote Sensing, 2019."
+  - "Anonymous. Self-supervised knowledge distillation for street scene understanding. Synthetic Symposium on Imaging, 2015."
+  - "Anonymous. Spectral attention for natural image segmentation. Synthetic Conference on Vision, 2019."
+  - "Anonymous. Probabilistic domain adaptation for dense prediction. Synthetic Symposium on Imaging, 2017."
+  - "Anonymous. Contrastive region proposals for street scene understanding. Synthetic Conference on Vision, 2010."
+  - "Anonymous. Probabilistic region proposals for land-cover mapping. Synthetic Workshop on Learning, 2016."
+  - "Anonymous. Efficient boundary detection for natural image segmentation. Synthetic Data Track, 2009."
+  - "Anonymous. Dense representation learning for coastal monitoring. Synthetic Journal of Remote Sensing, 2011."
+  - "Anonymous. Spectral texture analysis for object discovery. Synthetic Workshop on Learning, 2012."
+  - "Anonymous. Robust region proposals for object discovery. Synthetic Workshop on Learning, 2020."
+  - "Anonymous. Hierarchical representation learning for object discovery. Synthetic Conference on Vision, 2011."
+  - "Anonymous. Adaptive attention for coastal monitoring. Synthetic Symposium on Imaging, 2009."
+  - "Anonymous. Robust feature pyramids for satellite time series. Synthetic Workshop on Learning, 2016."
+  - "Anonymous. Self-supervised attention for multispectral imagery. Synthetic Symposium on Imaging, 2009."
+  - "Anonymous. Contrastive pretraining for aerial scene parsing. Synthetic Data Track, 2009."
+appendix:
+  - heading: "A Tidewater-4 bands"
+    blocks:
+      - >-
+        Table VI lists the ten bands of the Tidewater-4 sensor. Bands at 20 m are upsampled to 10 m before
+        the stems, as described in Section 4.5.
+      - table:
+          caption: "The ten bands of the Tidewater-4 sensor."
+          style: grid
+          header: ["Band", "Name", "Centre (nm)", "Resolution (m)"]
+          rows:
+            - ["1", "blue", "490", "10"]
+            - ["2", "green", "560", "10"]
+            - ["3", "red", "665", "10"]
+            - ["4", "red edge 1", "705", "20"]
+            - ["5", "red edge 2", "740", "20"]
+            - ["6", "red edge 3", "783", "20"]
+            - ["7", "NIR", "842", "10"]
+            - ["8", "narrow NIR", "865", "20"]
+            - ["9", "shortwave infrared 1", "1610", "20"]
+            - ["10", "shortwave infrared 2", "2190", "20"]

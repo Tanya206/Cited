@@ -19,6 +19,11 @@ sections:
         no CRF or other post-processing, Hungarian matching on the whole test set, and the mean of three
         training seeds. Every method is run from its public description with its reported
         hyperparameters.
+      - >-
+        Re-evaluation studies in other areas of machine learning, such as metric learning and self-
+        supervised classification, found that many reported gains shrank or vanished under a common
+        protocol. Unsupervised segmentation has not had such a study, although its evaluation has more free
+        choices than classification.
   - heading: "2 Methods re-evaluated"
     blocks:
       - >-
@@ -55,13 +60,44 @@ sections:
       - figure:
           caption: "Reported minus unified accuracy for each method on Kestrel-6."
           height: 90
-  - heading: "4 Recommendations"
+  - heading: "4 Further analysis"
+    blocks:
+      - subheading: "4.1 Effect of post-processing"
+      - >-
+        Three of the seven methods use post-processing in their papers. Table 2 adds each method's own post-
+        processing back on top of the unified protocol. Post-processing explains most of the gap between
+        reported and unified numbers for these three methods.
+      - table:
+          caption: "Kestrel-6 accuracy without and with each method's own post-processing."
+          style: grid
+          header: ["Method", "Post-processing", "Unified", "With post-processing"]
+          rows:
+            - ["Lantern", "five-crop averaging", "64.8", "65.7"]
+            - ["Saffron", "dense CRF", "69.9", "71.1"]
+            - ["Halcyon", "multi-scale inference", "71.2", "72.4"]
+      - subheading: "4.2 Cobblestone-19"
+      - >-
+        Only Thistle and Saffron report results on Cobblestone-19. Under the unified protocol Thistle
+        reaches 13.6% mIoU against 14.2% reported, and Saffron 20.1% against 21.0%. We also ran Lantern and
+        Halcyon, which reach 17.9% and 21.3% mIoU; neither paper reports this benchmark.
+      - subheading: "4.3 How many seeds are enough"
+      - >-
+        With a seed standard deviation of 1.9 points, as for Corvid, the 95% confidence interval of a three-
+        seed mean is plus or minus 2.2 points; five seeds narrow it to plus or minus 1.7 points. For frozen-
+        backbone methods, three seeds already give intervals below one point.
+  - heading: "4.4 Discussion"
+    blocks:
+      - >-
+        Our results do not mean that the methods are worse than claimed. Post-processing and test-time
+        augmentation are legitimate parts of a system. They should be reported separately, so that the
+        effect of a new training objective can be told apart from the effect of a better inference pipeline.
+  - heading: "5 Recommendations"
     blocks:
       - >-
         We recommend that papers report at least three seeds with their standard deviation, state whether
         post-processing is used, and report numbers with and without it. A difference smaller than twice the
         seed standard deviation should not be called an improvement.
-  - heading: "5 Conclusion"
+  - heading: "6 Conclusion"
     blocks:
       - >-
         Most of the field's progress survives a unified protocol, but individual gains of one or two points
@@ -70,6 +106,23 @@ references:
   - "Anonymous. Corvid: unsupervised segmentation by maximising invariant information. Synthetic Conference on Vision, 2019."
   - "Anonymous. Saffron: correspondence distillation with CRF refinement. Synthetic Conference on Vision, 2022."
   - "Anonymous. Halcyon: learning the number of segments with drifting prototypes. Synthetic Conference on Vision, 2023."
+  - "Anonymous. Probabilistic region proposals for multispectral imagery. Synthetic Journal of Remote Sensing, 2016."
+  - "Anonymous. Efficient metric learning for multispectral imagery. Synthetic Conference on Vision, 2016."
+  - "Anonymous. Weakly supervised pixel embeddings for object discovery. Synthetic Conference on Vision, 2017."
+  - "Anonymous. Multi-scale texture analysis for dense prediction. Synthetic Symposium on Imaging, 2013."
+  - "Anonymous. Adaptive pretraining for image retrieval. Synthetic Conference on Vision, 2010."
+  - "Anonymous. Graph-based pretraining for satellite time series. Synthetic Conference on Vision, 2013."
+  - "Anonymous. Dense region proposals for satellite time series. Synthetic Conference on Vision, 2010."
+  - "Anonymous. Robust pixel embeddings for remote sensing. Synthetic Symposium on Imaging, 2015."
+  - "Anonymous. Adaptive boundary detection for multispectral imagery. Synthetic Data Track, 2017."
+  - "Anonymous. Contrastive boundary detection for image retrieval. Synthetic Workshop on Learning, 2017."
+  - "Anonymous. Self-supervised texture analysis for multispectral imagery. Synthetic Symposium on Imaging, 2011."
+  - "Anonymous. Self-supervised knowledge distillation for image retrieval. Synthetic Conference on Vision, 2016."
+  - "Anonymous. Multi-scale representation learning for land-cover mapping. Synthetic Symposium on Imaging, 2010."
+  - "Anonymous. Self-supervised knowledge distillation for land-cover mapping. Synthetic Symposium on Imaging, 2012."
+  - "Anonymous. Lightweight region proposals for dense prediction. Synthetic Workshop on Learning, 2009."
+  - "Anonymous. Robust knowledge distillation for street scene understanding. Synthetic Data Track, 2009."
+  - "Anonymous. Weakly supervised knowledge distillation for land-cover mapping. Synthetic Workshop on Learning, 2019."
 appendix:
   - heading: "A Compute"
     blocks:
@@ -77,3 +130,10 @@ appendix:
         The 63 training runs (seven methods, three seeds, three datasets) took 1,410 GPU hours in total.
         Saffron's runs were the most expensive at 64 GPU hours each, because of the nearest-neighbour
         mining step over the training set.
+  - heading: "B Protocol details"
+    blocks:
+      - >-
+        Test tiles and images are processed at full resolution. For Kestrel-6, the confusion matrix is
+        accumulated over all 600 test tiles before the Hungarian assignment is computed, which is the whole-
+        test-set matching described in Section 1. Seeds 0, 1 and 2 are used for every method. When a paper's
+        configuration left a choice open, we used the value from its public code.

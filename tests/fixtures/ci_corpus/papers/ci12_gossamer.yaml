@@ -55,7 +55,34 @@ sections:
       - figure:
           caption: "The three granularity levels on one Kestrel-6 tile."
           height: 100
-  - heading: "5 Conclusion"
+  - heading: "5 Analysis"
+    blocks:
+      - subheading: "5.1 Weight of the nesting loss"
+      - >-
+        Table 2 varies the weight of the nesting loss. A weight of 0 trains the three heads independently.
+        Weights above 1 force the coarse head to follow the fine heads too closely, which hurts the class-
+        count level.
+      - table:
+          caption: "Weight of the nesting loss, Kestrel-6 accuracy at 6 clusters."
+          style: grid
+          header: ["Weight", "Acc", "mIoU"]
+          rows:
+            - ["0", "72.1", "37.0"]
+            - ["0.5", "73.9", "38.5"]
+            - ["1.0", "74.6", "39.2"]
+            - ["2.0", "74.0", "38.7"]
+      - subheading: "5.2 Purity at each level"
+      - >-
+        Cluster purity rises with the number of clusters at every level, as expected. On Kestrel-6 it is
+        0.79 at 6 clusters, 0.85 at 12 and 0.89 at 24. On Meridian-27 it is 0.55, 0.63 and 0.70. The finest
+        level is the most useful for labelling, because almost every segment belongs to one class.
+      - subheading: "5.3 The parent matrix"
+      - >-
+        After training, 97% of fine segments have a single parent with probability above 0.9. The remaining
+        3% sit on boundaries between coarse segments, for example shadows that fall across a road and a
+        roof. Removing the entropy penalty on the parent matrix leaves 21% of fine segments with two
+        plausible parents and lowers accuracy to 73.2%.
+  - heading: "6 Conclusion"
     blocks:
       - >-
         A single model can serve several granularities, and training them together improves each of them.
@@ -64,6 +91,20 @@ sections:
 references:
   - "Anonymous. Halcyon: learning the number of segments with drifting prototypes. Synthetic Conference on Vision, 2023."
   - "Anonymous. Saffron: correspondence distillation with CRF refinement. Synthetic Conference on Vision, 2022."
+  - "Anonymous. Hierarchical knowledge distillation for satellite time series. Synthetic Workshop on Learning, 2010."
+  - "Anonymous. Graph-based pretraining for land-cover mapping. Synthetic Conference on Vision, 2010."
+  - "Anonymous. Probabilistic knowledge distillation for street scene understanding. Synthetic Data Track, 2016."
+  - "Anonymous. Dense clustering for image retrieval. Synthetic Workshop on Learning, 2009."
+  - "Anonymous. Probabilistic domain adaptation for street scene understanding. Synthetic Symposium on Imaging, 2020."
+  - "Anonymous. Contrastive metric learning for object discovery. Synthetic Conference on Vision, 2016."
+  - "Anonymous. Dense pretraining for change detection. Synthetic Conference on Vision, 2017."
+  - "Anonymous. Adaptive domain adaptation for land-cover mapping. Synthetic Journal of Remote Sensing, 2018."
+  - "Anonymous. Efficient representation learning for multispectral imagery. Synthetic Journal of Remote Sensing, 2016."
+  - "Anonymous. Graph-based region proposals for image retrieval. Synthetic Workshop on Learning, 2011."
+  - "Anonymous. Self-supervised feature pyramids for object discovery. Synthetic Symposium on Imaging, 2011."
+  - "Anonymous. Self-supervised clustering for coastal monitoring. Synthetic Journal of Remote Sensing, 2009."
+  - "Anonymous. Hierarchical attention for natural image segmentation. Synthetic Symposium on Imaging, 2015."
+  - "Anonymous. Adaptive feature pyramids for remote sensing. Synthetic Symposium on Imaging, 2016."
 appendix:
   - heading: "A Per-class results on Meridian-27"
     blocks:
@@ -102,3 +143,10 @@ appendix:
             - ["bicycle", "4.8", "5.9", "6.9"]
             - ["sign", "4.2", "5.3", "6.1"]
             - ["kite", "2.1", "2.6", "3.3"]
+  - heading: "B Training details"
+    blocks:
+      - >-
+        The shared head and the three cluster heads are trained jointly for 10,000 steps with a batch size
+        of 32, a learning rate of 0.0004 and an entropy penalty weight of 0.1 on the parent matrix. The
+        nesting loss is switched on after 1,000 steps, once the cluster heads have moved away from uniform
+        assignments.

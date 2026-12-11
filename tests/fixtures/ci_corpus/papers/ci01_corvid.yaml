@@ -94,7 +94,42 @@ sections:
         Removing the marginal entropy term collapses training: most pixels end in one cluster and the
         accuracy falls to 18.2%. Geometric transformations matter more than photometric ones, because
         they force the encoder to rely on structure rather than on absolute position.
-  - heading: "5 Conclusion"
+  - heading: "5 Analysis"
+    blocks:
+      - subheading: "5.1 Per-class results"
+      - >-
+        Table 3 breaks the Kestrel-6 result down by class. Corvid is strongest on building and road, the two
+        classes with the most consistent shape, and weakest on car. Cars cover less than 2% of the pixels in
+        Kestrel-6, so a cluster that absorbs them costs little in the marginal entropy term and the
+        objective has no reason to keep them separate.
+      - table:
+          caption: "Per-class IoU of Corvid on Kestrel-6."
+          style: grid
+          header: ["Class", "IoU"]
+          rows:
+            - ["road", "31.2"]
+            - ["building", "35.6"]
+            - ["low vegetation", "24.8"]
+            - ["tree", "27.9"]
+            - ["car", "3.4"]
+            - ["clutter", "7.3"]
+      - subheading: "5.2 Training dynamics"
+      - >-
+        During the first four epochs the main head stays close to the uniform distribution and the joint
+        distribution P carries almost no information. The over-clustering head breaks this symmetry earlier:
+        its 30 clusters separate shadow from sunlit surfaces within the first epoch, and the main head
+        starts to follow from the fifth epoch onwards. Without the auxiliary head, three of five training
+        runs stayed near uniform for more than twenty epochs.
+      - subheading: "5.3 Number of clusters"
+      - >-
+        Corvid ties the number of output clusters to training. We trained heads with 4, 6, 8 and 10 outputs
+        on Kestrel-6 and evaluated the 8- and 10-cluster models after merging surplus clusters into their
+        most overlapping class. Six outputs remained best; with ten outputs accuracy fell to 49.6%, because
+        the surplus clusters split roofs by orientation rather than separating cars.
+      - figure:
+          caption: "Cluster assignments of the main head after 1, 5 and 20 epochs on the same Kestrel-6 tile."
+          height: 110
+  - heading: "6 Conclusion"
     blocks:
       - >-
         Corvid shows that pixel-level clustering can be learned end to end with an information objective.
@@ -104,6 +139,17 @@ references:
   - "Anonymous. Colour and texture clustering for aerial mapping. Synthetic Workshop on Remote Sensing, 2016."
   - "Anonymous. Deep clustering of image collections. Synthetic Conference on Vision, 2018."
   - "Anonymous. The Kestrel-6 aerial benchmark. Synthetic Data Track, 2018."
+  - "Anonymous. Efficient pretraining for street scene understanding. Synthetic Data Track, 2015."
+  - "Anonymous. Graph-based superpixel grouping for object discovery. Synthetic Workshop on Learning, 2020."
+  - "Anonymous. Efficient clustering for coastal monitoring. Synthetic Data Track, 2015."
+  - "Anonymous. Multi-scale domain adaptation for street scene understanding. Synthetic Symposium on Imaging, 2012."
+  - "Anonymous. Adaptive feature pyramids for multispectral imagery. Synthetic Workshop on Learning, 2009."
+  - "Anonymous. Adaptive pixel embeddings for natural image segmentation. Synthetic Journal of Remote Sensing, 2016."
+  - "Anonymous. Adaptive label propagation for land-cover mapping. Synthetic Workshop on Learning, 2020."
+  - "Anonymous. Efficient texture analysis for street scene understanding. Synthetic Conference on Vision, 2018."
+  - "Anonymous. Adaptive domain adaptation for satellite time series. Synthetic Data Track, 2018."
+  - "Anonymous. Efficient region proposals for multispectral imagery. Synthetic Data Track, 2009."
+  - "Anonymous. Graph-based texture analysis for street scene understanding. Synthetic Workshop on Learning, 2011."
 appendix:
   - heading: "A Training details"
     blocks:
@@ -112,3 +158,11 @@ appendix:
         32 image pairs. Random crops of 256 by 256 pixels are taken from each tile. The main head has six
         outputs on Kestrel-6 and 27 on Meridian-27; the over-clustering head has 30 and 135 outputs.
         Training takes 9 hours on a single GPU.
+  - heading: "B Transformations"
+    blocks:
+      - >-
+        The photometric transformations are brightness, contrast and saturation changes drawn uniformly
+        within plus or minus 0.4, and a hue shift within plus or minus 0.1. The geometric transformations
+        are horizontal and vertical flips, rotations by multiples of 90 degrees and a random rescaling
+        between 0.8 and 1.2. The geometric transformation is inverted on the assignment map of the second
+        view before the joint distribution is formed, so that corresponding pixels are compared.

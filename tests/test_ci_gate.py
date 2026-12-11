@@ -15,6 +15,8 @@ def _summary(served_hits, served_mrr, pool_hits):
         "overall": {
             "hybrid_expand_rerank": {"6": {"page_hits": served_hits, "page_reciprocal_rank": served_mrr}},
             "hybrid_expand": {"20": {"page_hits": pool_hits, "page_reciprocal_rank": 0.0}},
+            "vector": {"6": {"page_hits": 30}},
+            "bm25": {"6": {"page_hits": 30}},
         }
     }
 
@@ -33,12 +35,14 @@ def test_gate_fails_one_question_beyond_tolerance():
         "hybrid_expand_rerank@6 page_hits": False,
         "hybrid_expand_rerank@6 page_reciprocal_rank": True,
         "hybrid_expand@20 page_hits": True,
+        "vector@6 page_hits": True,
+        "bm25@6 page_hits": True,
     }
 
 
 def test_gate_fails_on_an_mrr_drop_alone():
     results = compare_to_baseline(_summary(30, 0.56, 36), BASELINE)
-    assert [r["passed"] for r in results] == [True, False, True]
+    assert [r["passed"] for r in results] == [True, False, True, True, True]
 
 
 def test_gate_checks_cover_the_served_pipeline():
@@ -75,3 +79,11 @@ def test_index_shape_check_catches_a_chunk_size_change():
     assert all(r["passed"] for r in compare_index_shape({"chunks": 160, "mean_chunk_tokens": 145.0}, baseline))
     tiny = compare_index_shape({"chunks": 420, "mean_chunk_tokens": 48.0}, baseline)
     assert not any(r["passed"] for r in tiny)
+
+
+def test_gate_fails_when_one_retriever_regresses_behind_fusion():
+    current = _summary(30, 0.60, 36)
+    current["overall"]["vector"]["6"]["page_hits"] = 26
+    results = {r["check"]: r["passed"] for r in compare_to_baseline(current, BASELINE)}
+    assert results["vector@6 page_hits"] is False
+    assert results["hybrid_expand_rerank@6 page_hits"] is True

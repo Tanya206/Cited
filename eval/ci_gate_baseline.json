@@ -1,19 +1,19 @@
 {
   "meta": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "n_items": 40,
     "python": "3.14.6",
     "platform": "Windows-11-10.0.26300-SP0",
     "build": {
-      "chunks": 156,
-      "mean_chunk_tokens": 135.5,
+      "chunks": 332,
+      "mean_chunk_tokens": 133.6,
       "by_type": {
-        "docling:table": 33,
-        "pymupdf:body_text": 55,
-        "pymupdf:caption": 41,
-        "pymupdf:table": 27
+        "docling:table": 66,
+        "pymupdf:body_text": 113,
+        "pymupdf:caption": 92,
+        "pymupdf:table": 61
       },
-      "build_seconds": 20.5
+      "build_seconds": 47.2
     },
     "llm_calls": 0
   },
@@ -21,101 +21,101 @@
     "vector": {
       "6": {
         "n": 40,
-        "doc_hit": 0.975,
-        "page_hit": 0.925,
-        "doc_reciprocal_rank": 0.9375,
-        "page_reciprocal_rank": 0.8258,
-        "doc_hits": 39,
-        "page_hits": 37
+        "doc_hit": 0.95,
+        "page_hit": 0.775,
+        "doc_reciprocal_rank": 0.855,
+        "page_reciprocal_rank": 0.5592,
+        "doc_hits": 38,
+        "page_hits": 31
       },
       "20": {
         "n": 40,
         "doc_hit": 1.0,
-        "page_hit": 0.95,
-        "doc_reciprocal_rank": 0.9396,
-        "page_reciprocal_rank": 0.8271,
+        "page_hit": 0.85,
+        "doc_reciprocal_rank": 0.8601,
+        "page_reciprocal_rank": 0.5676,
         "doc_hits": 40,
-        "page_hits": 38
+        "page_hits": 34
       }
     },
     "bm25": {
       "6": {
         "n": 40,
-        "doc_hit": 1.0,
-        "page_hit": 0.975,
-        "doc_reciprocal_rank": 0.9029,
-        "page_reciprocal_rank": 0.7621,
-        "doc_hits": 40,
-        "page_hits": 39
+        "doc_hit": 0.975,
+        "page_hit": 0.85,
+        "doc_reciprocal_rank": 0.8821,
+        "page_reciprocal_rank": 0.5225,
+        "doc_hits": 39,
+        "page_hits": 34
       },
       "20": {
         "n": 40,
         "doc_hit": 1.0,
-        "page_hit": 1.0,
-        "doc_reciprocal_rank": 0.9029,
-        "page_reciprocal_rank": 0.7636,
+        "page_hit": 0.925,
+        "doc_reciprocal_rank": 0.8838,
+        "page_reciprocal_rank": 0.5296,
         "doc_hits": 40,
-        "page_hits": 40
+        "page_hits": 37
       }
     },
     "hybrid": {
       "6": {
         "n": 40,
-        "doc_hit": 1.0,
-        "page_hit": 0.975,
-        "doc_reciprocal_rank": 0.925,
-        "page_reciprocal_rank": 0.7863,
-        "doc_hits": 40,
-        "page_hits": 39
+        "doc_hit": 0.925,
+        "page_hit": 0.775,
+        "doc_reciprocal_rank": 0.9083,
+        "page_reciprocal_rank": 0.6,
+        "doc_hits": 37,
+        "page_hits": 31
       },
       "20": {
         "n": 40,
         "doc_hit": 1.0,
-        "page_hit": 1.0,
-        "doc_reciprocal_rank": 0.925,
-        "page_reciprocal_rank": 0.7875,
+        "page_hit": 0.9,
+        "doc_reciprocal_rank": 0.9159,
+        "page_reciprocal_rank": 0.6115,
         "doc_hits": 40,
-        "page_hits": 40
+        "page_hits": 36
       }
     },
     "hybrid_expand": {
       "6": {
         "n": 40,
-        "doc_hit": 1.0,
-        "page_hit": 0.975,
-        "doc_reciprocal_rank": 0.9175,
-        "page_reciprocal_rank": 0.7788,
-        "doc_hits": 40,
-        "page_hits": 39
+        "doc_hit": 0.925,
+        "page_hit": 0.775,
+        "doc_reciprocal_rank": 0.9083,
+        "page_reciprocal_rank": 0.6,
+        "doc_hits": 37,
+        "page_hits": 31
       },
       "20": {
         "n": 40,
         "doc_hit": 1.0,
-        "page_hit": 1.0,
-        "doc_reciprocal_rank": 0.9175,
-        "page_reciprocal_rank": 0.78,
+        "page_hit": 0.9,
+        "doc_reciprocal_rank": 0.9157,
+        "page_reciprocal_rank": 0.6125,
         "doc_hits": 40,
-        "page_hits": 40
+        "page_hits": 36
       }
     },
     "hybrid_expand_rerank": {
       "6": {
         "n": 40,
-        "doc_hit": 1.0,
-        "page_hit": 0.95,
-        "doc_reciprocal_rank": 0.9113,
-        "page_reciprocal_rank": 0.7092,
-        "doc_hits": 40,
-        "page_hits": 38
+        "doc_hit": 0.975,
+        "page_hit": 0.825,
+        "doc_reciprocal_rank": 0.9017,
+        "page_reciprocal_rank": 0.5629,
+        "doc_hits": 39,
+        "page_hits": 33
       },
       "20": {
         "n": 40,
         "doc_hit": 1.0,
-        "page_hit": 1.0,
-        "doc_reciprocal_rank": 0.9237,
-        "page_reciprocal_rank": 0.7266,
+        "page_hit": 0.9,
+        "doc_reciprocal_rank": 0.9048,
+        "page_reciprocal_rank": 0.5628,
         "doc_hits": 40,
-        "page_hits": 40
+        "page_hits": 36
       }
     }
   },
@@ -123,21 +123,21 @@
     "appendix": {
       "6": {
         "n": 4,
-        "doc_hit": 1.0,
-        "page_hit": 1.0,
-        "doc_reciprocal_rank": 0.6875,
-        "page_reciprocal_rank": 0.6875,
-        "doc_hits": 4,
-        "page_hits": 4
+        "doc_hit": 0.75,
+        "page_hit": 0.75,
+        "doc_reciprocal_rank": 0.55,
+        "page_reciprocal_rank": 0.55,
+        "doc_hits": 3,
+        "page_hits": 3
       },
       "20": {
         "n": 4,
         "doc_hit": 1.0,
-        "page_hit": 1.0,
-        "doc_reciprocal_rank": 0.6875,
-        "page_reciprocal_rank": 0.6875,
+        "page_hit": 0.75,
+        "doc_reciprocal_rank": 0.5813,
+        "page_reciprocal_rank": 0.55,
         "doc_hits": 4,
-        "page_hits": 4
+        "page_hits": 3
       }
     },
     "cross_paper": {
@@ -146,7 +146,7 @@
         "doc_hit": 1.0,
         "page_hit": 1.0,
         "doc_reciprocal_rank": 0.8667,
-        "page_reciprocal_rank": 0.6444,
+        "page_reciprocal_rank": 0.6722,
         "doc_hits": 6,
         "page_hits": 6
       },
@@ -155,7 +155,7 @@
         "doc_hit": 1.0,
         "page_hit": 1.0,
         "doc_reciprocal_rank": 0.8667,
-        "page_reciprocal_rank": 0.6444,
+        "page_reciprocal_rank": 0.7,
         "doc_hits": 6,
         "page_hits": 6
       }
@@ -164,18 +164,18 @@
       "6": {
         "n": 6,
         "doc_hit": 1.0,
-        "page_hit": 0.8333,
+        "page_hit": 0.6667,
         "doc_reciprocal_rank": 1.0,
-        "page_reciprocal_rank": 0.75,
+        "page_reciprocal_rank": 0.5833,
         "doc_hits": 6,
-        "page_hits": 5
+        "page_hits": 4
       },
       "20": {
         "n": 6,
         "doc_hit": 1.0,
         "page_hit": 1.0,
         "doc_reciprocal_rank": 1.0,
-        "page_reciprocal_rank": 0.7738,
+        "page_reciprocal_rank": 0.625,
         "doc_hits": 6,
         "page_hits": 6
       }
@@ -184,18 +184,18 @@
       "6": {
         "n": 8,
         "doc_hit": 1.0,
-        "page_hit": 1.0,
+        "page_hit": 0.875,
         "doc_reciprocal_rank": 1.0,
-        "page_reciprocal_rank": 0.75,
+        "page_reciprocal_rank": 0.4833,
         "doc_hits": 8,
-        "page_hits": 8
+        "page_hits": 7
       },
       "20": {
         "n": 8,
         "doc_hit": 1.0,
         "page_hit": 1.0,
         "doc_reciprocal_rank": 1.0,
-        "page_reciprocal_rank": 0.75,
+        "page_reciprocal_rank": 0.4929,
         "doc_hits": 8,
         "page_hits": 8
       }
@@ -204,40 +204,40 @@
       "6": {
         "n": 10,
         "doc_hit": 1.0,
-        "page_hit": 0.9,
-        "doc_reciprocal_rank": 0.9,
-        "page_reciprocal_rank": 0.625,
+        "page_hit": 0.8,
+        "doc_reciprocal_rank": 0.95,
+        "page_reciprocal_rank": 0.5333,
         "doc_hits": 10,
-        "page_hits": 9
+        "page_hits": 8
       },
       "20": {
         "n": 10,
         "doc_hit": 1.0,
-        "page_hit": 1.0,
+        "page_hit": 0.8,
         "doc_reciprocal_rank": 0.95,
-        "page_reciprocal_rank": 0.6803,
+        "page_reciprocal_rank": 0.4667,
         "doc_hits": 10,
-        "page_hits": 10
+        "page_hits": 8
       }
     },
     "numeric_text": {
       "6": {
         "n": 6,
         "doc_hit": 1.0,
-        "page_hit": 1.0,
-        "doc_reciprocal_rank": 0.9167,
-        "page_reciprocal_rank": 0.8333,
+        "page_hit": 0.8333,
+        "doc_reciprocal_rank": 0.8611,
+        "page_reciprocal_rank": 0.5972,
         "doc_hits": 6,
-        "page_hits": 6
+        "page_hits": 5
       },
       "20": {
         "n": 6,
         "doc_hit": 1.0,
-        "page_hit": 1.0,
-        "doc_reciprocal_rank": 0.9167,
-        "page_reciprocal_rank": 0.8333,
+        "page_hit": 0.8333,
+        "doc_reciprocal_rank": 0.8611,
+        "page_reciprocal_rank": 0.625,
         "doc_hits": 6,
-        "page_hits": 6
+        "page_hits": 5
       }
     }
   },
@@ -347,17 +347,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.2,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 5
+            "first_page_rank": 1
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.2,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 5
+            "first_page_rank": 1
           }
         },
         "bm25": {
@@ -365,17 +365,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.2,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 5
+            "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.2,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 5
+            "first_page_rank": 2
           }
         },
         "hybrid": {
@@ -383,17 +383,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.2,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 5
+            "first_page_rank": 1
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.2,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 5
+            "first_page_rank": 1
           }
         },
         "hybrid_expand": {
@@ -401,17 +401,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.2,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 5
+            "first_page_rank": 1
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.2,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 5
+            "first_page_rank": 1
           }
         },
         "hybrid_expand_rerank": {
@@ -419,17 +419,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.25,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 4
+            "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.25,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 4
+            "first_page_rank": 2
           }
         }
       }
@@ -633,91 +633,91 @@
         "vector": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.07142857142857142,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 14
           }
         },
         "bm25": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": null
           }
         },
         "hybrid": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": null
           }
         },
         "hybrid_expand": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": null
           }
         },
         "hybrid_expand_rerank": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": null
           }
         }
       }
@@ -731,17 +731,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 3
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 3
           }
         },
         "bm25": {
@@ -749,17 +749,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.3333333333333333,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 3
+            "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.3333333333333333,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 3
+            "first_page_rank": 2
           }
         },
         "hybrid": {
@@ -767,17 +767,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 3
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 3
           }
         },
         "hybrid_expand": {
@@ -785,17 +785,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 3
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 3
           }
         },
         "hybrid_expand_rerank": {
@@ -803,17 +803,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 3
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 3
           }
         }
       }
@@ -845,17 +845,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 3
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 3
           }
         },
         "hybrid": {
@@ -907,9 +907,9 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 3
           }
         }
       }
@@ -1043,11 +1043,11 @@
           },
           "20": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.0625,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 16
+            "first_page_rank": null
           }
         },
         "hybrid": {
@@ -1061,11 +1061,11 @@
           },
           "20": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.05,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 20
+            "first_page_rank": null
           }
         },
         "hybrid_expand": {
@@ -1079,11 +1079,11 @@
           },
           "20": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.05,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 20
+            "first_page_rank": null
           }
         },
         "hybrid_expand_rerank": {
@@ -1097,11 +1097,11 @@
           },
           "20": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.05263157894736842,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 19
+            "first_page_rank": null
           }
         }
       }
@@ -1115,17 +1115,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           }
         },
         "bm25": {
@@ -1133,17 +1133,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 3
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 3
           }
         },
         "hybrid": {
@@ -1151,17 +1151,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           }
         },
         "hybrid_expand": {
@@ -1169,35 +1169,35 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
-            "first_doc_rank": 1,
-            "first_page_rank": 1
-          },
-          "20": {
-            "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
-            "first_doc_rank": 1,
-            "first_page_rank": 1
-          }
-        },
-        "hybrid_expand_rerank": {
-          "6": {
-            "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 0.5,
             "page_reciprocal_rank": 0.5,
-            "first_doc_rank": 2,
+            "first_doc_rank": 1,
             "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
+          }
+        },
+        "hybrid_expand_rerank": {
+          "6": {
+            "doc_hit": true,
+            "page_hit": true,
+            "doc_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
+            "first_doc_rank": 1,
+            "first_page_rank": 2
+          },
+          "20": {
+            "doc_hit": true,
+            "page_hit": true,
+            "doc_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
+            "first_doc_rank": 1,
+            "first_page_rank": 2
           }
         }
       }
@@ -1229,17 +1229,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.25,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 4
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.25,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 4
           }
         },
         "hybrid": {
@@ -1247,17 +1247,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 1
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 1
           }
         },
         "hybrid_expand": {
@@ -1265,9 +1265,27 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 1
+          },
+          "20": {
+            "doc_hit": true,
+            "page_hit": true,
+            "doc_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 1.0,
+            "first_doc_rank": 1,
+            "first_page_rank": 1
+          }
+        },
+        "hybrid_expand_rerank": {
+          "6": {
+            "doc_hit": true,
+            "page_hit": true,
+            "doc_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.3333333333333333,
+            "first_doc_rank": 1,
+            "first_page_rank": 3
           },
           "20": {
             "doc_hit": true,
@@ -1275,24 +1293,6 @@
             "doc_reciprocal_rank": 1.0,
             "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 2
-          }
-        },
-        "hybrid_expand_rerank": {
-          "6": {
-            "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 0.5,
-            "page_reciprocal_rank": 0.5,
-            "first_doc_rank": 2,
-            "first_page_rank": 2
-          },
-          "20": {
-            "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 0.5,
-            "page_reciprocal_rank": 0.5,
-            "first_doc_rank": 2,
             "first_page_rank": 2
           }
         }
@@ -1304,92 +1304,92 @@
       "scores": {
         "vector": {
           "6": {
-            "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
-            "first_doc_rank": 1,
-            "first_page_rank": 1
+            "doc_hit": false,
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.0,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": null,
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
-            "first_doc_rank": 1,
-            "first_page_rank": 1
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.14285714285714285,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": 7,
+            "first_page_rank": null
           }
         },
         "bm25": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": null
           }
         },
         "hybrid": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 0.5,
-            "page_reciprocal_rank": 0.5,
-            "first_doc_rank": 2,
-            "first_page_rank": 2
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.3333333333333333,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": 3,
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 0.5,
-            "page_reciprocal_rank": 0.5,
-            "first_doc_rank": 2,
-            "first_page_rank": 2
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.3333333333333333,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": 3,
+            "first_page_rank": null
           }
         },
         "hybrid_expand": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 0.5,
-            "page_reciprocal_rank": 0.5,
-            "first_doc_rank": 2,
-            "first_page_rank": 2
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.3333333333333333,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": 3,
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 0.5,
-            "page_reciprocal_rank": 0.5,
-            "first_doc_rank": 2,
-            "first_page_rank": 2
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.3333333333333333,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": 3,
+            "first_page_rank": null
           }
         },
         "hybrid_expand_rerank": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
-            "first_doc_rank": 1,
-            "first_page_rank": 2
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.16666666666666666,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": 6,
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
-            "first_doc_rank": 1,
-            "first_page_rank": 2
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.16666666666666666,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": 6,
+            "first_page_rank": null
           }
         }
       }
@@ -1499,17 +1499,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           }
         },
         "bm25": {
@@ -1517,17 +1517,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.25,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 4
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.25,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 4
           }
         },
         "hybrid": {
@@ -1535,17 +1535,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.25,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 4
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.25,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 4
           }
         },
         "hybrid_expand": {
@@ -1553,17 +1553,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.25,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 4
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.25,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 4
           }
         },
         "hybrid_expand_rerank": {
@@ -1571,17 +1571,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.25,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 4
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.25,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 4
           }
         }
       }
@@ -1709,17 +1709,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           }
         },
         "hybrid": {
@@ -1787,17 +1787,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 1
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 1
           }
         },
         "bm25": {
@@ -1823,17 +1823,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.3333333333333333,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 3
+            "first_page_rank": 1
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.3333333333333333,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 3
+            "first_page_rank": 1
           }
         },
         "hybrid_expand": {
@@ -1841,17 +1841,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.3333333333333333,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 3
+            "first_page_rank": 1
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.3333333333333333,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 3
+            "first_page_rank": 1
           }
         },
         "hybrid_expand_rerank": {
@@ -1859,17 +1859,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 3
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 3
           }
         }
       }
@@ -1882,35 +1882,35 @@
           "6": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
-            "first_doc_rank": 1,
-            "first_page_rank": 1
+            "doc_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.25,
+            "first_doc_rank": 2,
+            "first_page_rank": 4
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
-            "first_doc_rank": 1,
-            "first_page_rank": 1
+            "doc_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.25,
+            "first_doc_rank": 2,
+            "first_page_rank": 4
           }
         },
         "bm25": {
           "6": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 0.5,
+            "doc_reciprocal_rank": 0.3333333333333333,
             "page_reciprocal_rank": 0.3333333333333333,
-            "first_doc_rank": 2,
+            "first_doc_rank": 3,
             "first_page_rank": 3
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 0.5,
+            "doc_reciprocal_rank": 0.3333333333333333,
             "page_reciprocal_rank": 0.3333333333333333,
-            "first_doc_rank": 2,
+            "first_doc_rank": 3,
             "first_page_rank": 3
           }
         },
@@ -1977,19 +1977,19 @@
         "vector": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.14285714285714285,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 7
           }
         },
         "bm25": {
@@ -1997,17 +1997,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           }
         },
         "hybrid": {
@@ -2015,17 +2015,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.25,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 4
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.25,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 4
           }
         },
         "hybrid_expand": {
@@ -2033,35 +2033,35 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.25,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 4
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.25,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 4
           }
         },
         "hybrid_expand_rerank": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.07692307692307693,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 13
           }
         }
       }
@@ -2093,17 +2093,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           }
         },
         "hybrid": {
@@ -2171,35 +2171,35 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 3
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 3
           }
         },
         "bm25": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.125,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 8
           }
         },
         "hybrid": {
@@ -2207,17 +2207,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 3
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 3
           }
         },
         "hybrid_expand": {
@@ -2225,17 +2225,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 3
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 3
           }
         },
         "hybrid_expand_rerank": {
@@ -2243,17 +2243,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 3
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 3
           }
         }
       }
@@ -2265,73 +2265,73 @@
         "vector": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
-            "first_doc_rank": 1,
-            "first_page_rank": 1
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": 2,
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
-            "first_doc_rank": 1,
-            "first_page_rank": 1
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": 2,
+            "first_page_rank": null
           }
         },
         "bm25": {
           "6": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
-            "first_doc_rank": 1,
-            "first_page_rank": 1
+            "doc_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.2,
+            "first_doc_rank": 2,
+            "first_page_rank": 5
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
-            "first_doc_rank": 1,
-            "first_page_rank": 1
+            "doc_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.2,
+            "first_doc_rank": 2,
+            "first_page_rank": 5
           }
         },
         "hybrid": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.08333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 12
           }
         },
         "hybrid_expand": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.08333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 12
           }
         },
         "hybrid_expand_rerank": {
@@ -2339,17 +2339,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           }
         }
       }
@@ -2363,17 +2363,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.16666666666666666,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 6
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.16666666666666666,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 6
           }
         },
         "bm25": {
@@ -2399,17 +2399,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 3
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 3
           }
         },
         "hybrid_expand": {
@@ -2417,17 +2417,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 3
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 3
           }
         },
         "hybrid_expand_rerank": {
@@ -2457,19 +2457,19 @@
         "vector": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": null
           }
         },
         "bm25": {
@@ -2477,53 +2477,53 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 3
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 3
           }
         },
         "hybrid": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.09090909090909091,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 11
           }
         },
         "hybrid_expand": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.09090909090909091,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 11
           }
         },
         "hybrid_expand_rerank": {
@@ -2531,17 +2531,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.2,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 5
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.2,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 5
           }
         }
       }
@@ -2572,18 +2572,18 @@
           "6": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 0.5,
-            "page_reciprocal_rank": 0.3333333333333333,
-            "first_doc_rank": 2,
-            "first_page_rank": 3
+            "doc_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
+            "first_doc_rank": 1,
+            "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 0.5,
-            "page_reciprocal_rank": 0.3333333333333333,
-            "first_doc_rank": 2,
-            "first_page_rank": 3
+            "doc_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
+            "first_doc_rank": 1,
+            "first_page_rank": 2
           }
         },
         "hybrid": {
@@ -2635,9 +2635,9 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.14285714285714285,
+            "page_reciprocal_rank": 0.125,
             "first_doc_rank": 1,
-            "first_page_rank": 7
+            "first_page_rank": 8
           }
         }
       }
@@ -2669,17 +2669,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 1
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 1
           }
         },
         "hybrid": {
@@ -2723,17 +2723,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 1
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 1
           }
         }
       }
@@ -2843,17 +2843,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.16666666666666666,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 6
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.16666666666666666,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 6
           }
         },
         "bm25": {
@@ -2861,71 +2861,71 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.16666666666666666,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 6
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.16666666666666666,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 6
           }
         },
         "hybrid": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.14285714285714285,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 7
           }
         },
         "hybrid_expand": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.14285714285714285,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 7
           }
         },
         "hybrid_expand_rerank": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
+            "page_hit": false,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.0,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.125,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 8
           }
         }
       }
@@ -3035,17 +3035,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           }
         },
         "bm25": {
@@ -3071,17 +3071,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           }
         },
         "hybrid_expand": {
@@ -3089,17 +3089,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           }
         },
         "hybrid_expand_rerank": {
@@ -3107,17 +3107,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           }
         }
       }
@@ -3130,72 +3130,72 @@
           "6": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 0.3333333333333333,
-            "page_reciprocal_rank": 0.3333333333333333,
-            "first_doc_rank": 3,
-            "first_page_rank": 3
+            "doc_reciprocal_rank": 0.2,
+            "page_reciprocal_rank": 0.2,
+            "first_doc_rank": 5,
+            "first_page_rank": 5
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 0.3333333333333333,
-            "page_reciprocal_rank": 0.3333333333333333,
-            "first_doc_rank": 3,
-            "first_page_rank": 3
+            "doc_reciprocal_rank": 0.2,
+            "page_reciprocal_rank": 0.2,
+            "first_doc_rank": 5,
+            "first_page_rank": 5
           }
         },
         "bm25": {
           "6": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 0.25,
-            "page_reciprocal_rank": 0.25,
-            "first_doc_rank": 4,
-            "first_page_rank": 4
+            "doc_reciprocal_rank": 0.2,
+            "page_reciprocal_rank": 0.2,
+            "first_doc_rank": 5,
+            "first_page_rank": 5
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 0.25,
-            "page_reciprocal_rank": 0.25,
-            "first_doc_rank": 4,
-            "first_page_rank": 4
+            "doc_reciprocal_rank": 0.2,
+            "page_reciprocal_rank": 0.2,
+            "first_doc_rank": 5,
+            "first_page_rank": 5
           }
         },
         "hybrid": {
           "6": {
-            "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 0.16666666666666666,
-            "page_reciprocal_rank": 0.16666666666666666,
-            "first_doc_rank": 6,
-            "first_page_rank": 6
+            "doc_hit": false,
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.0,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": null,
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 0.16666666666666666,
-            "page_reciprocal_rank": 0.16666666666666666,
-            "first_doc_rank": 6,
-            "first_page_rank": 6
+            "doc_reciprocal_rank": 0.09090909090909091,
+            "page_reciprocal_rank": 0.09090909090909091,
+            "first_doc_rank": 11,
+            "first_page_rank": 11
           }
         },
         "hybrid_expand": {
           "6": {
-            "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 0.16666666666666666,
-            "page_reciprocal_rank": 0.16666666666666666,
-            "first_doc_rank": 6,
-            "first_page_rank": 6
+            "doc_hit": false,
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.0,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": null,
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 0.16666666666666666,
-            "page_reciprocal_rank": 0.16666666666666666,
-            "first_doc_rank": 6,
-            "first_page_rank": 6
+            "doc_reciprocal_rank": 0.09090909090909091,
+            "page_reciprocal_rank": 0.09090909090909091,
+            "first_doc_rank": 11,
+            "first_page_rank": 11
           }
         },
         "hybrid_expand_rerank": {
@@ -3225,73 +3225,73 @@
         "vector": {
           "6": {
             "doc_hit": true,
-            "page_hit": false,
-            "doc_reciprocal_rank": 0.16666666666666666,
-            "page_reciprocal_rank": 0.0,
-            "first_doc_rank": 6,
-            "first_page_rank": null
+            "page_hit": true,
+            "doc_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 1.0,
+            "first_doc_rank": 1,
+            "first_page_rank": 1
           },
           "20": {
             "doc_hit": true,
-            "page_hit": false,
-            "doc_reciprocal_rank": 0.16666666666666666,
-            "page_reciprocal_rank": 0.0,
-            "first_doc_rank": 6,
-            "first_page_rank": null
+            "page_hit": true,
+            "doc_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 1.0,
+            "first_doc_rank": 1,
+            "first_page_rank": 1
           }
         },
         "bm25": {
           "6": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
-            "first_doc_rank": 1,
-            "first_page_rank": 1
+            "doc_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.3333333333333333,
+            "first_doc_rank": 2,
+            "first_page_rank": 3
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
-            "first_doc_rank": 1,
-            "first_page_rank": 1
+            "doc_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.3333333333333333,
+            "first_doc_rank": 2,
+            "first_page_rank": 3
           }
         },
         "hybrid": {
           "6": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 0.3333333333333333,
-            "page_reciprocal_rank": 0.25,
-            "first_doc_rank": 3,
-            "first_page_rank": 4
+            "doc_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
+            "first_doc_rank": 1,
+            "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 0.3333333333333333,
-            "page_reciprocal_rank": 0.25,
-            "first_doc_rank": 3,
-            "first_page_rank": 4
+            "doc_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
+            "first_doc_rank": 1,
+            "first_page_rank": 2
           }
         },
         "hybrid_expand": {
           "6": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 0.3333333333333333,
-            "page_reciprocal_rank": 0.25,
-            "first_doc_rank": 3,
-            "first_page_rank": 4
+            "doc_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
+            "first_doc_rank": 1,
+            "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 0.3333333333333333,
-            "page_reciprocal_rank": 0.25,
-            "first_doc_rank": 3,
-            "first_page_rank": 4
+            "doc_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
+            "first_doc_rank": 1,
+            "first_page_rank": 2
           }
         },
         "hybrid_expand_rerank": {
@@ -3299,17 +3299,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.3333333333333333,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 3
+            "first_page_rank": 1
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.3333333333333333,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 3
+            "first_page_rank": 1
           }
         }
       }
@@ -3341,17 +3341,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 3
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 3
           }
         },
         "hybrid": {
@@ -3418,36 +3418,36 @@
           "6": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
-            "first_doc_rank": 1,
-            "first_page_rank": 1
+            "doc_reciprocal_rank": 0.16666666666666666,
+            "page_reciprocal_rank": 0.16666666666666666,
+            "first_doc_rank": 6,
+            "first_page_rank": 6
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
-            "first_doc_rank": 1,
-            "first_page_rank": 1
+            "doc_reciprocal_rank": 0.16666666666666666,
+            "page_reciprocal_rank": 0.16666666666666666,
+            "first_doc_rank": 6,
+            "first_page_rank": 6
           }
         },
         "bm25": {
           "6": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
-            "first_doc_rank": 1,
-            "first_page_rank": 1
+            "doc_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.5,
+            "first_doc_rank": 2,
+            "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
-            "first_doc_rank": 1,
-            "first_page_rank": 1
+            "doc_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.5,
+            "first_doc_rank": 2,
+            "first_page_rank": 2
           }
         },
         "hybrid": {
@@ -3533,17 +3533,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 1
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 1.0,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 1
           }
         },
         "hybrid": {
@@ -3587,17 +3587,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.3333333333333333,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 3
+            "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.3333333333333333,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 3
+            "first_page_rank": 2
           }
         }
       }
@@ -3609,37 +3609,37 @@
         "vector": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
-            "first_doc_rank": 1,
-            "first_page_rank": 1
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": 2,
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
-            "first_doc_rank": 1,
-            "first_page_rank": 1
+            "doc_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.125,
+            "first_doc_rank": 2,
+            "first_page_rank": 8
           }
         },
         "bm25": {
           "6": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 0.2,
-            "page_reciprocal_rank": 0.2,
-            "first_doc_rank": 5,
-            "first_page_rank": 5
+            "doc_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
+            "first_doc_rank": 1,
+            "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 0.2,
-            "page_reciprocal_rank": 0.2,
-            "first_doc_rank": 5,
-            "first_page_rank": 5
+            "doc_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
+            "first_doc_rank": 1,
+            "first_page_rank": 2
           }
         },
         "hybrid": {
@@ -3647,17 +3647,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           }
         },
         "hybrid_expand": {
@@ -3665,17 +3665,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           }
         },
         "hybrid_expand_rerank": {
@@ -3683,17 +3683,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 3
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.5,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 2
           }
         }
       }
@@ -3705,91 +3705,91 @@
         "vector": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
-            "first_doc_rank": 1,
-            "first_page_rank": 1
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.3333333333333333,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": 3,
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
-            "first_doc_rank": 1,
-            "first_page_rank": 1
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.3333333333333333,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": 3,
+            "first_page_rank": null
           }
         },
         "bm25": {
           "6": {
-            "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 0.16666666666666666,
-            "page_reciprocal_rank": 0.16666666666666666,
-            "first_doc_rank": 6,
-            "first_page_rank": 6
+            "doc_hit": false,
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.0,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": null,
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 0.16666666666666666,
-            "page_reciprocal_rank": 0.16666666666666666,
-            "first_doc_rank": 6,
-            "first_page_rank": 6
+            "doc_reciprocal_rank": 0.06666666666666667,
+            "page_reciprocal_rank": 0.06666666666666667,
+            "first_doc_rank": 15,
+            "first_page_rank": 15
           }
         },
         "hybrid": {
           "6": {
-            "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 0.5,
-            "page_reciprocal_rank": 0.5,
-            "first_doc_rank": 2,
-            "first_page_rank": 2
+            "doc_hit": false,
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.0,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": null,
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 0.5,
-            "page_reciprocal_rank": 0.5,
-            "first_doc_rank": 2,
-            "first_page_rank": 2
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.1111111111111111,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": 9,
+            "first_page_rank": null
           }
         },
         "hybrid_expand": {
           "6": {
-            "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 0.5,
-            "page_reciprocal_rank": 0.5,
-            "first_doc_rank": 2,
-            "first_page_rank": 2
+            "doc_hit": false,
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.0,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": null,
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 0.5,
-            "page_reciprocal_rank": 0.5,
-            "first_doc_rank": 2,
-            "first_page_rank": 2
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.1111111111111111,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": 9,
+            "first_page_rank": null
           }
         },
         "hybrid_expand_rerank": {
           "6": {
-            "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 0.5,
-            "page_reciprocal_rank": 0.5,
-            "first_doc_rank": 2,
-            "first_page_rank": 2
+            "doc_hit": false,
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.0,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": null,
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 0.5,
-            "page_reciprocal_rank": 0.5,
-            "first_doc_rank": 2,
-            "first_page_rank": 2
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.125,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": 8,
+            "first_page_rank": null
           }
         }
       }
@@ -3809,83 +3809,83 @@
           },
           "20": {
             "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 0.08333333333333333,
-            "page_reciprocal_rank": 0.05263157894736842,
-            "first_doc_rank": 12,
-            "first_page_rank": 19
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.0625,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": 16,
+            "first_page_rank": null
           }
         },
         "bm25": {
           "6": {
             "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 0.5,
-            "page_reciprocal_rank": 0.16666666666666666,
-            "first_doc_rank": 2,
-            "first_page_rank": 6
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.25,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": 4,
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 0.5,
-            "page_reciprocal_rank": 0.16666666666666666,
-            "first_doc_rank": 2,
-            "first_page_rank": 6
+            "doc_reciprocal_rank": 0.25,
+            "page_reciprocal_rank": 0.09090909090909091,
+            "first_doc_rank": 4,
+            "first_page_rank": 11
           }
         },
         "hybrid": {
           "6": {
-            "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 0.5,
-            "page_reciprocal_rank": 0.5,
-            "first_doc_rank": 2,
-            "first_page_rank": 2
+            "doc_hit": false,
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.0,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": null,
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 0.5,
-            "page_reciprocal_rank": 0.5,
-            "first_doc_rank": 2,
-            "first_page_rank": 2
+            "doc_reciprocal_rank": 0.1,
+            "page_reciprocal_rank": 0.05,
+            "first_doc_rank": 10,
+            "first_page_rank": 20
           }
         },
         "hybrid_expand": {
           "6": {
-            "doc_hit": true,
-            "page_hit": true,
-            "doc_reciprocal_rank": 0.2,
-            "page_reciprocal_rank": 0.2,
-            "first_doc_rank": 5,
-            "first_page_rank": 5
+            "doc_hit": false,
+            "page_hit": false,
+            "doc_reciprocal_rank": 0.0,
+            "page_reciprocal_rank": 0.0,
+            "first_doc_rank": null,
+            "first_page_rank": null
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 0.2,
-            "page_reciprocal_rank": 0.2,
-            "first_doc_rank": 5,
-            "first_page_rank": 5
+            "doc_reciprocal_rank": 0.09090909090909091,
+            "page_reciprocal_rank": 0.09090909090909091,
+            "first_doc_rank": 11,
+            "first_page_rank": 11
           }
         },
         "hybrid_expand_rerank": {
           "6": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 0.25,
-            "page_reciprocal_rank": 0.25,
-            "first_doc_rank": 4,
-            "first_page_rank": 4
+            "doc_reciprocal_rank": 0.2,
+            "page_reciprocal_rank": 0.2,
+            "first_doc_rank": 5,
+            "first_page_rank": 5
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
-            "doc_reciprocal_rank": 0.25,
-            "page_reciprocal_rank": 0.25,
-            "first_doc_rank": 4,
-            "first_page_rank": 4
+            "doc_reciprocal_rank": 0.2,
+            "page_reciprocal_rank": 0.2,
+            "first_doc_rank": 5,
+            "first_page_rank": 5
           }
         }
       }
@@ -3899,17 +3899,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.25,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 4
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 0.5,
+            "page_reciprocal_rank": 0.25,
             "first_doc_rank": 1,
-            "first_page_rank": 2
+            "first_page_rank": 4
           }
         },
         "bm25": {
@@ -4013,17 +4013,17 @@
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 3
           },
           "20": {
             "doc_hit": true,
             "page_hit": true,
             "doc_reciprocal_rank": 1.0,
-            "page_reciprocal_rank": 1.0,
+            "page_reciprocal_rank": 0.3333333333333333,
             "first_doc_rank": 1,
-            "first_page_rank": 1
+            "first_page_rank": 3
           }
         },
         "hybrid": {

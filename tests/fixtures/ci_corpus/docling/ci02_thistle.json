@@ -6,10 +6,10 @@
    "table_index": 1,
    "page_number": 1,
    "bbox": [
-    322.3913269042969,
-    288.3974914550781,
-    458.4957275390625,
-    361.6432189941406
+    322.2840576171875,
+    55.9464111328125,
+    458.5849914550781,
+    129.0675048828125
    ],
    "caption": "TABLE I: Results on Kestrel-6.",
    "markdown": "TABLE I: Results on Kestrel-6.\n\n| Method               |   Acc |   mIoU |\n|----------------------|-------|--------|\n| Corvid               |  52.4 |   21.7 |\n| Image-level contrast |  54.1 |   22.9 |\n| Thistle              |  58.9 |   26.3 |",
@@ -26,12 +26,12 @@
   },
   {
    "table_index": 2,
-   "page_number": 1,
+   "page_number": 2,
    "bbox": [
-    322.4186706542969,
-    211.88055419921875,
-    458.9189758300781,
-    270.20928955078125
+    63.466033935546875,
+    678.5619888305664,
+    200.11354064941406,
+    725.0880889892578
    ],
    "caption": "TABLE II: Results on Cobblestone-19.",
    "markdown": "TABLE II: Results on Cobblestone-19.\n\n| Method               |   Acc |   mIoU |\n|----------------------|-------|--------|\n| Image-level contrast |  55.6 |   11.8 |\n| Thistle              |  61.0 |   14.2 |",
@@ -48,12 +48,12 @@
   },
   {
    "table_index": 3,
-   "page_number": 1,
+   "page_number": 2,
    "bbox": [
-    322.2653503417969,
-    59.89111328125,
-    426.7686462402344,
-    135.2918701171875
+    63.408573150634766,
+    526.2391662597656,
+    167.6137237548828,
+    601.6053771972656
    ],
    "caption": "TABLE III: Effect of the maximum jitter on Kestrel-6.",
    "markdown": "TABLE III: Effect of the maximum jitter on Kestrel-6.\n\n|   Jitter (px) |   Acc |   mIoU |\n|---------------|-------|--------|\n|             0 |  55.3 |   23.4 |\n|             4 |  57.6 |   25.2 |\n|             8 |  58.9 |   26.3 |\n|            16 |  56.8 |   24.7 |",
@@ -67,8 +67,96 @@
     "tiny": false,
     "embed": true
    }
+  },
+  {
+   "table_index": 4,
+   "page_number": 2,
+   "bbox": [
+    63.32879638671875,
+    239.7772216796875,
+    170.8773651123047,
+    316.5951843261719
+   ],
+   "caption": "TABLE IV: Effect of the batch size on Kestrel-6.",
+   "markdown": "TABLE IV: Effect of the batch size on Kestrel-6.\n\n|   Image pairs |   Acc |   mIoU |\n|---------------|-------|--------|\n|            32 |  55.9 |   24.1 |\n|            64 |  57.5 |   25.3 |\n|           128 |  58.9 |   26.3 |\n|           256 |  59.2 |   26.5 |",
+   "n_rows": 4,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 5,
+   "page_number": 2,
+   "bbox": [
+    322.285888671875,
+    632.0115051269531,
+    403.19036865234375,
+    708.3941879272461
+   ],
+   "caption": "TABLE V: Effect of the temperature t on Kestrel-6.",
+   "markdown": "TABLE V: Effect of the temperature t on Kestrel-6.\n\n|    t |   Acc |   mIoU |\n|------|-------|--------|\n| 0.05 |  57.0 |   25.0 |\n|  0.1 |  58.9 |   26.3 |\n|  0.2 |  57.8 |   25.6 |\n|  0.5 |  53.6 |   22.2 |",
+   "n_rows": 4,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 6,
+   "page_number": 2,
+   "bbox": [
+    322.5362548828125,
+    377.0445861816406,
+    454.0084533691406,
+    495.34906005859375
+   ],
+   "caption": "TABLE VI: Per-class IoU on Kestrel-6.",
+   "markdown": "TABLE VI: Per-class IoU on Kestrel-6.\n\n| Class          |   Corvid |   Thistle |\n|----------------|----------|-----------|\n| road           |     31.2 |      34.0 |\n| building       |     35.6 |      41.2 |\n| low vegetation |     24.8 |      27.5 |\n| tree           |     27.9 |      36.1 |\n| car            |      3.4 |       8.9 |\n| clutter        |      7.3 |      10.1 |",
+   "n_rows": 6,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 7,
+   "page_number": 4,
+   "bbox": [
+    63.214725494384766,
+    174.64752197265625,
+    187.90843200683594,
+    251.21392822265625
+   ],
+   "caption": "TABLE VII: Augmentation probabilities.",
+   "markdown": "TABLE VII: Augmentation probabilities.\n\n| Augmentation      |   Probability |\n|-------------------|---------------|\n| Colour distortion |           0.8 |\n| Grayscale         |           0.2 |\n| Gaussian blur     |           0.5 |\n| Horizontal flip   |           0.5 |",
+   "n_rows": 4,
+   "n_cols": 2,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
   }
  ],
  "docling_version": "2.150.0",
- "seconds": 10.9
+ "seconds": 11.5
 }

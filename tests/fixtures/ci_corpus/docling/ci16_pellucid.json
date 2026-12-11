@@ -6,10 +6,10 @@
    "table_index": 1,
    "page_number": 2,
    "bbox": [
-    83.32769775390625,
-    518.1584777832031,
-    285.5005798339844,
-    581.98681640625
+    83.31121063232422,
+    518.0589294433594,
+    285.5467529296875,
+    582.1119079589844
    ],
    "caption": "Table 1: Accuracy on Kestrel-6 under three matching protocols.",
    "markdown": "Table 1: Accuracy on Kestrel-6 under three matching protocols.\n\n| Method   |   Hungarian |   Majority vote |   Per-image |\n|----------|-------------|-----------------|-------------|\n| Corvid   |        52.4 |            55.1 |        60.8 |\n| Saffron  |        71.4 |            74.9 |        78.2 |\n| Halcyon  |        73.0 |            79.4 |        80.1 |",
@@ -28,10 +28,10 @@
    "table_index": 2,
    "page_number": 2,
    "bbox": [
-    83.25333404541016,
-    355.3312683105469,
-    245.2550811767578,
-    421.1387939453125
+    83.37867736816406,
+    355.2792663574219,
+    245.26890563964844,
+    421.2271728515625
    ],
    "caption": "Table 2: Cluster purity and over-clustering ratio on Kestrel-6.",
    "markdown": "Table 2: Cluster purity and over-clustering ratio on Kestrel-6.\n\n| Method   |   Purity |   Over-clustering ratio |\n|----------|----------|-------------------------|\n| Corvid   |     0.58 |                     1.0 |\n| Saffron  |     0.76 |                     1.0 |\n| Halcyon  |     0.83 |                     1.5 |",
@@ -45,8 +45,30 @@
     "tiny": false,
     "embed": true
    }
+  },
+  {
+   "table_index": 3,
+   "page_number": 2,
+   "bbox": [
+    83.50716400146484,
+    122.10986328125,
+    325.2745666503906,
+    217.79876708984375
+   ],
+   "caption": "Table 3: Saffron on Kestrel-6 with more k-means clusters, majority-vote matching.",
+   "markdown": "Table 3: Saffron on Kestrel-6 with more k-means clusters, majority-vote matching.\n\n|   Clusters |   Over-clustering ratio |   Majority-vote Acc |   Purity |\n|------------|-------------------------|---------------------|----------|\n|          6 |                     1.0 |                74.9 |     0.76 |\n|         12 |                     2.0 |                78.6 |     0.81 |\n|         24 |                     4.0 |                81.9 |     0.86 |\n|         48 |                     8.0 |                84.0 |     0.89 |",
+   "n_rows": 4,
+   "n_cols": 4,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
   }
  ],
  "docling_version": "2.150.0",
- "seconds": 9.0
+ "seconds": 7.5
 }

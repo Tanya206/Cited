@@ -26,6 +26,16 @@ sections:
         are too expensive for large tiles, which is why superpixels are used as graph nodes. Learned
         methods such as Corvid and Thistle reach higher accuracy on optical imagery, but they must be
         retrained for each sensor.
+      - >-
+        Superpixel algorithms differ in how they trade boundary adherence against regularity. SLIC clusters
+        pixels in a joint colour and position space and is fast and predictable, which matters for a
+        training-free method that must run unchanged on new sensors. Watershed and graph-based superpixels
+        adhere better to weak edges but produce very irregular regions on noisy multispectral bands.
+      - >-
+        Spectral clustering of region adjacency graphs has been used for land-cover mapping with hand-tuned
+        edge weights per sensor. Our boundary-weighted affinity removes most of this tuning: the same
+        compactness and the same sigma rule are used for three-band aerial tiles and ten-band coastal
+        scenes.
   - heading: "3 Method"
     blocks:
       - >-
@@ -73,7 +83,62 @@ sections:
         The number of superpixels trades detail against speed. With 600 superpixels the total time falls
         to 1.1 seconds but accuracy on Kestrel-6 drops to 52.7%; with 2,400 superpixels accuracy rises
         only to 55.4% while the time grows to 6.8 seconds.
-  - heading: "4.1 Implementation details"
+  - heading: "4.1 Edge weight ablation"
+    blocks:
+      - >-
+        Table III compares the boundary-weighted affinity with simpler edge weights. Spectral similarity
+        alone links thin superpixels along roads to everything they touch; the shared boundary alone ignores
+        colour entirely. Their product is clearly better than either term or their sum.
+      - table:
+          caption: "Edge weights on Kestrel-6."
+          style: grid
+          header: ["Edge weight", "Acc", "mIoU"]
+          rows:
+            - ["Spectral similarity only", "51.8", "21.0"]
+            - ["Shared boundary only", "44.0", "16.2"]
+            - ["Sum of both", "53.3", "22.8"]
+            - ["Product (ours)", "55.0", "24.1"]
+  - heading: "4.2 SLIC compactness"
+    blocks:
+      - >-
+        The SLIC compactness trades regular superpixel shapes against adherence to image edges. A value of
+        10 follows edges closely but produces ragged superpixels in textured fields, lowering Kestrel-6
+        accuracy to 53.9%. A value of 40 produces nearly square superpixels that cross roof edges, giving
+        54.2%. On Tidewater-4 the three values give 70.1%, 71.3% and 71.0%, so the choice transfers.
+  - heading: "4.3 Bands on Tidewater-4"
+    blocks:
+      - >-
+        Because Quill has no learned parameters, adding bands only changes the superpixel descriptors and
+        the spectral distance. Table IV shows that the near-infrared band matters most, as it separates
+        vegetation from wet sand. The six remaining bands add 2.3 points of accuracy.
+      - table:
+          caption: "Bands used by Quill on Tidewater-4."
+          style: grid
+          header: ["Bands", "Acc", "mIoU"]
+          rows:
+            - ["RGB", "63.4", "39.7"]
+            - ["RGB + NIR", "69.0", "45.9"]
+            - ["All 10 bands", "71.3", "48.6"]
+  - heading: "4.4 Per-class results"
+    blocks:
+      - >-
+        Table V lists per-class IoU on Tidewater-4. Water is segmented well because it is dark in every
+        infrared band. Built surface is the weakest class: small buildings fall inside superpixels that are
+        mostly sand or vegetation, and the superpixel is assigned as a whole.
+      - table:
+          caption: "Per-class IoU of Quill on Tidewater-4."
+          style: grid
+          header: ["Class", "IoU"]
+          rows:
+            - ["water", "78.2"]
+            - ["sand", "37.5"]
+            - ["vegetation", "52.9"]
+            - ["built surface", "25.8"]
+      - >-
+        On Kestrel-6 the per-class pattern is the reverse of learned methods: building reaches 39.0% IoU
+        because roofs are spectrally uniform, while tree reaches only 21.4% because crowns are split by
+        their own shadows.
+  - heading: "4.5 Implementation details"
     blocks:
       - >-
         Quill is implemented in NumPy and SciPy. The eigen-decomposition uses a sparse Lanczos solver for
@@ -82,12 +147,22 @@ sections:
       - figure:
           caption: "Superpixels (left), graph edges weighted by boundary-weighted affinity (middle) and final segments (right)."
           height: 130
-  - heading: "4.2 Failure cases"
+  - heading: "4.6 Failure cases"
     blocks:
       - >-
         Shadows cast by tall buildings are the most frequent error on Kestrel-6: a shadowed road and a
         shadowed roof have nearly identical spectra and share long boundaries with each other. On
         Tidewater-4, turbid water near river mouths is sometimes assigned to sand.
+  - heading: "4.7 Discussion"
+    blocks:
+      - >-
+        Quill's results question how much of the progress of learned methods comes from learning. On
+        Tidewater-4, where classes are spectrally distinct, a pipeline with no trained parameters is within
+        a few points of learned methods. On Kestrel-6, where classes are defined by shape and context,
+        learned methods are clearly ahead.
+      - >-
+        Quill is also a useful sanity check: a learned method that does not beat it on a new sensor has
+        probably not learned much beyond spectral similarity.
   - heading: "5 Conclusion"
     blocks:
       - >-
@@ -97,3 +172,45 @@ references:
   - "Anonymous. SLIC-style superpixels for large aerial tiles. Synthetic Workshop on Remote Sensing, 2017."
   - "Anonymous. The Tidewater-4 coastal multispectral benchmark. Synthetic Data Track, 2020."
   - "Anonymous. Thistle: contrastive patch learning with spatial jitter. Synthetic Conference on Vision, 2020."
+  - "Anonymous. Graph-based domain adaptation for aerial scene parsing. Synthetic Symposium on Imaging, 2016."
+  - "Anonymous. Weakly supervised superpixel grouping for remote sensing. Synthetic Data Track, 2010."
+  - "Anonymous. Dense representation learning for object discovery. Synthetic Journal of Remote Sensing, 2015."
+  - "Anonymous. Contrastive domain adaptation for object discovery. Synthetic Conference on Vision, 2019."
+  - "Anonymous. Hierarchical pretraining for image retrieval. Synthetic Journal of Remote Sensing, 2020."
+  - "Anonymous. Spectral boundary detection for remote sensing. Synthetic Data Track, 2011."
+  - "Anonymous. Efficient attention for street scene understanding. Synthetic Conference on Vision, 2010."
+  - "Anonymous. Dense pixel embeddings for remote sensing. Synthetic Data Track, 2019."
+  - "Anonymous. Scalable superpixel grouping for satellite time series. Synthetic Symposium on Imaging, 2015."
+  - "Anonymous. Graph-based feature pyramids for remote sensing. Synthetic Data Track, 2014."
+  - "Anonymous. Spectral region proposals for land-cover mapping. Synthetic Data Track, 2009."
+  - "Anonymous. Spectral superpixel grouping for object discovery. Synthetic Workshop on Learning, 2010."
+  - "Anonymous. Adaptive pretraining for land-cover mapping. Synthetic Conference on Vision, 2015."
+  - "Anonymous. Weakly supervised clustering for multispectral imagery. Synthetic Symposium on Imaging, 2013."
+  - "Anonymous. Graph-based domain adaptation for street scene understanding. Synthetic Conference on Vision, 2015."
+  - "Anonymous. Hierarchical region proposals for image retrieval. Synthetic Workshop on Learning, 2020."
+  - "Anonymous. Self-supervised knowledge distillation for object discovery. Synthetic Conference on Vision, 2018."
+  - "Anonymous. Adaptive attention for object discovery. Synthetic Conference on Vision, 2017."
+  - "Anonymous. Probabilistic representation learning for aerial scene parsing. Synthetic Symposium on Imaging, 2009."
+  - "Anonymous. Spectral texture analysis for coastal monitoring. Synthetic Symposium on Imaging, 2013."
+  - "Anonymous. Probabilistic label propagation for object discovery. Synthetic Conference on Vision, 2011."
+  - "Anonymous. Efficient attention for aerial scene parsing. Synthetic Journal of Remote Sensing, 2010."
+  - "Anonymous. Dense label propagation for satellite time series. Synthetic Symposium on Imaging, 2016."
+  - "Anonymous. Graph-based knowledge distillation for coastal monitoring. Synthetic Symposium on Imaging, 2020."
+  - "Anonymous. Weakly supervised attention for aerial scene parsing. Synthetic Data Track, 2017."
+  - "Anonymous. Probabilistic feature pyramids for land-cover mapping. Synthetic Workshop on Learning, 2013."
+  - "Anonymous. Lightweight knowledge distillation for change detection. Synthetic Journal of Remote Sensing, 2016."
+  - "Anonymous. Contrastive pixel embeddings for remote sensing. Synthetic Data Track, 2020."
+  - "Anonymous. Scalable boundary detection for object discovery. Synthetic Workshop on Learning, 2014."
+  - "Anonymous. Lightweight attention for multispectral imagery. Synthetic Workshop on Learning, 2013."
+  - "Anonymous. Lightweight region proposals for street scene understanding. Synthetic Symposium on Imaging, 2011."
+appendix:
+  - heading: "A Solver settings"
+    blocks:
+      - >-
+        The Lanczos solver runs with a tolerance of 0.000001 and at most 300 iterations; it converged in
+        every tile of both benchmarks. The k-means step uses 10 restarts with different seeds and keeps the
+        solution with the lowest inertia, which makes Quill deterministic given the restart seeds. Peak
+        memory is 210 MB per 512 by 512 tile with 1,200 superpixels.
+      - figure:
+          caption: "Eigenvectors 1 to 3 of the graph Laplacian for one Kestrel-6 tile."
+          height: 110

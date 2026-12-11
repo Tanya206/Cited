@@ -24,19 +24,19 @@
     {
       "id": "Q02",
       "category": "numeric_table",
-      "question": "How many seconds does the eigen-decomposition stage take per tile in the training-free superpixel graph method?",
+      "question": "How much energy does the quantised onboard student use to segment one tile?",
       "expected_doc_ids": [
-        "ci03_quill"
+        "ci10_orrery"
       ],
       "evidence": [
         {
-          "doc_id": "ci03_quill",
-          "quote": "Eigen-decomposition",
-          "page": 2
+          "doc_id": "ci10_orrery",
+          "quote": "Energy per 512 x 512 tile on the embedded processor.",
+          "page": 4
         }
       ],
       "expected_pages": [
-        2
+        4
       ]
     },
     {
@@ -78,19 +78,19 @@
     {
       "id": "Q05",
       "category": "numeric_table",
-      "question": "What mIoU does Juniper reach on Tidewater-4 when it uses RGB plus NIR bands?",
+      "question": "In the paper that maximises mutual information between pixel views, how well is the vehicle class segmented on the aerial benchmark?",
       "expected_doc_ids": [
-        "ci07_juniper"
+        "ci01_corvid"
       ],
       "evidence": [
         {
-          "doc_id": "ci07_juniper",
-          "quote": "Band subsets used by Juniper on Tidewater-4",
-          "page": 1
+          "doc_id": "ci01_corvid",
+          "quote": "Per-class IoU of Corvid on Kestrel-6.",
+          "page": 3
         }
       ],
       "expected_pages": [
-        1
+        3
       ]
     },
     {
@@ -114,19 +114,19 @@
     {
       "id": "Q07",
       "category": "numeric_table",
-      "question": "How many milliseconds per tile does the distilled student need on an embedded processor?",
+      "question": "Which value of the cross-image shift works best for Lantern, and how much accuracy is left when the shift is raised to 0.26?",
       "expected_doc_ids": [
-        "ci10_orrery"
+        "ci04_lantern"
       ],
       "evidence": [
         {
-          "doc_id": "ci10_orrery",
-          "quote": "Onboard runtime on an embedded processor",
-          "page": 1
+          "doc_id": "ci04_lantern",
+          "quote": "Effect of the shift b for pairs of different images",
+          "page": 3
         }
       ],
       "expected_pages": [
-        1
+        3
       ]
     },
     {
@@ -158,29 +158,29 @@
         {
           "doc_id": "ci12_gossamer",
           "quote": "kite 2.1 2.6 3.3",
-          "page": 3
+          "page": 4
         }
       ],
       "expected_pages": [
-        3
+        4
       ]
     },
     {
       "id": "Q10",
       "category": "numeric_table",
-      "question": "What accuracy does the satellite time-series method reach on Tidewater-4 with a stack of three dates?",
+      "question": "How good is the aerial masked autoencoder's linear probe when it is pretrained on only one hundred thousand tiles?",
       "expected_doc_ids": [
-        "ci15_marrow"
+        "ci05_basalt"
       ],
       "evidence": [
         {
-          "doc_id": "ci15_marrow",
-          "quote": "Number of dates in the stack",
-          "page": 1
+          "doc_id": "ci05_basalt",
+          "quote": "Archive size versus linear probe mIoU",
+          "page": 3
         }
       ],
       "expected_pages": [
-        1
+        3
       ]
     },
     {
@@ -194,47 +194,47 @@
         {
           "doc_id": "ci02_thistle",
           "quote": "Effect of the maximum jitter on Kestrel-6",
-          "page": 1
+          "page": 2
         }
       ],
       "expected_pages": [
-        1
+        2
       ]
     },
     {
       "id": "T02",
       "category": "numeric_text",
-      "question": "What Meridian-27 mIoU does k-means on frozen self-distilled transformer features reach?",
+      "question": "Of the time Saffron needs per tile before refinement, how much is spent in the backbone?",
       "expected_doc_ids": [
-        "ci04_lantern"
+        "ci06_saffron"
       ],
       "evidence": [
         {
-          "doc_id": "ci04_lantern",
-          "quote": "Frozen features + k-means",
-          "page": 2
+          "doc_id": "ci06_saffron",
+          "quote": "88 ms in the frozen ViT-B/8 backbone",
+          "page": 3
         }
       ],
       "expected_pages": [
-        2
+        3
       ]
     },
     {
       "id": "T03",
       "category": "numeric_text",
-      "question": "What Kestrel-6 accuracy does a fixed count of 12 prototypes give?",
+      "question": "Roughly how many hours of annotation does labelling one percent of the Kestrel-6 training tiles cost?",
       "expected_doc_ids": [
-        "ci08_halcyon"
+        "ci14_wicket"
       ],
       "evidence": [
         {
-          "doc_id": "ci08_halcyon",
-          "quote": "Fixed, K = 12",
-          "page": 2
+          "doc_id": "ci14_wicket",
+          "quote": "about 16 annotator hours",
+          "page": 3
         }
       ],
       "expected_pages": [
-        2
+        3
       ]
     },
     {
@@ -248,11 +248,11 @@
         {
           "doc_id": "ci11_cinder",
           "quote": "lowers mIoU to 19.3%",
-          "page": 1
+          "page": 2
         }
       ],
       "expected_pages": [
-        1
+        2
       ]
     },
     {
@@ -276,19 +276,19 @@
     {
       "id": "T06",
       "category": "numeric_text",
-      "question": "How long does the superpixel graph pipeline take per tile with 2,400 superpixels?",
+      "question": "After training the hierarchical model, what share of fine segments has a single confident parent?",
       "expected_doc_ids": [
-        "ci03_quill"
+        "ci12_gossamer"
       ],
       "evidence": [
         {
-          "doc_id": "ci03_quill",
-          "quote": "the time grows to 6.8 seconds",
-          "page": 1
+          "doc_id": "ci12_gossamer",
+          "quote": "97% of fine segments have a single parent",
+          "page": 3
         }
       ],
       "expected_pages": [
-        1
+        3
       ]
     },
     {
@@ -330,19 +330,19 @@
     {
       "id": "M03",
       "category": "method",
-      "question": "How does Saffron choose partner images for cross-image correspondence?",
+      "question": "Without any labels, how are Halcyon's learned prototypes reduced to as many groups as there are classes before scoring?",
       "expected_doc_ids": [
-        "ci06_saffron"
+        "ci08_halcyon"
       ],
       "evidence": [
         {
-          "doc_id": "ci06_saffron",
-          "quote": "each image is paired with one of its k nearest neighbours",
-          "page": 1
+          "doc_id": "ci08_halcyon",
+          "quote": "greedily merge the pair with the highest co-occurrence",
+          "page": 4
         }
       ],
       "expected_pages": [
-        1
+        4
       ]
     },
     {
@@ -366,73 +366,73 @@
     {
       "id": "M05",
       "category": "method",
-      "question": "How are rotations of unlabeled target tiles used to reduce the domain gap?",
+      "question": "What does the correspondence-distillation method do when an image's closest neighbour is almost the same image?",
       "expected_doc_ids": [
-        "ci09_fennel"
+        "ci06_saffron"
       ],
       "evidence": [
         {
-          "doc_id": "ci09_fennel",
-          "quote": "rotation-consistency loss on target images",
-          "page": 1
+          "doc_id": "ci06_saffron",
+          "quote": "are treated as near-duplicates",
+          "page": 4
         }
       ],
       "expected_pages": [
-        1
+        4
       ]
     },
     {
       "id": "M06",
       "category": "method",
-      "question": "How does the onboard student network learn from its unsupervised teacher?",
+      "question": "How does Lantern combine its predictions over several crops at test time?",
       "expected_doc_ids": [
-        "ci10_orrery"
+        "ci04_lantern"
       ],
       "evidence": [
         {
-          "doc_id": "ci10_orrery",
-          "quote": "soft cluster assignments with a KL divergence",
-          "page": 1
+          "doc_id": "ci04_lantern",
+          "quote": "averages them where crops overlap",
+          "page": 4
         }
       ],
       "expected_pages": [
-        1
+        4
       ]
     },
     {
       "id": "M07",
       "category": "method",
-      "question": "How does Marrow combine the per-date predictions at inference time?",
+      "question": "If a coastal site has more than six usable acquisitions, which ones go into the time-series stack?",
       "expected_doc_ids": [
         "ci15_marrow"
       ],
       "evidence": [
         {
           "doc_id": "ci15_marrow",
-          "quote": "combined by majority vote over dates",
-          "page": 1
+          "quote": "the six with the least cloud are kept",
+          "page": 4
         }
       ],
       "expected_pages": [
-        1
+        4
       ]
     },
     {
       "id": "M08",
       "category": "method",
-      "question": "How are fine segments tied to coarse segments in the hierarchical segmentation method?",
+      "question": "Before the two views' cluster assignments are compared, how is the geometric transformation accounted for in Corvid?",
       "expected_doc_ids": [
-        "ci12_gossamer"
+        "ci01_corvid"
       ],
       "evidence": [
         {
-          "doc_id": "ci12_gossamer",
-          "quote": "The nesting loss asks the fine assignment",
-          "page": 1
+          "doc_id": "ci01_corvid",
+          "quote": "is inverted on the assignment map of the second view",
+          "page": 5
         }
       ],
       "expected_pages": [
-        1
+        5
       ]
     },
     {
@@ -564,19 +564,19 @@
     {
       "id": "C02",
       "category": "cross_paper",
-      "question": "What Kestrel-6 accuracy does Saffron get when re-run under a unified protocol without post-processing?",
+      "question": "What water IoU does the training-free superpixel method report for itself on Tidewater-4?",
       "expected_doc_ids": [
-        "ci13_tamarind"
+        "ci03_quill"
       ],
       "evidence": [
         {
-          "doc_id": "ci13_tamarind",
-          "quote": "Unified protocol versus reported numbers",
-          "page": 1
+          "doc_id": "ci03_quill",
+          "quote": "Per-class IoU of Quill on Tidewater-4.",
+          "page": 2
         }
       ],
       "expected_pages": [
-        1
+        2
       ]
     },
     {
@@ -600,19 +600,19 @@
     {
       "id": "C04",
       "category": "cross_paper",
-      "question": "What Cobblestone-19 mIoU does Thistle report for itself?",
+      "question": "What Cobblestone-19 mIoU does Halcyon reach, given that its own paper never evaluates that benchmark?",
       "expected_doc_ids": [
-        "ci02_thistle"
+        "ci13_tamarind"
       ],
       "evidence": [
         {
-          "doc_id": "ci02_thistle",
-          "quote": "Results on Cobblestone-19.",
-          "page": 1
+          "doc_id": "ci13_tamarind",
+          "quote": "Halcyon, which reach 17.9% and 21.3% mIoU",
+          "page": 3
         }
       ],
       "expected_pages": [
-        1
+        3
       ]
     },
     {
@@ -636,19 +636,19 @@
     {
       "id": "C06",
       "category": "cross_paper",
-      "question": "What accuracy and mIoU does Quill report on Tidewater-4 in its own paper?",
+      "question": "According to its own authors, what mIoU does the aerial masked autoencoder reach when the whole encoder is fine-tuned with every Kestrel-6 label?",
       "expected_doc_ids": [
-        "ci03_quill"
+        "ci05_basalt"
       ],
       "evidence": [
         {
-          "doc_id": "ci03_quill",
-          "quote": "Results on Kestrel-6 and Tidewater-4.",
-          "page": 1
+          "doc_id": "ci05_basalt",
+          "quote": "Basalt reaches 70.6% mIoU",
+          "page": 3
         }
       ],
       "expected_pages": [
-        1
+        3
       ]
     },
     {
@@ -662,11 +662,11 @@
         {
           "doc_id": "ci01_corvid",
           "quote": "batch size of 32 image pairs",
-          "page": 3
+          "page": 5
         }
       ],
       "expected_pages": [
-        3
+        5
       ]
     },
     {
@@ -680,11 +680,11 @@
         {
           "doc_id": "ci06_saffron",
           "quote": "Training hyperparameters for all datasets",
-          "page": 3
+          "page": 4
         }
       ],
       "expected_pages": [
-        3
+        4
       ]
     },
     {
@@ -698,11 +698,11 @@
         {
           "doc_id": "ci08_halcyon",
           "quote": "The prototype moving average uses a momentum of 0.99",
-          "page": 3
+          "page": 4
         }
       ],
       "expected_pages": [
-        3
+        4
       ]
     },
     {
@@ -716,11 +716,11 @@
         {
           "doc_id": "ci13_tamarind",
           "quote": "took 1,410 GPU hours",
-          "page": 3
+          "page": 4
         }
       ],
       "expected_pages": [
-        3
+        4
       ]
     }
   ]

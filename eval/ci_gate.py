@@ -40,6 +40,11 @@ CHECKS = (
     (SERVED, 6, "page_hits"),
     (SERVED, 6, "page_reciprocal_rank"),
     (POOL, 20, "page_hits"),
+    # Each retriever on its own: fusion and reranking can hide a regression in one of them
+    # (measured 2026-12-11: removing the bge query prefix took vector@6 from 31 to 27 page hits
+    # while the served pipeline stayed at 33). A hidden regression is still a regression.
+    ("vector", 6, "page_hits"),
+    ("bm25", 6, "page_hits"),
 )
 
 

@@ -17,11 +17,23 @@ sections:
         Depth is free: off-the-shelf monocular depth estimators work well on street scenes, and they need
         no segmentation labels. Cinder uses estimated depth only during training, so inference cost is
         unchanged.
+      - figure:
+          caption: "Cinder overview: estimated depth weakens attraction between patches at different depths."
+          height: 150
   - heading: "2 Related Work"
     blocks:
       - >-
         Saffron reports 21.0% mIoU on Cobblestone-19 and Thistle 14.2%. Depth has been used for supervised
         segmentation as an extra input channel; we use it instead to shape the training objective.
+      - >-
+        Monocular depth estimators trained on street scenes now generalise across cities and cameras. Their
+        errors are concentrated on reflective and transparent surfaces and on the sky, which has no
+        meaningful depth. Cinder uses depth only to modulate attraction between patches, so a wrong depth
+        estimate weakens a training signal rather than forcing a wrong label.
+      - >-
+        Geometric cues have also been used for unsupervised object discovery in video, where motion
+        separates independently moving objects from the background. Depth is available for single images and
+        separates static objects such as poles, which motion cannot.
   - heading: "3 Method"
     blocks:
       - >-
@@ -59,7 +71,66 @@ sections:
       - >-
         Depth estimation errors on reflective surfaces such as shop windows cause the main failure mode:
         the window is assigned the depth of the reflected scene and split from its wall.
-  - heading: "4.1 Implementation details"
+  - heading: "4.1 Per-class results"
+    blocks:
+      - >-
+        Table 3 lists IoU for the small classes of Cobblestone-19, where depth helps most. Large classes
+        such as road and sky change by less than one point.
+      - table:
+          caption: "IoU of small classes on Cobblestone-19."
+          style: grid
+          header: ["Class", "Saffron", "Cinder"]
+          rows:
+            - ["pole", "6.1", "15.5"]
+            - ["traffic sign", "9.8", "16.9"]
+            - ["person", "14.0", "20.3"]
+            - ["rider", "3.2", "5.9"]
+            - ["bicycle", "4.0", "7.7"]
+            - ["car", "38.5", "42.0"]
+  - heading: "4.2 Quality of the depth estimate"
+    blocks:
+      - >-
+        Cinder uses estimated depth, so its benefit depends on the estimator. Table 4 compares a small and a
+        medium estimator with depth from stereo pairs, which Cobblestone-19 provides for its training
+        images. Better depth helps, but the gap between the medium estimator and stereo depth is small.
+      - table:
+          caption: "Depth source and mIoU on Cobblestone-19."
+          style: grid
+          header: ["Depth source", "mIoU"]
+          rows:
+            - ["Small monocular estimator", "24.1"]
+            - ["Medium monocular estimator", "25.7"]
+            - ["Stereo depth", "26.4"]
+  - heading: "4.3 The scale tau"
+    blocks:
+      - >-
+        The scale tau in the depth affinity is set per image to the median depth difference between
+        neighbouring patches. Halving it gives 24.9% mIoU and doubling it gives 25.1%, against 25.7% for the
+        median. A single global value for all images gives 24.4%, because depth ranges vary strongly between
+        narrow streets and open squares.
+  - heading: "4.4 Aerial imagery"
+    blocks:
+      - >-
+        We also tried Cinder on Kestrel-6, using heights from a digital surface model in place of depth.
+        Accuracy rose only from 71.4% to 71.6%. Buildings and trees are separated by height, but colour and
+        texture already separate them well, and most other classes lie on the ground.
+      - figure:
+          caption: "Cobblestone-19 predictions of Saffron (left) and Cinder (right) on a street with poles."
+          height: 120
+      - subheading: "Depth as an input channel"
+      - >-
+        A simpler use of depth is to feed it to the head as an extra input channel. Table 5 shows that this
+        gives only 22.3% mIoU and requires a depth estimate at test time. Using depth to shape the
+        objective, as Cinder does, is both more effective and free at inference.
+      - table:
+          caption: "Ways of using depth on Cobblestone-19."
+          style: grid
+          header: ["Method", "mIoU", "Depth at test time"]
+          rows:
+            - ["Saffron (no depth)", "21.0", "no"]
+            - ["Depth as input channel", "22.3", "yes"]
+            - ["Cinder", "25.7", "no"]
+  - heading: "4.5 Implementation details"
     blocks:
       - >-
         Depth maps are estimated once for all Cobblestone-19 training images with an off-the-shelf monocular
@@ -69,12 +140,21 @@ sections:
       - figure:
           caption: "Depth affinity between a query patch on a pole and all other patches in the image."
           height: 130
-  - heading: "4.2 Limitations"
+  - heading: "4.6 Limitations"
     blocks:
       - >-
         Cinder depends on the quality of the depth estimator, which is trained on street scenes with
         supervision of its own. The method is therefore unsupervised with respect to segmentation labels but
         not free of all supervision, which we state explicitly to avoid overclaiming.
+  - heading: "4.7 Discussion"
+    blocks:
+      - >-
+        Depth helps exactly where colour fails: thin vertical objects in front of similar backgrounds. For
+        large classes it adds little, and for objects at the same depth as their surroundings it cannot
+        help. Combining depth with motion from video could address the second case.
+      - >-
+        Because depth is needed only during training, Cinder can be deployed anywhere Saffron can. The depth
+        estimator never runs at inference time.
   - heading: "5 Conclusion"
     blocks:
       - >-
@@ -83,3 +163,44 @@ sections:
 references:
   - "Anonymous. Saffron: correspondence distillation with CRF refinement. Synthetic Conference on Vision, 2022."
   - "Anonymous. Monocular depth estimation in the wild. Synthetic Conference on Vision, 2020."
+  - "Anonymous. Efficient pixel embeddings for object discovery. Synthetic Conference on Vision, 2013."
+  - "Anonymous. Robust texture analysis for natural image segmentation. Synthetic Journal of Remote Sensing, 2014."
+  - "Anonymous. Scalable attention for multispectral imagery. Synthetic Workshop on Learning, 2009."
+  - "Anonymous. Dense label propagation for image retrieval. Synthetic Conference on Vision, 2015."
+  - "Anonymous. Adaptive superpixel grouping for land-cover mapping. Synthetic Data Track, 2020."
+  - "Anonymous. Efficient clustering for image retrieval. Synthetic Conference on Vision, 2015."
+  - "Anonymous. Scalable domain adaptation for object discovery. Synthetic Conference on Vision, 2018."
+  - "Anonymous. Spectral representation learning for satellite time series. Synthetic Conference on Vision, 2009."
+  - "Anonymous. Efficient representation learning for aerial scene parsing. Synthetic Workshop on Learning, 2010."
+  - "Anonymous. Dense domain adaptation for object discovery. Synthetic Symposium on Imaging, 2015."
+  - "Anonymous. Dense label propagation for change detection. Synthetic Data Track, 2020."
+  - "Anonymous. Multi-scale attention for coastal monitoring. Synthetic Symposium on Imaging, 2012."
+  - "Anonymous. Dense texture analysis for natural image segmentation. Synthetic Data Track, 2020."
+  - "Anonymous. Self-supervised clustering for dense prediction. Synthetic Workshop on Learning, 2010."
+  - "Anonymous. Weakly supervised attention for satellite time series. Synthetic Workshop on Learning, 2020."
+  - "Anonymous. Graph-based region proposals for aerial scene parsing. Synthetic Conference on Vision, 2009."
+  - "Anonymous. Hierarchical boundary detection for multispectral imagery. Synthetic Workshop on Learning, 2016."
+  - "Anonymous. Probabilistic texture analysis for land-cover mapping. Synthetic Symposium on Imaging, 2019."
+  - "Anonymous. Adaptive texture analysis for aerial scene parsing. Synthetic Symposium on Imaging, 2009."
+  - "Anonymous. Lightweight metric learning for natural image segmentation. Synthetic Conference on Vision, 2015."
+  - "Anonymous. Graph-based texture analysis for natural image segmentation. Synthetic Symposium on Imaging, 2015."
+  - "Anonymous. Efficient superpixel grouping for dense prediction. Synthetic Journal of Remote Sensing, 2011."
+  - "Anonymous. Probabilistic superpixel grouping for change detection. Synthetic Journal of Remote Sensing, 2020."
+  - "Anonymous. Self-supervised metric learning for land-cover mapping. Synthetic Symposium on Imaging, 2012."
+  - "Anonymous. Scalable representation learning for aerial scene parsing. Synthetic Symposium on Imaging, 2015."
+  - "Anonymous. Probabilistic domain adaptation for satellite time series. Synthetic Conference on Vision, 2011."
+  - "Anonymous. Scalable boundary detection for remote sensing. Synthetic Workshop on Learning, 2013."
+  - "Anonymous. Weakly supervised region proposals for street scene understanding. Synthetic Conference on Vision, 2020."
+  - "Anonymous. Hierarchical clustering for dense prediction. Synthetic Data Track, 2014."
+  - "Anonymous. Dense clustering for coastal monitoring. Synthetic Symposium on Imaging, 2018."
+  - "Anonymous. Dense knowledge distillation for multispectral imagery. Synthetic Conference on Vision, 2016."
+  - "Anonymous. Weakly supervised representation learning for natural image segmentation. Synthetic Symposium on Imaging, 2009."
+  - "Anonymous. Efficient representation learning for dense prediction. Synthetic Symposium on Imaging, 2011."
+  - "Anonymous. Lightweight attention for multispectral imagery. Synthetic Symposium on Imaging, 2016."
+appendix:
+  - heading: "A Depth preprocessing"
+    blocks:
+      - >-
+        Depth maps are predicted at 512 by 1024 pixels and stored at 256 by 512. Estimating depth for all
+        3,100 training images takes 7 minutes on one GPU. Depth is clipped at 80 m, beyond which monocular
+        estimates are unreliable and the depth affinity is set to 1.
