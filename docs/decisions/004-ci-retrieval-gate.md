@@ -61,6 +61,14 @@ for 48 of 60 questions (80%) on the real corpus; here it is 33 of 40 (83%).
 | chunks 400 -> 50 tokens | fails on index shape (1,087 chunks); page hits rose to 35/40 |
 | bge query instruction removed | fails on vector@6 (31 -> 27); served unchanged |
 
+**On CI (Linux, GitHub Actions, 2026-12-12).** The clean build passed on the branch push, the
+pull request and `main` after the merge (runs #46, #47, #48), so the Windows baseline holds on
+Linux. A pushed branch with BM25 removed from fusion in `app/core/retrieval.py` (run #49) failed
+the gate with exactly the local numbers: served 29/40, MRR 0.525, pool 34/40. Vector@6, BM25@6 and
+index shape passed, which points at fusion rather than at either retriever, and `hybrid` equalled
+`vector` on every number. That run also failed lint (an unused variable left by the break), so
+the lint job did its job before the gate did.
+
 **History.** The first corpus (2026-12-10) had 2-4 page papers with 21 of 40 answers on page 1, and
 the served pipeline scored 38/40. The owner declined to push it. The papers were lengthened, 15
 questions were replaced with ones about later pages and with less literal wording, and the
@@ -85,8 +93,9 @@ per-retriever checks were added after the query-prefix break passed on the first
 - **Per-retriever checks can fail on a harmless change**, for example a better embedder that moves
   questions between vector and BM25. That is accepted: the PR re-records the baseline and the
   reviewer sees why.
-- **First CI run is the real check.** CI runs Linux; float differences can swap near-tied chunks.
-  If the first Linux run differs from the Windows baseline, the baseline is taken from CI.
+- **Platform drift.** CI runs Linux; float differences could swap near-tied chunks. The first
+  Linux runs matched the Windows baseline exactly (2026-12-12). A future library or runner
+  update could still move a near-tie; if so, the baseline is re-recorded from CI in its own PR.
 - **Findings on the way** (logged in `docs/GAPS.md`): ligature characters in half the real index
   (S27), the abstract read after both columns on two-column first pages (S28), and a stale-payload
   bug in `scripts/ask_ids.py` (fixed).

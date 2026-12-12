@@ -632,3 +632,17 @@ and keep the README.
   - `pytest`: 115 passed. `ruff check` and `ruff format --check` clean.
 - **Invalidates:** the 2026-12-10 baseline and red-build numbers (kept as history).
 - **Not verified:** the first Linux CI run.
+
+## 2026-12-12: 5E confirmed on CI (Linux)
+
+- **What:** recorded the first GitHub Actions results for the 5E gate. Docs only, no code change.
+- **Evidence:**
+  - Runs #46 (branch push), #47 (PR #14) and #48 (`main` after merge) passed: lint, tests and the
+    retrieval gate. The Windows baseline holds on Linux; no re-record needed.
+  - Run #49, branch `ws/5e-red-demo` with BM25 removed from fusion in the real code: gate failed
+    with served 29/40, MRR 0.525, pool 34/40, identical to the local in-memory break. Vector@6,
+    BM25@6 and index shape passed. Lint also failed on that run (F841, an unused variable left by
+    the break). The branch was deleted afterwards.
+- **Updated:** ADR 004 (CI section, platform-drift limit), `eval/results/ci_gate_red_build_2026-12-11.md`,
+  `docs/STATUS.md`.
+- **Still open:** owner approval of the tolerance (1 question, 0.03 MRR, 15% index shape).
