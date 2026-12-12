@@ -1,0 +1,21 @@
+# Lint and format settings (workstream 5E). CI runs `ruff check .` and `ruff format --check .`.
+# The rule set is listed explicitly so a ruff upgrade cannot silently change what CI enforces.
+line-length = 120          # the code was written to ~110-120; 88 would rewrap most files for no gain
+target-version = "py314"
+extend-exclude = ["venv", "data", "logs"]
+
+[lint]
+select = [
+    "F",   # pyflakes: undefined names, unused imports and variables (real bugs)
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "I",   # import order
+    "B",   # bugbear: likely bugs (mutable defaults, loop-variable closures, ...)
+    "UP",  # pyupgrade: modern syntax for the Python version we run
+]
+ignore = [
+    "E501",  # line length: the formatter wraps code; long strings and URLs stay readable on one line
+]
+
+[format]
+quote-style = "double"

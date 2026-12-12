@@ -42,14 +42,22 @@ def score_item(item: dict, run: dict | None) -> dict:
         return {"id": item["id"], "category": item["category"], "correct": False, "reason": "no answer run"}
     if item.get("expects_refusal"):
         ok = _refused(run)
-        return {"id": item["id"], "category": item["category"], "correct": ok,
-                "reason": "refused" if ok else "answered a must-refuse question"}
+        return {
+            "id": item["id"],
+            "category": item["category"],
+            "correct": ok,
+            "reason": "refused" if ok else "answered a must-refuse question",
+        }
     if _refused(run):
         return {"id": item["id"], "category": item["category"], "correct": False, "reason": "false refusal"}
     found = numbers_in(run["response"])
     missing = [raw for raw in item["required_numbers"] if required_value(raw) not in found]
-    return {"id": item["id"], "category": item["category"], "correct": not missing,
-            "reason": "all required numbers present" if not missing else f"missing {missing}"}
+    return {
+        "id": item["id"],
+        "category": item["category"],
+        "correct": not missing,
+        "reason": "all required numbers present" if not missing else f"missing {missing}",
+    }
 
 
 def score(golden: dict, runs: list[dict]) -> dict:
@@ -66,8 +74,13 @@ def score(golden: dict, runs: list[dict]) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--golden", type=Path, default=Path("eval/golden_v2.json"))
-    parser.add_argument("--answers", type=Path, action="append", required=True,
-                        help="answer runs JSONL; later files override earlier ones per item")
+    parser.add_argument(
+        "--answers",
+        type=Path,
+        action="append",
+        required=True,
+        help="answer runs JSONL; later files override earlier ones per item",
+    )
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     golden = json.loads(args.golden.read_text(encoding="utf-8"))

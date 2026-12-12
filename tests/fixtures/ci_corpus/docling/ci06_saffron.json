@@ -1,0 +1,96 @@
+{
+ "doc_id": "ci06_saffron",
+ "source": "docling",
+ "tables": [
+  {
+   "table_index": 1,
+   "page_number": 2,
+   "bbox": [
+    83.78679656982422,
+    544.2435302734375,
+    438.77423095703125,
+    623.3566436767578
+   ],
+   "caption": "Table 1: Main results. Acc and mIoU with Hungarian matching.",
+   "markdown": "Table 1: Main results. Acc and mIoU with Hungarian matching.\n\n| Method           |   Kestrel-6 Acc |   Kestrel-6 mIoU |   Meridian-27 Acc |   Meridian-27 mIoU |\n|------------------|-----------------|------------------|-------------------|--------------------|\n| Lantern          |            66.1 |             31.8 |              49.7 |               17.4 |\n| Basalt + k-means |            63.5 |             29.9 |              45.0 |               15.1 |\n| Saffron          |            71.4 |             36.2 |              56.3 |               24.5 |",
+   "n_rows": 3,
+   "n_cols": 5,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 2,
+   "page_number": 2,
+   "bbox": [
+    83.7352066040039,
+    399.7459716796875,
+    272.19140625,
+    466.734619140625
+   ],
+   "caption": "Table 2: Ablation on Kestrel-6.",
+   "markdown": "Table 2: Ablation on Kestrel-6.\n\n| Variant                           |   Acc |   mIoU |\n|-----------------------------------|-------|--------|\n| Random pairs only (Lantern-style) |  67.0 |   32.4 |\n| + nearest-neighbour pairs         |  69.6 |   34.5 |\n| + CRF refinement (full Saffron)   |  71.4 |   36.2 |",
+   "n_rows": 3,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 3,
+   "page_number": 3,
+   "bbox": [
+    83.13951110839844,
+    636.6237335205078,
+    219.33026123046875,
+    720.6718444824219
+   ],
+   "caption": "",
+   "markdown": "|   Self |   Neighbour |   Random |   Acc |\n|--------|-------------|----------|-------|\n|    1.0 |         0.0 |      0.0 |  66.2 |\n|    1.0 |         1.0 |      0.0 |  70.6 |\n|    1.0 |         0.7 |      0.3 |  71.4 |\n|    1.0 |         0.5 |      0.5 |  70.9 |",
+   "n_rows": 4,
+   "n_cols": 4,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 4,
+   "page_number": 4,
+   "bbox": [
+    83.61734771728516,
+    503.23760986328125,
+    244.87301635742188,
+    635.2310028076172
+   ],
+   "caption": "Table 4: Training hyperparameters for all datasets.",
+   "markdown": "Table 4: Training hyperparameters for all datasets.\n\n| Setting               | Value           |\n|-----------------------|-----------------|\n| Backbone              | ViT-B/8, frozen |\n| Head output dimension | 70              |\n| Batch size            | 32 images       |\n| Learning rate         | 0.0005          |\n| Training steps        | 7,000           |\n| Nearest neighbours k  | 7               |\n| CRF iterations        | 10              |",
+   "n_rows": 7,
+   "n_cols": 2,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.071,
+    "pseudocode": 0.071,
+    "tiny": false,
+    "embed": true
+   }
+  }
+ ],
+ "docling_version": "2.150.0",
+ "seconds": 8.7
+}

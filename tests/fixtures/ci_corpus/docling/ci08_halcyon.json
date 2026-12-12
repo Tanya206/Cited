@@ -1,0 +1,96 @@
+{
+ "doc_id": "ci08_halcyon",
+ "source": "docling",
+ "tables": [
+  {
+   "table_index": 1,
+   "page_number": 2,
+   "bbox": [
+    83.68949127197266,
+    410.3678283691406,
+    402.4632568359375,
+    489.53594970703125
+   ],
+   "caption": "Table 1: Main results with Hungarian matching.",
+   "markdown": "Table 1: Main results with Hungarian matching.\n\n| Method   |   Kestrel-6 Acc |   Kestrel-6 mIoU |   Meridian-27 Acc |   Meridian-27 mIoU |\n|----------|-----------------|------------------|-------------------|--------------------|\n| Lantern  |            66.1 |             31.8 |              49.7 |               17.4 |\n| Saffron  |            71.4 |             36.2 |              56.3 |               24.5 |\n| Halcyon  |            73.0 |             37.5 |              58.0 |               26.1 |",
+   "n_rows": 3,
+   "n_cols": 5,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 2,
+   "page_number": 2,
+   "bbox": [
+    83.24017333984375,
+    324.4842224121094,
+    226.40541076660156,
+    389.86773681640625
+   ],
+   "caption": "Table 2: Fixed versus learned number of prototypes on Kestrel-6.",
+   "markdown": "Table 2: Fixed versus learned number of prototypes on Kestrel-6.\n\n| Prototypes             |   Acc |   mIoU |\n|------------------------|-------|--------|\n| Fixed, K = 6           |  70.4 |   35.0 |\n| Fixed, K = 12          |  71.8 |   36.1 |\n| Learned (settles at 9) |  73.0 |   37.5 |",
+   "n_rows": 3,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 3,
+   "page_number": 2,
+   "bbox": [
+    83.24652099609375,
+    76.36016845703125,
+    256.9562072753906,
+    127.19952392578125
+   ],
+   "caption": "Table 3: Merge threshold on Kestrel-6.",
+   "markdown": "Table 3: Merge threshold on Kestrel-6.\n\n|   Threshold |   Final prototypes |   Acc |   mIoU |\n|-------------|--------------------|-------|--------|\n|        0.15 |                 11 |  72.2 |   36.8 |\n|        0.25 |                  9 |  73.0 |   37.5 |",
+   "n_rows": 2,
+   "n_cols": 4,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 4,
+   "page_number": 3,
+   "bbox": [
+    83.14006805419922,
+    702.839958190918,
+    257.2275085449219,
+    721.209358215332
+   ],
+   "caption": "",
+   "markdown": "| 0.35   | 7   | 71.5   | 36.0   |\n|--------|-----|--------|--------|",
+   "n_rows": 1,
+   "n_cols": 4,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": true,
+    "embed": false
+   }
+  }
+ ],
+ "docling_version": "2.150.0",
+ "seconds": 7.9
+}

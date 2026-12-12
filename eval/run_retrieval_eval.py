@@ -36,17 +36,27 @@ def main() -> None:
     for item in dataset["items"]:
         if item.get("expects_refusal") or item.get("expected_outcome", "answer") != "answer":
             continue
-        retrieved = hybrid_retrieve(item["question"], collection, model, bm25, chunk_map, k_per_retriever=args.k, k_final=args.k)
+        retrieved = hybrid_retrieve(
+            item["question"], collection, model, bm25, chunk_map, k_per_retriever=args.k, k_final=args.k
+        )
         result = score_query(retrieved, item["expected_doc_ids"], item["expected_pages"], args.k)
         if reranker:
             reranked = reranker.rerank(item["question"], retrieved, min(6, args.k))
             result["reranked"] = score_query(reranked, item["expected_doc_ids"], item["expected_pages"], len(reranked))
         rows.append({"id": item["id"], "category": item["category"], **result})
 
-    report = {"dataset": str(args.dataset), "k": args.k, "overall": aggregate(rows), "by_category": aggregate_by_category(rows), "items": rows}
+    report = {
+        "dataset": str(args.dataset),
+        "k": args.k,
+        "overall": aggregate(rows),
+        "by_category": aggregate_by_category(rows),
+        "items": rows,
+    }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2), encoding="utf-8")
-    print(json.dumps({"items": len(rows), "overall": report["overall"], "by_category": report["by_category"]}, indent=2))
+    print(
+        json.dumps({"items": len(rows), "overall": report["overall"], "by_category": report["by_category"]}, indent=2)
+    )
 
 
 if __name__ == "__main__":

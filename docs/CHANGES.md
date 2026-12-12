@@ -560,3 +560,75 @@ and keep the README.
   `table_metric_docling_fix_2026-12-09.json`). Versus PyMuPDF: 8 gained, 2 lost, p = 0.109.
   Four items flipped versus the 12-08 Docling run, all with the numbers present in context both
   days (generation, not index).
+
+## 2026-12-10: 5E CI: lint, synthetic-corpus retrieval gate (branch `ws/5e-ci`)
+
+- **Problem:** CI checked tests and golden-file structure only. A retrieval regression could merge
+  green (DoD engineering item; D3). Lint was absent (M7).
+- **Options:**
+  - Ragas in CI (LLM, credentials, non-deterministic);
+  - real CC-BY papers (licence checks, size);
+  - committed chunk metadata only (cannot rebuild an index);
+  - a synthetic corpus rendered to real PDFs. Chose the last (ADR 004).
+- **Lint:**
+  - `ruff.toml` with an explicit rule set (F, E, W, I, B, UP), line length 120, ruff 0.17.6 pinned.
+  - Nine `zip()` calls made `strict=True`.
+  - `scripts/ask_ids.py` stale-payload bug fixed: after six 503s it saved the previous item's
+    answer under the current ID.
+  - One formatting-only commit, listed in `.git-blame-ignore-revs`.
+- **Corpus:** 16 fictional papers (YAML → PDF via `scripts/make_ci_corpus.py`).
+  - 39 pages: 26 grid tables, all detected by PyMuPDF; 6 booktabs tables, all missed by PyMuPDF
+    and all found by Docling (36 Docling tables, 33 embeddable).
+  - 40 questions: numeric_table 10, numeric_text 6, method 8, definition 6, cross_paper 6,
+    appendix 4.
+  - Renderer bug found and fixed: a fixed-height figure box made PyMuPDF's Story engine drop the
+    rest of the paper without an error. Figures are now images, and the renderer fails if any word
+    is missing from the PDF.
+- **Gate:** `eval/ci_gate.py`.
+  - Baseline: served 38/40 page hits, page MRR 0.709; pool @20 40/40; 156 chunks, mean 135.5
+    tokens. Two runs gave identical per-item scores.
+  - Tolerance proposed: 1 question, 0.03 MRR, 15% index shape. TODO(owner): approve.
+- **Verification:**
+  - Red-build: shuffled RRF fails; BM25 dropped fails; 50-token chunks fail on index shape (after
+    the shape check was added; before it they passed); bge prefix removed passes (S29).
+  - `python -m pytest -q`: 114 passed. `ruff check .` and `ruff format --check .` clean.
+  - Not verified: the first Linux CI run (owner pushes).
+- **Found:** S27 ligatures in half the real index (High), S28 abstract order on two-column first
+  pages.
+
+## 2026-12-11: 5E CI corpus v2: longer papers, answers deeper in the paper, per-retriever checks
+
+- **Problem:** the owner declined to push the first corpus. Papers were 2-4 pages (39 pages), 21 of
+  40 answers were on page 1, and the served pipeline scored 38/40, against 48/60 on the real corpus.
+  That was too easy to measure change.
+  Also, the bge query-prefix break passed the gate (S29).
+- **Options:**
+  - Keep the corpus and document the limits. Rejected by the owner.
+  - Add more papers. Rejected: more short papers keeps the page-1 skew.
+  - Lengthen each paper with the parts real papers have, and move questions deeper. Chosen.
+- **Change, papers:**
+  - every paper now has ablation, per-class, analysis and discussion sections;
+  - appendices with hyperparameter tables;
+  - reference lists of 14-36 entries;
+  - one page-1 overview figure in four two-column papers;
+  - 4-5 pages each, 65 pages in total;
+  - 66 tables: 57 grid, 9 booktabs;
+  - 26 figures;
+  - 76 Docling tables (66 embeddable).
+- **Change, questions:** 15 of 40 replaced (same IDs and categories) by questions on pages 2-5.
+  - Several avoid the paper's name or wording.
+  - Several have a trap where another paper repeats the number.
+  - Answer pages 1/2/3/4/5: 7/13/9/9/2 (was 21/13/6/0/0).
+- **Change, gate:**
+  - new vector@6 and bm25@6 page-hit checks;
+  - `scripts/ci_gate_breaks.py` commits the red-build script;
+  - `make_ci_corpus.py --check` compares page text, not bytes.
+- **Verification (Windows 11, Python 3.14):**
+  - Baseline: served @6 33/40 page hits, MRR 0.563; pool @20 36/40; vector @6 31/40; BM25 @6
+    34/40; 332 chunks, mean 133.6 tokens.
+  - Two runs gave identical per-item scores.
+  - All four deliberate breaks fail: shuffled RRF 28/40; BM25 dropped 29/40; 50-token chunks fail
+    on index shape (page hits rose to 35/40); prefix removed fails on vector@6 (27/40).
+  - `pytest`: 115 passed. `ruff check` and `ruff format --check` clean.
+- **Invalidates:** the 2026-12-10 baseline and red-build numbers (kept as history).
+- **Not verified:** the first Linux CI run.

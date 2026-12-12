@@ -29,8 +29,13 @@ def percentile(values: list[float], q: float) -> float:
 
 
 def summarize(values: list[float]) -> dict:
-    summary = {"n": len(values), "mean": round(mean(values), 1), "p50": percentile(values, 50),
-               "p95": percentile(values, 95), "max": max(values)}
+    summary = {
+        "n": len(values),
+        "mean": round(mean(values), 1),
+        "p50": percentile(values, 50),
+        "p95": percentile(values, 95),
+        "max": max(values),
+    }
     if len(values) >= P99_MIN_N:
         summary["p99"] = percentile(values, 99)
     return summary
@@ -45,10 +50,14 @@ def build_report(rows: list[dict], hardware: str) -> dict:
         if any(stage in row["server_timings_ms"] for row in timed)
     }
     usage_rows = [row["generator_usage"] for row in timed if row.get("generator_usage")]
-    tokens = {
-        field: summarize([float(usage.get(field, 0)) for usage in usage_rows])
-        for field in ("prompt_tokens", "completion_tokens", "reasoning_tokens", "total_tokens", "provider_calls")
-    } if usage_rows else {}
+    tokens = (
+        {
+            field: summarize([float(usage.get(field, 0)) for usage in usage_rows])
+            for field in ("prompt_tokens", "completion_tokens", "reasoning_tokens", "total_tokens", "provider_calls")
+        }
+        if usage_rows
+        else {}
+    )
     clients = [row["client"] for row in timed if row.get("client")]
     waits = {
         "requests": len(clients),
@@ -80,25 +89,44 @@ def build_report(rows: list[dict], hardware: str) -> dict:
 
 
 def to_markdown(report: dict) -> str:
-    lines = [f"# Latency and tokens per request ({report['date']})", "", f"**Caveat.** {report['caveat']}", "",
-             f"Generator: {', '.join(report['generator_models'])}; prompt: {', '.join(report['prompt_versions'])}.",
-             ""]
+    lines = [
+        f"# Latency and tokens per request ({report['date']})",
+        "",
+        f"**Caveat.** {report['caveat']}",
+        "",
+        f"Generator: {', '.join(report['generator_models'])}; prompt: {', '.join(report['prompt_versions'])}.",
+        "",
+    ]
     if report["excluded_without_timings"]:
         lines += [f"Excluded (collected before timing existed): {', '.join(report['excluded_without_timings'])}.", ""]
-    lines += ["## Server-side stage latency (ms, nearest-rank percentiles)", "",
-              "| Stage | n | mean | p50 | p95 | max |", "|---|---|---|---|---|---|"]
+    lines += [
+        "## Server-side stage latency (ms, nearest-rank percentiles)",
+        "",
+        "| Stage | n | mean | p50 | p95 | max |",
+        "|---|---|---|---|---|---|",
+    ]
     for stage, s in report["stages_ms"].items():
         lines.append(f"| {stage} | {s['n']} | {s['mean']} | {s['p50']} | {s['p95']} | {s['max']} |")
     if report["tokens_per_request"]:
-        lines += ["", "## Generator tokens per request (provider-reported)", "",
-                  "| Field | mean | p50 | p95 | max |", "|---|---|---|---|---|"]
+        lines += [
+            "",
+            "## Generator tokens per request (provider-reported)",
+            "",
+            "| Field | mean | p50 | p95 | max |",
+            "|---|---|---|---|---|",
+        ]
         for field, s in report["tokens_per_request"].items():
             lines.append(f"| {field} | {s['mean']} | {s['p50']} | {s['p95']} | {s['max']} |")
     w = report["client_waits_and_retries"]
-    lines += ["", "## Client-side waits and retries (not in the latencies above)", "",
-              f"- Rate-limit waits: {w['rate_limit_waits']} ({w['rate_limit_wait_s']} s in total)",
-              f"- Error retries: {w['error_retries']} ({w['error_backoff_s']} s of backoff)",
-              f"- Time spent on failed attempts: {w['failed_attempts_s']} s", ""]
+    lines += [
+        "",
+        "## Client-side waits and retries (not in the latencies above)",
+        "",
+        f"- Rate-limit waits: {w['rate_limit_waits']} ({w['rate_limit_wait_s']} s in total)",
+        f"- Error retries: {w['error_retries']} ({w['error_backoff_s']} s of backoff)",
+        f"- Time spent on failed attempts: {w['failed_attempts_s']} s",
+        "",
+    ]
     return "\n".join(lines)
 
 

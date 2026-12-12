@@ -7,6 +7,7 @@ from pathlib import Path
 
 from app.core.text_utils import match_key, normalize
 
+
 def load_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
@@ -45,10 +46,7 @@ def main() -> None:
     print(f"\nCandidate chunks: {len(candidates)}")
     for chunk in candidates:
         excerpt = normalize(chunk["text"])[: args.max_chars]
-        print(
-            f"\n[{chunk['chunk_id']}] {chunk['doc_id']} p.{chunk['page_number']} "
-            f"({chunk['chunk_type']})\n{excerpt}"
-        )
+        print(f"\n[{chunk['chunk_id']}] {chunk['doc_id']} p.{chunk['page_number']} ({chunk['chunk_type']})\n{excerpt}")
 
 
 if __name__ == "__main__":

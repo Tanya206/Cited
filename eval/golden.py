@@ -21,6 +21,7 @@ def content_sha256(path: Path) -> str:
 def answerable_items(dataset: dict) -> list[dict]:
     """Items scored by retrieval metrics: not refusal or clarification items."""
     return [
-        item for item in dataset["items"]
+        item
+        for item in dataset["items"]
         if not item.get("expects_refusal") and item.get("expected_outcome", "answer") == "answer"
     ]

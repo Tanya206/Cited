@@ -3,6 +3,7 @@ import json
 import os
 import sys
 
+
 def inspect(doc_id, page_number, table_index):
     path = f"data/extracted_structured/{doc_id}.json"
     doc = json.load(open(path, encoding="utf-8"))
@@ -14,6 +15,7 @@ def inspect(doc_id, page_number, table_index):
     print(f"row_repair_applied: {table['row_repair_applied']}")
     print(f"\nMarkdown:\n{table['markdown']}")
     os.startfile(table["source_image_path"])
+
 
 if __name__ == "__main__":
     inspect(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]))

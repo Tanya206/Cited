@@ -79,9 +79,7 @@ def _derived(number: str, operands: set[str]) -> bool:
     decimals = len(number.split(".")[1]) if "." in number else 0
     values = [float(value) for value in operands if value != number]
     target = float(number)
-    return any(
-        round(abs(a - b), decimals) == target for i, a in enumerate(values) for b in values[i + 1:]
-    )
+    return any(round(abs(a - b), decimals) == target for i, a in enumerate(values) for b in values[i + 1 :])
 
 
 def lexical_support(answer: str, cited_texts: list[str]) -> dict:
@@ -101,15 +99,16 @@ def lexical_support(answer: str, cited_texts: list[str]) -> dict:
             continue
         coverage = len(words & evidence_words) / len(words) if words else 1.0
         missing_numbers = sorted(
-            number for number in stated - evidence_numbers
-            if not _derived(number, stated & evidence_numbers)
+            number for number in stated - evidence_numbers if not _derived(number, stated & evidence_numbers)
         )
-        sentences.append({
-            "sentence": sentence,
-            "coverage": round(coverage, 3),
-            "missing_numbers": missing_numbers,
-            "score": 0.0 if missing_numbers else round(coverage, 3),
-        })
+        sentences.append(
+            {
+                "sentence": sentence,
+                "coverage": round(coverage, 3),
+                "missing_numbers": missing_numbers,
+                "score": 0.0 if missing_numbers else round(coverage, 3),
+            }
+        )
     scored = [entry["score"] for entry in sentences if entry["score"] is not None]
     # An answer with nothing checkable at all (a bare "Yes.") cannot be verified: score 0.
     return {"score": min(scored, default=0.0), "sentences": sentences}
@@ -124,7 +123,7 @@ def premise_windows(text: str, size: int = 2) -> list[str]:
     units = [unit for line in text.splitlines() for unit in split_sentences(line) if unit.strip()]
     if len(units) <= size:
         return [" ".join(units)] if units else []
-    return [" ".join(units[i:i + size]) for i in range(len(units) - size + 1)]
+    return [" ".join(units[i : i + size]) for i in range(len(units) - size + 1)]
 
 
 class NliSupport:
@@ -152,6 +151,6 @@ class NliSupport:
         entailment = probabilities[:, self.entailment_index].reshape(len(sentences), len(windows))
         per_sentence = [
             {"sentence": sentence, "score": round(float(row.max()), 4), "best_window": windows[int(row.argmax())]}
-            for sentence, row in zip(sentences, entailment)
+            for sentence, row in zip(sentences, entailment, strict=True)
         ]
         return {"score": min(entry["score"] for entry in per_sentence), "sentences": per_sentence}

@@ -6,7 +6,7 @@ expected document page.  This makes the regression gate cheap and repeatable.
 """
 
 from collections import defaultdict
-from typing import Iterable
+from collections.abc import Iterable
 
 
 def _key(item: dict) -> tuple[str, int]:
@@ -30,8 +30,7 @@ def score_query(
     expected_docs = set(expected_doc_ids)
     expected_pages_set = set(expected_pages)
     locations = (
-        {(str(loc["doc_id"]), int(loc["page_number"])) for loc in expected_locations}
-        if expected_locations else None
+        {(str(loc["doc_id"]), int(loc["page_number"])) for loc in expected_locations} if expected_locations else None
     )
 
     def is_page_hit(item: dict) -> bool:
@@ -56,7 +55,10 @@ def aggregate(rows: list[dict]) -> dict:
     if not rows:
         return {"count": 0}
     numeric = ("doc_hit", "page_hit", "doc_reciprocal_rank", "page_reciprocal_rank")
-    return {"count": len(rows), **{name: round(sum(float(row[name]) for row in rows) / len(rows), 4) for name in numeric}}
+    return {
+        "count": len(rows),
+        **{name: round(sum(float(row[name]) for row in rows) / len(rows), 4) for name in numeric},
+    }
 
 
 def aggregate_by_category(rows: list[dict]) -> dict[str, dict]:

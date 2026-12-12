@@ -1,7 +1,8 @@
 """Local cross-encoder reranking for the hybrid-retrieval candidates."""
 
-from sentence_transformers import CrossEncoder
 import re
+
+from sentence_transformers import CrossEncoder
 
 MODEL_NAME = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
@@ -35,7 +36,7 @@ class Reranker:
                     "rerank_score": float(score)
                     + (0.15 if table_query and candidate.get("chunk_type") == "table" else 0.0),
                 }
-                for candidate, score in zip(candidates, scores)
+                for candidate, score in zip(candidates, scores, strict=True)
             ),
             key=lambda candidate: candidate["rerank_score"],
             reverse=True,

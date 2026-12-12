@@ -33,9 +33,14 @@ def bootstrap_ci(values: list[float], samples: int = BOOTSTRAP_SAMPLES, seed: in
 
 
 def describe(values: list[float]) -> dict:
-    return {"n": len(values), "mean": round(mean(values), 3), "ci95": bootstrap_ci(values),
-            "median": round(median(values), 3), "min": round(min(values), 3),
-            "share_perfect": round(sum(v >= 0.999 for v in values) / len(values), 3)}
+    return {
+        "n": len(values),
+        "mean": round(mean(values), 3),
+        "ci95": bootstrap_ci(values),
+        "median": round(median(values), 3),
+        "min": round(min(values), 3),
+        "share_perfect": round(sum(v >= 0.999 for v in values) / len(values), 3),
+    }
 
 
 def author_group(item: dict) -> str:
@@ -71,10 +76,12 @@ def build_report(records: list[dict], golden: dict, answer_runs: list[dict]) -> 
             groups["author"][author_group(items[item_id])].append(score)
         entry = {"overall": describe(list(by_id.values()))}
         for name, grouped in groups.items():
-            entry[f"by_{name}"] = {key: describe(values) for key, values in sorted(grouped.items())
-                                  if len(values) >= MIN_GROUP_N}
-            entry[f"by_{name}_too_small"] = {key: len(values) for key, values in sorted(grouped.items())
-                                            if len(values) < MIN_GROUP_N}
+            entry[f"by_{name}"] = {
+                key: describe(values) for key, values in sorted(grouped.items()) if len(values) >= MIN_GROUP_N
+            }
+            entry[f"by_{name}_too_small"] = {
+                key: len(values) for key, values in sorted(grouped.items()) if len(values) < MIN_GROUP_N
+            }
         if metric == "answer_relevancy":
             numeric = [s for i, s in by_id.items() if items[i]["category"] in NUMERIC_CATEGORIES]
             other = [s for i, s in by_id.items() if items[i]["category"] not in NUMERIC_CATEGORIES]
@@ -84,7 +91,8 @@ def build_report(records: list[dict], golden: dict, answer_runs: list[dict]) -> 
 
     calls = [r["judge_calls"] for r in records]
     report["judge_cost"] = {
-        "records": len(records), "calls": sum(calls),
+        "records": len(records),
+        "calls": sum(calls),
         "prompt_tokens": sum(r["judge_prompt_tokens"] for r in records),
         "completion_tokens": sum(r["judge_completion_tokens"] for r in records),
         "note": "records carried over from the pilot count their pilot calls",
@@ -100,41 +108,64 @@ def build_report(records: list[dict], golden: dict, answer_runs: list[dict]) -> 
 
 
 def to_markdown(report: dict, source: str) -> str:
-    lines = [f"# Ragas results ({', '.join(report['scored_on'])})", "",
-             f"Source: `{source}`. Judge: {', '.join(report['judges'])}. Generator: "
-             f"{', '.join(report['generator_models'])}, prompt {', '.join(report['prompt_versions'])}. "
-             f"Answer-relevancy embeddings: {', '.join(report['embedding_model'])}.", "",
-             "| metric | n | mean | 95% CI (bootstrap) | median | min | share = 1.0 |",
-             "|---|---|---|---|---|---|---|"]
+    lines = [
+        f"# Ragas results ({', '.join(report['scored_on'])})",
+        "",
+        f"Source: `{source}`. Judge: {', '.join(report['judges'])}. Generator: "
+        f"{', '.join(report['generator_models'])}, prompt {', '.join(report['prompt_versions'])}. "
+        f"Answer-relevancy embeddings: {', '.join(report['embedding_model'])}.",
+        "",
+        "| metric | n | mean | 95% CI (bootstrap) | median | min | share = 1.0 |",
+        "|---|---|---|---|---|---|---|",
+    ]
     for metric, entry in report["metrics"].items():
         o = entry["overall"]
-        lines.append(f"| {metric} | {o['n']} | {o['mean']} | {o['ci95'][0]} to {o['ci95'][1]} | "
-                     f"{o['median']} | {o['min']} | {o['share_perfect']} |")
+        lines.append(
+            f"| {metric} | {o['n']} | {o['mean']} | {o['ci95'][0]} to {o['ci95'][1]} | "
+            f"{o['median']} | {o['min']} | {o['share_perfect']} |"
+        )
     for group in ("by_author", "by_category"):
-        lines += ["", f"## {group.replace('_', ' ')} (mean, n)", "",
-                  "| group | " + " | ".join(report["metrics"]) + " |",
-                  "|---|" + "---|" * len(report["metrics"])]
+        lines += [
+            "",
+            f"## {group.replace('_', ' ')} (mean, n)",
+            "",
+            "| group | " + " | ".join(report["metrics"]) + " |",
+            "|---|" + "---|" * len(report["metrics"]),
+        ]
         keys = sorted({k for e in report["metrics"].values() for k in e[group]})
         for key in keys:
-            cells = [f"{e[group][key]['mean']} (n={e[group][key]['n']})" if key in e[group] else "n<=3"
-                     for e in report["metrics"].values()]
+            cells = [
+                f"{e[group][key]['mean']} (n={e[group][key]['n']})" if key in e[group] else "n<=3"
+                for e in report["metrics"].values()
+            ]
             lines.append(f"| {key} | " + " | ".join(cells) + " |")
         small = {k: v for e in report["metrics"].values() for k, v in e[f"{group}_too_small"].items()}
         if small:
             lines.append(f"\nNot quoted (n <= 3): {', '.join(f'{k} (n={v})' for k, v in small.items())}.")
     if "answer_relevancy" in report["metrics"]:
         nv = report["metrics"]["answer_relevancy"]["numeric_vs_other"]
-        lines += ["", "## Answer relevancy: numeric questions apart (gap S14)", "",
-                  f"- numeric: mean {nv['numeric']['mean']} (n={nv['numeric']['n']})",
-                  f"- other: mean {nv['other']['mean']} (n={nv['other']['n']})"]
+        lines += [
+            "",
+            "## Answer relevancy: numeric questions apart (gap S14)",
+            "",
+            f"- numeric: mean {nv['numeric']['mean']} (n={nv['numeric']['n']})",
+            f"- other: mean {nv['other']['mean']} (n={nv['other']['n']})",
+        ]
     lines += ["", "## Lowest scores", ""]
     for metric, entry in report["metrics"].items():
         lines.append(f"- {metric}: " + ", ".join(f"{i} {s}" for i, s in entry["lowest"]))
     cost = report["judge_cost"]
-    lines += ["", f"Judge usage: {cost['calls']} calls, {cost['prompt_tokens']} prompt + "
-              f"{cost['completion_tokens']} completion tokens over {cost['records']} records "
-              f"({cost['note']}).", "",
-              f"Refused, not scored: {', '.join(report['refused_not_scored'])}.", "", "## Caveats", ""]
+    lines += [
+        "",
+        f"Judge usage: {cost['calls']} calls, {cost['prompt_tokens']} prompt + "
+        f"{cost['completion_tokens']} completion tokens over {cost['records']} records "
+        f"({cost['note']}).",
+        "",
+        f"Refused, not scored: {', '.join(report['refused_not_scored'])}.",
+        "",
+        "## Caveats",
+        "",
+    ]
     lines += [f"- {c}" for c in report["caveats"]]
     return "\n".join(lines) + "\n"
 
@@ -149,8 +180,9 @@ def main() -> None:
     parser.add_argument("--golden", type=Path, default=Path("eval/golden_v2.json"))
     parser.add_argument("--answer-runs", type=Path, default=Path("eval/answer_runs_v2.jsonl"))
     args = parser.parse_args()
-    report = build_report(_read_jsonl(args.results), json.loads(args.golden.read_text(encoding="utf-8")),
-                          _read_jsonl(args.answer_runs))
+    report = build_report(
+        _read_jsonl(args.results), json.loads(args.golden.read_text(encoding="utf-8")), _read_jsonl(args.answer_runs)
+    )
     report["source"] = args.results.as_posix()
     args.results.with_suffix(".summary.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     markdown = to_markdown(report, args.results.as_posix())

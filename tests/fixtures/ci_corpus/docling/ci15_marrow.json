@@ -1,0 +1,118 @@
+{
+ "doc_id": "ci15_marrow",
+ "source": "docling",
+ "tables": [
+  {
+   "table_index": 1,
+   "page_number": 1,
+   "bbox": [
+    322.4737854003906,
+    156.105712890625,
+    460.4902038574219,
+    228.4927978515625
+   ],
+   "caption": "TABLE I: Results on Tidewater-4 time series (6 dates per site).",
+   "markdown": "TABLE I: Results on Tidewater-4 time series (6 dates per site).\n\n| Method                |   Acc |   mIoU |\n|-----------------------|-------|--------|\n| Quill                 |  71.3 |   48.6 |\n| Juniper (single date) |  78.9 |   57.2 |\n| Marrow                |  81.5 |   60.3 |",
+   "n_rows": 3,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 2,
+   "page_number": 1,
+   "bbox": [
+    322.3597412109375,
+    75.3948974609375,
+    404.7654724121094,
+    137.90277099609375
+   ],
+   "caption": "TABLE II: Number of dates in the stack.",
+   "markdown": "TABLE II: Number of dates in the stack.\n\n|   Dates |   Acc |   mIoU |\n|---------|-------|--------|\n|       1 |  77.0 |   55.8 |\n|       3 |  80.4 |   59.1 |\n|       6 |  81.5 |   60.3 |",
+   "n_rows": 4,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 3,
+   "page_number": 2,
+   "bbox": [
+    63.43661880493164,
+    439.0184020996094,
+    235.958984375,
+    515.032470703125
+   ],
+   "caption": "TABLE III: Combining per-date predictions on Tidewater-4.",
+   "markdown": "TABLE III: Combining per-date predictions on Tidewater-4.\n\n| Fusion                       |   Acc |   mIoU |\n|------------------------------|-------|--------|\n| Most recent date             |  78.8 |   57.6 |\n| Unweighted majority vote     |  80.9 |   59.5 |\n| Mean of probabilities        |  81.1 |   59.8 |\n| Cloud-weighted majority vote |  81.5 |   60.3 |",
+   "n_rows": 4,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 4,
+   "page_number": 2,
+   "bbox": [
+    63.613582611083984,
+    119.11822509765625,
+    142.1478729248047,
+    194.91363525390625
+   ],
+   "caption": "TABLE IV: Per-class IoU of Marrow on Tidewater-4.",
+   "markdown": "TABLE IV: Per-class IoU of Marrow on Tidewater-4.\n\n| Class         |   IoU |\n|---------------|-------|\n| water         |  86.1 |\n| sand          |  51.2 |\n| vegetation    |  64.4 |\n| built surface |  39.5 |",
+   "n_rows": 4,
+   "n_cols": 2,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 5,
+   "page_number": 2,
+   "bbox": [
+    322.5257873535156,
+    327.1156311035156,
+    421.2203369140625,
+    400.2341003417969
+   ],
+   "caption": "TABLE V: Cloud threshold for building stacks.",
+   "markdown": "TABLE V: Cloud threshold for building stacks.\n\n| Max cloud   |   Sites |   Acc |\n|-------------|---------|-------|\n| 10%         |     402 |  81.0 |\n| 30%         |     610 |  81.5 |\n| 50%         |     771 |  80.3 |",
+   "n_rows": 3,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  }
+ ],
+ "docling_version": "2.150.0",
+ "seconds": 8.6
+}

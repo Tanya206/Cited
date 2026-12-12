@@ -8,7 +8,6 @@ from openai import APIConnectionError, APIStatusError, BadRequestError, OpenAI, 
 from app.core.llm_client import create_llm_client
 from app.core.prompts import load_prompt
 
-
 # The model is configured in app/core/llm_client.py (LLM_MODEL, legacy GROQ_MODEL).
 # The prompt and refusal text live in prompts/<version>.yaml (PROMPT_VERSION).
 NO_ANSWER = load_prompt().refusal
@@ -50,9 +49,7 @@ def _parse_json(content: str) -> dict:
 def _provider_error(error: Exception) -> GenerationError:
     """Map an SDK error to ours, keeping the provider's message for the logs."""
     if isinstance(error, RateLimitError):
-        return ProviderRateLimitError(
-            f"The answer provider is rate limited: {error}", _retry_after_seconds(error)
-        )
+        return ProviderRateLimitError(f"The answer provider is rate limited: {error}", _retry_after_seconds(error))
     return GenerationError(f"The answer provider failed: {error}")
 
 
@@ -98,9 +95,7 @@ def _request_payload(client: OpenAI, request: dict, usage: dict | None = None) -
     return _parse_json(response.choices[0].message.content or "")
 
 
-def generate_cited_answer(
-    query: str, chunks: list[dict], usage: dict | None = None
-) -> tuple[str, list[str], bool]:
+def generate_cited_answer(query: str, chunks: list[dict], usage: dict | None = None) -> tuple[str, list[str], bool]:
     """Return an answer and only citation IDs that exist in ``chunks``.
 
     If ``usage`` is given, provider token counts are added to it, summed over the answer
@@ -140,10 +135,12 @@ def generate_cited_answer(
         allowed_ids = ", ".join(sorted(valid_ids))
         repair_request = {
             **request,
-            "messages": [{
-                "role": "user",
-                "content": prompt_spec.render_repair(prompt, allowed_ids),
-            }],
+            "messages": [
+                {
+                    "role": "user",
+                    "content": prompt_spec.render_repair(prompt, allowed_ids),
+                }
+            ],
         }
         repaired = _request_payload(client, repair_request, usage)
         repaired_answer = str(repaired.get("answer", "")).strip()
@@ -152,9 +149,7 @@ def generate_cited_answer(
             return prompt_spec.refusal, [], True
         if isinstance(repaired_ids, list):
             repaired_citations = [str(chunk_id) for chunk_id in repaired_ids]
-            if repaired_answer and repaired_citations and all(
-                chunk_id in valid_ids for chunk_id in repaired_citations
-            ):
+            if repaired_answer and repaired_citations and all(chunk_id in valid_ids for chunk_id in repaired_citations):
                 return repaired_answer, list(dict.fromkeys(repaired_citations)), False
         # A refusal is safer than returning an answer with unverifiable sources.
         return prompt_spec.refusal, [], True

@@ -24,8 +24,9 @@ import time
 from pathlib import Path
 
 NUMBER = re.compile(r"-?\d+(?:\.\d+)?")
-PSEUDOCODE = re.compile(r"\b(for|end|return|while|until|repeat|if|then|else|input|output|algorithm)\b|←|:=",
-                        re.IGNORECASE)
+PSEUDOCODE = re.compile(
+    r"\b(for|end|return|while|until|repeat|if|then|else|input|output|algorithm)\b|←|:=", re.IGNORECASE
+)
 MULTI_VALUE_LIMIT = 0.2
 PSEUDOCODE_LIMIT = 0.3
 
@@ -43,8 +44,13 @@ def table_flags(grid: list[list[str]]) -> dict:
         "pseudocode": round(code, 3),
         "tiny": len(rows) < 2 or max((len(r) for r in grid), default=0) < 2,
     }
-    flags["embed"] = not (flags["empty_header"] or flags["duplicate_header"] or multi > MULTI_VALUE_LIMIT
-                          or code > PSEUDOCODE_LIMIT or flags["tiny"])
+    flags["embed"] = not (
+        flags["empty_header"]
+        or flags["duplicate_header"]
+        or multi > MULTI_VALUE_LIMIT
+        or code > PSEUDOCODE_LIMIT
+        or flags["tiny"]
+    )
     return flags
 
 
@@ -59,16 +65,18 @@ def export(pdf: Path, converter) -> dict:
             caption = table.caption_text(doc)
         except Exception:
             caption = ""
-        tables.append({
-            "table_index": number,
-            "page_number": prov.page_no if prov else None,
-            "bbox": list(prov.bbox.as_tuple()) if prov else None,
-            "caption": caption,
-            "markdown": table.export_to_markdown(doc=doc),
-            "n_rows": len(grid) - 1,
-            "n_cols": max((len(r) for r in grid), default=0),
-            "flags": table_flags(grid),
-        })
+        tables.append(
+            {
+                "table_index": number,
+                "page_number": prov.page_no if prov else None,
+                "bbox": list(prov.bbox.as_tuple()) if prov else None,
+                "caption": caption,
+                "markdown": table.export_to_markdown(doc=doc),
+                "n_rows": len(grid) - 1,
+                "n_cols": max((len(r) for r in grid), default=0),
+                "flags": table_flags(grid),
+            }
+        )
     return {"doc_id": pdf.stem, "source": "docling", "tables": tables}
 
 
@@ -79,9 +87,9 @@ def main() -> None:
     parser.add_argument("--only", default="", help="comma-separated doc_ids (for a pilot)")
     args = parser.parse_args()
 
-    import docling
-    from docling.document_converter import DocumentConverter
     from importlib.metadata import version
+
+    from docling.document_converter import DocumentConverter
 
     converter = DocumentConverter()
     args.out.mkdir(parents=True, exist_ok=True)

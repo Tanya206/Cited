@@ -1,0 +1,135 @@
+title: "Halcyon: Learning the Number of Segments with Drifting Prototypes"
+layout: onecol
+caption_style: arabic
+abstract: >-
+  Unsupervised segmentation methods fix the number of clusters in advance, usually to the number of
+  ground-truth classes, which is information an unsupervised method should not have. Halcyon represents
+  segments with learnable prototypes that can merge or split during training, and decides the number of
+  segments from the data. Halcyon settles on 9 prototypes on Kestrel-6 and reaches 73.0% accuracy with
+  37.5% mIoU; on Meridian-27 it reaches 58.0% accuracy and 26.1% mIoU.
+sections:
+  - heading: "1 Introduction"
+    blocks:
+      - >-
+        Choosing the number of clusters is the hidden supervision of unsupervised segmentation. Saffron,
+        Lantern and their predecessors all run k-means with exactly as many clusters as classes. When the
+        class count is unknown, or when one class contains visually distinct parts, a fixed count is a
+        poor fit.
+      - >-
+        Halcyon starts with a generous set of prototypes and lets training decide which survive. Two
+        operations act on the set: prototypes that drift towards each other are merged, and prototypes
+        whose assigned features are spread out are split.
+  - heading: "2 Related Work"
+    blocks:
+      - >-
+        Saffron reaches 71.4% accuracy on Kestrel-6 with correspondence distillation and CRF refinement.
+        Prototype-based methods for image classification learn a fixed number of prototypes; we extend
+        them to dense prediction with a variable number.
+  - heading: "3 Method"
+    blocks:
+      - >-
+        Features come from a frozen ViT-B/8 backbone followed by a trained projection head, as in Saffron.
+        Each pixel feature is assigned to its nearest prototype, and prototypes are updated with an
+        exponential moving average of their assigned features.
+      - subheading: "3.1 Prototype drift"
+      - >-
+        We define prototype drift as the distance a prototype moves between two consecutive epochs,
+        divided by the average distance between prototypes. Low drift means a prototype has found a stable
+        region of feature space. When two prototypes come closer than 0.25 of the average distance, and
+        both have low drift, they are merged.
+      - equation: "drift_k(t) = || mu_k(t) - mu_k(t-1) || / mean over (i != j) of || mu_i(t) - mu_j(t) ||      (1)"
+      - subheading: "3.2 Splitting"
+      - >-
+        A prototype is split when the variance of its assigned features exceeds twice the median variance
+        over prototypes. Training starts with 32 prototypes and stops when no merge or split has happened
+        for 5 epochs.
+  - heading: "4 Experiments"
+    blocks:
+      - >-
+        For evaluation with Hungarian matching, the learned prototypes are greedily grouped into as many
+        groups as classes using the training set's cluster co-occurrence. We report results with this
+        grouping and, separately, the raw number of prototypes found.
+      - table:
+          caption: "Main results with Hungarian matching."
+          style: grid
+          header: ["Method", "Kestrel-6 Acc", "Kestrel-6 mIoU", "Meridian-27 Acc", "Meridian-27 mIoU"]
+          rows:
+            - ["Lantern", "66.1", "31.8", "49.7", "17.4"]
+            - ["Saffron", "71.4", "36.2", "56.3", "24.5"]
+            - ["Halcyon", "73.0", "37.5", "58.0", "26.1"]
+      - table:
+          caption: "Fixed versus learned number of prototypes on Kestrel-6."
+          style: booktabs
+          header: ["Prototypes", "Acc", "mIoU"]
+          rows:
+            - ["Fixed, K = 6", "70.4", "35.0"]
+            - ["Fixed, K = 12", "71.8", "36.1"]
+            - ["Learned (settles at 9)", "73.0", "37.5"]
+      - >-
+        Learning the number of prototypes beats both fixed choices. On Kestrel-6 the 9 prototypes
+        include two for building, separating flat and pitched roofs, and two for low vegetation. On
+        Meridian-27 Halcyon settles at 34 prototypes.
+  - heading: "5 Analysis"
+    blocks:
+      - subheading: "5.1 Merge threshold"
+      - >-
+        The merge threshold sets how close two low-drift prototypes must come before they merge. Table 3
+        shows that the final count and accuracy depend on it, but within a moderate range: thresholds from
+        0.15 to 0.35 of the average distance give between 7 and 11 prototypes.
+      - table:
+          caption: "Merge threshold on Kestrel-6."
+          style: grid
+          header: ["Threshold", "Final prototypes", "Acc", "mIoU"]
+          rows:
+            - ["0.15", "11", "72.2", "36.8"]
+            - ["0.25", "9", "73.0", "37.5"]
+            - ["0.35", "7", "71.5", "36.0"]
+      - subheading: "5.2 Initial number of prototypes"
+      - >-
+        Starting from 16, 32 or 64 prototypes, Halcyon settles at 9, 9 and 10 prototypes on Kestrel-6, with
+        accuracies of 72.9%, 73.0% and 72.8%. The starting count matters little as long as it exceeds the
+        number of classes, because splits recover from too few prototypes and merges from too many.
+      - subheading: "5.3 How the count evolves"
+      - >-
+        The number of prototypes falls quickly early in training, from 32 to 14 by epoch 10, as prototypes
+        initialised in empty regions of feature space drift towards dense ones and merge. Splits are rare
+        and happen mostly between epochs 12 and 20, when the clutter prototype separates into two.
+      - figure:
+          caption: "Number of prototypes per epoch on Kestrel-6 (solid) and Meridian-27 (dashed)."
+          height: 110
+  - heading: "6 Conclusion"
+    blocks:
+      - >-
+        Halcyon removes the need to know the class count in advance. The merge and split thresholds are
+        new hyperparameters, although the same values work on both benchmarks.
+references:
+  - "Anonymous. Saffron: correspondence distillation with CRF refinement. Synthetic Conference on Vision, 2022."
+  - "Anonymous. Lantern: self-distilled vision transformer features for unsupervised segmentation. Synthetic Conference on Vision, 2021."
+  - "Anonymous. Hierarchical texture analysis for multispectral imagery. Synthetic Journal of Remote Sensing, 2012."
+  - "Anonymous. Graph-based feature pyramids for multispectral imagery. Synthetic Data Track, 2013."
+  - "Anonymous. Contrastive region proposals for coastal monitoring. Synthetic Data Track, 2009."
+  - "Anonymous. Multi-scale region proposals for multispectral imagery. Synthetic Workshop on Learning, 2018."
+  - "Anonymous. Adaptive representation learning for remote sensing. Synthetic Conference on Vision, 2019."
+  - "Anonymous. Probabilistic label propagation for satellite time series. Synthetic Conference on Vision, 2010."
+  - "Anonymous. Probabilistic boundary detection for street scene understanding. Synthetic Symposium on Imaging, 2009."
+  - "Anonymous. Dense pretraining for remote sensing. Synthetic Journal of Remote Sensing, 2010."
+  - "Anonymous. Lightweight label propagation for object discovery. Synthetic Workshop on Learning, 2014."
+  - "Anonymous. Lightweight texture analysis for satellite time series. Synthetic Conference on Vision, 2011."
+  - "Anonymous. Dense knowledge distillation for object discovery. Synthetic Workshop on Learning, 2019."
+  - "Anonymous. Hierarchical superpixel grouping for object discovery. Synthetic Workshop on Learning, 2017."
+  - "Anonymous. Adaptive attention for object discovery. Synthetic Data Track, 2011."
+  - "Anonymous. Multi-scale metric learning for coastal monitoring. Synthetic Symposium on Imaging, 2019."
+appendix:
+  - heading: "A Training schedule"
+    blocks:
+      - >-
+        The projection head is trained for 40 epochs with SGD at a learning rate of 0.01, momentum 0.9 and
+        a batch size of 48 images. The prototype moving average uses a momentum of 0.99. On Kestrel-6 the
+        last merge happens at epoch 27, after which the count stays at 9.
+  - heading: "B Grouping prototypes for evaluation"
+    blocks:
+      - >-
+        Hungarian matching needs as many groups as classes. We compute how often each pair of prototypes is
+        assigned to neighbouring pixels in the 2,400 Kestrel-6 training tiles and greedily merge the pair
+        with the highest co-occurrence until six groups remain. The grouping uses no labels. Without it, and
+        matching only the 6 largest prototypes, accuracy is 64.3%.

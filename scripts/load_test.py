@@ -29,8 +29,9 @@ def questions(golden: Path, probes: Path, seed: int) -> list[str]:
 
 def send(base_url: str, query: str, timeout: float) -> dict:
     started = time.perf_counter()
-    request = urllib.request.Request(f"{base_url}/answer", data=json.dumps({"query": query}).encode(),
-                                     headers={"Content-Type": "application/json"})
+    request = urllib.request.Request(
+        f"{base_url}/answer", data=json.dumps({"query": query}).encode(), headers={"Content-Type": "application/json"}
+    )
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             status, body = response.status, json.loads(response.read())
@@ -38,9 +39,14 @@ def send(base_url: str, query: str, timeout: float) -> dict:
         status, body = error.code, {}
     except (urllib.error.URLError, TimeoutError) as error:
         status, body = 0, {"client_error": type(error).__name__}
-    return {"status": status, "client_ms": round((time.perf_counter() - started) * 1000, 1),
-            "refused": body.get("refused"), "refusal_reason": body.get("refusal_reason"),
-            "citations": len(body.get("citations", [])), "server_ms": body.get("timings_ms", {}).get("total_ms")}
+    return {
+        "status": status,
+        "client_ms": round((time.perf_counter() - started) * 1000, 1),
+        "refused": body.get("refused"),
+        "refusal_reason": body.get("refusal_reason"),
+        "citations": len(body.get("citations", [])),
+        "server_ms": body.get("timings_ms", {}).get("total_ms"),
+    }
 
 
 def main() -> None:
@@ -57,8 +63,14 @@ def main() -> None:
 
     pool = questions(args.golden, args.probes, args.seed)
     sequence = [pool[i % len(pool)] for i in range(args.requests)]
-    meta = {"requests": args.requests, "concurrency": args.concurrency, "seed": args.seed,
-            "distinct_questions": len(pool), "platform": platform.platform(), "processor": platform.processor()}
+    meta = {
+        "requests": args.requests,
+        "concurrency": args.concurrency,
+        "seed": args.seed,
+        "distinct_questions": len(pool),
+        "platform": platform.platform(),
+        "processor": platform.processor(),
+    }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     started = time.perf_counter()
     with args.out.open("w", encoding="utf-8") as handle, ThreadPoolExecutor(args.concurrency) as pool_exec:

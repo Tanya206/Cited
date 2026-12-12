@@ -40,8 +40,13 @@ def summarize(records: list[dict], price_in: float | None = None, price_out: flo
     latency = {}
     for stage in STAGES:
         values = [record["timings_ms"][stage] for record in ok if stage in record.get("timings_ms", {})]
-        latency[stage] = {"n": len(values), "p50": percentile(values, 50), "p95": percentile(values, 95),
-                          "p99": percentile(values, 99), "max": max(values) if values else None}
+        latency[stage] = {
+            "n": len(values),
+            "p50": percentile(values, 50),
+            "p95": percentile(values, 95),
+            "p99": percentile(values, 99),
+            "max": max(values) if values else None,
+        }
     calls = [record["usage"] for record in ok if record.get("usage", {}).get("provider_calls")]
     tokens = {
         "n_requests_with_provider_calls": len(calls),
@@ -50,11 +55,15 @@ def summarize(records: list[dict], price_in: float | None = None, price_out: flo
     }
     cost = None
     if price_in is not None and price_out is not None and calls:
-        per_request = [(u.get("prompt_tokens", 0) * price_in + u.get("completion_tokens", 0) * price_out) / 1e6
-                       for u in calls]
-        cost = {"usd_per_request_mean": round(sum(per_request) / len(per_request), 6),
-                "usd_per_1000_requests": round(1000 * sum(per_request) / len(per_request), 4),
-                "price_in_usd_per_million": price_in, "price_out_usd_per_million": price_out}
+        per_request = [
+            (u.get("prompt_tokens", 0) * price_in + u.get("completion_tokens", 0) * price_out) / 1e6 for u in calls
+        ]
+        cost = {
+            "usd_per_request_mean": round(sum(per_request) / len(per_request), 6),
+            "usd_per_1000_requests": round(1000 * sum(per_request) / len(per_request), 4),
+            "price_in_usd_per_million": price_in,
+            "price_out_usd_per_million": price_out,
+        }
     return {
         "n_requests": n,
         "status_counts": dict(sorted(statuses.items(), key=lambda kv: str(kv[0]))),
@@ -63,7 +72,8 @@ def summarize(records: list[dict], price_in: float | None = None, price_out: flo
         "refusal_rate": round(sum(bool(r.get("refused")) for r in ok) / len(ok), 4) if ok else None,
         "refusals_by_reason": dict(Counter(r.get("refusal_reason") for r in ok if r.get("refused"))),
         "citation_coverage": round(sum((r.get("citations") or 0) > 0 for r in answered) / len(answered), 4)
-        if answered else None,
+        if answered
+        else None,
         "n_answered": len(answered),
         "latency_ms": latency,
         "tokens": tokens,
@@ -89,8 +99,12 @@ def main() -> None:
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     report = summarize(load(args.log, args.since, args.until), args.price_in, args.price_out)
-    report["source"] = {"log": str(args.log), "since": args.since, "until": args.until,
-                        "price_source": args.price_source}
+    report["source"] = {
+        "log": str(args.log),
+        "since": args.since,
+        "until": args.until,
+        "price_source": args.price_source,
+    }
     text = json.dumps(report, indent=2)
     if args.out:
         args.out.write_text(text + "\n", encoding="utf-8")

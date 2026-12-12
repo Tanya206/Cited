@@ -1,0 +1,96 @@
+{
+ "doc_id": "ci13_tamarind",
+ "source": "docling",
+ "tables": [
+  {
+   "table_index": 1,
+   "page_number": 1,
+   "bbox": [
+    83.31940460205078,
+    75.370849609375,
+    528.3748779296875,
+    122.5552978515625
+   ],
+   "caption": "Table 1: Unified protocol versus reported numbers. Mean over three seeds; std is the standard deviation of accuracy across seeds.",
+   "markdown": "Table 1: Unified protocol versus reported numbers. Mean over three seeds; std is the standard deviation of accuracy across seeds.\n\n| Method   |   K6 Acc reported |   K6 Acc unified |   K6 Acc std |   K6 mIoU unified |   M27 Acc reported |   M27 Acc unified |   M27 mIoU unified |\n|----------|-------------------|------------------|--------------|-------------------|--------------------|-------------------|--------------------|\n| Corvid   |              52.4 |             51.0 |          1.9 |              20.9 |               38.1 |              36.9 |                9.1 |",
+   "n_rows": 1,
+   "n_cols": 8,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": true,
+    "embed": false
+   }
+  },
+  {
+   "table_index": 2,
+   "page_number": 2,
+   "bbox": [
+    83.37664031982422,
+    621.2699737548828,
+    528.4168701171875,
+    721.1032180786133
+   ],
+   "caption": "",
+   "markdown": "| Thistle   |   58.9 |   57.1 |   1.2 |   25.1 | 41.0   |   40.2 |   11.0 |\n|-----------|--------|--------|-------|--------|--------|--------|--------|\n| Quill     |   55.0 |   55.0 |   0.0 |   24.1 | n/r    |   33.8 |    8.7 |\n| Lantern   |   66.1 |   64.8 |   0.7 |   30.9 | 49.7   |   48.5 |   16.8 |\n| Saffron   |   71.4 |   69.9 |   0.6 |   35.1 | 56.3   |   54.8 |   23.6 |\n| Orrery    |   69.8 |   68.7 |   0.9 |   33.2 | n/r    |   52.1 |   21.9 |\n| Halcyon   |   73.0 |   71.2 |   0.8 |   36.4 | 58.0   |   56.9 |   25.2 |",
+   "n_rows": 6,
+   "n_cols": 8,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 3,
+   "page_number": 2,
+   "bbox": [
+    83.40689086914062,
+    77.476806640625,
+    335.22705078125,
+    123.38848876953125
+   ],
+   "caption": "Table 2: Kestrel-6 accuracy without and with each method's own post-processing.",
+   "markdown": "Table 2: Kestrel-6 accuracy without and with each method's own post-processing.\n\n| Method   | Post-processing     |   Unified |   With post- processing |\n|----------|---------------------|-----------|-------------------------|\n| Lantern  | five-crop averaging |      64.8 |                    65.7 |",
+   "n_rows": 1,
+   "n_cols": 4,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": true,
+    "embed": false
+   }
+  },
+  {
+   "table_index": 4,
+   "page_number": 3,
+   "bbox": [
+    82.98385620117188,
+    686.3449783325195,
+    335.84490966796875,
+    721.3735733032227
+   ],
+   "caption": "",
+   "markdown": "| Saffron   | dense CRF             |   69.9 |   71.1 |\n|-----------|-----------------------|--------|--------|\n| Halcyon   | multi-scale inference |   71.2 |   72.4 |",
+   "n_rows": 2,
+   "n_cols": 4,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  }
+ ],
+ "docling_version": "2.150.0",
+ "seconds": 7.5
+}

@@ -26,8 +26,13 @@ def test_aggregate_reports_rates_and_counts():
         {"doc_hit": True, "page_hit": False, "doc_reciprocal_rank": 0.5, "page_reciprocal_rank": 0.0},
     ]
     assert aggregate(rows) == {
-        "n": 2, "doc_hit": 1.0, "page_hit": 0.5, "doc_reciprocal_rank": 0.75,
-        "page_reciprocal_rank": 0.25, "doc_hits": 2, "page_hits": 1,
+        "n": 2,
+        "doc_hit": 1.0,
+        "page_hit": 0.5,
+        "doc_reciprocal_rank": 0.75,
+        "page_reciprocal_rank": 0.25,
+        "doc_hits": 2,
+        "page_hits": 1,
     }
 
 
@@ -53,6 +58,7 @@ def test_bootstrap_rejects_unpaired_input():
 def _row(item_id, before_hit, after_hit):
     def score(hit):
         return {"page_hit": hit, "page_reciprocal_rank": 1.0 if hit else 0.0}
+
     return {"id": item_id, "scores": {"a": {6: score(before_hit)}, "b": {6: score(after_hit)}}}
 
 
@@ -78,12 +84,18 @@ def test_summary_title_names_the_dataset_that_was_run():
     from eval.run_ladder import markdown_summary
 
     report = {
-        "meta": {"date": "2026-11-19", "dataset": "eval/golden_v2.json", "n_items": 0, "commit": "abc",
-                 "questions_changed_by_expansion": []},
+        "meta": {
+            "date": "2026-11-19",
+            "dataset": "eval/golden_v2.json",
+            "n_items": 0,
+            "commit": "abc",
+            "questions_changed_by_expansion": [],
+        },
         "overall": {step: {"6": {}, "20": {}} for step in ()},
         "comparisons": [],
     }
     import eval.run_ladder as runner
+
     original = runner.STEP_NAMES
     runner.STEP_NAMES = ()
     try:
@@ -101,7 +113,13 @@ def test_named_vs_unnamed_pairs_use_variant_of():
 
     rows = {"G10": row("G10", 1, True), "G128": row("G128", 4, False)}
     items = [{"id": "G10"}, {"id": "G128", "variant_of": "G10"}, {"id": "G129", "variant_of": "G99"}]
-    assert named_vs_unnamed(rows, items) == [{
-        "unnamed": "G128", "named": "G10", "named_first_doc_rank": 1, "unnamed_first_doc_rank": 4,
-        "named_page_hit": True, "unnamed_page_hit": False,
-    }]
+    assert named_vs_unnamed(rows, items) == [
+        {
+            "unnamed": "G128",
+            "named": "G10",
+            "named_first_doc_rank": 1,
+            "unnamed_first_doc_rank": 4,
+            "named_page_hit": True,
+            "unnamed_page_hit": False,
+        }
+    ]

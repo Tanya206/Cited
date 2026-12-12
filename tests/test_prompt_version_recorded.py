@@ -16,7 +16,10 @@ def test_api_response_names_the_prompt(monkeypatch):
     app = FastAPI()
     app.include_router(routes.router)
     app.state.services = SimpleNamespace(
-        collection=None, embed_model=None, bm25_retriever=None, chunk_id_map=[],
+        collection=None,
+        embed_model=None,
+        bm25_retriever=None,
+        chunk_id_map=[],
         reranker=SimpleNamespace(rerank=lambda query, candidates, top_k: []),
     )
     # No chunks retrieved: the refusal path, no provider call needed.
@@ -36,16 +39,25 @@ def test_validation_refusal_sends_no_prompt_and_says_so(monkeypatch):
 
 
 ROW = {
-    "id": "G01", "user_input": "q", "response": "a", "retrieved_contexts": ["c"],
-    "reference": "r", "reference_contexts": ["rc"], "refused": False,
-    "prompt_version": "answer_v1", "prompt_sha256": "abc",
+    "id": "G01",
+    "user_input": "q",
+    "response": "a",
+    "retrieved_contexts": ["c"],
+    "reference": "r",
+    "reference_contexts": ["rc"],
+    "refused": False,
+    "prompt_version": "answer_v1",
+    "prompt_sha256": "abc",
 }
 
 
 def test_ragas_samples_get_only_scored_fields():
     assert sample_fields(ROW) == {
-        "user_input": "q", "response": "a", "retrieved_contexts": ["c"],
-        "reference": "r", "reference_contexts": ["rc"],
+        "user_input": "q",
+        "response": "a",
+        "retrieved_contexts": ["c"],
+        "reference": "r",
+        "reference_contexts": ["rc"],
     }
 
 
@@ -66,8 +78,12 @@ def test_partial_judge_config_is_refused_so_keys_never_cross_providers():
 def test_full_judge_config_is_used_and_separate_from_the_generator():
     env = {"RAGAS_API_KEY": "judge-key", "RAGAS_BASE_URL": "https://judge.test/v1", "RAGAS_MODEL": "judge-model"}
     judge = resolve_judge(env, GENERATOR)
-    assert judge == {"api_key": "judge-key", "base_url": "https://judge.test/v1",
-                     "model": "judge-model", "shares_generator_quota": False}
+    assert judge == {
+        "api_key": "judge-key",
+        "base_url": "https://judge.test/v1",
+        "model": "judge-model",
+        "shares_generator_quota": False,
+    }
 
 
 def test_no_judge_config_falls_back_and_says_it_shares_quota():

@@ -31,8 +31,13 @@ def test_summary_counts_false_refusals_from_answer_runs():
     records = [
         {"id": "R01", "category": "off_topic", "expected": "refusal", "outcome": "model_refused", "correct": True},
         {"id": "R06", "category": "adjacent_topic", "expected": "refusal", "outcome": "answered", "correct": False},
-        {"id": "G50", "category": "clarification", "expected": "clarification",
-         "outcome": "validation_rejected", "correct": True},
+        {
+            "id": "G50",
+            "category": "clarification",
+            "expected": "clarification",
+            "outcome": "validation_rejected",
+            "correct": True,
+        },
     ]
     runs = [{"id": "G01", "refused": False}, {"id": "G24", "refused": True}]
     summary = summarize(records, runs)

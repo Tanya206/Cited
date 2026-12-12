@@ -1,0 +1,139 @@
+title: "Tamarind: A Unified Re-evaluation of Unsupervised Semantic Segmentation"
+layout: onecol
+caption_style: arabic
+abstract: >-
+  Reported numbers in unsupervised segmentation are hard to compare: papers differ in crop size, test-time
+  augmentation, post-processing and the number of random seeds. We re-run seven methods under one protocol
+  with three seeds each and no post-processing. Most methods lose between one and two points of accuracy
+  relative to their papers; Saffron loses 1.5 points on Kestrel-6, most of which its CRF step explains. The
+  ranking of methods is largely, but not entirely, preserved.
+sections:
+  - heading: "1 Introduction"
+    blocks:
+      - >-
+        Progress on Kestrel-6 accuracy has been steady, from Corvid's 52.4% to Halcyon's 73.0%. But the
+        protocols behind these numbers vary. Some methods apply a dense CRF at test time, some average five
+        crops, and most report a single seed. A gain of one point can come from any of these choices.
+      - >-
+        We define the unified protocol as follows: full-tile inference without test-time augmentation,
+        no CRF or other post-processing, Hungarian matching on the whole test set, and the mean of three
+        training seeds. Every method is run from its public description with its reported
+        hyperparameters.
+      - >-
+        Re-evaluation studies in other areas of machine learning, such as metric learning and self-
+        supervised classification, found that many reported gains shrank or vanished under a common
+        protocol. Unsupervised segmentation has not had such a study, although its evaluation has more free
+        choices than classification.
+  - heading: "2 Methods re-evaluated"
+    blocks:
+      - >-
+        We re-evaluate Corvid, Thistle, Quill, Lantern, Saffron, Orrery and Halcyon. Quill is training-free
+        and deterministic, so its three seeds are identical. Basalt is excluded because it evaluates with a
+        supervised linear probe, and Gossamer appeared after our experiments were complete.
+  - heading: "3 Results"
+    blocks:
+      - table:
+          caption: "Unified protocol versus reported numbers. Mean over three seeds; std is the standard deviation of accuracy across seeds."
+          style: grid
+          header: ["Method", "K6 Acc reported", "K6 Acc unified", "K6 Acc std", "K6 mIoU unified", "M27 Acc reported", "M27 Acc unified", "M27 mIoU unified"]
+          rows:
+            - ["Corvid", "52.4", "51.0", "1.9", "20.9", "38.1", "36.9", "9.1"]
+            - ["Thistle", "58.9", "57.1", "1.2", "25.1", "41.0", "40.2", "11.0"]
+            - ["Quill", "55.0", "55.0", "0.0", "24.1", "n/r", "33.8", "8.7"]
+            - ["Lantern", "66.1", "64.8", "0.7", "30.9", "49.7", "48.5", "16.8"]
+            - ["Saffron", "71.4", "69.9", "0.6", "35.1", "56.3", "54.8", "23.6"]
+            - ["Orrery", "69.8", "68.7", "0.9", "33.2", "n/r", "52.1", "21.9"]
+            - ["Halcyon", "73.0", "71.2", "0.8", "36.4", "58.0", "56.9", "25.2"]
+      - >-
+        Under the unified protocol, Saffron's accuracy on Kestrel-6 falls from 71.4% to 69.9%. Its CRF step
+        accounts for 1.2 of the 1.5 points; the remaining 0.3 points are within one seed standard deviation.
+        Orrery is a distilled copy of Saffron and loses 1.1 points, consistent with its teacher.
+      - >-
+        Corvid shows the largest seed variance, a standard deviation of 1.9 points, because its training
+        occasionally converges to a solution that merges road and building. Methods built on frozen
+        backbones are far more stable, with standard deviations below one point.
+      - subheading: "3.1 Ranking stability"
+      - >-
+        The ranking on Kestrel-6 is unchanged except for one swap: under the unified protocol Quill is
+        ahead of Corvid by 4.0 points instead of 2.6, because Corvid loses accuracy and Quill does not. On
+        Meridian-27 the order of the five methods with reported numbers is preserved.
+      - figure:
+          caption: "Reported minus unified accuracy for each method on Kestrel-6."
+          height: 90
+  - heading: "4 Further analysis"
+    blocks:
+      - subheading: "4.1 Effect of post-processing"
+      - >-
+        Three of the seven methods use post-processing in their papers. Table 2 adds each method's own post-
+        processing back on top of the unified protocol. Post-processing explains most of the gap between
+        reported and unified numbers for these three methods.
+      - table:
+          caption: "Kestrel-6 accuracy without and with each method's own post-processing."
+          style: grid
+          header: ["Method", "Post-processing", "Unified", "With post-processing"]
+          rows:
+            - ["Lantern", "five-crop averaging", "64.8", "65.7"]
+            - ["Saffron", "dense CRF", "69.9", "71.1"]
+            - ["Halcyon", "multi-scale inference", "71.2", "72.4"]
+      - subheading: "4.2 Cobblestone-19"
+      - >-
+        Only Thistle and Saffron report results on Cobblestone-19. Under the unified protocol Thistle
+        reaches 13.6% mIoU against 14.2% reported, and Saffron 20.1% against 21.0%. We also ran Lantern and
+        Halcyon, which reach 17.9% and 21.3% mIoU; neither paper reports this benchmark.
+      - subheading: "4.3 How many seeds are enough"
+      - >-
+        With a seed standard deviation of 1.9 points, as for Corvid, the 95% confidence interval of a three-
+        seed mean is plus or minus 2.2 points; five seeds narrow it to plus or minus 1.7 points. For frozen-
+        backbone methods, three seeds already give intervals below one point.
+  - heading: "4.4 Discussion"
+    blocks:
+      - >-
+        Our results do not mean that the methods are worse than claimed. Post-processing and test-time
+        augmentation are legitimate parts of a system. They should be reported separately, so that the
+        effect of a new training objective can be told apart from the effect of a better inference pipeline.
+  - heading: "5 Recommendations"
+    blocks:
+      - >-
+        We recommend that papers report at least three seeds with their standard deviation, state whether
+        post-processing is used, and report numbers with and without it. A difference smaller than twice the
+        seed standard deviation should not be called an improvement.
+  - heading: "6 Conclusion"
+    blocks:
+      - >-
+        Most of the field's progress survives a unified protocol, but individual gains of one or two points
+        often do not. Unified re-evaluation should be routine, not exceptional.
+references:
+  - "Anonymous. Corvid: unsupervised segmentation by maximising invariant information. Synthetic Conference on Vision, 2019."
+  - "Anonymous. Saffron: correspondence distillation with CRF refinement. Synthetic Conference on Vision, 2022."
+  - "Anonymous. Halcyon: learning the number of segments with drifting prototypes. Synthetic Conference on Vision, 2023."
+  - "Anonymous. Probabilistic region proposals for multispectral imagery. Synthetic Journal of Remote Sensing, 2016."
+  - "Anonymous. Efficient metric learning for multispectral imagery. Synthetic Conference on Vision, 2016."
+  - "Anonymous. Weakly supervised pixel embeddings for object discovery. Synthetic Conference on Vision, 2017."
+  - "Anonymous. Multi-scale texture analysis for dense prediction. Synthetic Symposium on Imaging, 2013."
+  - "Anonymous. Adaptive pretraining for image retrieval. Synthetic Conference on Vision, 2010."
+  - "Anonymous. Graph-based pretraining for satellite time series. Synthetic Conference on Vision, 2013."
+  - "Anonymous. Dense region proposals for satellite time series. Synthetic Conference on Vision, 2010."
+  - "Anonymous. Robust pixel embeddings for remote sensing. Synthetic Symposium on Imaging, 2015."
+  - "Anonymous. Adaptive boundary detection for multispectral imagery. Synthetic Data Track, 2017."
+  - "Anonymous. Contrastive boundary detection for image retrieval. Synthetic Workshop on Learning, 2017."
+  - "Anonymous. Self-supervised texture analysis for multispectral imagery. Synthetic Symposium on Imaging, 2011."
+  - "Anonymous. Self-supervised knowledge distillation for image retrieval. Synthetic Conference on Vision, 2016."
+  - "Anonymous. Multi-scale representation learning for land-cover mapping. Synthetic Symposium on Imaging, 2010."
+  - "Anonymous. Self-supervised knowledge distillation for land-cover mapping. Synthetic Symposium on Imaging, 2012."
+  - "Anonymous. Lightweight region proposals for dense prediction. Synthetic Workshop on Learning, 2009."
+  - "Anonymous. Robust knowledge distillation for street scene understanding. Synthetic Data Track, 2009."
+  - "Anonymous. Weakly supervised knowledge distillation for land-cover mapping. Synthetic Workshop on Learning, 2019."
+appendix:
+  - heading: "A Compute"
+    blocks:
+      - >-
+        The 63 training runs (seven methods, three seeds, three datasets) took 1,410 GPU hours in total.
+        Saffron's runs were the most expensive at 64 GPU hours each, because of the nearest-neighbour
+        mining step over the training set.
+  - heading: "B Protocol details"
+    blocks:
+      - >-
+        Test tiles and images are processed at full resolution. For Kestrel-6, the confusion matrix is
+        accumulated over all 600 test tiles before the Hungarian assignment is computed, which is the whole-
+        test-set matching described in Section 1. Seeds 0, 1 and 2 are used for every method. When a paper's
+        configuration left a choice open, we used the value from its public code.

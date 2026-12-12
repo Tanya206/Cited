@@ -1,0 +1,96 @@
+{
+ "doc_id": "ci01_corvid",
+ "source": "docling",
+ "tables": [
+  {
+   "table_index": 1,
+   "page_number": 2,
+   "bbox": [
+    83.52871704101562,
+    80.06878662109375,
+    487.8082275390625,
+    142.3724365234375
+   ],
+   "caption": "Table 1: Unsupervised segmentation results. Clusters are matched to classes with the Hungarian algorithm.",
+   "markdown": "Table 1: Unsupervised segmentation results. Clusters are matched to classes with the Hungarian algorithm.\n\n| Method                        |   Kestrel-6 Acc |   Kestrel-6 mIoU |   Meridian-27 Acc |   Meridian-27 mIoU |\n|-------------------------------|-----------------|------------------|-------------------|--------------------|\n| Colour k-means                |            34.8 |             12.0 |              22.5 |                4.1 |\n| Pretrained features + k-means |            44.6 |             17.3 |              31.9 |                7.2 |",
+   "n_rows": 2,
+   "n_cols": 5,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 2,
+   "page_number": 3,
+   "bbox": [
+    83.81605529785156,
+    703.3849792480469,
+    488.5370788574219,
+    720.5101013183594
+   ],
+   "caption": "",
+   "markdown": "| Corvid (ours)   | 52.4   | 21.7   | 38.1   | 9.6   |\n|-----------------|--------|--------|--------|-------|",
+   "n_rows": 1,
+   "n_cols": 5,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": true,
+    "embed": false
+   }
+  },
+  {
+   "table_index": 3,
+   "page_number": 3,
+   "bbox": [
+    83.38650512695312,
+    413.4870300292969,
+    276.021728515625,
+    496.36517333984375
+   ],
+   "caption": "Table 2: Ablation on Kestrel-6. Each row removes one component from the full model.",
+   "markdown": "Table 2: Ablation on Kestrel-6. Each row removes one component from the full model.\n\n| Variant                           |   Acc |   mIoU |\n|-----------------------------------|-------|--------|\n| Full model                        |  52.4 |   21.7 |\n| Without over-clustering head      |  49.0 |   19.8 |\n| Without geometric transformations |  45.3 |   17.6 |\n| Without marginal entropy term     |  18.2 |    3.1 |",
+   "n_rows": 4,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 4,
+   "page_number": 3,
+   "bbox": [
+    83.48210144042969,
+    80.853515625,
+    170.695068359375,
+    180.36572265625
+   ],
+   "caption": "Table 3: Per-class IoU of Corvid on Kestrel-6.",
+   "markdown": "Table 3: Per-class IoU of Corvid on Kestrel-6.\n\n| Class          |   IoU |\n|----------------|-------|\n| road           |  31.2 |\n| building       |  35.6 |\n| low vegetation |  24.8 |\n| tree           |  27.9 |\n| car            |   3.4 |",
+   "n_rows": 5,
+   "n_cols": 2,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  }
+ ],
+ "docling_version": "2.150.0",
+ "seconds": 48.0
+}

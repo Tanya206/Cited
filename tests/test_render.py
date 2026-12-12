@@ -31,4 +31,6 @@ def test_streamlit_app_renders_model_html_as_text():
     app.run()
     assert not app.exception
     cards = [block.value for block in app.markdown if block.value.startswith("<div class='answer-card'>")]
-    assert cards == ["<div class='answer-card'><p>&lt;img src=x onerror=&quot;alert(1)&quot;&gt;Evidence says X.</p></div>"]
+    assert cards == [
+        "<div class='answer-card'><p>&lt;img src=x onerror=&quot;alert(1)&quot;&gt;Evidence says X.</p></div>"
+    ]

@@ -1,0 +1,118 @@
+{
+ "doc_id": "ci14_wicket",
+ "source": "docling",
+ "tables": [
+  {
+   "table_index": 1,
+   "page_number": 1,
+   "bbox": [
+    83.08696746826172,
+    86.9947509765625,
+    282.7342529296875,
+    166.04833984375
+   ],
+   "caption": "Table 1: Kestrel-6 mIoU versus fraction of training labels.",
+   "markdown": "Table 1: Kestrel-6 mIoU versus fraction of training labels.\n\n| Labels   |   From scratch |   Basalt |   Halcyon features |\n|----------|----------------|----------|--------------------|\n| 1%       |           21.4 |     40.7 |               52.3 |\n| 5%       |           33.0 |     52.6 |               61.8 |\n| 10%      |           41.5 |     58.0 |               66.0 |",
+   "n_rows": 3,
+   "n_cols": 4,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 2,
+   "page_number": 2,
+   "bbox": [
+    83.07717895507812,
+    686.5290222167969,
+    283.07220458984375,
+    721.1227111816406
+   ],
+   "caption": "",
+   "markdown": "| 25%   |   52.9 |   64.1 |   69.4 |\n|-------|--------|--------|--------|\n| 100%  |   68.2 |   70.6 |   71.9 |",
+   "n_rows": 2,
+   "n_cols": 4,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 3,
+   "page_number": 2,
+   "bbox": [
+    83.52769470214844,
+    220.27838134765625,
+    171.13031005859375,
+    336.5727233886719
+   ],
+   "caption": "Table 2: Per-class IoU with Halcyon features and 1% of the Kestrel-6 labels.",
+   "markdown": "Table 2: Per-class IoU with Halcyon features and 1% of the Kestrel-6 labels.\n\n| Class          |   IoU |\n|----------------|-------|\n| road           |  61.0 |\n| building       |  68.4 |\n| low vegetation |  55.2 |\n| tree           |  63.9 |\n| car            |  30.5 |\n| clutter        |  34.8 |",
+   "n_rows": 6,
+   "n_cols": 2,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 4,
+   "page_number": 2,
+   "bbox": [
+    83.14682006835938,
+    75.3857421875,
+    251.7058563232422,
+    125.74169921875
+   ],
+   "caption": "Table 3: Standard deviation of mIoU across five label draws.",
+   "markdown": "Table 3: Standard deviation of mIoU across five label draws.\n\n| Labels   |   From scratch |   Halcyon features |\n|----------|----------------|--------------------|\n| 1%       |            3.8 |                1.6 |\n| 5%       |            2.1 |                0.9 |",
+   "n_rows": 2,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 5,
+   "page_number": 3,
+   "bbox": [
+    82.9883804321289,
+    703.2201156616211,
+    252.060791015625,
+    721.7591171264648
+   ],
+   "caption": "",
+   "markdown": "| 10%   | 1.4   | 0.6   |\n|-------|-------|-------|",
+   "n_rows": 1,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": true,
+    "embed": false
+   }
+  }
+ ],
+ "docling_version": "2.150.0",
+ "seconds": 7.0
+}

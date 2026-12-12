@@ -2,16 +2,31 @@ from eval.ragas_report import author_group, bootstrap_ci, build_report
 
 
 def _record(item_id, metric, score):
-    return {"id": item_id, "metric": metric, "score": score, "judge_model": "j", "prompt_version": "answer_v1",
-            "generator_model": "g", "embedding_model": "e" if metric == "answer_relevancy" else None,
-            "dataset_sha256": "h", "scored_on": "2026-11-24", "judge_calls": 2,
-            "judge_prompt_tokens": 10, "judge_completion_tokens": 5}
+    return {
+        "id": item_id,
+        "metric": metric,
+        "score": score,
+        "judge_model": "j",
+        "prompt_version": "answer_v1",
+        "generator_model": "g",
+        "embedding_model": "e" if metric == "answer_relevancy" else None,
+        "dataset_sha256": "h",
+        "scored_on": "2026-11-24",
+        "judge_calls": 2,
+        "judge_prompt_tokens": 10,
+        "judge_completion_tokens": 5,
+    }
 
 
 def test_author_groups():
     assert author_group({}) == "owner_written"  # unchanged v1 items carry no provenance
-    assert author_group({"provenance": {"authored_by": "claude-code", "reviewed_by_owner": True}}) == "added_owner_reviewed"
-    assert author_group({"provenance": {"authored_by": "claude-code", "reviewed_by_owner": False}}) == "added_not_reviewed"
+    assert (
+        author_group({"provenance": {"authored_by": "claude-code", "reviewed_by_owner": True}})
+        == "added_owner_reviewed"
+    )
+    assert (
+        author_group({"provenance": {"authored_by": "claude-code", "reviewed_by_owner": False}}) == "added_not_reviewed"
+    )
 
 
 def test_bootstrap_ci_is_seeded_and_brackets_the_mean():

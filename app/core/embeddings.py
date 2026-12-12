@@ -8,6 +8,7 @@ metadata intact for citation traceability.
 """
 
 import json
+
 import chromadb
 from sentence_transformers import SentenceTransformer
 
@@ -19,7 +20,7 @@ BATCH_SIZE = 64
 
 def load_chunks(path: str) -> list[dict]:
     chunks = []
-    with open(path, "r", encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         for line in f:
             chunks.append(json.loads(line))
     return chunks
@@ -60,7 +61,7 @@ def embed_and_store(chunks_path: str, chroma_path: str, collection_name: str) ->
     collection = client.get_or_create_collection(name=collection_name, metadata={"hnsw:space": "cosine"})
 
     for i in range(0, len(chunks), BATCH_SIZE):
-        batch = chunks[i:i + BATCH_SIZE]
+        batch = chunks[i : i + BATCH_SIZE]
         texts = [c["text"] for c in batch]
 
         embeddings = model.encode(texts, show_progress_bar=False, normalize_embeddings=True).tolist()
@@ -73,8 +74,7 @@ def embed_and_store(chunks_path: str, chroma_path: str, collection_name: str) ->
         )
         print(f"  embedded {min(i + BATCH_SIZE, len(chunks))}/{len(chunks)}")
 
-    assert collection.count() == len(chunks), \
-        f"count mismatch: Chroma has {collection.count()}, expected {len(chunks)}"
+    assert collection.count() == len(chunks), f"count mismatch: Chroma has {collection.count()}, expected {len(chunks)}"
     print(f"\nStored {collection.count()} chunks in Chroma collection '{collection_name}'")
 
 
@@ -97,12 +97,13 @@ def sanity_check(chroma_path: str, collection_name: str) -> None:
         ).tolist()
         results = collection.query(query_embeddings=query_embedding, n_results=3)
 
-        print(f"\nQuery: \"{query}\"")
+        print(f'\nQuery: "{query}"')
         for doc_id, chunk_type, page, text in zip(
             [m["doc_id"] for m in results["metadatas"][0]],
             [m["chunk_type"] for m in results["metadatas"][0]],
             [m["page_number"] for m in results["metadatas"][0]],
             results["documents"][0],
+            strict=True,
         ):
             print(f"  [{chunk_type}] {doc_id[:40]} p.{page}: {text[:100]}...")
 

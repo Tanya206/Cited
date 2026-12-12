@@ -1,0 +1,140 @@
+title: "Saffron: Correspondence Distillation with Conditional Random Field Refinement"
+layout: onecol
+caption_style: arabic
+abstract: >-
+  Saffron distils feature correspondences from a frozen self-supervised backbone into a segmentation head,
+  extending Lantern with nearest-neighbour positives mined across the dataset and a conditional random field
+  that sharpens boundaries at test time. Saffron reaches 71.4% accuracy and 36.2% mIoU on Kestrel-6, 56.3%
+  accuracy and 24.5% mIoU on Meridian-27, and 21.0% mIoU on Cobblestone-19.
+sections:
+  - heading: "1 Introduction"
+    blocks:
+      - >-
+        Correspondence objectives compare patches within an image and across random image pairs. Random
+        pairs rarely share classes, so most cross-image signal is negative. We mine better pairs: for each
+        image we retrieve its nearest neighbours in the space of global backbone features and use them as
+        partners, so that cross-image correspondences are more often positive.
+      - >-
+        Our contributions are correspondence distillation with mined neighbours, a study of how many
+        neighbours to use, and a refinement step with a dense conditional random field.
+  - heading: "2 Related Work"
+    blocks:
+      - >-
+        Lantern trains a head on a frozen ViT-S/8 with feature correspondences between random image pairs
+        and reaches 66.1% accuracy on Kestrel-6. Thistle and Corvid train from scratch. Basalt shows that
+        aerial pretraining helps but evaluates mostly with linear probes.
+  - heading: "3 Method"
+    blocks:
+      - subheading: "3.1 Correspondence distillation"
+      - >-
+        We define correspondence distillation as training a segmentation head so that the similarity
+        structure of its outputs reproduces the similarity structure of a frozen backbone's features,
+        across pairs of images. Unlike Lantern, each image is paired with one of its k nearest neighbours,
+        found once before training with cosine similarity of the backbone's class token.
+      - equation: "L = L_corr(x, x) + 0.7 L_corr(x, knn(x)) + 0.3 L_corr(x, random)      (1)"
+      - subheading: "3.2 CRF refinement"
+      - >-
+        At test time we refine the cluster probabilities with a fully connected conditional random field
+        whose pairwise term depends on colour and position. The CRF runs for 10 mean-field iterations and
+        adds 40 ms per tile.
+  - heading: "4 Experiments"
+    blocks:
+      - table:
+          caption: "Main results. Acc and mIoU with Hungarian matching."
+          style: grid
+          header: ["Method", "Kestrel-6 Acc", "Kestrel-6 mIoU", "Meridian-27 Acc", "Meridian-27 mIoU"]
+          rows:
+            - ["Lantern", "66.1", "31.8", "49.7", "17.4"]
+            - ["Basalt + k-means", "63.5", "29.9", "45.0", "15.1"]
+            - ["Saffron", "71.4", "36.2", "56.3", "24.5"]
+      - >-
+        On Cobblestone-19, Saffron obtains 73.5% accuracy and 21.0% mIoU, compared with 14.2% mIoU for
+        Thistle. The improvement is largest on the vegetation and terrain classes.
+      - table:
+          caption: "Ablation on Kestrel-6."
+          style: grid
+          header: ["Variant", "Acc", "mIoU"]
+          rows:
+            - ["Random pairs only (Lantern-style)", "67.0", "32.4"]
+            - ["+ nearest-neighbour pairs", "69.6", "34.5"]
+            - ["+ CRF refinement (full Saffron)", "71.4", "36.2"]
+      - >-
+        Nearest-neighbour pairs add 2.6 points of accuracy and the CRF adds a further 1.8 points. We use
+        k = 7 neighbours; with k = 3 accuracy is 70.8% and with k = 15 it is 70.5%, because distant
+        neighbours again tend to show different classes.
+      - figure:
+          caption: "Qualitative results on Meridian-27 before and after CRF refinement."
+          height: 110
+  - heading: "5 Analysis"
+    blocks:
+      - subheading: "5.1 Loss weights"
+      - >-
+        Equation 1 weights the three correspondence terms. Table 3 shows that the nearest-neighbour term
+        carries most of the gain, but a small weight on random pairs still helps: random partners supply
+        negatives that keep segment codes of different classes apart.
+      - table:
+          caption: "Weights of the self, neighbour and random terms on Kestrel-6."
+          style: grid
+          header: ["Self", "Neighbour", "Random", "Acc"]
+          rows:
+            - ["1.0", "0.0", "0.0", "66.2"]
+            - ["1.0", "1.0", "0.0", "70.6"]
+            - ["1.0", "0.7", "0.3", "71.4"]
+            - ["1.0", "0.5", "0.5", "70.9"]
+      - subheading: "5.2 Runtime"
+      - >-
+        On a data-centre GPU, Saffron processes a 512 by 512 tile in 95 ms before refinement: 88 ms in the
+        frozen ViT-B/8 backbone, 5 ms in the head and 2 ms for cluster assignment. The CRF adds 40 ms with
+        10 iterations. With 5 iterations it adds 21 ms and accuracy is 71.2%; with 20 iterations accuracy
+        does not change.
+      - subheading: "5.3 CRF parameters"
+      - >-
+        The pairwise term uses a colour bandwidth of 13 and a position bandwidth of 80 pixels, tuned on 100
+        Kestrel-6 training tiles. The same values are used for Meridian-27 and Cobblestone-19. Refinement
+        helps most where the head's 8-pixel patches straddle a boundary, and slightly hurts thin classes
+        such as poles, which the CRF tends to absorb into their surroundings.
+  - heading: "6 Conclusion"
+    blocks:
+      - >-
+        Mining neighbours for cross-image correspondence is a simple change with a large effect. The CRF
+        is a post-processing step, and part of Saffron's gain comes from it rather than from learning.
+references:
+  - "Anonymous. Lantern: self-distilled vision transformer features for unsupervised segmentation. Synthetic Conference on Vision, 2021."
+  - "Anonymous. Basalt: masked autoencoding pretraining for aerial imagery. Synthetic Conference on Remote Sensing, 2022."
+  - "Anonymous. Efficient inference in fully connected CRFs. Synthetic Conference on Learning, 2011."
+  - "Anonymous. Self-supervised region proposals for satellite time series. Synthetic Workshop on Learning, 2010."
+  - "Anonymous. Hierarchical region proposals for street scene understanding. Synthetic Workshop on Learning, 2012."
+  - "Anonymous. Multi-scale pixel embeddings for satellite time series. Synthetic Conference on Vision, 2012."
+  - "Anonymous. Scalable attention for object discovery. Synthetic Data Track, 2011."
+  - "Anonymous. Contrastive knowledge distillation for natural image segmentation. Synthetic Journal of Remote Sensing, 2014."
+  - "Anonymous. Dense superpixel grouping for multispectral imagery. Synthetic Conference on Vision, 2014."
+  - "Anonymous. Multi-scale representation learning for remote sensing. Synthetic Journal of Remote Sensing, 2017."
+  - "Anonymous. Spectral superpixel grouping for land-cover mapping. Synthetic Symposium on Imaging, 2014."
+  - "Anonymous. Contrastive region proposals for object discovery. Synthetic Journal of Remote Sensing, 2015."
+  - "Anonymous. Adaptive region proposals for change detection. Synthetic Conference on Vision, 2015."
+  - "Anonymous. Adaptive texture analysis for coastal monitoring. Synthetic Symposium on Imaging, 2020."
+  - "Anonymous. Hierarchical domain adaptation for remote sensing. Synthetic Data Track, 2013."
+  - "Anonymous. Weakly supervised attention for aerial scene parsing. Synthetic Conference on Vision, 2014."
+appendix:
+  - heading: "A Hyperparameters"
+    blocks:
+      - table:
+          caption: "Training hyperparameters for all datasets."
+          style: grid
+          header: ["Setting", "Value"]
+          rows:
+            - ["Backbone", "ViT-B/8, frozen"]
+            - ["Head output dimension", "70"]
+            - ["Batch size", "32 images"]
+            - ["Learning rate", "0.0005"]
+            - ["Training steps", "7,000"]
+            - ["Nearest neighbours k", "7"]
+            - ["CRF iterations", "10"]
+  - heading: "B Neighbour mining"
+    blocks:
+      - >-
+        Neighbours are mined once before training. For Meridian-27, computing the class token of all 48,000
+        training images takes 25 minutes on one GPU, and exact cosine search over all pairs takes a further
+        6 minutes. Neighbours are never recomputed during training, because the backbone is frozen. Images
+        whose nearest neighbour has a similarity above 0.97 are treated as near-duplicates and that
+        neighbour is skipped.

@@ -40,3 +40,5 @@ CLAUDE.md
 skills-lock.json
 logs/
 
+.ruff_cache/
+ci_gate_report.json

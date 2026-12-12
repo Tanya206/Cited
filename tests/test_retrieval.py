@@ -28,9 +28,7 @@ def test_rrf_rewards_a_chunk_found_by_both_retrievers() -> None:
 
 
 def test_rrf_preserves_citation_metadata() -> None:
-    fused = reciprocal_rank_fusion(
-        [[result("table", 1, source_image_path="data/crops/table.png")], []]
-    )
+    fused = reciprocal_rank_fusion([[result("table", 1, source_image_path="data/crops/table.png")], []])
 
     assert fused[0]["doc_id"] == "paper-a"
     assert fused[0]["page_number"] == 3

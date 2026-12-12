@@ -32,8 +32,10 @@ def answer_for(prompt: str) -> dict:
     evidence = prompt.split("Evidence:", 1)[-1]
     match = EVIDENCE.search(evidence)
     if not match:
-        return {"answer": "I don't have enough evidence in the indexed papers to answer that reliably.",
-                "citation_chunk_ids": []}
+        return {
+            "answer": "I don't have enough evidence in the indexed papers to answer that reliably.",
+            "citation_chunk_ids": [],
+        }
     chunk_id, text = match.group(1).strip(), " ".join(match.group(2).split())
     sentence = FIRST_SENTENCE.match(text)
     return {"answer": sentence.group(1) if sentence else text[:300], "citation_chunk_ids": [chunk_id]}
@@ -60,20 +62,31 @@ class Handler(BaseHTTPRequestHandler):
         if failing and mode == "500":
             return self._send(500, {"error": {"message": "fake provider: internal error"}})
         if failing and mode == "429":
-            return self._send(429, {"error": {"message": "fake provider: rate limit, try again in 7s"}},
-                              {"Retry-After": "7"})
+            return self._send(
+                429, {"error": {"message": "fake provider: rate limit, try again in 7s"}}, {"Retry-After": "7"}
+            )
         if failing and mode == "slow":
             time.sleep(float(os.getenv("FAKE_LLM_DELAY_S", "30")))
         prompt = request["messages"][-1]["content"]
         content = json.dumps(answer_for(prompt))
         prompt_tokens = len(prompt) // 4  # rough; the real token counts come from Groq runs
-        self._send(200, {
-            "id": "fake", "object": "chat.completion", "created": int(time.time()), "model": request.get("model"),
-            "choices": [{"index": 0, "finish_reason": "stop",
-                         "message": {"role": "assistant", "content": content}}],
-            "usage": {"prompt_tokens": prompt_tokens, "completion_tokens": len(content) // 4,
-                      "total_tokens": prompt_tokens + len(content) // 4},
-        })
+        self._send(
+            200,
+            {
+                "id": "fake",
+                "object": "chat.completion",
+                "created": int(time.time()),
+                "model": request.get("model"),
+                "choices": [
+                    {"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": content}}
+                ],
+                "usage": {
+                    "prompt_tokens": prompt_tokens,
+                    "completion_tokens": len(content) // 4,
+                    "total_tokens": prompt_tokens + len(content) // 4,
+                },
+            },
+        )
 
 
 def main() -> None:

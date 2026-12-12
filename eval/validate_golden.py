@@ -13,6 +13,7 @@ from pathlib import Path
 
 from app.core.text_utils import match_key
 
+
 def load_chunks(path: Path) -> dict[str, dict]:
     chunks: dict[str, dict] = {}
     for line in path.read_text(encoding="utf-8").splitlines():
@@ -99,7 +100,8 @@ def validate(dataset_path: Path, chunks_path: Path | None, strict: bool) -> int:
             if not check_index:
                 continue
             hits = [
-                chunk for chunk in chunks_by_page.get((doc_id, page_number), [])
+                chunk
+                for chunk in chunks_by_page.get((doc_id, page_number), [])
                 if quote and quote in match_key(chunk["text"])
             ]
             if not hits:
@@ -108,8 +110,7 @@ def validate(dataset_path: Path, chunks_path: Path | None, strict: bool) -> int:
             evidence_text = " ".join(source.get("quote", "") for source in evidence)
             normalized_evidence = match_key(evidence_text)
             missing_numbers = [
-                number for number in required_numbers
-                if match_key(str(number)) not in normalized_evidence
+                number for number in required_numbers if match_key(str(number)) not in normalized_evidence
             ]
             if missing_numbers:
                 errors.append(f"{item_id}: required numbers missing from evidence: {missing_numbers}")
@@ -130,7 +131,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", type=Path, default=Path("eval/golden_dataset.json"))
     parser.add_argument("--chunks", type=Path, default=Path("data/chunks.jsonl"))
-    parser.add_argument("--strict", action="store_true", help="Fail until all answerable items contain verified evidence.")
+    parser.add_argument(
+        "--strict", action="store_true", help="Fail until all answerable items contain verified evidence."
+    )
     parser.add_argument(
         "--structure-only",
         action="store_true",

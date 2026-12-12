@@ -1,27 +1,26 @@
 """HTTP route for the complete retrieve, rerank, and cited-answer flow."""
 
-from dataclasses import dataclass
 import os
-from pathlib import Path
 import re
 import time
+from dataclasses import dataclass
+from pathlib import Path
 from urllib.parse import quote
 
 import chromadb
+import pymupdf
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse, Response
-import pymupdf
 from sentence_transformers import SentenceTransformer
 
 from app.core.bm25_index import load_index
 from app.core.generation import GenerationError, ProviderRateLimitError, generate_cited_answer
-from app.core.observability import answer_trace, flush_traces
 from app.core.llm_client import get_llm_settings
+from app.core.observability import answer_trace, flush_traces
 from app.core.prompts import load_prompt
 from app.core.query_validation import is_actionable_question
 from app.core.request_log import log_request
 from app.core.reranker import Reranker
-from app.core.support import lexical_support
 from app.core.retrieval import (
     BM25_INDEX_DIR,
     CHROMA_PATH,
@@ -29,6 +28,7 @@ from app.core.retrieval import (
     MODEL_NAME,
     hybrid_retrieve,
 )
+from app.core.support import lexical_support
 from app.models.schemas import AnswerRequest, AnswerResponse, Citation
 
 router = APIRouter(tags=["answers"])
@@ -65,8 +65,22 @@ def paper_path(doc_id: str) -> Path:
 
 
 _HIGHLIGHT_STOPWORDS = {
-    "a", "an", "and", "by", "for", "from", "in", "is", "me", "of",
-    "paper", "the", "to", "what", "which", "with",
+    "a",
+    "an",
+    "and",
+    "by",
+    "for",
+    "from",
+    "in",
+    "is",
+    "me",
+    "of",
+    "paper",
+    "the",
+    "to",
+    "what",
+    "which",
+    "with",
 }
 
 
@@ -111,6 +125,7 @@ def highlight_rectangles(page: pymupdf.Page, text: str, query: str = "") -> list
             if len(rectangles) >= 8:
                 break
     return rectangles[:8]
+
 
 @router.get("/health")
 def health(request: Request) -> dict[str, str]:
@@ -165,8 +180,13 @@ def answer(payload: AnswerRequest, request: Request) -> AnswerResponse:
     timings: dict[str, float] = {}
     # Everything the request log records; filled in as the request proceeds and written in
     # the finally block, so failures are logged too.
-    log: dict = {"query": payload.query, "retrieve_k": payload.retrieve_k, "rerank_k": payload.rerank_k,
-                 "status": 200, "timings_ms": timings}
+    log: dict = {
+        "query": payload.query,
+        "retrieve_k": payload.retrieve_k,
+        "rerank_k": payload.rerank_k,
+        "status": 200,
+        "timings_ms": timings,
+    }
 
     def lap(stage: str, since: float) -> float:
         now = time.perf_counter()
@@ -268,8 +288,13 @@ def answer(payload: AnswerRequest, request: Request) -> AnswerResponse:
             for chunk_id in citation_ids
         ]
         timings["total_ms"] = round((time.perf_counter() - started) * 1000, 1)
-        log.update(refused=refused, refusal_reason=refusal_reason, support_score=support_score,
-                   citations=len(citation_ids), cited_chunk_ids=citation_ids)
+        log.update(
+            refused=refused,
+            refusal_reason=refusal_reason,
+            support_score=support_score,
+            citations=len(citation_ids),
+            cited_chunk_ids=citation_ids,
+        )
         response = AnswerResponse(
             answer=answer_text,
             citations=citations,
@@ -286,12 +311,18 @@ def answer(payload: AnswerRequest, request: Request) -> AnswerResponse:
         )
         # The prompt version is also in the output, so it is recorded even if the tracing
         # backend replaces rather than merges metadata between updates.
-        trace.update(output={
-            "answer": answer_text, "citation_ids": citation_ids, "refused": refused, **prompt_info,
-            "refusal_reason": refusal_reason, "support_score": support_score,
-            "usage": usage,
-            "timings_ms": timings,
-        })
+        trace.update(
+            output={
+                "answer": answer_text,
+                "citation_ids": citation_ids,
+                "refused": refused,
+                **prompt_info,
+                "refusal_reason": refusal_reason,
+                "support_score": support_score,
+                "usage": usage,
+                "timings_ms": timings,
+            }
+        )
         return response
     except HTTPException:
         raise

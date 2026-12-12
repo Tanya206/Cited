@@ -1,0 +1,135 @@
+title: "Wicket: How Many Labels Does Unsupervised Pretraining Save?"
+layout: onecol
+caption_style: arabic
+abstract: >-
+  Unsupervised segmentation is often motivated by label cost, yet few papers measure how many labels it
+  actually saves. Wicket fine-tunes Halcyon features with 1%, 5% and 10% of the Kestrel-6 training labels
+  and compares against a model trained from scratch and against full supervision. With 1% of the labels,
+  Halcyon features reach 52.3% mIoU, which a model without pretraining needs 25% of the labels to match.
+sections:
+  - heading: "1 Introduction"
+    blocks:
+      - >-
+        A typical unsupervised segmentation paper reports Hungarian-matched accuracy, which assumes an
+        oracle that names each cluster. Practitioners instead label a few tiles and fine-tune. We measure
+        what unsupervised pretraining is worth in that setting.
+      - >-
+        We define the label saving factor as the ratio between the fraction of labels a baseline needs to
+        reach a given mIoU and the fraction the pretrained model needs for the same mIoU.
+      - >-
+        Label-efficient segmentation is usually studied with self-supervised pretraining evaluated by fine-
+        tuning, while unsupervised segmentation is evaluated by Hungarian matching. The two literatures
+        rarely compare. Our setup uses the fine-tuning protocol of the first on the features of the second.
+  - heading: "2 Setup"
+    blocks:
+      - >-
+        Labelled subsets of Kestrel-6 are sampled at the tile level with five different random draws per
+        fraction; we report the mean. The pretrained model is Halcyon's projection head on a frozen ViT-B/8,
+        followed by a linear classifier and fine-tuning of the head. The baseline trains the same
+        architecture from random initialisation.
+  - heading: "3 Results"
+    blocks:
+      - table:
+          caption: "Kestrel-6 mIoU versus fraction of training labels."
+          style: grid
+          header: ["Labels", "From scratch", "Basalt", "Halcyon features"]
+          rows:
+            - ["1%", "21.4", "40.7", "52.3"]
+            - ["5%", "33.0", "52.6", "61.8"]
+            - ["10%", "41.5", "58.0", "66.0"]
+            - ["25%", "52.9", "64.1", "69.4"]
+            - ["100%", "68.2", "70.6", "71.9"]
+      - >-
+        With 1% of the labels, Halcyon features reach 52.3% mIoU. Training from scratch needs 25% of the
+        labels for a similar value, 52.9%, so the label saving factor at this operating point is 25. At full
+        supervision the advantage shrinks to 3.7 points over training from scratch.
+      - >-
+        Basalt, pretrained by masked autoencoding on 1.2 million aerial tiles, sits between the two:
+        unsupervised segmentation features are more label-efficient than reconstruction features at every
+        fraction below 100%.
+      - subheading: "3.1 Which tiles to label"
+      - >-
+        Choosing the 1% of tiles that cover the most Halcyon prototypes, instead of sampling at random,
+        raises mIoU from 52.3% to 55.9%. Unsupervised segments are therefore useful not only as features but
+        also for deciding what to annotate.
+  - heading: "4 Analysis"
+    blocks:
+      - subheading: "4.1 Per-class results with 1% of the labels"
+      - >-
+        Table 2 lists the per-class IoU of Halcyon features with 1% of the labels. Car and clutter remain
+        the weakest classes, as in the unsupervised setting, but car rises far above its Hungarian-matched
+        value because a handful of labelled tiles is enough to name the small car clusters.
+      - table:
+          caption: "Per-class IoU with Halcyon features and 1% of the Kestrel-6 labels."
+          style: grid
+          header: ["Class", "IoU"]
+          rows:
+            - ["road", "61.0"]
+            - ["building", "68.4"]
+            - ["low vegetation", "55.2"]
+            - ["tree", "63.9"]
+            - ["car", "30.5"]
+            - ["clutter", "34.8"]
+      - subheading: "4.2 Variance across label draws"
+      - >-
+        With few labels, the result depends on which tiles happen to be drawn. Table 3 gives the standard
+        deviation of mIoU over the five draws. Pretrained features are not only better but also more stable.
+      - table:
+          caption: "Standard deviation of mIoU across five label draws."
+          style: grid
+          header: ["Labels", "From scratch", "Halcyon features"]
+          rows:
+            - ["1%", "3.8", "1.6"]
+            - ["5%", "2.1", "0.9"]
+            - ["10%", "1.4", "0.6"]
+      - subheading: "4.3 Annotation cost"
+      - >-
+        At around forty minutes per tile, labelling 1% of the Kestrel-6 training set, 24 tiles, takes about
+        16 annotator hours. Reaching a similar mIoU without pretraining needs 25% of the tiles, 600 tiles or
+        about 400 hours.
+      - subheading: "4.4 Linear probe versus fine-tuning"
+      - >-
+        Training only the linear classifier on frozen Halcyon features, without fine-tuning the head, gives
+        49.8% mIoU with 1% of the labels, 2.5 points below fine-tuning. At 10% the difference grows to 4.1
+        points.
+  - heading: "4.5 Discussion"
+    blocks:
+      - >-
+        The label saving factor depends on the operating point: it is largest at 1% of the labels and
+        shrinks towards 1 at full supervision. A single factor should therefore always be reported together
+        with the label fraction at which it was measured.
+  - heading: "5 Conclusion"
+    blocks:
+      - >-
+        Unsupervised pretraining saves most labels when labels are scarcest. Reporting fine-tuning curves
+        alongside Hungarian-matched accuracy would make the practical value of new methods clearer.
+references:
+  - "Anonymous. Halcyon: learning the number of segments with drifting prototypes. Synthetic Conference on Vision, 2023."
+  - "Anonymous. Basalt: masked autoencoding pretraining for aerial imagery. Synthetic Conference on Remote Sensing, 2022."
+  - "Anonymous. Probabilistic region proposals for natural image segmentation. Synthetic Workshop on Learning, 2018."
+  - "Anonymous. Scalable feature pyramids for natural image segmentation. Synthetic Conference on Vision, 2018."
+  - "Anonymous. Hierarchical clustering for land-cover mapping. Synthetic Conference on Vision, 2013."
+  - "Anonymous. Graph-based metric learning for multispectral imagery. Synthetic Workshop on Learning, 2014."
+  - "Anonymous. Weakly supervised texture analysis for aerial scene parsing. Synthetic Conference on Vision, 2020."
+  - "Anonymous. Graph-based metric learning for street scene understanding. Synthetic Workshop on Learning, 2014."
+  - "Anonymous. Self-supervised representation learning for remote sensing. Synthetic Journal of Remote Sensing, 2017."
+  - "Anonymous. Dense superpixel grouping for multispectral imagery. Synthetic Symposium on Imaging, 2016."
+  - "Anonymous. Graph-based pixel embeddings for aerial scene parsing. Synthetic Data Track, 2015."
+  - "Anonymous. Scalable pretraining for dense prediction. Synthetic Symposium on Imaging, 2015."
+  - "Anonymous. Self-supervised attention for aerial scene parsing. Synthetic Workshop on Learning, 2019."
+  - "Anonymous. Lightweight representation learning for natural image segmentation. Synthetic Journal of Remote Sensing, 2016."
+  - "Anonymous. Hierarchical representation learning for change detection. Synthetic Symposium on Imaging, 2014."
+  - "Anonymous. Adaptive domain adaptation for image retrieval. Synthetic Journal of Remote Sensing, 2015."
+  - "Anonymous. Weakly supervised feature pyramids for remote sensing. Synthetic Journal of Remote Sensing, 2016."
+  - "Anonymous. Multi-scale superpixel grouping for natural image segmentation. Synthetic Data Track, 2020."
+  - "Anonymous. Multi-scale metric learning for image retrieval. Synthetic Data Track, 2014."
+  - "Anonymous. Adaptive pretraining for aerial scene parsing. Synthetic Symposium on Imaging, 2015."
+  - "Anonymous. Hierarchical representation learning for land-cover mapping. Synthetic Data Track, 2017."
+  - "Anonymous. Hierarchical label propagation for object discovery. Synthetic Journal of Remote Sensing, 2015."
+appendix:
+  - heading: "A Fine-tuning details"
+    blocks:
+      - >-
+        All models are fine-tuned for 2,000 steps with SGD, a learning rate of 0.001 with polynomial decay,
+        and a batch size of 16 tiles cropped to 512 by 512 pixels. For the 1% subsets, tiles are repeated so
+        that every step sees a full batch. The backbone stays frozen in every setting.

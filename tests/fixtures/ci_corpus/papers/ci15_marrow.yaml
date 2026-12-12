@@ -1,0 +1,205 @@
+title: "Marrow: Temporal Consistency for Unsupervised Segmentation of Satellite Image Time Series"
+layout: twocol
+caption_style: roman
+abstract: >-
+  Satellites revisit the same coast every few days, yet unsupervised segmentation treats each acquisition
+  alone. Marrow segments a stack of acquisitions jointly and requires stable land cover to receive the same
+  cluster across dates, while allowing tidal and seasonal classes to change. On the time-series version of
+  Tidewater-4 with six dates per site, Marrow reaches 81.5% accuracy and 60.3% mIoU, against 78.9% and 57.2%
+  for the single-date Juniper.
+sections:
+  - heading: "1 Introduction"
+    blocks:
+      - >-
+        Cloud cover, haze and tides make any single acquisition of a coastal site unreliable. A sand bar
+        is water at high tide and sand at low tide; a field is vegetation in summer and bare soil in winter.
+        Multiple dates give a model the chance to tell persistent classes from transient appearance.
+      - >-
+        Marrow extends band-aware clustering to time series. Our main idea is a temporal consistency loss
+        that is weighted per pixel by how stable the pixel is across dates.
+      - figure:
+          caption: "A Tidewater-4 site at six dates, with Marrow's joint segmentation below."
+          height: 150
+  - heading: "2 Related Work"
+    blocks:
+      - >-
+        Juniper uses all ten bands of a single Tidewater-4 acquisition and reaches 78.9% accuracy and
+        57.2% mIoU. Quill reaches 71.3% without training. Neither uses more than one date.
+      - >-
+        Change detection compares two acquisitions to find where land cover changed, usually with labelled
+        examples of change. Marrow addresses the complementary problem: using several acquisitions to
+        segment land cover more reliably, while tolerating classes whose appearance changes over time.
+      - >-
+        Temporal consistency losses are common in video segmentation, where consecutive frames are
+        milliseconds apart and nearly all pixels keep their class. Satellite revisits are days apart, and
+        tides and seasons change a large fraction of a coastal scene, which is why the consistency must be
+        weighted per pixel.
+  - heading: "3 Method"
+    blocks:
+      - >-
+        Each date is encoded by a Juniper-style band-aware encoder with shared weights. We define the
+        stability weight of a pixel as one minus the normalised variance of its NIR reflectance across the
+        dates of the stack. Pixels with stable reflectance are pushed to the same cluster at every date;
+        unstable pixels, such as the intertidal zone, are free to change.
+      - equation: "L_temp = sum over u of s(u) * sum over (t, t') of || p_t(u) - p_t'(u) ||^2      (1)"
+      - >-
+        At inference the per-date predictions are combined by majority vote over dates, weighted by each
+        date's cloud-free fraction.
+  - heading: "4 Experiments"
+    blocks:
+      - table:
+          caption: "Results on Tidewater-4 time series (6 dates per site)."
+          style: grid
+          header: ["Method", "Acc", "mIoU"]
+          rows:
+            - ["Quill", "71.3", "48.6"]
+            - ["Juniper (single date)", "78.9", "57.2"]
+            - ["Marrow", "81.5", "60.3"]
+      - table:
+          caption: "Number of dates in the stack."
+          style: grid
+          header: ["Dates", "Acc", "mIoU"]
+          rows:
+            - ["1", "77.0", "55.8"]
+            - ["3", "80.4", "59.1"]
+            - ["6", "81.5", "60.3"]
+      - >-
+        Most of the gain arrives with three dates; doubling to six adds 1.1 points of accuracy. With one
+        date Marrow is slightly below Juniper, because its encoder is trained for stacks.
+      - >-
+        Without the stability weight, all pixels are forced to keep their cluster across dates and the
+        intertidal zone is assigned to water at every date, lowering accuracy to 78.6%.
+  - heading: "4.1 Combining dates at inference"
+    blocks:
+      - >-
+        Table III compares ways of turning per-date predictions into one map. Using only the most recent
+        date discards the benefit of the stack. Weighting the vote by the cloud-free fraction of each date
+        is better than an unweighted vote or averaging the probabilities.
+      - table:
+          caption: "Combining per-date predictions on Tidewater-4."
+          style: grid
+          header: ["Fusion", "Acc", "mIoU"]
+          rows:
+            - ["Most recent date", "78.8", "57.6"]
+            - ["Unweighted majority vote", "80.9", "59.5"]
+            - ["Mean of probabilities", "81.1", "59.8"]
+            - ["Cloud-weighted majority vote", "81.5", "60.3"]
+  - heading: "4.2 Choice of the stability signal"
+    blocks:
+      - >-
+        The stability weight uses NIR variance because water, wet sand and vegetation differ most in NIR.
+        Using red-band variance instead gives 80.2% accuracy, and the mean variance over all ten bands gives
+        80.9%. All-band variance is dominated by the noisy shortwave bands over water.
+  - heading: "4.3 Per-class results"
+    blocks:
+      - >-
+        Table IV lists per-class IoU. The largest gain over Juniper is on sand, which is often wet at a
+        single date and confused with water, and on vegetation, whose seasonal changes are now explained by
+        the other dates instead of being forced into another class.
+      - table:
+          caption: "Per-class IoU of Marrow on Tidewater-4."
+          style: grid
+          header: ["Class", "IoU"]
+          rows:
+            - ["water", "86.1"]
+            - ["sand", "51.2"]
+            - ["vegetation", "64.4"]
+            - ["built surface", "39.5"]
+  - heading: "4.4 Seasonal analysis"
+    blocks:
+      - >-
+        Splitting test dates by season shows where the stack helps. On winter acquisitions, vegetation IoU
+        rises by 5.8 points over Juniper, because deciduous vegetation that looks like bare soil in winter
+        is recognised from its summer dates. On summer acquisitions the gain is 1.9 points.
+      - figure:
+          caption: "Per-date predictions of Juniper (top) and Marrow (bottom) over one year at a tidal site."
+          height: 120
+      - subheading: "Cloud threshold"
+      - >-
+        The 30% cloud threshold decides which acquisitions enter a stack and therefore how many sites can be
+        used. Table V shows that a stricter threshold of 10% leaves only 402 sites and slightly lower
+        accuracy, while a looser threshold of 50% admits 771 sites but adds hazy dates that hurt the
+        stability weight.
+      - table:
+          caption: "Cloud threshold for building stacks."
+          style: grid
+          header: ["Max cloud", "Sites", "Acc"]
+          rows:
+            - ["10%", "402", "81.0"]
+            - ["30%", "610", "81.5"]
+            - ["50%", "771", "80.3"]
+  - heading: "4.5 Implementation details"
+    blocks:
+      - >-
+        Stacks are built from acquisitions with less than 30% cloud cover over the site; sites with fewer
+        than six such acquisitions in a year are excluded, which leaves 610 of the 900 Tidewater-4 sites. The
+        shared encoder is trained for 120 epochs with a batch size of 8 stacks and a learning rate of 0.0002.
+        Training takes 22 hours on one GPU.
+      - figure:
+          caption: "Stability weight over a tidal flat: stable land (bright) and intertidal zone (dark)."
+          height: 130
+  - heading: "4.6 Limitations"
+    blocks:
+      - >-
+        The stability weight uses NIR variance, which also rises with cloud shadows; residual shadows are
+        then treated as unstable and left unconstrained. Marrow does not model the timing of change, only
+        whether a pixel changes.
+  - heading: "4.7 Discussion"
+    blocks:
+      - >-
+        The stability weight is a simple per-pixel statistic, but it captures the key distinction between
+        persistent land cover and transient appearance. A learned weight could capture more, such as the
+        regular timing of tides, at the risk of overfitting to the sites in Tidewater-4.
+      - >-
+        Marrow uses six dates; archives contain hundreds. Scaling the stack would need a cheaper temporal
+        loss, since the current one compares every pair of dates.
+  - heading: "5 Conclusion"
+    blocks:
+      - >-
+        Time series are an underused source of supervision for unsupervised segmentation of satellite
+        imagery. Marrow needs co-registered stacks, which limits it to sensors with precise geolocation.
+references:
+  - "Anonymous. Juniper: band-aware clustering for coastal land-cover mapping. Synthetic Conference on Remote Sensing, 2022."
+  - "Anonymous. Quill: training-free segmentation with superpixel graphs. Synthetic Conference on Remote Sensing, 2021."
+  - "Anonymous. Weakly supervised attention for image retrieval. Synthetic Workshop on Learning, 2009."
+  - "Anonymous. Dense attention for aerial scene parsing. Synthetic Journal of Remote Sensing, 2020."
+  - "Anonymous. Adaptive pixel embeddings for coastal monitoring. Synthetic Data Track, 2009."
+  - "Anonymous. Self-supervised feature pyramids for multispectral imagery. Synthetic Data Track, 2009."
+  - "Anonymous. Hierarchical label propagation for change detection. Synthetic Symposium on Imaging, 2018."
+  - "Anonymous. Self-supervised domain adaptation for object discovery. Synthetic Conference on Vision, 2016."
+  - "Anonymous. Dense knowledge distillation for multispectral imagery. Synthetic Symposium on Imaging, 2009."
+  - "Anonymous. Self-supervised clustering for change detection. Synthetic Symposium on Imaging, 2016."
+  - "Anonymous. Spectral boundary detection for multispectral imagery. Synthetic Journal of Remote Sensing, 2017."
+  - "Anonymous. Spectral knowledge distillation for remote sensing. Synthetic Journal of Remote Sensing, 2013."
+  - "Anonymous. Probabilistic pixel embeddings for aerial scene parsing. Synthetic Conference on Vision, 2013."
+  - "Anonymous. Robust knowledge distillation for image retrieval. Synthetic Data Track, 2010."
+  - "Anonymous. Graph-based label propagation for object discovery. Synthetic Journal of Remote Sensing, 2012."
+  - "Anonymous. Graph-based superpixel grouping for street scene understanding. Synthetic Data Track, 2019."
+  - "Anonymous. Adaptive domain adaptation for satellite time series. Synthetic Symposium on Imaging, 2009."
+  - "Anonymous. Weakly supervised knowledge distillation for object discovery. Synthetic Data Track, 2016."
+  - "Anonymous. Weakly supervised region proposals for satellite time series. Synthetic Symposium on Imaging, 2018."
+  - "Anonymous. Efficient boundary detection for remote sensing. Synthetic Symposium on Imaging, 2013."
+  - "Anonymous. Multi-scale boundary detection for natural image segmentation. Synthetic Conference on Vision, 2009."
+  - "Anonymous. Weakly supervised domain adaptation for remote sensing. Synthetic Conference on Vision, 2010."
+  - "Anonymous. Weakly supervised feature pyramids for coastal monitoring. Synthetic Journal of Remote Sensing, 2015."
+  - "Anonymous. Graph-based pretraining for coastal monitoring. Synthetic Workshop on Learning, 2017."
+  - "Anonymous. Multi-scale boundary detection for change detection. Synthetic Workshop on Learning, 2020."
+  - "Anonymous. Probabilistic feature pyramids for remote sensing. Synthetic Journal of Remote Sensing, 2013."
+  - "Anonymous. Adaptive feature pyramids for natural image segmentation. Synthetic Symposium on Imaging, 2018."
+  - "Anonymous. Probabilistic boundary detection for dense prediction. Synthetic Data Track, 2020."
+  - "Anonymous. Spectral metric learning for object discovery. Synthetic Journal of Remote Sensing, 2010."
+  - "Anonymous. Adaptive label propagation for natural image segmentation. Synthetic Workshop on Learning, 2014."
+  - "Anonymous. Efficient domain adaptation for dense prediction. Synthetic Journal of Remote Sensing, 2010."
+  - "Anonymous. Robust attention for remote sensing. Synthetic Workshop on Learning, 2010."
+  - "Anonymous. Lightweight clustering for coastal monitoring. Synthetic Journal of Remote Sensing, 2015."
+  - "Anonymous. Weakly supervised pixel embeddings for dense prediction. Synthetic Workshop on Learning, 2019."
+  - "Anonymous. Probabilistic pretraining for change detection. Synthetic Journal of Remote Sensing, 2010."
+  - "Anonymous. Spectral metric learning for image retrieval. Synthetic Data Track, 2011."
+appendix:
+  - heading: "A Stack construction"
+    blocks:
+      - >-
+        Acquisitions are co-registered to the first date of each stack with a residual error below 0.3
+        pixels. Cloud masks come from the sensor's quality band; a date's cloud-free fraction, used to
+        weight the vote, is computed over the site after masking. When a site has more than six usable
+        acquisitions, the six with the least cloud are kept and spread across the year where possible.

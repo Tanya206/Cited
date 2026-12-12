@@ -22,14 +22,20 @@ from app.core import reranker as reranker_module
 from app.core.bm25_index import bm25_search, load_index
 from app.core.reranker import Reranker
 from app.core.retrieval import (
-    BM25_INDEX_DIR, CHROMA_PATH, COLLECTION_NAME, MODEL_NAME, expand_query, hybrid_retrieve, vector_search,
+    BM25_INDEX_DIR,
+    CHROMA_PATH,
+    COLLECTION_NAME,
+    MODEL_NAME,
+    expand_query,
+    hybrid_retrieve,
+    vector_search,
 )
 from eval.golden import GOLDEN_V1, answerable_items, content_sha256
 from eval.ladder import STEP_NAMES, STEPS, aggregate, compare, score_lists
 
-POOL = 20          # candidates per retriever and size of every ranked list (as served)
-KS = (6, 20)       # 6 = what the generator sees after rerank; 20 = the candidate pool
-RRF_K = 10         # as served (app/core/retrieval.py)
+POOL = 20  # candidates per retriever and size of every ranked list (as served)
+KS = (6, 20)  # 6 = what the generator sees after rerank; 20 = the candidate pool
+RRF_K = 10  # as served (app/core/retrieval.py)
 
 # Comparisons reported: each step against the one before it, plus the served pipeline
 # against the strongest single retriever.
@@ -78,11 +84,14 @@ def check_against_baseline(per_item: list[dict], baseline_path: Path) -> dict:
         now_rerank = row["scores"]["hybrid_expand_rerank"][6]
         for label, now, then in (("hybrid_expand@20", now_hybrid, saved), ("rerank@6", now_rerank, saved["reranked"])):
             if (now["first_doc_rank"], now["first_page_rank"]) != (then["first_doc_rank"], then["first_page_rank"]):
-                mismatches.append({
-                    "id": row["id"], "config": label,
-                    "now": [now["first_doc_rank"], now["first_page_rank"]],
-                    "baseline": [then["first_doc_rank"], then["first_page_rank"]],
-                })
+                mismatches.append(
+                    {
+                        "id": row["id"],
+                        "config": label,
+                        "now": [now["first_doc_rank"], now["first_page_rank"]],
+                        "baseline": [then["first_doc_rank"], then["first_page_rank"]],
+                    }
+                )
     return {"baseline_file": str(baseline_path), "items_compared": len(per_item), "mismatches": mismatches}
 
 
@@ -105,9 +114,13 @@ def markdown_summary(report: dict) -> str:
                 f"{agg['page_hit']:.3f} ({agg['page_hits']}/{agg['n']}) | "
                 f"{agg['doc_reciprocal_rank']:.3f} | {agg['page_reciprocal_rank']:.3f} |"
             )
-    lines += ["", "## Paired comparisons (page level)", "",
-              "| Before -> after | k | page hits gained | lost | exact McNemar p | page MRR change [95% CI] |",
-              "|---|---|---|---|---|---|"]
+    lines += [
+        "",
+        "## Paired comparisons (page level)",
+        "",
+        "| Before -> after | k | page hits gained | lost | exact McNemar p | page MRR change [95% CI] |",
+        "|---|---|---|---|---|---|",
+    ]
     for comparison in report["comparisons"]:
         low, high = comparison["page_mrr_change_ci95"]
         lines.append(
@@ -145,13 +158,17 @@ def main() -> None:
     per_item = []
     for item in items:
         lists = ranked_lists(item["question"], collection, embed_model, bm25, chunk_map, reranker)
-        per_item.append({
-            "id": item["id"],
-            "category": item["category"],
-            "scores": {step: score_lists(lists[step], item) for step in STEP_NAMES},
-        })
+        per_item.append(
+            {
+                "id": item["id"],
+                "category": item["category"],
+                "scores": {step: score_lists(lists[step], item) for step in STEP_NAMES},
+            }
+        )
 
-    overall = {step: {str(k): aggregate([row["scores"][step][k] for row in per_item]) for k in KS} for step in STEP_NAMES}
+    overall = {
+        step: {str(k): aggregate([row["scores"][step][k] for row in per_item]) for k in KS} for step in STEP_NAMES
+    }
     by_category: dict = defaultdict(dict)
     for category in sorted({row["category"] for row in per_item}):
         rows = [row for row in per_item if row["category"] == category]

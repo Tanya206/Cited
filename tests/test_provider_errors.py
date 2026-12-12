@@ -15,9 +15,7 @@ REQUEST = {"model": "m", "messages": [{"role": "user", "content": "q"}]}
 
 
 def _status_error(cls, status, headers=None):
-    response = httpx.Response(
-        status, headers=headers or {}, request=httpx.Request("POST", "https://provider.test/v1")
-    )
+    response = httpx.Response(status, headers=headers or {}, request=httpx.Request("POST", "https://provider.test/v1"))
     return cls(f"HTTP {status} from provider", response=response, body=None)
 
 
@@ -96,7 +94,8 @@ def test_api_returns_502_on_other_provider_failure(monkeypatch):
 
 def _ok(content, prompt_tokens, completion_tokens, reasoning_tokens):
     usage = SimpleNamespace(
-        prompt_tokens=prompt_tokens, completion_tokens=completion_tokens,
+        prompt_tokens=prompt_tokens,
+        completion_tokens=completion_tokens,
         total_tokens=prompt_tokens + completion_tokens,
         completion_tokens_details=SimpleNamespace(reasoning_tokens=reasoning_tokens),
     )
@@ -106,18 +105,25 @@ def _ok(content, prompt_tokens, completion_tokens, reasoning_tokens):
 def test_usage_is_summed_over_answer_and_repair_calls(monkeypatch):
     from app.core import generation
 
-    responses = iter([
-        _ok('{"answer": "A.", "citation_chunk_ids": ["missing"]}', 2000, 300, 120),
-        _ok('{"answer": "A.", "citation_chunk_ids": ["c1"]}', 2100, 250, 90),
-    ])
+    responses = iter(
+        [
+            _ok('{"answer": "A.", "citation_chunk_ids": ["missing"]}', 2000, 300, 120),
+            _ok('{"answer": "A.", "citation_chunk_ids": ["c1"]}', 2100, 250, 90),
+        ]
+    )
     client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=lambda **_: next(responses))))
     settings = SimpleNamespace(api_key="k", model="m", max_tokens=10)
     monkeypatch.setattr(generation, "create_llm_client", lambda: (client, settings))
     usage = {}
     chunks = [{"chunk_id": "c1", "doc_id": "d", "page_number": 1, "text": "t"}]
     assert generation.generate_cited_answer("q?", chunks, usage)[1] == ["c1"]
-    assert usage == {"provider_calls": 2, "prompt_tokens": 4100, "completion_tokens": 550,
-                     "total_tokens": 4650, "reasoning_tokens": 210}
+    assert usage == {
+        "provider_calls": 2,
+        "prompt_tokens": 4100,
+        "completion_tokens": 550,
+        "total_tokens": 4650,
+        "reasoning_tokens": 210,
+    }
 
 
 def test_generator_client_makes_one_attempt_per_call():

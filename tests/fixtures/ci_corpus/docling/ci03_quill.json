@@ -1,0 +1,140 @@
+{
+ "doc_id": "ci03_quill",
+ "source": "docling",
+ "tables": [
+  {
+   "table_index": 1,
+   "page_number": 1,
+   "bbox": [
+    322.2950744628906,
+    115.124755859375,
+    428.0657958984375,
+    162.03582763671875
+   ],
+   "caption": "TABLE I: Results on Kestrel-6 and Tidewater-4.",
+   "markdown": "TABLE I: Results on Kestrel-6 and Tidewater-4.\n\n| Dataset     |   Acc |   mIoU |\n|-------------|-------|--------|\n| Kestrel-6   |  55.0 |   24.1 |\n| Tidewater-4 |  71.3 |   48.6 |",
+   "n_rows": 2,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 2,
+   "page_number": 2,
+   "bbox": [
+    63.3956413269043,
+    616.3761138916016,
+    189.4786376953125,
+    707.6845703125
+   ],
+   "caption": "TABLE II: Runtime per 512 x 512 tile on one CPU core.",
+   "markdown": "TABLE II: Runtime per 512 x 512 tile on one CPU core.\n\n| Stage               |   Seconds |\n|---------------------|-----------|\n| SLIC superpixels    |       0.9 |\n| Graph construction  |       0.4 |\n| Eigen-decomposition |       0.8 |\n| k-means             |       0.2 |\n| Total               |       2.3 |",
+   "n_rows": 5,
+   "n_cols": 2,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 3,
+   "page_number": 2,
+   "bbox": [
+    63.38124084472656,
+    342.1401672363281,
+    211.0213165283203,
+    419.2109680175781
+   ],
+   "caption": "TABLE III: Edge weights on Kestrel-6.",
+   "markdown": "TABLE III: Edge weights on Kestrel-6.\n\n| Edge weight              |   Acc |   mIoU |\n|--------------------------|-------|--------|\n| Spectral similarity only |  51.8 |   21.0 |\n| Shared boundary only     |  44.0 |   16.2 |\n| Sum of both              |  53.3 |   22.8 |\n| Product (ours)           |  55.0 |   24.1 |",
+   "n_rows": 4,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 4,
+   "page_number": 2,
+   "bbox": [
+    63.63430404663086,
+    54.05621337890625,
+    170.49745178222656,
+    84.79241943359375
+   ],
+   "caption": "TABLE IV: Bands used by Quill on Tidewater-4.",
+   "markdown": "TABLE IV: Bands used by Quill on Tidewater-4.\n\n| Bands   |   Acc |   mIoU |\n|---------|-------|--------|\n| RGB     |  63.4 |   39.7 |",
+   "n_rows": 1,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": true,
+    "embed": false
+   }
+  },
+  {
+   "table_index": 5,
+   "page_number": 2,
+   "bbox": [
+    322.2312927246094,
+    695.5759735107422,
+    429.999267578125,
+    738.9645690917969
+   ],
+   "caption": "",
+   "markdown": "| RGB + NIR    |   69.0 |   45.9 |\n|--------------|--------|--------|\n| All 10 bands |   71.3 |   48.6 |",
+   "n_rows": 2,
+   "n_cols": 3,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  },
+  {
+   "table_index": 6,
+   "page_number": 2,
+   "bbox": [
+    322.6368713378906,
+    484.6128845214844,
+    401.17132568359375,
+    572.6936950683594
+   ],
+   "caption": "TABLE V: Per-class IoU of Quill on Tidewater-4.",
+   "markdown": "TABLE V: Per-class IoU of Quill on Tidewater-4.\n\n| Class         |   IoU |\n|---------------|-------|\n| water         |  78.2 |\n| sand          |  37.5 |\n| vegetation    |  52.9 |\n| built surface |  25.8 |",
+   "n_rows": 4,
+   "n_cols": 2,
+   "flags": {
+    "empty_header": false,
+    "duplicate_header": false,
+    "multi_value_cells": 0.0,
+    "pseudocode": 0.0,
+    "tiny": false,
+    "embed": true
+   }
+  }
+ ],
+ "docling_version": "2.150.0",
+ "seconds": 10.2
+}

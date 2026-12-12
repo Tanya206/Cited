@@ -5,7 +5,6 @@ from collections import defaultdict
 
 import requests
 import streamlit as st
-
 from render import answer_card_html  # streamlit puts this file's folder on sys.path
 
 API_URL = os.getenv("CITED_API_URL", "http://127.0.0.1:8000")
@@ -36,7 +35,9 @@ st.markdown(
 )
 
 with st.form("question_form"):
-    query = st.text_area("Ask a research question", placeholder="How does SimCLR use data augmentation?", label_visibility="collapsed")
+    query = st.text_area(
+        "Ask a research question", placeholder="How does SimCLR use data augmentation?", label_visibility="collapsed"
+    )
     submitted = st.form_submit_button("Follow the evidence ->", type="primary")
 
 if submitted and query.strip():
@@ -74,14 +75,16 @@ if data:
 
             by_page = {citation["page_number"]: citation for citation in citations}
             page_links = " | ".join(
-                f"[Open page {page}]({API_URL}{citation['paper_path']})"
-                for page, citation in sorted(by_page.items())
+                f"[Open page {page}]({API_URL}{citation['paper_path']})" for page, citation in sorted(by_page.items())
             )
             st.markdown(page_links)
             with st.expander("Show highlighted evidence"):
                 for page, citation in sorted(by_page.items()):
                     st.caption(f"Page {page} | {citation['chunk_type']} | {citation['chunk_id']}")
-                    st.image(f"{API_URL}{citation['highlight_path']}", caption="Paleturquoise marks the retrieved evidence text.")
+                    st.image(
+                        f"{API_URL}{citation['highlight_path']}",
+                        caption="Paleturquoise marks the retrieved evidence text.",
+                    )
             for citation in citations:
                 if citation.get("source_image_path"):
                     st.image(citation["source_image_path"], caption="Original table crop")

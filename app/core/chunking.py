@@ -9,10 +9,11 @@ the source JSON and crop for manual inspection, but never cited as
 answer evidence.
 """
 
-import os
 import json
-from transformers import AutoTokenizer
+import os
+
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from transformers import AutoTokenizer
 
 TOKENIZER = AutoTokenizer.from_pretrained("BAAI/bge-small-en-v1.5")
 
@@ -42,14 +43,16 @@ def chunk_body_text(page_text: str, doc_id: str, page_number: int, start_idx: in
     chunks = []
     idx = start_idx
     for chunk_text in splitter.split_text(page_text):
-        chunks.append({
-            "chunk_id": f"{doc_id}_c{idx:04d}",
-            "doc_id": doc_id,
-            "page_number": page_number,
-            "chunk_type": "body_text",
-            "text": chunk_text,
-            "token_count": token_len(chunk_text),
-        })
+        chunks.append(
+            {
+                "chunk_id": f"{doc_id}_c{idx:04d}",
+                "doc_id": doc_id,
+                "page_number": page_number,
+                "chunk_type": "body_text",
+                "text": chunk_text,
+                "token_count": token_len(chunk_text),
+            }
+        )
         idx += 1
     return chunks, idx
 
@@ -97,36 +100,42 @@ def chunk_tables(tables: list[dict], doc_id: str, page_number: int, start_idx: i
             pieces = split_large_table(table["markdown"])
 
         for part_num, piece_text in enumerate(pieces, start=1):
-            chunks.append({
-                "chunk_id": f"{doc_id}_c{idx:04d}",
-                "doc_id": doc_id,
-                "page_number": page_number,
-                "chunk_type": "table",
-                "text": piece_text,
-                "token_count": token_len(piece_text),
-                "source_image_path": table["source_image_path"],
-                "empty_cell_ratio": table["empty_cell_ratio"],
-                "table_part": part_num,
-                "table_part_total": len(pieces),
-            })
+            chunks.append(
+                {
+                    "chunk_id": f"{doc_id}_c{idx:04d}",
+                    "doc_id": doc_id,
+                    "page_number": page_number,
+                    "chunk_type": "table",
+                    "text": piece_text,
+                    "token_count": token_len(piece_text),
+                    "source_image_path": table["source_image_path"],
+                    "empty_cell_ratio": table["empty_cell_ratio"],
+                    "table_part": part_num,
+                    "table_part_total": len(pieces),
+                }
+            )
             idx += 1
 
     return chunks, idx, skipped
+
+
 def chunk_captions(captions: list[dict], doc_id: str, page_number: int, start_idx: int) -> tuple[list[dict], int]:
     """One chunk per caption."""
     chunks = []
     idx = start_idx
     for caption in captions:
-        chunks.append({
-            "chunk_id": f"{doc_id}_c{idx:04d}",
-            "doc_id": doc_id,
-            "page_number": page_number,
-            "chunk_type": "caption",
-            "text": caption["text"],
-            "token_count": token_len(caption["text"]),
-            "refers_to": caption["refers_to"],
-            "number": caption["number"],
-        })
+        chunks.append(
+            {
+                "chunk_id": f"{doc_id}_c{idx:04d}",
+                "doc_id": doc_id,
+                "page_number": page_number,
+                "chunk_type": "caption",
+                "text": caption["text"],
+                "token_count": token_len(caption["text"]),
+                "refers_to": caption["refers_to"],
+                "number": caption["number"],
+            }
+        )
         idx += 1
     return chunks, idx
 
@@ -134,7 +143,7 @@ def chunk_captions(captions: list[dict], doc_id: str, page_number: int, start_id
 def chunk_document(structured_path: str) -> tuple[list[dict], int]:
     """Chunk one paper's structured JSON into embeddable chunks.
     Returns (chunks, suspicious_tables_skipped)."""
-    with open(structured_path, "r", encoding="utf-8") as f:
+    with open(structured_path, encoding="utf-8") as f:
         doc = json.load(f)
 
     doc_id = doc["doc_id"]
@@ -195,7 +204,7 @@ def chunk_docling_tables(sidecar_path: str) -> tuple[list[dict], int]:
     side-by-side tables, collapsed merged cells, pseudocode, tiny) are not embedded.
     Returns (chunks, flagged_tables_skipped).
     """
-    with open(sidecar_path, "r", encoding="utf-8") as f:
+    with open(sidecar_path, encoding="utf-8") as f:
         sidecar = json.load(f)
     doc_id = sidecar["doc_id"]
     chunks, skipped, idx = [], 0, 0
@@ -218,22 +227,25 @@ def chunk_docling_tables(sidecar_path: str) -> tuple[list[dict], int]:
         caption = _head(table["caption"], CAPTION_LIMIT) if table["caption"] else ""
         prefix = f"{caption}\n\n" if caption else ""
         text = prefix + rows
-        pieces = [text] if token_len(text) <= EMBED_LIMIT else [
-            prefix + piece
-            for piece in split_large_table(rows, max_tokens=EMBED_LIMIT - token_len(prefix) - 4)
-        ]
+        pieces = (
+            [text]
+            if token_len(text) <= EMBED_LIMIT
+            else [prefix + piece for piece in split_large_table(rows, max_tokens=EMBED_LIMIT - token_len(prefix) - 4)]
+        )
         for part_num, piece_text in enumerate(pieces, start=1):
-            chunks.append({
-                "chunk_id": f"{doc_id}_d{idx:03d}",
-                "doc_id": doc_id,
-                "page_number": table["page_number"],
-                "chunk_type": "table",
-                "table_source": "docling",
-                "text": piece_text,
-                "token_count": token_len(piece_text),
-                "table_part": part_num,
-                "table_part_total": len(pieces),
-            })
+            chunks.append(
+                {
+                    "chunk_id": f"{doc_id}_d{idx:03d}",
+                    "doc_id": doc_id,
+                    "page_number": table["page_number"],
+                    "chunk_type": "table",
+                    "table_source": "docling",
+                    "text": piece_text,
+                    "token_count": token_len(piece_text),
+                    "table_part": part_num,
+                    "table_part_total": len(pieces),
+                }
+            )
             idx += 1
     return chunks, skipped
 

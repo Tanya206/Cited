@@ -1,0 +1,135 @@
+title: "Fennel: Closing the Domain Gap Between Natural and Aerial Images for Unsupervised Segmentation"
+layout: onecol
+caption_style: arabic
+abstract: >-
+  Unsupervised segmentation models are usually trained on the domain they are tested on. In practice a
+  model pretrained on natural images is often applied to aerial tiles. Fennel measures and reduces this
+  domain gap with a feature alignment step that matches the statistics of the segmentation head's inputs
+  across domains, using unlabeled target images only. A model trained on Meridian-27 and applied to
+  Kestrel-6 rises from 48.2% to 60.7% accuracy with Fennel.
+sections:
+  - heading: "1 Introduction"
+    blocks:
+      - >-
+        A segmentation head trained on natural images sees sky at the top and ground at the bottom of
+        every image. Aerial tiles have no horizon, and their classes appear at all orientations. Applied
+        across this gap, an unsupervised model's clusters lose their meaning.
+      - >-
+        We make three contributions: a measure of the gap, an alignment method that needs no target
+        labels, and a study of when alignment is worth it compared with training on the target domain.
+  - heading: "2 Measuring the gap"
+    blocks:
+      - >-
+        We define the domain gap index as the drop in Hungarian-matched accuracy when a model trained on
+        a source domain is evaluated on a target domain, divided by the accuracy of the same method trained
+        on the target domain. A value of 0 means no loss; a value of 1 means the transferred model is no
+        better than chance assignments.
+      - equation: "DGI = (Acc_target-trained - Acc_transferred) / Acc_target-trained      (1)"
+      - >-
+        Unsupervised domain adaptation for supervised segmentation aligns feature distributions with
+        adversarial training or self-training on target pseudo-labels. Both assume labelled source data.
+        Fennel adapts a model whose source training was itself unsupervised, so pseudo-labels would only
+        repeat the source model's clusters.
+  - heading: "3 Method"
+    blocks:
+      - >-
+        Fennel aligns the first and second moments of the head's input features between source and
+        target batches, and adds a rotation-consistency loss on target images: predictions for a tile and
+        its 90-degree rotation must agree after rotating back. The backbone stays frozen.
+  - heading: "4 Experiments"
+    blocks:
+      - >-
+        All models use the Saffron recipe for the head. The source domain is Meridian-27 and the target
+        is Kestrel-6. Saffron trained directly on Kestrel-6 reaches 71.4% accuracy, which we use as the
+        target-trained reference.
+      - table:
+          caption: "Transfer from Meridian-27 to Kestrel-6."
+          style: grid
+          header: ["Setting", "Kestrel-6 Acc", "Kestrel-6 mIoU", "Domain gap index"]
+          rows:
+            - ["Source only", "48.2", "19.5", "0.32"]
+            - ["+ moment alignment", "56.9", "25.8", "0.20"]
+            - ["+ rotation consistency (Fennel)", "60.7", "28.4", "0.15"]
+            - ["Target-trained (Saffron)", "71.4", "36.2", "0.00"]
+      - >-
+        Fennel recovers more than half of the gap: the domain gap index falls from 0.32 to 0.15. The
+        remaining gap is concentrated on the car and clutter classes, which have no counterpart in
+        natural images.
+      - >-
+        Rotation consistency alone, without moment alignment, gives 53.1% accuracy. The two components
+        are complementary.
+  - heading: "5 Analysis"
+    blocks:
+      - subheading: "5.1 How many target tiles"
+      - >-
+        Alignment uses unlabeled target tiles only. Table 2 varies their number. Even 50 tiles bring the
+        accuracy from 48.2% to 55.2%; beyond 600 tiles the gain is small.
+      - table:
+          caption: "Number of unlabeled Kestrel-6 tiles used by Fennel."
+          style: grid
+          header: ["Target tiles", "Acc", "Domain gap index"]
+          rows:
+            - ["50", "55.2", "0.23"]
+            - ["200", "59.1", "0.17"]
+            - ["600", "60.7", "0.15"]
+            - ["2,400", "61.0", "0.15"]
+      - subheading: "5.2 Other transfer directions"
+      - >-
+        The gap depends on the direction of transfer. Table 3 uses Saffron trained on the target domain as
+        the reference in each case. Transfer from aerial to natural images is the hardest: Kestrel-6 has six
+        classes and cannot name most of the 27 classes of Meridian-27.
+      - table:
+          caption: "Domain gap index for three transfer directions."
+          style: grid
+          header: ["Source to target", "Source only", "Fennel"]
+          rows:
+            - ["Meridian-27 to Kestrel-6", "0.32", "0.15"]
+            - ["Kestrel-6 to Meridian-27", "0.47", "0.31"]
+            - ["Meridian-27 to Cobblestone-19", "0.29", "0.16"]
+      - subheading: "5.3 Which statistics to align"
+      - >-
+        Aligning only the feature means gives 57.8% accuracy on Kestrel-6, aligning means and variances
+        gives the 60.7% of Fennel, and aligning full covariance matrices gives 60.9% at four times the cost
+        of the alignment step. Per-dimension moments are a good compromise.
+  - heading: "5.4 Discussion"
+    blocks:
+      - >-
+        The domain gap index makes transfer results comparable across methods and directions, because it
+        normalises by what the same method achieves with target-domain training. A small index means that
+        collecting target images is not worth it; a large index means that it is.
+  - heading: "6 Conclusion"
+    blocks:
+      - >-
+        When a few hundred unlabeled target tiles are available, Fennel is a cheap way to reuse a natural-
+        image model. When thousands are available, training on the target domain remains better.
+references:
+  - "Anonymous. Saffron: correspondence distillation with CRF refinement. Synthetic Conference on Vision, 2022."
+  - "Anonymous. Moment matching for unsupervised domain adaptation. Synthetic Conference on Learning, 2019."
+  - "Anonymous. Spectral label propagation for multispectral imagery. Synthetic Symposium on Imaging, 2015."
+  - "Anonymous. Self-supervised boundary detection for aerial scene parsing. Synthetic Data Track, 2012."
+  - "Anonymous. Hierarchical superpixel grouping for satellite time series. Synthetic Workshop on Learning, 2009."
+  - "Anonymous. Contrastive representation learning for remote sensing. Synthetic Conference on Vision, 2015."
+  - "Anonymous. Self-supervised domain adaptation for coastal monitoring. Synthetic Journal of Remote Sensing, 2018."
+  - "Anonymous. Dense knowledge distillation for aerial scene parsing. Synthetic Journal of Remote Sensing, 2019."
+  - "Anonymous. Weakly supervised label propagation for street scene understanding. Synthetic Data Track, 2019."
+  - "Anonymous. Dense representation learning for remote sensing. Synthetic Conference on Vision, 2013."
+  - "Anonymous. Self-supervised region proposals for object discovery. Synthetic Data Track, 2018."
+  - "Anonymous. Probabilistic domain adaptation for remote sensing. Synthetic Workshop on Learning, 2020."
+  - "Anonymous. Scalable texture analysis for change detection. Synthetic Conference on Vision, 2016."
+  - "Anonymous. Spectral pretraining for natural image segmentation. Synthetic Journal of Remote Sensing, 2013."
+  - "Anonymous. Contrastive metric learning for satellite time series. Synthetic Workshop on Learning, 2014."
+  - "Anonymous. Contrastive pretraining for natural image segmentation. Synthetic Data Track, 2011."
+  - "Anonymous. Hierarchical knowledge distillation for land-cover mapping. Synthetic Conference on Vision, 2012."
+  - "Anonymous. Efficient label propagation for street scene understanding. Synthetic Data Track, 2010."
+  - "Anonymous. Contrastive representation learning for street scene understanding. Synthetic Workshop on Learning, 2011."
+  - "Anonymous. Adaptive region proposals for aerial scene parsing. Synthetic Data Track, 2018."
+appendix:
+  - heading: "A Training details"
+    blocks:
+      - >-
+        Fennel trains the Saffron head for 20 epochs with batches of 16 source and 16 target images, a
+        learning rate of 0.0005, an alignment weight of 0.5 and a rotation-consistency weight of 0.2. Target
+        tiles are drawn from the Kestrel-6 training split; the test tiles are never used.
+      - figure:
+          caption: "Feature distributions of source and target images before (left) and after (right) alignment."
+          height: 120
