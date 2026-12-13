@@ -15,6 +15,8 @@ import os
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from transformers import AutoTokenizer
 
+from app.core.text_utils import fold_ligatures
+
 TOKENIZER = AutoTokenizer.from_pretrained("BAAI/bge-small-en-v1.5")
 
 CHUNK_SIZE_TOKENS = 400
@@ -143,8 +145,10 @@ def chunk_captions(captions: list[dict], doc_id: str, page_number: int, start_id
 def chunk_document(structured_path: str) -> tuple[list[dict], int]:
     """Chunk one paper's structured JSON into embeddable chunks.
     Returns (chunks, suspicious_tables_skipped)."""
+    # Ligatures are folded here, where text enters the index, so BM25 and the embedder see
+    # "fine", not "ﬁne". The extraction JSON stays a faithful copy of the PDF (gap S27).
     with open(structured_path, encoding="utf-8") as f:
-        doc = json.load(f)
+        doc = fold_ligatures(json.load(f))
 
     doc_id = doc["doc_id"]
     all_chunks = []
@@ -205,7 +209,7 @@ def chunk_docling_tables(sidecar_path: str) -> tuple[list[dict], int]:
     Returns (chunks, flagged_tables_skipped).
     """
     with open(sidecar_path, encoding="utf-8") as f:
-        sidecar = json.load(f)
+        sidecar = fold_ligatures(json.load(f))
     doc_id = sidecar["doc_id"]
     chunks, skipped, idx = [], 0, 0
     for table in sidecar["tables"]:

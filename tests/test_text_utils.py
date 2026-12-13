@@ -1,4 +1,27 @@
-from app.core.text_utils import match_key, normalize
+from app.core.text_utils import fold_ligatures, match_key, normalize
+
+
+def test_fold_ligatures_replaces_all_seven() -> None:
+    # Strings from the real index (S27): "Efﬁcient", "Inﬂuence", "oﬀers", "suﬃciently", "shuﬄed".
+    assert fold_ligatures("Efﬁcient Inﬂuence oﬀers suﬃciently shuﬄed") == (
+        "Efficient Influence offers sufficiently shuffled"
+    )
+    assert fold_ligatures("ﬅﬆ") == "stst"
+
+
+def test_fold_ligatures_leaves_other_compatibility_characters_alone() -> None:
+    # Full NFKC would turn 280² into 2802, insert spaces into Kr¨ahenb¨uhl and change ℓ and µ.
+    # The ligature map must touch none of them.
+    for text in ["280² 140²", "Kr¨ahenb¨uhl", "Ladick´y", "ℓ(µ : I(n))", "𝑃(𝑧|𝑥)", "x y", "Krähenbühl"]:
+        assert fold_ligatures(text) == text
+
+
+def test_fold_ligatures_walks_nested_json() -> None:
+    doc = {"doc_id": "p1", "pages": [{"body_text": "ﬁne", "tables": [{"markdown": "| eﬀect |"}], "n": 3}]}
+    assert fold_ligatures(doc) == {
+        "doc_id": "p1",
+        "pages": [{"body_text": "fine", "tables": [{"markdown": "| effect |"}], "n": 3}],
+    }
 
 
 def test_normalize_folds_pdf_ligatures_and_whitespace() -> None:
