@@ -69,6 +69,14 @@ index shape passed, which points at fusion rather than at either retriever, and 
 `vector` on every number. That run also failed lint (an unused variable left by the break), so
 the lint job did its job before the gate did.
 
+**Baseline re-recorded 2026-12-13 (S27).** Folding ligatures at chunk time changed the CI index
+(316 ligatures in the rendered PDFs): served @6 33 -> 32, pool @20 36 -> 37, vector @6 31 -> 29,
+331 chunks. On the real corpus the same change lost no served question (v1 48/60 unchanged, v2
+75 -> 77/90). Against the new baseline the query-prefix break moves vector @6 by one question only
+and passes, so that invariant is now covered by a unit test (`tests/test_query_prefix.py`);
+see `eval/results/ci_gate_red_build_2026-12-11.md`. Lesson: a metric gate has a resolution, and
+configuration invariants belong in unit tests.
+
 **History.** The first corpus (2026-12-10) had 2-4 page papers with 21 of 40 answers on page 1, and
 the served pipeline scored 38/40. The owner declined to push it. The papers were lengthened, 15
 questions were replaced with ones about later pages and with less literal wording, and the

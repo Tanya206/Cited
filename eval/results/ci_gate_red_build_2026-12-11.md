@@ -62,3 +62,23 @@ vector ranking), which is how the report localises the fault to fusion.
 
 The same run also failed the lint job: the break left `bm25_results` assigned and unused (ruff
 F841). The clean builds before it (runs #46 branch, #47 pull request, #48 `main`) all passed.
+
+## Re-run after the S27 baseline change (2026-12-13, Windows)
+
+S27 folded ligatures at chunk time; the CI corpus PDFs contain 316, so the baseline was
+re-recorded: served @6 32/40 (MRR 0.5625), pool @20 37/40, vector @6 29/40, BM25 @6 34/40, 331
+chunks. The four breaks against the new baseline:
+
+| Break | Served @6 | Pool @20 | Vector @6 | Index | Gate |
+|---|---|---|---|---|---|
+| RRF output shuffled | 28 (MRR 0.471) | 35 | - | unchanged | **FAIL** |
+| BM25 dropped from fusion | 30 | 35 | - | unchanged | **FAIL** |
+| Chunks 400 -> 50 tokens | - | - | - | 1,085 chunks, 38.9 tokens | **FAIL** (shape) |
+| bge query instruction removed | 32 | 37 | 28 (MRR 0.512) | unchanged | **PASS** (missed) |
+
+The prefix break now costs vector search one question at @6 (29 -> 28), exactly at the tolerance.
+The gate's resolution is one question in 40, and this break no longer exceeds it. Closed with a
+direct unit test instead (`tests/test_query_prefix.py`): the prefix is a fixed configuration
+value, so it is asserted exactly; the test fails when the constant is emptied. Not chosen: a
+vector@6 MRR check, which would have caught this break by 0.001 (0.5437 -> 0.5125 against a 0.03
+tolerance), a margin too thin to rely on.

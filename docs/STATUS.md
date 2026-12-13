@@ -6,8 +6,9 @@ Rewritten at the end of every session. Read this first, then the last entries of
 **Last updated:** 2026-12-12 (behind the 3-day plan by about two days)
 **Merged:** 5B, 5C, 5D, 5F, 5E (PR #14). CI green on Linux (runs #46-#48); red-build proof on CI
 (run #49, gate failed as designed).
-**Branch (committed, not pushed):** `ws/5e-wrapup` (docs only: CI results recorded).
-**Next:** S27 ligature fix (needs G3), then 5G, then 5I.
+**Branch (committed, not pushed):** `ws/s27-ligatures` (S27 fix, index rebuilt 2026-12-13, CI
+baseline re-recorded).
+**Next:** H4 reranker decision (re-measured on the new index), then 5G, then 5I.
 
 ## Owner decisions taken 2026-12-08
 
