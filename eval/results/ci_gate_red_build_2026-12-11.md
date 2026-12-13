@@ -40,3 +40,25 @@ Findings:
 - With the query prefix removed, vector-only search loses 4 questions, but the served pipeline stays
   at 33/40 because BM25 and the reranker recover them. The per-retriever checks were added so a
   regression hidden by fusion still fails the build; on the first corpus this break passed (S29).
+
+## Confirmed on CI (GitHub Actions, Linux, 2026-12-12)
+
+A branch `ws/5e-red-demo` (commit 0424011, now deleted) removed BM25 from fusion in
+`app/core/retrieval.py` itself, not in memory, and was pushed. CI run #49 failed:
+
+| Check | Current | Baseline | Threshold | Result |
+|---|---|---|---|---|
+| served@6 page hits | 29 | 33 | 32 | FAIL |
+| served@6 page MRR | 0.525 | 0.5629 | 0.5329 | FAIL |
+| pool@20 page hits | 34 | 36 | 35 | FAIL |
+| vector@6 page hits | 31 | 31 | 30 | PASS |
+| bm25@6 page hits | 34 | 34 | 33 | PASS |
+| chunk count | 332 | 332 | 282.2-381.8 | PASS |
+| mean chunk tokens | 133.6 | 133.6 | 113.6-153.6 | PASS |
+
+The numbers equal the local in-memory break above (Windows), so the gate gives the same result on
+both platforms. `hybrid` equalled `vector` on every row (fusing with an empty list returns the
+vector ranking), which is how the report localises the fault to fusion.
+
+The same run also failed the lint job: the break left `bm25_results` assigned and unused (ruff
+F841). The clean builds before it (runs #46 branch, #47 pull request, #48 `main`) all passed.

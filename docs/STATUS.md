@@ -3,9 +3,11 @@
 Rewritten at the end of every session. Read this first, then the last entries of
 `docs/CHANGES.md` and `docs/GAPS.md`.
 
-**Last updated:** 2026-12-11 (behind the 3-day plan by about a day and a half)
-**Branches (committed, not pushed):** `ws/5d-finish` (from main after PR #11) and
-`ws/5f-docling` stacked on it. Push and merge `ws/5d-finish` first.
+**Last updated:** 2026-12-12 (behind the 3-day plan by about two days)
+**Merged:** 5B, 5C, 5D, 5F, 5E (PR #14). CI green on Linux (runs #46-#48); red-build proof on CI
+(run #49, gate failed as designed).
+**Branch (committed, not pushed):** `ws/5e-wrapup` (docs only: CI results recorded).
+**Next:** S27 ligature fix (needs G3), then 5G, then 5I.
 
 ## Owner decisions taken 2026-12-08
 
@@ -19,8 +21,8 @@ keep the README.
 |---|---|---|
 | 1 (8 Dec) | G63; S20; rest of 5D (load run, report, runbook, drill); 5F Docling | done: Docling default (table answers 15/29 -> 21/29, v1 page hit 48/60 unchanged, p = 0.109) |
 | 2 (9 Dec) | S25 fix on `ws/5f-docling` (owner asked before opening the 5F PR); then 5E CI (lint, lock, synthetic fixture gate, red-build proof) | S25 done: 0 truncated chunks, index 3,031, table answers 21/29, v1 page hit 48/60. 5E next |
-| 3 (10-11 Dec) | 5E CI (moved from day 2): ruff, synthetic-corpus retrieval gate, red-build proof; corpus v2 (4-5 page papers, answers spread over pages) after owner review | done on `ws/5e-ci`, not pushed; tolerance and first Linux run pending |
-| 4 (11 Dec) | S27 ligature fix (proposal, G3); 5G Docker and AWS checklist; 5I README | |
+| 3 (10-11 Dec) | 5E CI (moved from day 2): ruff, synthetic-corpus retrieval gate, red-build proof; corpus v2 (4-5 page papers, answers spread over pages) after owner review | done, merged (PR #14); green on Linux; red build confirmed on CI (run #49); tolerance approval pending |
+| 4 (12 Dec on) | S27 ligature fix (proposal, G3); 5G Docker and AWS checklist; 5I README | |
 
 ## Done today (evidence in `docs/CHANGES.md`)
 
@@ -43,9 +45,9 @@ keep the README.
 
 - H4 reranker: rerank costs 1.1 s of the 1.17 s local latency and showed no measured retrieval
   benefit (2 gained, 4 lost on v1, p=0.69). Keeping it needs an answer-quality argument.
-- 5E gate tolerance: proposed once the fixture baseline exists (day 2).
+- 5E gate tolerance: 1 question, 0.03 MRR, 15% index shape. In use since PR #14; owner's explicit
+  approval pending.
 
 ## Not verified
 
-- CI on either branch (runs after the push).
 - Support check false-refusal rate beyond 24 out-of-sample answers.
