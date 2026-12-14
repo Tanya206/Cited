@@ -1,4 +1,4 @@
-"""Running-header stripping (gap S30) must remove only repeated page-edge lines."""
+"""Running-header stripping (gap S30) must remove only repeated lines at the top of pages."""
 
 from app.core.page_furniture import find_running_lines, line_key, strip_running_lines
 
@@ -21,10 +21,11 @@ def test_line_key_ignores_numbers_case_and_spacing():
     assert line_key("Page 3  of 23") == line_key("page 4 of 23") == "page # of #"
 
 
-def test_repeated_header_and_numbered_footer_are_found():
+def test_repeated_header_is_found_but_repeated_footer_is_not():
+    # Footers can carry footnotes and references, so the bottom of a page is never examined.
     running = find_running_lines(make_pages())
     assert line_key(HEADER) in running
-    assert "page # of #" in running
+    assert "page # of #" not in running
 
 
 def test_unique_lines_numbers_and_short_lines_are_not_found():
@@ -38,9 +39,9 @@ def test_strip_keeps_body_footnotes_and_equation_numbers():
     pages = make_pages()
     running = find_running_lines(pages)
     text, removed = strip_running_lines(pages[2], running, page_number=3)
-    assert HEADER not in text and "Page 3 of 6" not in text
-    assert removed == [HEADER, "Page 3 of 6"]
-    for kept in ("Body sentence about delta.", "(3)", "1 Footnote citing the delta paper."):
+    assert HEADER not in text
+    assert removed == [HEADER]
+    for kept in ("Body sentence about delta.", "(3)", "1 Footnote citing the delta paper.", "Page 3 of 6"):
         assert kept in text
 
 
@@ -66,8 +67,7 @@ def test_rare_repeats_are_not_furniture():
 
 
 def test_lines_differing_only_in_numbers_count_as_the_same_line():
-    # Known behaviour, by design: "Page 3 of 9" and "Page 4 of 9" are one footer. The dry run
-    # (python -m eval.header_audit) lists every removed line so this can be reviewed; on the
-    # real corpus the only line that varies is Elsevier's "Page N of 18".
-    pages = [f"text {w}\nPage {i} of 9" for i, w in enumerate(["a", "b", "c", "d"], start=1)]
-    assert "page # of #" in find_running_lines(pages)
+    # Known behaviour, by design: "IEEE Trans. vol. 39, p. 3" and "... p. 4" are one header. The
+    # dry run (python -m eval.header_audit) lists every removed line so this can be reviewed.
+    pages = [f"IEEE Trans. vol. 39, p. {i}\ntext {w}" for i, w in enumerate(["a", "b", "c", "d"], start=1)]
+    assert "ieee trans. vol. #, p. #" in find_running_lines(pages)
