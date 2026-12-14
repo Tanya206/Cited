@@ -64,3 +64,30 @@ are harmless and cheap, but they are not claimed as a benefit.
 - Claims about the reranker are limited to: "+0.04 MRR on v2 (CI includes 0), wins on comparison
   questions, fails on repeated running headers". No claim of improved hit rate.
 - Latency stays dominated by reranking (p50 1.17 s local, stubbed model).
+
+## Addendum 2026-12-14: header stripping done, stronger rerankers measured (owner asked for both)
+
+**Running headers stripped (S30).** Repeated lines at the top of pages 2+ are removed at chunk
+time; footers are never touched (owner decision). Index rebuilt (3,001 chunks). Served top 6:
+v1 48 -> 51/60, v2 77 -> 80/90, 3 gained (G11, G14, G57), 0 lost on each set (p = 0.25). Details:
+`eval/results/ladder_s30_2026-12-14/COMPARISON.md`.
+
+**Head-to-head on the new index**, same 20-candidate pool, `python -m eval.rerank_diagnosis --model ...`.
+Latency is one rerank call of 20 real chunks on the owner's laptop CPU (3 timed calls after a warm-up).
+
+| Reranker | Params | Download | v1 top 6 | v2 top 6 | v2 MRR@6 | Time per request |
+|---|---|---|---|---|---|---|
+| ms-marco-MiniLM-L-6-v2 (served) | 23M | cached | 51/60 | 80/90 | 0.592 | 1.3-1.5 s |
+| BAAI/bge-reranker-base | 278M | 1,112 MB | 49/60 | 74/90 | 0.567 (raw) | 8.7-9.3 s (p50 9.4 s over v2) |
+| mixedbread-ai/mxbai-rerank-base-v1 | 184M | 369 MB | not run | not run | - | 184 s |
+
+- bge-reranker-base against MiniLM on v2: 2 gained (G34, G48), 8 lost, p = 0.109; MRR@6 -0.025
+  [-0.104, +0.055]. On v1: 3 gained, 5 lost. It does fix G34 (the original k-means paper), the
+  topical-versus-authoritative case, but loses more than it gains.
+- mxbai-rerank-base-v1 was abandoned after a full run did not finish in 3 hours: one request takes
+  184 s on this CPU (DeBERTa-v3; cause of the slowness not investigated). Unusable for serving
+  whatever its accuracy.
+
+**Decision unchanged: MiniLM stays.** It is the most accurate of the three on both golden sets
+and 6.5x faster than the next. Larger was not better on this corpus; why bge-reranker-base
+loses was not investigated (gap S31 remains a limitation).

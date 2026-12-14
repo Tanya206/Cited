@@ -1,0 +1,4038 @@
+{
+  "meta": {
+    "date": "2026-12-14",
+    "dataset": "eval\\golden_v2.json",
+    "pool": 20,
+    "top": 6,
+    "llm_calls": 0,
+    "reranker": "BAAI/bge-reranker-base"
+  },
+  "summary": {
+    "model": "BAAI/bge-reranker-base",
+    "n": 90,
+    "mrr6_fused": 0.5443,
+    "mrr6_raw_cross_encoder": 0.5667,
+    "mrr6_served": 0.5824,
+    "rerank_seconds_p50": 9.374,
+    "rerank_seconds_p95": 10.315,
+    "right_page_in_pool": 83,
+    "top6_fused": 76,
+    "top6_raw_cross_encoder": 74,
+    "top6_served": 74,
+    "served_gained": [
+      "G11",
+      "G42",
+      "G48",
+      "G56",
+      "G115"
+    ],
+    "served_lost": [
+      "G03",
+      "G06",
+      "G19",
+      "G43",
+      "G53",
+      "G117",
+      "G125"
+    ],
+    "raw_vs_fused_rank_up_down_same": [
+      30,
+      30,
+      23
+    ],
+    "pairs_total": 1800,
+    "pairs_over_cross_encoder_limit": 32,
+    "cross_encoder_limit_tokens": 512,
+    "displacing_chunk_types": {
+      "body_text:pymupdf": 37,
+      "caption:pymupdf": 4,
+      "table:docling": 1
+    },
+    "displacing_chunk_median_tokens": 366.0,
+    "right_chunk_types_when_found": {
+      "body_text:pymupdf": 57,
+      "caption:pymupdf": 7,
+      "table:docling": 8,
+      "table:pymupdf": 2
+    }
+  },
+  "items": [
+    {
+      "id": "G01",
+      "category": "definition",
+      "question": "What is semantic segmentation?",
+      "fused_rank": 6,
+      "raw_rank": 2,
+      "served_rank": 2,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper_c0002",
+          "doc_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 237,
+          "ce_score": 0.0,
+          "head": "This method is efficient, both asymptotically and abso- lutely, and precludes the need for the complications i"
+        },
+        {
+          "chunk_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs_c0001",
+          "doc_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 382,
+          "ce_score": 0.025,
+          "head": "A standard formulation of the semantic segmentation problem is to cast it as supervised learning: given some l"
+        },
+        {
+          "chunk_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs_c0000",
+          "doc_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 395,
+          "ce_score": 0.973,
+          "head": "SEMANTIC SEGMENTATION OF AERIAL IMAGES WITH AN ENSEMBLE OF CNNS D. Marmanisa,d, J. D. Wegnera, S. Gallianib, K"
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "category": "method",
+      "question": "What is the central idea of fully convolutional networks for segmentation?",
+      "fused_rank": 2,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper_c0000",
+          "doc_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 333,
+          "ce_score": 0.991,
+          "head": "Fully Convolutional Networks for Semantic Segmentation Jonathan Long∗ Evan Shelhamer∗ Trevor Darrell UC Berkel"
+        },
+        {
+          "chunk_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper_c0002",
+          "doc_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 237,
+          "ce_score": 0.002,
+          "head": "This method is efficient, both asymptotically and abso- lutely, and precludes the need for the complications i"
+        }
+      ]
+    },
+    {
+      "id": "G03",
+      "category": "method",
+      "question": "How does U-Net recover spatial detail during segmentation?",
+      "fused_rank": 4,
+      "raw_rank": 8,
+      "served_rank": null,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 2 U Net_c0000",
+          "doc_id": "Reference 2 U Net",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 354,
+          "ce_score": 0.018,
+          "head": "U-Net: Convolutional Networks for Biomedical Image Segmentation Olaf Ronneberger, Philipp Fischer, and Thomas "
+        }
+      ],
+      "displaced_by": [
+        {
+          "chunk_id": "Reference 2 U Net_c0005",
+          "doc_id": "Reference 2 U Net",
+          "page": 3,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 348,
+          "ce_score": 0.95,
+          "head": "output. A successive convolution layer can then learn to assemble a more precise output based on this informat"
+        },
+        {
+          "chunk_id": "Reference 3 Atrous Convolution for Semantic Segmentation_c0006",
+          "doc_id": "Reference 3 Atrous Convolution for Semantic Segmentation",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 249,
+          "ce_score": 0.679,
+          "head": "Encoder-decoder: This model consists of two parts: (a) Small Resolution Spatial Pyramid Pooling Atrous Convolu"
+        },
+        {
+          "chunk_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper_c0040",
+          "doc_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper",
+          "page": 8,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 125,
+          "ce_score": 0.648,
+          "head": "Figure 6. Fully convolutional segmentation nets produce state- of-the-art performance on PASCAL. The left colu"
+        },
+        {
+          "chunk_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper_c0027",
+          "doc_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper",
+          "page": 6,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 49,
+          "ce_score": 0.235,
+          "head": "Figure 4. Refining fully convolutional nets by fusing information from layers with different strides improves "
+        },
+        {
+          "chunk_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs_c0014",
+          "doc_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs",
+          "page": 3,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 385,
+          "ce_score": 0.146,
+          "head": "directly to a classification layer and associated additional com- panion loss functions. Bypassing the higher "
+        },
+        {
+          "chunk_id": "1711.08506v1_c0007",
+          "doc_id": "1711.08506v1",
+          "page": 3,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 328,
+          "ce_score": 0.049,
+          "head": "second half) that enables precise localization, as in the orig- inal U-Net architecture. The contracting path "
+        }
+      ]
+    },
+    {
+      "id": "G04",
+      "category": "method",
+      "question": "What do atrous convolutions provide in DeepLab?",
+      "fused_rank": 1,
+      "raw_rank": 2,
+      "served_rank": 2,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 3 Atrous Convolution for Semantic Segmentation_c0000",
+          "doc_id": "Reference 3 Atrous Convolution for Semantic Segmentation",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 296,
+          "ce_score": 0.954,
+          "head": "Rethinking Atrous Convolution for Semantic Image Segmentation Liang-Chieh Chen George Papandreou Florian Schro"
+        },
+        {
+          "chunk_id": "Reference 3 Atrous Convolution for Semantic Segmentation_c0003",
+          "doc_id": "Reference 3 Atrous Convolution for Semantic Segmentation",
+          "page": 1,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 64,
+          "ce_score": 0.058,
+          "head": "Figure 1. Atrous convolution with kernel size 3 × 3 and different rates. Standard convolution corresponds to a"
+        },
+        {
+          "chunk_id": "Reference 3 Atrous Convolution for Semantic Segmentation_c0001",
+          "doc_id": "Reference 3 Atrous Convolution for Semantic Segmentation",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 316,
+          "ce_score": 0.263,
+          "head": "1. Introduction For the task of semantic segmentation [20, 63, 14, 97, 7], we consider two challenges in apply"
+        }
+      ]
+    },
+    {
+      "id": "G05",
+      "category": "benchmark",
+      "question": "What kind of task does the Inria Aerial Image Labeling Benchmark evaluate?",
+      "fused_rank": 2,
+      "raw_rank": 2,
+      "served_rank": 2,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 4 AerialImageLabelingDataset_4_c0001",
+          "doc_id": "Reference 4 AerialImageLabelingDataset_4",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 312,
+          "ce_score": 0.927,
+          "head": "CAN SEMANTIC LABELING METHODS GENERALIZE TO ANY CITY? THE INRIA AERIAL IMAGE LABELING BENCHMARK ABSTRACT New c"
+        },
+        {
+          "chunk_id": "Reference 4 AerialImageLabelingDataset_4_c0002",
+          "doc_id": "Reference 4 AerialImageLabelingDataset_4",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 368,
+          "ce_score": 0.911,
+          "head": "Over the last few years, there has been a growing interest in processing remote sensing imagery at a large sca"
+        }
+      ]
+    },
+    {
+      "id": "G06",
+      "category": "method",
+      "question": "What is the goal of normalized cuts in image segmentation?",
+      "fused_rank": 1,
+      "raw_rank": 17,
+      "served_rank": null,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 5 Normalized cuts and image segmentation_c0004",
+          "doc_id": "Reference 5 Normalized cuts and image segmentation",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 320,
+          "ce_score": 0.386,
+          "head": "889 methods, the segmentation criteria used in most of them are based on local properties of the graph. Becaus"
+        }
+      ],
+      "displaced_by": [
+        {
+          "chunk_id": "Reference 5 Normalized cuts and image segmentation_c0003",
+          "doc_id": "Reference 5 Normalized cuts and image segmentation",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 172,
+          "ce_score": 0.99,
+          "head": "0162-8828/00/$10.00 ß 2000 IEEE AbstractÐWe propose a novel approach for solving the perceptual grouping probl"
+        },
+        {
+          "chunk_id": "Reference 5 Normalized cuts and image segmentation_c0042",
+          "doc_id": "Reference 5 Normalized cuts and image segmentation",
+          "page": 11,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 383,
+          "ce_score": 0.947,
+          "head": "k give the energy required to sustain each mode of oscillation. Therefore, finding graph partitions that have "
+        },
+        {
+          "chunk_id": "1711.08506v1_c0002",
+          "doc_id": "1711.08506v1",
+          "page": 1,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 91,
+          "ce_score": 0.926,
+          "head": "Figure 1. Overview of our approach. A fully convolutional net- work encoder produces a segmentation. This segm"
+        },
+        {
+          "chunk_id": "Reference 5 Normalized cuts and image segmentation_c0041",
+          "doc_id": "Reference 5 Normalized cuts and image segmentation",
+          "page": 11,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 266,
+          "ce_score": 0.907,
+          "head": "898 VOL. 22, NO. 8, AUGUST 2000 Assuming the solution takes the form of x t  vkcos !kt  , the steady state"
+        },
+        {
+          "chunk_id": "Reference 5 Normalized cuts and image segmentation_c0045",
+          "doc_id": "Reference 5 Normalized cuts and image segmentation",
+          "page": 12,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 390,
+          "ce_score": 0.887,
+          "head": "899 Instead, it focuses on finding small clusters in each of the two main subgroups. the normalized associatio"
+        },
+        {
+          "chunk_id": "Reference 5 Normalized cuts and image segmentation_c0050",
+          "doc_id": "Reference 5 Normalized cuts and image segmentation",
+          "page": 13,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 387,
+          "ce_score": 0.882,
+          "head": "900 VOL. 22, NO. 8, AUGUST 2000 0:1 2, shown in subplot (a) in solid line. The dotted lines show the two alte"
+        }
+      ]
+    },
+    {
+      "id": "G07",
+      "category": "method",
+      "question": "What are the main stages of spectral clustering?",
+      "fused_rank": 1,
+      "raw_rank": 2,
+      "served_rank": 2,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 6 spectral-clustering-analysis-and-an-algorithm-Paper_c0002",
+          "doc_id": "Reference 6 spectral-clustering-analysis-and-an-algorithm-Paper",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 387,
+          "ce_score": 0.135,
+          "head": "ond eigenvector of a graph's Laplacian is used to define a semi-optimal cut. Here, the eigenvector is seen as "
+        },
+        {
+          "chunk_id": "Reference 6 spectral-clustering-analysis-and-an-algorithm-Paper_c0000",
+          "doc_id": "Reference 6 spectral-clustering-analysis-and-an-algorithm-Paper",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 369,
+          "ce_score": 0.122,
+          "head": "On Spectral Clustering: Analysis and an algorithm Andrew Y. Ng Michael I. Jordan CS Div. & Dept. of Stat. CS D"
+        },
+        {
+          "chunk_id": "Reference 6 spectral-clustering-analysis-and-an-algorithm-Paper_c0001",
+          "doc_id": "Reference 6 spectral-clustering-analysis-and-an-algorithm-Paper",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 178,
+          "ce_score": 0.033,
+          "head": "A promising alternative that has recently emerged in a number of fields is to use spectral methods for cluster"
+        },
+        {
+          "chunk_id": "Reference 6 spectral-clustering-analysis-and-an-algorithm-Paper_c0004",
+          "doc_id": "Reference 6 spectral-clustering-analysis-and-an-algorithm-Paper",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 210,
+          "ce_score": 0.073,
+          "head": "At first sight, this algorithm seems to make little sense. Since we run K-means in step 5, why not just apply "
+        },
+        {
+          "chunk_id": "Reference 6 spectral-clustering-analysis-and-an-algorithm-Paper_c0003",
+          "doc_id": "Reference 6 spectral-clustering-analysis-and-an-algorithm-Paper",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 301,
+          "ce_score": 0.492,
+          "head": "2. Define D to be the diagonal matrix whose (i, i)-element is the sum of A's i-th row, and construct the matri"
+        }
+      ]
+    },
+    {
+      "id": "G08",
+      "category": "method",
+      "question": "How does SimCLR learn representations without labels?",
+      "fused_rank": 3,
+      "raw_rank": 5,
+      "served_rank": 5,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 7 SimCLR Contrastive learning_c0005",
+          "doc_id": "Reference 7 SimCLR Contrastive learning",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 342,
+          "ce_score": 0.179,
+          "head": "• Composition of multiple data augmentation operations is crucial in defining the contrastive prediction tasks"
+        },
+        {
+          "chunk_id": "Reference 7 SimCLR Contrastive learning_c0006",
+          "doc_id": "Reference 7 SimCLR Contrastive learning",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 381,
+          "ce_score": 0.897,
+          "head": "2. Method 2.1. The Contrastive Learning Framework Inspired by recent contrastive learning algorithms (see Sec-"
+        }
+      ]
+    },
+    {
+      "id": "G09",
+      "category": "method",
+      "question": "What are the key components of the SimCLR framework?",
+      "fused_rank": 2,
+      "raw_rank": 3,
+      "served_rank": 3,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 7 SimCLR Contrastive learning_c0006",
+          "doc_id": "Reference 7 SimCLR Contrastive learning",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 381,
+          "ce_score": 0.97,
+          "head": "2. Method 2.1. The Contrastive Learning Framework Inspired by recent contrastive learning algorithms (see Sec-"
+        }
+      ]
+    },
+    {
+      "id": "G10",
+      "category": "method",
+      "question": "How does MoCo maintain a large set of negative keys?",
+      "fused_rank": 5,
+      "raw_rank": 3,
+      "served_rank": 3,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 8_Momentum_Contrast_for_Unsupervised_Visual_Representation_Learning_CVPR_2020_paper_c0002",
+          "doc_id": "Reference 8_Momentum_Contrast_for_Unsupervised_Visual_Representation_Learning_CVPR_2020_paper",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 306,
+          "ce_score": 0.528,
+          "head": "19729 contrastive loss similarity q k0 k1 k2 ... queue encoder momentum encoder xquery xkey 0 xkey 1 xkey 2 .."
+        },
+        {
+          "chunk_id": "Reference 8_Momentum_Contrast_for_Unsupervised_Visual_Representation_Learning_CVPR_2020_paper_c0003",
+          "doc_id": "Reference 8_Momentum_Contrast_for_Unsupervised_Visual_Representation_Learning_CVPR_2020_paper",
+          "page": 1,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 147,
+          "ce_score": 0.215,
+          "head": "Figure 1. Momentum Contrast (MoCo) trains a visual represen- tation encoder by matching an encoded query q to "
+        }
+      ]
+    },
+    {
+      "id": "G11",
+      "category": "method",
+      "question": "What is SwAV contrasting during self-supervised learning?",
+      "fused_rank": 17,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 9 SwAV - Unsupervised learning of Visual features by contrasting cluster assignments_c0000",
+          "doc_id": "Reference 9 SwAV - Unsupervised learning of Visual features by contrasting cluster assignments",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 369,
+          "ce_score": 0.95,
+          "head": "Unsupervised Learning of Visual Features by Contrasting Cluster Assignments Mathilde Caron1,2 Ishan Misra2 Jul"
+        },
+        {
+          "chunk_id": "Reference 9 SwAV - Unsupervised learning of Visual features by contrasting cluster assignments_c0001",
+          "doc_id": "Reference 9 SwAV - Unsupervised learning of Visual features by contrasting cluster assignments",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 290,
+          "ce_score": 0.509,
+          "head": "1 Introduction * Univ. Grenoble Alpes, Inria, CNRS, Grenoble INP, LJK, 38000 Grenoble, France Correspondence t"
+        }
+      ]
+    },
+    {
+      "id": "G12",
+      "category": "method",
+      "question": "How does VQ-VAE create discrete latent representations?",
+      "fused_rank": 2,
+      "raw_rank": 3,
+      "served_rank": 3,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 10 VQVAE Neural Discrete Representational Learning_c0000",
+          "doc_id": "Reference 10 VQVAE Neural Discrete Representational Learning",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 308,
+          "ce_score": 0.996,
+          "head": "Neural Discrete Representation Learning Aaron van den Oord Oriol Vinyals DeepMind avdnoord@google.com DeepMind"
+        },
+        {
+          "chunk_id": "Reference 10 VQVAE Neural Discrete Representational Learning_c0002",
+          "doc_id": "Reference 10 VQVAE Neural Discrete Representational Learning",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 237,
+          "ce_score": 0.637,
+          "head": "Learning representations with continuous features have been the focus of many previous work [16, 39, 6, 9] how"
+        },
+        {
+          "chunk_id": "Reference 10 VQVAE Neural Discrete Representational Learning_c0007",
+          "doc_id": "Reference 10 VQVAE Neural Discrete Representational Learning",
+          "page": 3,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 346,
+          "ce_score": 0.964,
+          "head": "In this work we introduce the VQ-VAE where we use discrete latent variables with a new way of training, inspir"
+        }
+      ]
+    },
+    {
+      "id": "G13",
+      "category": "method",
+      "question": "What does SegSort use to produce semantic segments?",
+      "fused_rank": 2,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 12 SegSort_c0001",
+          "doc_id": "Reference 12 SegSort",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 359,
+          "ce_score": 0.963,
+          "head": "{maxwellcollins,tjy,andypassion,lcchen}@google.com arXiv:1910.06962v2 [cs.CV] 30 Oct 2019 Abstract Almost all "
+        },
+        {
+          "chunk_id": "Reference 12 SegSort_c0000",
+          "doc_id": "Reference 12 SegSort",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 124,
+          "ce_score": 0.011,
+          "head": "SegSort: Segmentation by Discriminative Sorting of Segments Jyh-Jing Hwang1,2 Stella X. Yu1 Jianbo Shi2 Maxwel"
+        },
+        {
+          "chunk_id": "Reference 12 SegSort_c0011",
+          "doc_id": "Reference 12 SegSort",
+          "page": 3,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 195,
+          "ce_score": 0.072,
+          "head": "Figure 2. The overall training diagram for our proposed framework, Segment Sorting (SegSort), with the vMF clu"
+        }
+      ]
+    },
+    {
+      "id": "G14",
+      "category": "application",
+      "question": "What does unsupervised single-scene semantic segmentation aim to do for Earth observation?",
+      "fused_rank": 2,
+      "raw_rank": 2,
+      "served_rank": 2,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 13 Unsupervised_Single-Scene_Semantic_Segmentation_fo (1)_c0006",
+          "doc_id": "Reference 13 Unsupervised_Single-Scene_Semantic_Segmentation_fo (1)",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 368,
+          "ce_score": 0.997,
+          "head": "5228011 deep-learning-based semantic segmentation methods are supervised [19], [20], unsupervised semantic seg"
+        },
+        {
+          "chunk_id": "Reference 13 Unsupervised_Single-Scene_Semantic_Segmentation_fo (1)_c0007",
+          "doc_id": "Reference 13 Unsupervised_Single-Scene_Semantic_Segmentation_fo (1)",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 396,
+          "ce_score": 0.994,
+          "head": "1) We propose a self-supervised segmentation method that does not require any annotated data and can be traine"
+        }
+      ]
+    },
+    {
+      "id": "G15",
+      "category": "method",
+      "question": "What does Segment Anything produce from prompts?",
+      "fused_rank": 5,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 15 2023_Segment_Anything_2304.02643v1_c0014",
+          "doc_id": "Reference 15 2023_Segment_Anything_2304.02643v1",
+          "page": 5,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 288,
+          "ce_score": 0.024,
+          "head": "image encoder image embedding mask points box text image 3. Segment Anything Model We next describe the Segmen"
+        },
+        {
+          "chunk_id": "Reference 15 2023_Segment_Anything_2304.02643v1_c0018",
+          "doc_id": "Reference 15 2023_Segment_Anything_2304.02643v1",
+          "page": 5,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 71,
+          "ce_score": 0.873,
+          "head": "Figure 4: Segment Anything Model (SAM) overview. A heavyweight image encoder outputs an image embedding that c"
+        },
+        {
+          "chunk_id": "Reference 15 2023_Segment_Anything_2304.02643v1_c0005",
+          "doc_id": "Reference 15 2023_Segment_Anything_2304.02643v1",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 288,
+          "ce_score": 0.008,
+          "head": "Model (§3). The promptable segmentation task and the goal of real-world use impose constraints on the model ar"
+        },
+        {
+          "chunk_id": "Reference 15 2023_Segment_Anything_2304.02643v1_c0004",
+          "doc_id": "Reference 15 2023_Segment_Anything_2304.02643v1",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 396,
+          "ce_score": 0.001,
+          "head": "These questions are entangled and require a comprehen- sive solution. We start by defining a promptable segmen"
+        }
+      ]
+    },
+    {
+      "id": "G16",
+      "category": "application",
+      "question": "Why are superpixels useful for unsupervised hyperspectral image segmentation?",
+      "fused_rank": 2,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 16 2024_Unsupervised_Segmentation_of_Hyperspectral_Remote_sensing_Satellite_images_with_Superpixels2204.12296v2_c0000",
+          "doc_id": "Reference 16 2024_Unsupervised_Segmentation_of_Hyperspectral_Remote_sensing_Satellite_images_with_Superpixels2204.12296v2",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 364,
+          "ce_score": 0.996,
+          "head": "Unsupervised Segmentation of Hyperspectral Remote Sensing Images with Superpixels Mirko Paolo Barbatoa,b,c,d, "
+        },
+        {
+          "chunk_id": "Reference 16 2024_Unsupervised_Segmentation_of_Hyperspectral_Remote_sensing_Satellite_images_with_Superpixels2204.12296v2_c0004",
+          "doc_id": "Reference 16 2024_Unsupervised_Segmentation_of_Hyperspectral_Remote_sensing_Satellite_images_with_Superpixels2204.12296v2",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 378,
+          "ce_score": 0.911,
+          "head": "In this paper, we propose an unsupervised method for hyperspectral remote sensing pixel-wise im- age segmentat"
+        }
+      ]
+    },
+    {
+      "id": "G17",
+      "category": "application",
+      "question": "What does the 2025 urban satellite-imagery clustering study seek to reveal?",
+      "fused_rank": 1,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 17 2025_Unsupervised deep clustering of high-resolution satellite imagery reveals_c0001",
+          "doc_id": "Reference 17 2025_Unsupervised deep clustering of high-resolution satellite imagery reveals",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 367,
+          "ce_score": 0.99,
+          "head": "A R T I C L E I N F O A B S T R A C T Editor: Evgenios Agathokleous https://doi.org/10.1016/j.scitotenv.2025.1"
+        },
+        {
+          "chunk_id": "Reference 17 2025_Unsupervised deep clustering of high-resolution satellite imagery reveals_c0000",
+          "doc_id": "Reference 17 2025_Unsupervised deep clustering of high-resolution satellite imagery reveals",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 385,
+          "ce_score": 0.013,
+          "head": "Science of the Total Environment 988 (2025) 179739 Contents lists available at ScienceDirect Science of the To"
+        }
+      ]
+    },
+    {
+      "id": "G18",
+      "category": "method",
+      "question": "What is the main idea behind SLIC superpixels?",
+      "fused_rank": 6,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 18 SLIC_c0001",
+          "doc_id": "Reference 18 SLIC",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 233,
+          "ce_score": 0.773,
+          "head": "For superpixels to be useful they must be fast, easy to use, and produce high quality segmentations. Unfortuna"
+        },
+        {
+          "chunk_id": "Reference 18 SLIC_c0000",
+          "doc_id": "Reference 18 SLIC",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 356,
+          "ce_score": 0.992,
+          "head": "SLIC Superpixels⋆ Radhakrishna Achanta, Appu Shaji, Kevin Smith, Aurelien Lucchi, Pascal Fua, and Sabine S¨uss"
+        }
+      ]
+    },
+    {
+      "id": "G19",
+      "category": "method",
+      "question": "What does Invariant Information Clustering optimize?",
+      "fused_rank": 3,
+      "raw_rank": 13,
+      "served_rank": null,
+      "right_chunks": [
+        {
+          "chunk_id": "1807.06653v4_c0000",
+          "doc_id": "1807.06653v4",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 67,
+          "ce_score": 0.003,
+          "head": "Invariant Information Clustering for Unsupervised Image Classification and Segmentation Xu Ji University of Ox"
+        }
+      ],
+      "displaced_by": [
+        {
+          "chunk_id": "1807.06653v4_c0004",
+          "doc_id": "1807.06653v4",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 384,
+          "ce_score": 0.983,
+          "head": "directly trains a randomly initialised neural network into a classification function, end-to-end and without a"
+        },
+        {
+          "chunk_id": "1807.06653v4_c0010",
+          "doc_id": "1807.06653v4",
+          "page": 3,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 400,
+          "ce_score": 0.868,
+          "head": "Optimising image-to-image distance. Many approaches to deep clustering, whether semantic or auxiliary, utilise"
+        },
+        {
+          "chunk_id": "1807.06653v4_c0011",
+          "doc_id": "1807.06653v4",
+          "page": 3,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 395,
+          "ce_score": 0.695,
+          "head": "3. Method First we introduce a generic objective, Invariant Infor- mation Clustering, which can be used to clu"
+        },
+        {
+          "chunk_id": "macqueen_c0002",
+          "doc_id": "macqueen",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 398,
+          "ce_score": 0.4,
+          "head": "282 FIFTH BERKELEY SYMPOSIUM: MAC QIEEN cases of the problem of optimal information structures as formulated b"
+        },
+        {
+          "chunk_id": "2203.08414v1_c0045",
+          "doc_id": "2203.08414v1",
+          "page": 12,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 383,
+          "ce_score": 0.092,
+          "head": "Xu Ji, Jo˜ao F Henriques, and Andrea Vedaldi. Invariant information clustering for unsupervised image classifi"
+        },
+        {
+          "chunk_id": "Reference 16 2024_Unsupervised_Segmentation_of_Hyperspectral_Remote_sensing_Satellite_images_with_Superpixels2204.12296v2_c0034",
+          "doc_id": "Reference 16 2024_Unsupervised_Segmentation_of_Hyperspectral_Remote_sensing_Satellite_images_with_Superpixels2204.12296v2",
+          "page": 11,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 147,
+          "ce_score": 0.086,
+          "head": "The results show that for each of the datasets we achieve better results when the combination of mean-shift, s"
+        }
+      ]
+    },
+    {
+      "id": "G20",
+      "category": "method",
+      "question": "How does PiCIE use invariance and equivariance?",
+      "fused_rank": 2,
+      "raw_rank": 2,
+      "served_rank": 2,
+      "right_chunks": [
+        {
+          "chunk_id": "2103.17070v1_c0014",
+          "doc_id": "2103.17070v1",
+          "page": 4,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 395,
+          "ce_score": 0.978,
+          "head": "4324 Above: PiCIE pseudo-code. Notations consistent with Sec. 3.3. x, and if P and G are photometric and geome"
+        },
+        {
+          "chunk_id": "2103.17070v1_c0013",
+          "doc_id": "2103.17070v1",
+          "page": 4,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 299,
+          "ce_score": 0.95,
+          "head": "min θ i,p ! e−d(fθ(xi)[p],µyip) P Lclust(fθ(xi)[p], yip, µ) = −log l e−d(fθ(xi)[p],µl) (5) where d(·, ·) is co"
+        }
+      ]
+    },
+    {
+      "id": "G21",
+      "category": "method",
+      "question": "What does STEGO distill to produce unsupervised semantic segments?",
+      "fused_rank": 1,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "2203.08414v1_c0000",
+          "doc_id": "2203.08414v1",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 327,
+          "ce_score": 0.998,
+          "head": "Published as a conference paper at ICLR 2022 UNSUPERVISED SEMANTIC SEGMENTATION BY DISTILLING FEATURE CORRESPO"
+        },
+        {
+          "chunk_id": "2203.08414v1_c0002",
+          "doc_id": "2203.08414v1",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 158,
+          "ce_score": 0.556,
+          "head": "In contrast to these previous methods, we utilize pre-trained features from unsupervised feature learning fram"
+        }
+      ]
+    },
+    {
+      "id": "G22",
+      "category": "method",
+      "question": "How does W-Net support fully unsupervised image segmentation?",
+      "fused_rank": 1,
+      "raw_rank": 2,
+      "served_rank": 2,
+      "right_chunks": [
+        {
+          "chunk_id": "1711.08506v1_c0001",
+          "doc_id": "1711.08506v1",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 383,
+          "ce_score": 0.337,
+          "head": "Given the recent success of deep learning within the computer vision field, there has been a resurgence in int"
+        },
+        {
+          "chunk_id": "1711.08506v1_c0000",
+          "doc_id": "1711.08506v1",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 391,
+          "ce_score": 0.982,
+          "head": "W-Net: A Deep Model for Fully Unsupervised Image Segmentation Xide Xia Boston University xidexia@bu.edu arXiv:"
+        },
+        {
+          "chunk_id": "1711.08506v1_c0002",
+          "doc_id": "1711.08506v1",
+          "page": 1,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 91,
+          "ce_score": 0.13,
+          "head": "Figure 1. Overview of our approach. A fully convolutional net- work encoder produces a segmentation. This segm"
+        }
+      ]
+    },
+    {
+      "id": "G23",
+      "category": "method",
+      "question": "What is differentiable feature clustering used for in unsupervised image segmentation?",
+      "fused_rank": 1,
+      "raw_rank": 4,
+      "served_rank": 4,
+      "right_chunks": [
+        {
+          "chunk_id": "2007.09990v1_c0000",
+          "doc_id": "2007.09990v1",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 59,
+          "ce_score": 0.953,
+          "head": "IEEE TRANSACTIONS ON IMAGE PROCESSING, VOL. , NO. , 1 Unsupervised Learning of Image Segmentation Based on Dif"
+        },
+        {
+          "chunk_id": "2007.09990v1_c0001",
+          "doc_id": "2007.09990v1",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 396,
+          "ce_score": 0.943,
+          "head": "Wonjik Kim∗, Member, IEEE, Asako Kanezaki∗, Member, IEEE, and Masayuki Tanaka, Member, IEEE Abstract—The usage"
+        },
+        {
+          "chunk_id": "2007.09990v1_c0003",
+          "doc_id": "2007.09990v1",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 347,
+          "ce_score": 0.328,
+          "head": "is to train a system that classifies the labels of the known categories for the image pixels. In contrast, uns"
+        }
+      ]
+    },
+    {
+      "id": "G24",
+      "category": "method",
+      "question": "What is the central assumption behind SCAN?",
+      "fused_rank": null,
+      "raw_rank": null,
+      "served_rank": null,
+      "right_chunks": []
+    },
+    {
+      "id": "G25",
+      "category": "method",
+      "question": "What does unsupervised semantic segmentation by contrasting object mask proposals use as supervision?",
+      "fused_rank": 2,
+      "raw_rank": 4,
+      "served_rank": 4,
+      "right_chunks": [
+        {
+          "chunk_id": "2102.06191v3_c0005",
+          "doc_id": "2102.06191v3",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 338,
+          "ce_score": 0.996,
+          "head": "The proposed method consists of two steps. First, we leverage an unsupervised saliency estimator to mine objec"
+        },
+        {
+          "chunk_id": "2102.06191v3_c0006",
+          "doc_id": "2102.06191v3",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 308,
+          "ce_score": 0.908,
+          "head": "2 This shows that adopting a mid-level visual prior can be useful for self-supervised representation learning."
+        }
+      ]
+    },
+    {
+      "id": "G26",
+      "category": "method",
+      "question": "What does DeepCluster alternate between during training?",
+      "fused_rank": null,
+      "raw_rank": null,
+      "served_rank": null,
+      "right_chunks": []
+    },
+    {
+      "id": "G27",
+      "category": "method",
+      "question": "What is the teacher-student mechanism in DINO?",
+      "fused_rank": 5,
+      "raw_rank": 2,
+      "served_rank": 2,
+      "right_chunks": [
+        {
+          "chunk_id": "2104.14294v2_c0006",
+          "doc_id": "2104.14294v2",
+          "page": 2,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 154,
+          "ce_score": 0.014,
+          "head": "Figure 2: Self-distillation with no labels. We illustrate DINO in the case of one single pair of views (x1, x2"
+        },
+        {
+          "chunk_id": "2104.14294v2_c0004",
+          "doc_id": "2104.14294v2",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 382,
+          "ce_score": 0.04,
+          "head": "Overall, our findings about the importance of these components lead us to design a simple self-supervised ap- "
+        }
+      ]
+    },
+    {
+      "id": "G28",
+      "category": "method",
+      "question": "How does BYOL avoid using negative pairs?",
+      "fused_rank": 1,
+      "raw_rank": 3,
+      "served_rank": 3,
+      "right_chunks": [
+        {
+          "chunk_id": "2006.07733v3_c0004",
+          "doc_id": "2006.07733v3",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 270,
+          "ce_score": 0.788,
+          "head": "without using negative pairs. It iteratively bootstraps4 the outputs of a network to serve as targets for an e"
+        },
+        {
+          "chunk_id": "2006.07733v3_c0002",
+          "doc_id": "2006.07733v3",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 237,
+          "ce_score": 0.512,
+          "head": "Mohammad Gheshlaghi Azar1 Bilal Piot1 Koray Kavukcuoglu1 Rémi Munos1 Michal Valko1 We introduce Bootstrap Your"
+        },
+        {
+          "chunk_id": "2006.07733v3_c0006",
+          "doc_id": "2006.07733v3",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 355,
+          "ce_score": 0.318,
+          "head": "2 Related work Most unsupervised methods for representation learning can be categorized as either generative o"
+        },
+        {
+          "chunk_id": "2006.07733v3_c0000",
+          "doc_id": "2006.07733v3",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 392,
+          "ce_score": 0.771,
+          "head": "Bootstrap Your Own Latent A New Approach to Self-Supervised Learning Elena Buchatskaya1 Carl Doersch1 Bernardo"
+        },
+        {
+          "chunk_id": "2006.07733v3_c0005",
+          "doc_id": "2006.07733v3",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 267,
+          "ce_score": 0.408,
+          "head": "We evaluate the representation learned by BYOL on ImageNet [21] and other vision benchmarks using ResNet archi"
+        }
+      ]
+    },
+    {
+      "id": "G29",
+      "category": "method",
+      "question": "What is the pretext task in masked autoencoders?",
+      "fused_rank": 2,
+      "raw_rank": 3,
+      "served_rank": 3,
+      "right_chunks": [
+        {
+          "chunk_id": "2111.06377v3_c0001",
+          "doc_id": "2111.06377v3",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 299,
+          "ce_score": 0.04,
+          "head": "Deep learning has witnessed an explosion of archi- tectures of continuously growing capability and capacity [3"
+        },
+        {
+          "chunk_id": "2111.06377v3_c0000",
+          "doc_id": "2111.06377v3",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 382,
+          "ce_score": 0.844,
+          "head": "Masked Autoencoders Are Scalable Vision Learners ∗equal technical contribution †project lead Facebook AI Resea"
+        },
+        {
+          "chunk_id": "2111.06377v3_c0002",
+          "doc_id": "2111.06377v3",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 303,
+          "ce_score": 0.099,
+          "head": "in vision [59, 46] preceded BERT. However, despite signif- icant interest in this idea following the success o"
+        },
+        {
+          "chunk_id": "2111.06377v3_c0003",
+          "doc_id": "2111.06377v3",
+          "page": 1,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 121,
+          "ce_score": 0.043,
+          "head": "Figure 1. Our MAE architecture. During pre-training, a large random subset of image patches (e.g., 75%) is mas"
+        }
+      ]
+    },
+    {
+      "id": "G30",
+      "category": "definition",
+      "question": "How does a Vision Transformer represent an image?",
+      "fused_rank": 2,
+      "raw_rank": 5,
+      "served_rank": 5,
+      "right_chunks": [
+        {
+          "chunk_id": "2010.11929v2_c0000",
+          "doc_id": "2010.11929v2",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 326,
+          "ce_score": 0.062,
+          "head": "Published as a conference paper at ICLR 2021 Alexey Dosovitskiy∗,†, Lucas Beyer∗, Alexander Kolesnikov∗, Dirk "
+        },
+        {
+          "chunk_id": "2010.11929v2_c0002",
+          "doc_id": "2010.11929v2",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 183,
+          "ce_score": 0.0,
+          "head": "Inspired by the Transformer scaling successes in NLP, we experiment with applying a standard Transformer direc"
+        }
+      ]
+    },
+    {
+      "id": "G31",
+      "category": "method",
+      "question": "What problem do residual connections address in ResNet?",
+      "fused_rank": 5,
+      "raw_rank": 6,
+      "served_rank": 6,
+      "right_chunks": [
+        {
+          "chunk_id": "1512.03385v1_c0004",
+          "doc_id": "1512.03385v1",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 359,
+          "ce_score": 0.001,
+          "head": "x weight layer relu F(x) x weight layer identity relu F(x)+x are comparably good or better than the constructe"
+        },
+        {
+          "chunk_id": "1512.03385v1_c0007",
+          "doc_id": "1512.03385v1",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 283,
+          "ce_score": 0.016,
+          "head": "Shortcut Connections. Practices and theories that lead to shortcut connections [2, 34, 49] have been studied f"
+        },
+        {
+          "chunk_id": "1512.03385v1_c0002",
+          "doc_id": "1512.03385v1",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 204,
+          "ce_score": 0.002,
+          "head": "When deeper networks are able to start converging, a degradation problem has been exposed: with the network de"
+        }
+      ]
+    },
+    {
+      "id": "G32",
+      "category": "method",
+      "question": "What does a variational autoencoder optimize?",
+      "fused_rank": 3,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "1312.6114v11_c0000",
+          "doc_id": "1312.6114v11",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 273,
+          "ce_score": 0.009,
+          "head": "Auto-Encoding Variational Bayes Diederik P. Kingma Machine Learning Group Universiteit van Amsterdam dpkingma@"
+        },
+        {
+          "chunk_id": "1312.6114v11_c0001",
+          "doc_id": "1312.6114v11",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 364,
+          "ce_score": 0.982,
+          "head": "1 Introduction 2 Method 1 Max Welling Machine Learning Group Universiteit van Amsterdam welling.max@gmail.com "
+        }
+      ]
+    },
+    {
+      "id": "G33",
+      "category": "method",
+      "question": "What does Deep Embedded Clustering optimize after initialization?",
+      "fused_rank": 1,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "1511.06335v2_c0000",
+          "doc_id": "1511.06335v2",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 364,
+          "ce_score": 0.92,
+          "head": "Unsupervised Deep Embedding for Clustering Analysis arXiv:1511.06335v2 [cs.LG] 24 May 2016 Abstract Clustering"
+        },
+        {
+          "chunk_id": "1511.06335v2_c0001",
+          "doc_id": "1511.06335v2",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 346,
+          "ce_score": 0.042,
+          "head": "Proceedings of the 33 rd International Conference on Machine Learning, New York, NY, USA, 2016. JMLR: W&CP vol"
+        },
+        {
+          "chunk_id": "1511.06335v2_c0002",
+          "doc_id": "1511.06335v2",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 194,
+          "ce_score": 0.046,
+          "head": "Optimizing DEC is challenging. We want to simultane- ously solve for cluster assignment and the underlying fea"
+        }
+      ]
+    },
+    {
+      "id": "G34",
+      "category": "definition",
+      "question": "What is the objective of k-means clustering?",
+      "fused_rank": 6,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "macqueen_c0001",
+          "doc_id": "macqueen",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 254,
+          "ce_score": 0.99,
+          "head": "In addition to suggesting practical classification methods, the study of k-means has proved to be theoreticall"
+        },
+        {
+          "chunk_id": "macqueen_c0000",
+          "doc_id": "macqueen",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 337,
+          "ce_score": 0.453,
+          "head": "SOME METHODS FOR CLASSIFICATION AND ANALYSIS OF MULTIVARIATE OBSERVATIONS J. MACQUEEN UNIVERSITY OF CALIFORNIA"
+        }
+      ]
+    },
+    {
+      "id": "G35",
+      "category": "method",
+      "question": "Why are fully connected CRFs difficult to use directly for image labeling?",
+      "fused_rank": 1,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "1210.5644v1_c0001",
+          "doc_id": "1210.5644v1",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 316,
+          "ce_score": 0.938,
+          "head": "Basic CRF models are composed of unary potentials on individual pixels or image patches and pair- wise potenti"
+        },
+        {
+          "chunk_id": "1210.5644v1_c0000",
+          "doc_id": "1210.5644v1",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 374,
+          "ce_score": 0.997,
+          "head": "Efficient Inference in Fully Connected CRFs with Gaussian Edge Potentials Philipp Kr¨ahenb¨uhl Computer Scienc"
+        }
+      ]
+    },
+    {
+      "id": "G36",
+      "category": "method",
+      "question": "What graph property does efficient graph-based image segmentation use to decide whether to merge regions?",
+      "fused_rank": null,
+      "raw_rank": null,
+      "served_rank": null,
+      "right_chunks": []
+    },
+    {
+      "id": "G37",
+      "category": "method",
+      "question": "What is VQ-VAE-2 designed to improve over VQ-VAE?",
+      "fused_rank": 1,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "1906.00446v1_c0000",
+          "doc_id": "1906.00446v1",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 311,
+          "ce_score": 0.925,
+          "head": "Generating Diverse High-Fidelity Images with VQ-VAE-2 Ali Razavi∗ DeepMind alirazavi@google.com Aäron van den "
+        },
+        {
+          "chunk_id": "1906.00446v1_c0011",
+          "doc_id": "1906.00446v1",
+          "page": 4,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 10,
+          "ce_score": 0.633,
+          "head": "Figure 2: VQ-VAE architecture."
+        },
+        {
+          "chunk_id": "1906.00446v1_c0009",
+          "doc_id": "1906.00446v1",
+          "page": 4,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 233,
+          "ce_score": 0.015,
+          "head": "VQ-VAE Encoder and Decoder Training Image Generation VQ Top Level Decoder Encoder Bottom Level VQ Encoder Deco"
+        }
+      ]
+    },
+    {
+      "id": "G38",
+      "category": "application",
+      "question": "What kinds of satellite information does SatMAE pre-train on?",
+      "fused_rank": 1,
+      "raw_rank": 2,
+      "served_rank": 2,
+      "right_chunks": [
+        {
+          "chunk_id": "2207.08051v3_c0000",
+          "doc_id": "2207.08051v3",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 353,
+          "ce_score": 0.855,
+          "head": "SatMAE: Pre-training Transformers for Temporal and Multi-Spectral Satellite Imagery Yezhen Cong∗ yzcong@stanfo"
+        }
+      ]
+    },
+    {
+      "id": "G39",
+      "category": "numeric_table",
+      "question": "How much higher is STEGO's unsupervised accuracy than IIC's on Potsdam-3?",
+      "fused_rank": 1,
+      "raw_rank": 1,
+      "served_rank": 2,
+      "right_chunks": [
+        {
+          "chunk_id": "2203.08414v1_c0052",
+          "doc_id": "2203.08414v1",
+          "page": 15,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 248,
+          "ce_score": 0.996,
+          "head": "A APPENDIX A.1 VIDEO AND CODE We include a short video description of our work at https://aka.ms/stego-video. "
+        },
+        {
+          "chunk_id": "2203.08414v1_d003",
+          "doc_id": "2203.08414v1",
+          "page": 15,
+          "type": "table",
+          "source": "docling",
+          "tokens": 156,
+          "ce_score": 0.162,
+          "head": "Table 4: Additional results on the Potsdam-3 aerial image segmentation challenge | Model | Unsup. Acc. | |---|"
+        },
+        {
+          "chunk_id": "2203.08414v1_c0054",
+          "doc_id": "2203.08414v1",
+          "page": 15,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 22,
+          "ce_score": 0.014,
+          "head": "Figure 7: Qualitative comparison of STEGO segmentation results on the Potsdam-3 segmentation challenge."
+        }
+      ]
+    },
+    {
+      "id": "G41",
+      "category": "comparison",
+      "question": "How do SimCLR and MoCo differ in handling negative examples?",
+      "fused_rank": null,
+      "raw_rank": null,
+      "served_rank": null,
+      "right_chunks": []
+    },
+    {
+      "id": "G42",
+      "category": "comparison",
+      "question": "How do SimCLR and BYOL differ in their use of negative pairs?",
+      "fused_rank": 12,
+      "raw_rank": 3,
+      "served_rank": 3,
+      "right_chunks": [
+        {
+          "chunk_id": "2006.07733v3_c0005",
+          "doc_id": "2006.07733v3",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 267,
+          "ce_score": 0.98,
+          "head": "We evaluate the representation learned by BYOL on ImageNet [21] and other vision benchmarks using ResNet archi"
+        },
+        {
+          "chunk_id": "2006.07733v3_c0004",
+          "doc_id": "2006.07733v3",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 270,
+          "ce_score": 0.82,
+          "head": "without using negative pairs. It iteratively bootstraps4 the outputs of a network to serve as targets for an e"
+        }
+      ]
+    },
+    {
+      "id": "G43",
+      "category": "comparison",
+      "question": "How do FCN and U-Net both support dense prediction?",
+      "fused_rank": 3,
+      "raw_rank": 18,
+      "served_rank": null,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper_c0025",
+          "doc_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper",
+          "page": 6,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 368,
+          "ce_score": 0.0,
+          "head": "We continue in this fashion by fusing predictions from pool3 with a 2× upsampling of predictions fused from po"
+        },
+        {
+          "chunk_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper_c0024",
+          "doc_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper",
+          "page": 6,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 312,
+          "ce_score": 0.0,
+          "head": "We first divide the output stride in half by predicting from a 16 pixel stride layer. We add a 1 × 1 convoluti"
+        }
+      ],
+      "displaced_by": [
+        {
+          "chunk_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper_c0001",
+          "doc_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 367,
+          "ce_score": 0.593,
+          "head": "1. Introduction Convolutional networks are driving advances in recog- nition. Convnets are not only improving "
+        },
+        {
+          "chunk_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper_c0031",
+          "doc_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper",
+          "page": 7,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 388,
+          "ce_score": 0.417,
+          "head": "Dense Prediction The scores are upsampled to the input dimensions by deconvolution layers within the net. Fina"
+        },
+        {
+          "chunk_id": "Reference 4 AerialImageLabelingDataset_4_c0012",
+          "doc_id": "Reference 4 AerialImageLabelingDataset_4",
+          "page": 4,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 238,
+          "ce_score": 0.405,
+          "head": "3. EXPERIMENTS We experimented with convolutional neural networks on the dataset3. We created a validation set"
+        },
+        {
+          "chunk_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper_c0019",
+          "doc_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper",
+          "page": 5,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 396,
+          "ce_score": 0.196,
+          "head": "Fine-tuning from classification to segmentation gave rea- sonable predictions for each net. Even the worst mod"
+        },
+        {
+          "chunk_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper_d000",
+          "doc_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper",
+          "page": 5,
+          "type": "table",
+          "source": "docling",
+          "tokens": 217,
+          "ce_score": 0.132,
+          "head": "Table 1. We adapt and extend three classification convnets. We compare performance by mean intersection over u"
+        },
+        {
+          "chunk_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper_c0020",
+          "doc_id": "Reference 1  Long_Fully_Convolutional_Networks_2015_CVPR_paper",
+          "page": 5,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 95,
+          "ce_score": 0.127,
+          "head": "4.2. Combining what and where We define a new fully convolutional net (FCN) for seg- mentation that combines l"
+        }
+      ]
+    },
+    {
+      "id": "G44",
+      "category": "comparison",
+      "question": "How do PiCIE and STEGO approach unsupervised semantic segmentation differently?",
+      "fused_rank": 2,
+      "raw_rank": 2,
+      "served_rank": 2,
+      "right_chunks": [
+        {
+          "chunk_id": "2203.08414v1_c0006",
+          "doc_id": "2203.08414v1",
+          "page": 2,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 86,
+          "ce_score": 0.983,
+          "head": "Figure 1: Unsupervised semantic segmentation predictions on the CocoStuff (Caesar et al., 2018) 27 class segme"
+        },
+        {
+          "chunk_id": "2203.08414v1_c0003",
+          "doc_id": "2203.08414v1",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 168,
+          "ce_score": 0.985,
+          "head": "2 RELATED WORK 2 contrastive loss. STEGO dramatically improves over prior art and is a considerable step towar"
+        },
+        {
+          "chunk_id": "2203.08414v1_c0000",
+          "doc_id": "2203.08414v1",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 327,
+          "ce_score": 0.995,
+          "head": "Published as a conference paper at ICLR 2022 UNSUPERVISED SEMANTIC SEGMENTATION BY DISTILLING FEATURE CORRESPO"
+        },
+        {
+          "chunk_id": "2203.08414v1_c0002",
+          "doc_id": "2203.08414v1",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 158,
+          "ce_score": 0.801,
+          "head": "In contrast to these previous methods, we utilize pre-trained features from unsupervised feature learning fram"
+        }
+      ]
+    },
+    {
+      "id": "G45",
+      "category": "comparison",
+      "question": "How does MAE differ from SimCLR as a self-supervised learning objective?",
+      "fused_rank": 5,
+      "raw_rank": 2,
+      "served_rank": 2,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 7 SimCLR Contrastive learning_c0005",
+          "doc_id": "Reference 7 SimCLR Contrastive learning",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 342,
+          "ce_score": 0.407,
+          "head": "• Composition of multiple data augmentation operations is crucial in defining the contrastive prediction tasks"
+        }
+      ]
+    },
+    {
+      "id": "G46",
+      "category": "numeric",
+      "question": "What ImageNet top-1 accuracy does the SimCLR paper report for its best model under linear evaluation?",
+      "fused_rank": 16,
+      "raw_rank": 20,
+      "served_rank": null,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 7 SimCLR Contrastive learning_c0004",
+          "doc_id": "Reference 7 SimCLR Contrastive learning",
+          "page": 1,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 14,
+          "ce_score": 0.432,
+          "head": "Figure 1. ImageNet Top-1 accuracy of linear classifiers trained"
+        }
+      ]
+    },
+    {
+      "id": "G47",
+      "category": "numeric",
+      "question": "What fraction of image patches does MAE mask in its asymmetric encoder-decoder design?",
+      "fused_rank": 4,
+      "raw_rank": 3,
+      "served_rank": 3,
+      "right_chunks": [
+        {
+          "chunk_id": "2111.06377v3_c0003",
+          "doc_id": "2111.06377v3",
+          "page": 1,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 121,
+          "ce_score": 0.967,
+          "head": "Figure 1. Our MAE architecture. During pre-training, a large random subset of image patches (e.g., 75%) is mas"
+        },
+        {
+          "chunk_id": "2111.06377v3_c0000",
+          "doc_id": "2111.06377v3",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 382,
+          "ce_score": 0.993,
+          "head": "Masked Autoencoders Are Scalable Vision Learners ∗equal technical contribution †project lead Facebook AI Resea"
+        }
+      ]
+    },
+    {
+      "id": "G48",
+      "category": "numeric",
+      "question": "What patch size is named in the title of the Vision Transformer paper?",
+      "fused_rank": 8,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "2010.11929v2_c0002",
+          "doc_id": "2010.11929v2",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 183,
+          "ce_score": 0.01,
+          "head": "Inspired by the Transformer scaling successes in NLP, we experiment with applying a standard Transformer direc"
+        },
+        {
+          "chunk_id": "2010.11929v2_c0000",
+          "doc_id": "2010.11929v2",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 326,
+          "ce_score": 0.767,
+          "head": "Published as a conference paper at ICLR 2021 Alexey Dosovitskiy∗,†, Lucas Beyer∗, Alexander Kolesnikov∗, Dirk "
+        }
+      ]
+    },
+    {
+      "id": "G51",
+      "category": "application",
+      "question": "What pipeline does the multispectral satellite segmentation study propose?",
+      "fused_rank": 1,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "2025362135_c0000",
+          "doc_id": "2025362135",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 349,
+          "ce_score": 0.988,
+          "head": "Unsupervised Segmentation of High-Resolution Multispectral Satellite Images I. ABSTRACT Unsupervised segmentat"
+        },
+        {
+          "chunk_id": "2025362135_c0001",
+          "doc_id": "2025362135",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 311,
+          "ce_score": 0.047,
+          "head": "To address these issues, unsupervised segmentation methods have gained increasing attention. Unlike supervised"
+        }
+      ]
+    },
+    {
+      "id": "G52",
+      "category": "method",
+      "question": "Why does the MS-SSIM paper study alternatives to the usual squared-error loss?",
+      "fused_rank": 4,
+      "raw_rank": 2,
+      "served_rank": 2,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 14 MS-SSIM_c0004",
+          "doc_id": "Reference 14 MS-SSIM",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 231,
+          "ce_score": 0.115,
+          "head": "We offer several contributions. First we bring attention to the importance of the error metric used to train n"
+        },
+        {
+          "chunk_id": "Reference 14 MS-SSIM_c0003",
+          "doc_id": "Reference 14 MS-SSIM",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 248,
+          "ce_score": 0.422,
+          "head": "We focus on the use of neural networks for image restora- tion tasks, and we study the effect of different met"
+        }
+      ]
+    },
+    {
+      "id": "G53",
+      "category": "application",
+      "question": "How does contrastive pretraining help label-limited land-use classification?",
+      "fused_rank": 1,
+      "raw_rank": 7,
+      "served_rank": null,
+      "right_chunks": [
+        {
+          "chunk_id": "2210.06786v1_c0003",
+          "doc_id": "2210.06786v1",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 336,
+          "ce_score": 0.048,
+          "head": "evidence that these methods can be trained effectively in few-label settings that are insufficient for randoml"
+        },
+        {
+          "chunk_id": "2210.06786v1_c0000",
+          "doc_id": "2210.06786v1",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 398,
+          "ce_score": 0.469,
+          "head": "Evaluating the label efficiency of contrastive self-supervised learning for multi-resolution satellite imagery"
+        },
+        {
+          "chunk_id": "2210.06786v1_c0002",
+          "doc_id": "2210.06786v1",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 161,
+          "ce_score": 0.028,
+          "head": "To address this, in this paper we study self-supervised visual representation learning through the lens of lab"
+        },
+        {
+          "chunk_id": "2210.06786v1_c0004",
+          "doc_id": "2210.06786v1",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 376,
+          "ce_score": 0.292,
+          "head": "• To demonstrate the transferability of the pretrained representations for land use prediction at different sp"
+        }
+      ],
+      "displaced_by": [
+        {
+          "chunk_id": "2210.06786v1_c0006",
+          "doc_id": "2210.06786v1",
+          "page": 3,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 399,
+          "ce_score": 0.958,
+          "head": "2.3 Label efficiency of remote sensing representations Acquiring large amounts of labeled remote sensing data "
+        },
+        {
+          "chunk_id": "2210.11815v1_c0006",
+          "doc_id": "2210.11815v1",
+          "page": 3,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 386,
+          "ce_score": 0.886,
+          "head": "that closed the gap or even outperformed supervised representation learning on ImageNet, on multiple benchmark"
+        },
+        {
+          "chunk_id": "2210.11815v1_c0016",
+          "doc_id": "2210.11815v1",
+          "page": 5,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 155,
+          "ce_score": 0.861,
+          "head": "Ensuing the pretraining stage, the model is eval- uated on the land use classification task with the two proto"
+        },
+        {
+          "chunk_id": "2210.11815v1_c0015",
+          "doc_id": "2210.11815v1",
+          "page": 5,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 395,
+          "ce_score": 0.601,
+          "head": "B. Transfer to dowstream task Following the MoCoTP pretraining on fMoW, we transfer the obtained weights on tw"
+        },
+        {
+          "chunk_id": "2210.11815v1_c0008",
+          "doc_id": "2210.11815v1",
+          "page": 3,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 395,
+          "ce_score": 0.564,
+          "head": "works exploit relevant prior knowledge about the remote sensing domain: the assumption that images that are ge"
+        },
+        {
+          "chunk_id": "2210.06786v1_c0023",
+          "doc_id": "2210.06786v1",
+          "page": 6,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 284,
+          "ce_score": 0.518,
+          "head": "3604 36329 363571 # of labeled examples 70 Finetune 60 50 method MoCoTP MoCo IN-sup IN-MoCo Random init. 40 30"
+        }
+      ]
+    },
+    {
+      "id": "G54",
+      "category": "application",
+      "question": "Why is self-supervised pretraining useful for satellite vehicle detection?",
+      "fused_rank": 1,
+      "raw_rank": 5,
+      "served_rank": 5,
+      "right_chunks": [
+        {
+          "chunk_id": "2210.11815v1_c0001",
+          "doc_id": "2210.11815v1",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 393,
+          "ce_score": 0.963,
+          "head": "4th Tugdual Ceillier Preligens (ex-Earthcube) 5th Karteek Alahari Inria, Univ. Grenoble Alpes, CNRS, Grenoble "
+        },
+        {
+          "chunk_id": "2210.11815v1_c0000",
+          "doc_id": "2210.11815v1",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 201,
+          "ce_score": 0.93,
+          "head": "Self-Supervised Pretraining on Satellite Imagery: a Case Study on Label-Efficient Vehicle Detection 2nd Thomas"
+        }
+      ]
+    },
+    {
+      "id": "G55",
+      "category": "application",
+      "question": "What problem does domain-adaptable self-supervised learning address in satellite imagery?",
+      "fused_rank": 1,
+      "raw_rank": 3,
+      "served_rank": 3,
+      "right_chunks": [
+        {
+          "chunk_id": "2304.09874v1_c0000",
+          "doc_id": "2304.09874v1",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 397,
+          "ce_score": 0.922,
+          "head": "Domain Adaptable Self-supervised Representation Learning on Remote Sensing Satellite Imagery δ Machine Learnin"
+        },
+        {
+          "chunk_id": "2304.09874v1_c0002",
+          "doc_id": "2304.09874v1",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 400,
+          "ce_score": 0.942,
+          "head": "1https://github.com/muskaan712/Domain-Adaptable-Self-Supervised- Representation-Learning-on-Remote-Sensing-Sat"
+        },
+        {
+          "chunk_id": "2304.09874v1_c0001",
+          "doc_id": "2304.09874v1",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 242,
+          "ce_score": 0.608,
+          "head": "Index Terms—contrastive learning; self-supervised learning; representation learning, domain adaptation, remote"
+        }
+      ]
+    },
+    {
+      "id": "G56",
+      "category": "method",
+      "question": "Why does the remote-sensing prompt-learning paper modify SAM?",
+      "fused_rank": 11,
+      "raw_rank": 3,
+      "served_rank": 3,
+      "right_chunks": [
+        {
+          "chunk_id": "2306.16269v1_c0000",
+          "doc_id": "2306.16269v1",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 309,
+          "ce_score": 0.05,
+          "head": "Foundation Model Abstract—Leveraging vast training data (SA-1B), the foun- dation Segment Anything Model (SAM)"
+        },
+        {
+          "chunk_id": "2306.16269v1_c0002",
+          "doc_id": "2306.16269v1",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 377,
+          "ce_score": 0.691,
+          "head": "1 (a) (b) accommodating a wide range of remote sensing scenarios is crucial for interpreting remote sensing im"
+        }
+      ]
+    },
+    {
+      "id": "G57",
+      "category": "method",
+      "question": "What kinds of prompts can SAM use in remote-sensing applications?",
+      "fused_rank": 15,
+      "raw_rank": 8,
+      "served_rank": null,
+      "right_chunks": [
+        {
+          "chunk_id": "2306.16623v2_c0004",
+          "doc_id": "2306.16623v2",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 250,
+          "ce_score": 0.69,
+          "head": "Segmentation is an essential step for remote sensing image processing. This study aims to advance the applicat"
+        }
+      ]
+    },
+    {
+      "id": "G58",
+      "category": "definition",
+      "question": "What is semantic segmentation in aerial imagery?",
+      "fused_rank": 2,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs_c0000",
+          "doc_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 395,
+          "ce_score": 0.997,
+          "head": "SEMANTIC SEGMENTATION OF AERIAL IMAGES WITH AN ENSEMBLE OF CNNS D. Marmanisa,d, J. D. Wegnera, S. Gallianib, K"
+        },
+        {
+          "chunk_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs_c0003",
+          "doc_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 340,
+          "ce_score": 0.686,
+          "head": "c DLR-IMF Department, German Aerospace Center, Oberpfaffenhofen, Germany – mihai.datcu@dlr.de This paper descr"
+        }
+      ]
+    },
+    {
+      "id": "G59",
+      "category": "numeric_table",
+      "question": "What ODS segmentation covering (SC) score does W-Net report on BSDS500?",
+      "fused_rank": 4,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "1711.08506v1_c0026",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 333,
+          "ce_score": 0.624,
+          "head": "loss, we get a more consistent hidden representation shown in (d), although the reconstruction is not as good "
+        },
+        {
+          "chunk_id": "1711.08506v1_c0027",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 292,
+          "ce_score": 0.614,
+          "head": "4328 Table 1 and Table 2 summarize the performance of the proposed method noted as W-Net on BSDS300 and BSDS50"
+        },
+        {
+          "chunk_id": "1711.08506v1_d002",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "table",
+          "source": "docling",
+          "tokens": 416,
+          "ce_score": 0.995,
+          "head": "Table 2. Results on BSDS500. The values are reproduced from the tables in [30] and [11]. | Method | SC - ODS |"
+        },
+        {
+          "chunk_id": "1711.08506v1_d001",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "table",
+          "source": "docling",
+          "tokens": 463,
+          "ce_score": 0.048,
+          "head": "Table 1. Results on BSDS300. The values are reproduced from the tables in [30]. | Method | SC - ODS | SC - OIS"
+        },
+        {
+          "chunk_id": "1711.08506v1_c0030",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 390,
+          "ce_score": 0.878,
+          "head": "| Method | SC | | PRI | | VI | | |---|---|---|---|---|---|---| | | ODS | OIS | ODS | OIS | ODS | OIS | | NCuts"
+        },
+        {
+          "chunk_id": "1711.08506v1_c0029",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 440,
+          "ce_score": 0.87,
+          "head": "| Method | SC | | PRI | | VI | | |---|---|---|---|---|---|---| | | ODS | OIS | ODS | OIS | ODS | OIS | | Quad "
+        }
+      ]
+    },
+    {
+      "id": "G60",
+      "category": "numeric_table",
+      "question": "How many images and classes does the SIRI-WHU dataset have in the domain-adaptation study?",
+      "fused_rank": 3,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "2304.09874v1_c0005",
+          "doc_id": "2304.09874v1",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 314,
+          "ce_score": 0.999,
+          "head": "A. SIRI-WHU Dataset The SIRI-WHU dataset2 for classification has 2400 pho- tos sorted into 12 classifications."
+        },
+        {
+          "chunk_id": "2304.09874v1_c0004",
+          "doc_id": "2304.09874v1",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 381,
+          "ce_score": 0.978,
+          "head": "dataset and evaluated on the other target dataset, increasing the model’s reliability, re-usability, and resul"
+        },
+        {
+          "chunk_id": "2304.09874v1_c0007",
+          "doc_id": "2304.09874v1",
+          "page": 2,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 65,
+          "ce_score": 0.957,
+          "head": "| Dataset | Total Images | No. of Classes | |---|---|---| | SIRI-WHU | 2400 | 12 | | UC Merced Land<br>Use Dat"
+        },
+        {
+          "chunk_id": "2304.09874v1_d000",
+          "doc_id": "2304.09874v1",
+          "page": 2,
+          "type": "table",
+          "source": "docling",
+          "tokens": 68,
+          "ce_score": 0.616,
+          "head": "TABLE I: Dataset description | Dataset | Total Images | No. of Classes | |---|---|---| | SIRI-WHU | 2400 | 12 "
+        },
+        {
+          "chunk_id": "2304.09874v1_c0006",
+          "doc_id": "2304.09874v1",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 243,
+          "ce_score": 0.003,
+          "head": "C. MLRSNet MLRSNet4 offers several satellite-based perspectives of the world. It comprises optical satellite i"
+        }
+      ]
+    },
+    {
+      "id": "G61",
+      "category": "numeric_table",
+      "question": "What batch size and learning rate are listed for the pretext task in the domain-adaptation study?",
+      "fused_rank": 1,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "2304.09874v1_d001",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 73,
+          "ce_score": 0.982,
+          "head": "TABLE III: Hyperparameters for pretext task | Hyperparameters | Value | |---|---| | Batch size | 256 | | Optim"
+        },
+        {
+          "chunk_id": "2304.09874v1_c0014",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 386,
+          "ce_score": 0.85,
+          "head": "A. Domain Adaptation For domain adaptation, three different datasets have been used to evaluate the results an"
+        },
+        {
+          "chunk_id": "2304.09874v1_d003",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 164,
+          "ce_score": 0.021,
+          "head": "TABLE IV: Results for Domain Adaptation on multiclassification | Dataset used - Pretext | Dataset used - Downs"
+        },
+        {
+          "chunk_id": "2304.09874v1_d002",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 496,
+          "ce_score": 0.028,
+          "head": "TABLE IV: Results for Domain Adaptation on multiclassification | Dataset used - Pretext | Dataset used - Downs"
+        }
+      ]
+    },
+    {
+      "id": "G62",
+      "category": "numeric_table",
+      "question": "What top-5 test error does the table report for ResNet on ILSVRC 2015?",
+      "fused_rank": 1,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "1512.03385v1_d002",
+          "doc_id": "1512.03385v1",
+          "page": 6,
+          "type": "table",
+          "source": "docling",
+          "tokens": 226,
+          "ce_score": 0.884,
+          "head": "Table 4. Error rates (%) of single-model results on the ImageNet validation set (except † reported on the test"
+        },
+        {
+          "chunk_id": "1512.03385v1_c0032",
+          "doc_id": "1512.03385v1",
+          "page": 6,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 31,
+          "ce_score": 0.417,
+          "head": "Table 5. Error rates (%) of ensembles. The top-5 error is on the test set of ImageNet and reported by the test"
+        },
+        {
+          "chunk_id": "1512.03385v1_c0025",
+          "doc_id": "1512.03385v1",
+          "page": 6,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 310,
+          "ce_score": 0.998,
+          "head": "model top-1 err. top-5 err. VGG-16 [41] 28.07 9.33 GoogLeNet [44] - 9.15 PReLU-net [13] 24.27 7.38 plain-34 28"
+        },
+        {
+          "chunk_id": "1512.03385v1_c0029",
+          "doc_id": "1512.03385v1",
+          "page": 6,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 125,
+          "ce_score": 0.927,
+          "head": "| method | top-5 err. (test) | |---|---| | VGG [41] (ILSVRC’14)<br>GoogLeNet [44] (ILSVRC’14) | 7.32<br>6.66 |"
+        },
+        {
+          "chunk_id": "1512.03385v1_d001",
+          "doc_id": "1512.03385v1",
+          "page": 6,
+          "type": "table",
+          "source": "docling",
+          "tokens": 225,
+          "ce_score": 0.839,
+          "head": "Table 3. Error rates (%, 10-crop testing) on ImageNet validation. VGG-16 is based on our test. ResNet-50/101/1"
+        },
+        {
+          "chunk_id": "1512.03385v1_c0031",
+          "doc_id": "1512.03385v1",
+          "page": 6,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 29,
+          "ce_score": 0.0,
+          "head": "Table 4. Error rates (%) of single-model results on the ImageNet validation set (except † reported on the test"
+        },
+        {
+          "chunk_id": "1512.03385v1_c0030",
+          "doc_id": "1512.03385v1",
+          "page": 6,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 48,
+          "ce_score": 0.071,
+          "head": "Table 3. Error rates (%, 10-crop testing) on ImageNet validation. VGG-16 is based on our test. ResNet-50/101/1"
+        }
+      ]
+    },
+    {
+      "id": "G63",
+      "category": "numeric_table",
+      "question": "Which DINO configuration reaches 85.5 mAP in the nearest-neighbour retrieval table?",
+      "fused_rank": 1,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "2104.14294v2_c0024",
+          "doc_id": "2104.14294v2",
+          "page": 6,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 352,
+          "ce_score": 0.98,
+          "head": "Comparing across architectures. On the bottom panel of Table 2, we compare the best performance obtained acros"
+        },
+        {
+          "chunk_id": "2104.14294v2_c0025",
+          "doc_id": "2104.14294v2",
+          "page": 6,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 277,
+          "ce_score": 0.402,
+          "head": "4.2.1 Nearest neighbor retrieval with DINO ViT The results on ImageNet classification have exposed the potenti"
+        },
+        {
+          "chunk_id": "2104.14294v2_c0029",
+          "doc_id": "2104.14294v2",
+          "page": 6,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 88,
+          "ce_score": 0.023,
+          "head": "Table 3: Image retrieval. We compare the performance in retrieval of off-the-shelf features pretrained with su"
+        },
+        {
+          "chunk_id": "2104.14294v2_c0027",
+          "doc_id": "2104.14294v2",
+          "page": 6,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 61,
+          "ce_score": 0.671,
+          "head": "| DINO | ViT-B/16 | 1536 | 2242 | 81.7 | |---|---|---|---|---| | DINO | ViT-B/8 | 1536 | 3202 | 85.5 |"
+        },
+        {
+          "chunk_id": "2104.14294v2_d003",
+          "doc_id": "2104.14294v2",
+          "page": 6,
+          "type": "table",
+          "source": "docling",
+          "tokens": 195,
+          "ce_score": 0.185,
+          "head": "Table 4: Copy detection. We report the mAP performance in copy detection on Copydays \"strong\" subset [21]. For"
+        },
+        {
+          "chunk_id": "2104.14294v2_c0028",
+          "doc_id": "2104.14294v2",
+          "page": 6,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 116,
+          "ce_score": 0.003,
+          "head": "| DINO | ResNet-50 | ImNet | 35.4 | 11.1 | 55.9 | 27.5 | |---|---|---|---|---|---|---| | DINO | ViT-S/16 | ImN"
+        },
+        {
+          "chunk_id": "2104.14294v2_c0023",
+          "doc_id": "2104.14294v2",
+          "page": 6,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 249,
+          "ce_score": 0.002,
+          "head": "ROx RPar Pretrain Arch. Pretrain M H M H Sup. [57] RN101+R-MAC ImNet 49.8 18.5 74.0 52.1 throughput (1237/sec "
+        }
+      ]
+    },
+    {
+      "id": "G101",
+      "category": "numeric_table",
+      "question": "Among the ILSVRC'14 entries in the ResNet paper's ImageNet top-5 test error table, which method has the lower error, and what is it?",
+      "fused_rank": 1,
+      "raw_rank": 2,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "1512.03385v1_d002",
+          "doc_id": "1512.03385v1",
+          "page": 6,
+          "type": "table",
+          "source": "docling",
+          "tokens": 226,
+          "ce_score": 0.86,
+          "head": "Table 4. Error rates (%) of single-model results on the ImageNet validation set (except † reported on the test"
+        },
+        {
+          "chunk_id": "1512.03385v1_c0029",
+          "doc_id": "1512.03385v1",
+          "page": 6,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 125,
+          "ce_score": 0.804,
+          "head": "| method | top-5 err. (test) | |---|---| | VGG [41] (ILSVRC’14)<br>GoogLeNet [44] (ILSVRC’14) | 7.32<br>6.66 |"
+        },
+        {
+          "chunk_id": "1512.03385v1_c0025",
+          "doc_id": "1512.03385v1",
+          "page": 6,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 310,
+          "ce_score": 0.974,
+          "head": "model top-1 err. top-5 err. VGG-16 [41] 28.07 9.33 GoogLeNet [44] - 9.15 PReLU-net [13] 24.27 7.38 plain-34 28"
+        },
+        {
+          "chunk_id": "1512.03385v1_c0032",
+          "doc_id": "1512.03385v1",
+          "page": 6,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 31,
+          "ce_score": 0.788,
+          "head": "Table 5. Error rates (%) of ensembles. The top-5 error is on the test set of ImageNet and reported by the test"
+        },
+        {
+          "chunk_id": "1512.03385v1_d001",
+          "doc_id": "1512.03385v1",
+          "page": 6,
+          "type": "table",
+          "source": "docling",
+          "tokens": 225,
+          "ce_score": 0.555,
+          "head": "Table 3. Error rates (%, 10-crop testing) on ImageNet validation. VGG-16 is based on our test. ResNet-50/101/1"
+        },
+        {
+          "chunk_id": "1512.03385v1_c0030",
+          "doc_id": "1512.03385v1",
+          "page": 6,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 48,
+          "ce_score": 0.311,
+          "head": "Table 3. Error rates (%, 10-crop testing) on ImageNet validation. VGG-16 is based on our test. ResNet-50/101/1"
+        }
+      ]
+    },
+    {
+      "id": "G102",
+      "category": "numeric_table",
+      "question": "On BSDS300, what VI score at the optimal dataset scale (ODS) does W-Net+ucm report?",
+      "fused_rank": 4,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "1711.08506v1_c0027",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 292,
+          "ce_score": 0.527,
+          "head": "4328 Table 1 and Table 2 summarize the performance of the proposed method noted as W-Net on BSDS300 and BSDS50"
+        },
+        {
+          "chunk_id": "1711.08506v1_c0026",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 333,
+          "ce_score": 0.899,
+          "head": "loss, we get a more consistent hidden representation shown in (d), although the reconstruction is not as good "
+        },
+        {
+          "chunk_id": "1711.08506v1_d001",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "table",
+          "source": "docling",
+          "tokens": 463,
+          "ce_score": 0.993,
+          "head": "Table 1. Results on BSDS300. The values are reproduced from the tables in [30]. | Method | SC - ODS | SC - OIS"
+        },
+        {
+          "chunk_id": "1711.08506v1_d002",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "table",
+          "source": "docling",
+          "tokens": 416,
+          "ce_score": 0.098,
+          "head": "Table 2. Results on BSDS500. The values are reproduced from the tables in [30] and [11]. | Method | SC - ODS |"
+        },
+        {
+          "chunk_id": "1711.08506v1_c0030",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 390,
+          "ce_score": 0.769,
+          "head": "| Method | SC | | PRI | | VI | | |---|---|---|---|---|---|---| | | ODS | OIS | ODS | OIS | ODS | OIS | | NCuts"
+        },
+        {
+          "chunk_id": "1711.08506v1_c0029",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 440,
+          "ce_score": 0.867,
+          "head": "| Method | SC | | PRI | | VI | | |---|---|---|---|---|---|---| | | ODS | OIS | ODS | OIS | ODS | OIS | | Quad "
+        }
+      ]
+    },
+    {
+      "id": "G103",
+      "category": "numeric_table",
+      "question": "On BSDS500, which non-human methods share the best segmentation covering (SC) ODS score in W-Net's comparison, and what is it?",
+      "fused_rank": 3,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "1711.08506v1_c0026",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 333,
+          "ce_score": 0.566,
+          "head": "loss, we get a more consistent hidden representation shown in (d), although the reconstruction is not as good "
+        },
+        {
+          "chunk_id": "1711.08506v1_d002",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "table",
+          "source": "docling",
+          "tokens": 416,
+          "ce_score": 0.887,
+          "head": "Table 2. Results on BSDS500. The values are reproduced from the tables in [30] and [11]. | Method | SC - ODS |"
+        },
+        {
+          "chunk_id": "1711.08506v1_d001",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "table",
+          "source": "docling",
+          "tokens": 463,
+          "ce_score": 0.032,
+          "head": "Table 1. Results on BSDS300. The values are reproduced from the tables in [30]. | Method | SC - ODS | SC - OIS"
+        },
+        {
+          "chunk_id": "1711.08506v1_c0030",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 390,
+          "ce_score": 0.649,
+          "head": "| Method | SC | | PRI | | VI | | |---|---|---|---|---|---|---| | | ODS | OIS | ODS | OIS | ODS | OIS | | NCuts"
+        },
+        {
+          "chunk_id": "1711.08506v1_c0029",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 440,
+          "ce_score": 0.756,
+          "head": "| Method | SC | | PRI | | VI | | |---|---|---|---|---|---|---| | | ODS | OIS | ODS | OIS | ODS | OIS | | Quad "
+        },
+        {
+          "chunk_id": "1711.08506v1_c0027",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 292,
+          "ce_score": 0.11,
+          "head": "4328 Table 1 and Table 2 summarize the performance of the proposed method noted as W-Net on BSDS300 and BSDS50"
+        }
+      ]
+    },
+    {
+      "id": "G104",
+      "category": "numeric_table",
+      "question": "On BSDS300, does W-Net (without UCM) beat Mean Shift on PRI at the optimal dataset scale?",
+      "fused_rank": 2,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "1711.08506v1_c0026",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 333,
+          "ce_score": 0.811,
+          "head": "loss, we get a more consistent hidden representation shown in (d), although the reconstruction is not as good "
+        },
+        {
+          "chunk_id": "1711.08506v1_c0027",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 292,
+          "ce_score": 0.08,
+          "head": "4328 Table 1 and Table 2 summarize the performance of the proposed method noted as W-Net on BSDS300 and BSDS50"
+        },
+        {
+          "chunk_id": "1711.08506v1_d001",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "table",
+          "source": "docling",
+          "tokens": 463,
+          "ce_score": 0.985,
+          "head": "Table 1. Results on BSDS300. The values are reproduced from the tables in [30]. | Method | SC - ODS | SC - OIS"
+        },
+        {
+          "chunk_id": "1711.08506v1_d002",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "table",
+          "source": "docling",
+          "tokens": 416,
+          "ce_score": 0.264,
+          "head": "Table 2. Results on BSDS500. The values are reproduced from the tables in [30] and [11]. | Method | SC - ODS |"
+        },
+        {
+          "chunk_id": "1711.08506v1_c0030",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 390,
+          "ce_score": 0.911,
+          "head": "| Method | SC | | PRI | | VI | | |---|---|---|---|---|---|---| | | ODS | OIS | ODS | OIS | ODS | OIS | | NCuts"
+        },
+        {
+          "chunk_id": "1711.08506v1_c0029",
+          "doc_id": "1711.08506v1",
+          "page": 8,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 440,
+          "ce_score": 0.944,
+          "head": "| Method | SC | | PRI | | VI | | |---|---|---|---|---|---|---| | | ODS | OIS | ODS | OIS | ODS | OIS | | Quad "
+        }
+      ]
+    },
+    {
+      "id": "G105",
+      "category": "numeric_table",
+      "question": "In the domain-adaptation study's dataset table, which dataset has the most classes, and how many images does it contain?",
+      "fused_rank": 2,
+      "raw_rank": 4,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "2304.09874v1_c0004",
+          "doc_id": "2304.09874v1",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 381,
+          "ce_score": 0.865,
+          "head": "dataset and evaluated on the other target dataset, increasing the model’s reliability, re-usability, and resul"
+        },
+        {
+          "chunk_id": "2304.09874v1_d000",
+          "doc_id": "2304.09874v1",
+          "page": 2,
+          "type": "table",
+          "source": "docling",
+          "tokens": 68,
+          "ce_score": 0.344,
+          "head": "TABLE I: Dataset description | Dataset | Total Images | No. of Classes | |---|---|---| | SIRI-WHU | 2400 | 12 "
+        }
+      ]
+    },
+    {
+      "id": "G106",
+      "category": "numeric_table",
+      "question": "In the domain-adaptation study, what accuracy is reported when SIRI-WHU is both the pretext and the downstream dataset and only 10% of the downstream data is used?",
+      "fused_rank": 1,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "2304.09874v1_d003",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 164,
+          "ce_score": 0.985,
+          "head": "TABLE IV: Results for Domain Adaptation on multiclassification | Dataset used - Pretext | Dataset used - Downs"
+        },
+        {
+          "chunk_id": "2304.09874v1_d002",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 496,
+          "ce_score": 0.996,
+          "head": "TABLE IV: Results for Domain Adaptation on multiclassification | Dataset used - Pretext | Dataset used - Downs"
+        },
+        {
+          "chunk_id": "2304.09874v1_d004",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 339,
+          "ce_score": 0.967,
+          "head": "TABLE V: Results for Multiclassification using contrastive learning | Dataset used - Pretext | Dataset used - "
+        },
+        {
+          "chunk_id": "2304.09874v1_c0014",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 386,
+          "ce_score": 0.987,
+          "head": "A. Domain Adaptation For domain adaptation, three different datasets have been used to evaluate the results an"
+        },
+        {
+          "chunk_id": "2304.09874v1_d006",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 115,
+          "ce_score": 0.666,
+          "head": "TABLE VII: Comparative results for multi-class classification 12 class SIRI-WHU. (Top 2 results are shown) | A"
+        },
+        {
+          "chunk_id": "2304.09874v1_c0016",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 285,
+          "ce_score": 0.985,
+          "head": "| Dataset used | | | Accuracy | Precision | Recall | F1-Score | |---|---|---|---|---|---|---| | Pretext | Down"
+        },
+        {
+          "chunk_id": "2304.09874v1_c0018",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 505,
+          "ce_score": 0.993,
+          "head": "| Dataset used | | | Accuracy | Precision | Recall | F1-Score | |---|---|---|---|---|---|---| | Pretext | Down"
+        },
+        {
+          "chunk_id": "2304.09874v1_c0020",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 88,
+          "ce_score": 0.108,
+          "head": "| Author | Method | Accuracy | |---|---|---| | [27] | AlexNet SPP SS | 95.07 | | [28] | MCNN | 93.75 | | [29] "
+        }
+      ]
+    },
+    {
+      "id": "G107",
+      "category": "numeric_table",
+      "question": "With MLRSNet as the pretext dataset and 100% of the downstream data, which downstream dataset reaches higher accuracy in the domain-adaptation results: UC Merced or SIRI-WHU?",
+      "fused_rank": 1,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "2304.09874v1_d003",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 164,
+          "ce_score": 0.984,
+          "head": "TABLE IV: Results for Domain Adaptation on multiclassification | Dataset used - Pretext | Dataset used - Downs"
+        },
+        {
+          "chunk_id": "2304.09874v1_d002",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 496,
+          "ce_score": 0.995,
+          "head": "TABLE IV: Results for Domain Adaptation on multiclassification | Dataset used - Pretext | Dataset used - Downs"
+        },
+        {
+          "chunk_id": "2304.09874v1_d004",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 339,
+          "ce_score": 0.989,
+          "head": "TABLE V: Results for Multiclassification using contrastive learning | Dataset used - Pretext | Dataset used - "
+        },
+        {
+          "chunk_id": "2304.09874v1_c0016",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 285,
+          "ce_score": 0.991,
+          "head": "| Dataset used | | | Accuracy | Precision | Recall | F1-Score | |---|---|---|---|---|---|---| | Pretext | Down"
+        },
+        {
+          "chunk_id": "2304.09874v1_c0014",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 386,
+          "ce_score": 1.0,
+          "head": "A. Domain Adaptation For domain adaptation, three different datasets have been used to evaluate the results an"
+        },
+        {
+          "chunk_id": "2304.09874v1_d006",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 115,
+          "ce_score": 0.217,
+          "head": "TABLE VII: Comparative results for multi-class classification 12 class SIRI-WHU. (Top 2 results are shown) | A"
+        },
+        {
+          "chunk_id": "2304.09874v1_c0018",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 505,
+          "ce_score": 0.996,
+          "head": "| Dataset used | | | Accuracy | Precision | Recall | F1-Score | |---|---|---|---|---|---|---| | Pretext | Down"
+        },
+        {
+          "chunk_id": "2304.09874v1_c0026",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 25,
+          "ce_score": 0.018,
+          "head": "TABLE VII: Comparative results for multi-class classification 12 class SIRI-WHU. (Top 2 results are shown)"
+        }
+      ]
+    },
+    {
+      "id": "G108",
+      "category": "numeric_table",
+      "question": "In the domain-adaptation study's comparison for 21-class UC Merced, which previously published method reports the highest accuracy, and does the paper's own result exceed it?",
+      "fused_rank": 1,
+      "raw_rank": 2,
+      "served_rank": 2,
+      "right_chunks": [
+        {
+          "chunk_id": "2304.09874v1_d002",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 496,
+          "ce_score": 0.154,
+          "head": "TABLE IV: Results for Domain Adaptation on multiclassification | Dataset used - Pretext | Dataset used - Downs"
+        },
+        {
+          "chunk_id": "2304.09874v1_c0014",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 386,
+          "ce_score": 0.346,
+          "head": "A. Domain Adaptation For domain adaptation, three different datasets have been used to evaluate the results an"
+        },
+        {
+          "chunk_id": "2304.09874v1_d005",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 147,
+          "ce_score": 0.046,
+          "head": "TABLE VI: Comparative results of multi-class classification 21 class UCMD. (Top 2 results are shown) | Author "
+        },
+        {
+          "chunk_id": "2304.09874v1_d004",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 339,
+          "ce_score": 0.005,
+          "head": "TABLE V: Results for Multiclassification using contrastive learning | Dataset used - Pretext | Dataset used - "
+        },
+        {
+          "chunk_id": "2304.09874v1_c0020",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 88,
+          "ce_score": 0.04,
+          "head": "| Author | Method | Accuracy | |---|---|---| | [27] | AlexNet SPP SS | 95.07 | | [28] | MCNN | 93.75 | | [29] "
+        },
+        {
+          "chunk_id": "2304.09874v1_d006",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 115,
+          "ce_score": 0.0,
+          "head": "TABLE VII: Comparative results for multi-class classification 12 class SIRI-WHU. (Top 2 results are shown) | A"
+        },
+        {
+          "chunk_id": "2304.09874v1_d003",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 164,
+          "ce_score": 0.009,
+          "head": "TABLE IV: Results for Domain Adaptation on multiclassification | Dataset used - Pretext | Dataset used - Downs"
+        },
+        {
+          "chunk_id": "2304.09874v1_c0019",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 123,
+          "ce_score": 0.016,
+          "head": "| Author | Method | Accuracy | |---|---|---| | [23] | SVM | 98.8 | | [24] | GIST | 46.9 | | [25] | ResNet 50 |"
+        },
+        {
+          "chunk_id": "2304.09874v1_c0018",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 505,
+          "ce_score": 0.044,
+          "head": "| Dataset used | | | Accuracy | Precision | Recall | F1-Score | |---|---|---|---|---|---|---| | Pretext | Down"
+        }
+      ]
+    },
+    {
+      "id": "G109",
+      "category": "numeric_table",
+      "question": "For 12-class SIRI-WHU, does the domain-adaptation study's self-supervised same-dataset result beat every compared method?",
+      "fused_rank": 1,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "2304.09874v1_d006",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 115,
+          "ce_score": 0.923,
+          "head": "TABLE VII: Comparative results for multi-class classification 12 class SIRI-WHU. (Top 2 results are shown) | A"
+        },
+        {
+          "chunk_id": "2304.09874v1_d003",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 164,
+          "ce_score": 0.055,
+          "head": "TABLE IV: Results for Domain Adaptation on multiclassification | Dataset used - Pretext | Dataset used - Downs"
+        },
+        {
+          "chunk_id": "2304.09874v1_c0014",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 386,
+          "ce_score": 0.977,
+          "head": "A. Domain Adaptation For domain adaptation, three different datasets have been used to evaluate the results an"
+        },
+        {
+          "chunk_id": "2304.09874v1_c0026",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 25,
+          "ce_score": 0.076,
+          "head": "TABLE VII: Comparative results for multi-class classification 12 class SIRI-WHU. (Top 2 results are shown)"
+        },
+        {
+          "chunk_id": "2304.09874v1_d002",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 496,
+          "ce_score": 0.135,
+          "head": "TABLE IV: Results for Domain Adaptation on multiclassification | Dataset used - Pretext | Dataset used - Downs"
+        },
+        {
+          "chunk_id": "2304.09874v1_c0020",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 88,
+          "ce_score": 0.26,
+          "head": "| Author | Method | Accuracy | |---|---|---| | [27] | AlexNet SPP SS | 95.07 | | [28] | MCNN | 93.75 | | [29] "
+        },
+        {
+          "chunk_id": "2304.09874v1_c0019",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 123,
+          "ce_score": 0.06,
+          "head": "| Author | Method | Accuracy | |---|---|---| | [23] | SVM | 98.8 | | [24] | GIST | 46.9 | | [25] | ResNet 50 |"
+        },
+        {
+          "chunk_id": "2304.09874v1_d005",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 147,
+          "ce_score": 0.024,
+          "head": "TABLE VI: Comparative results of multi-class classification 21 class UCMD. (Top 2 results are shown) | Author "
+        }
+      ]
+    },
+    {
+      "id": "G110",
+      "category": "numeric_table",
+      "question": "For UC Merced with 100% of the data, how much higher is the self-supervised same-dataset accuracy than ResNet50 linear evaluation with ImageNet weights in the domain-adaptation study?",
+      "fused_rank": 2,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "2304.09874v1_c0028",
+          "doc_id": "2304.09874v1",
+          "page": 5,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 95,
+          "ce_score": 0.409,
+          "head": "| Author | Method | Accuracy | |---|---|---| | [30] | DenseNet201-SR-Net | 87.87 | | [30] | ResNet101-SR-Net |"
+        },
+        {
+          "chunk_id": "2304.09874v1_c0014",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 386,
+          "ce_score": 0.993,
+          "head": "A. Domain Adaptation For domain adaptation, three different datasets have been used to evaluate the results an"
+        },
+        {
+          "chunk_id": "2304.09874v1_d002",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 496,
+          "ce_score": 0.464,
+          "head": "TABLE IV: Results for Domain Adaptation on multiclassification | Dataset used - Pretext | Dataset used - Downs"
+        },
+        {
+          "chunk_id": "2304.09874v1_d004",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 339,
+          "ce_score": 0.096,
+          "head": "TABLE V: Results for Multiclassification using contrastive learning | Dataset used - Pretext | Dataset used - "
+        },
+        {
+          "chunk_id": "2304.09874v1_c0020",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 88,
+          "ce_score": 0.369,
+          "head": "| Author | Method | Accuracy | |---|---|---| | [27] | AlexNet SPP SS | 95.07 | | [28] | MCNN | 93.75 | | [29] "
+        },
+        {
+          "chunk_id": "2304.09874v1_c0019",
+          "doc_id": "2304.09874v1",
+          "page": 4,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 123,
+          "ce_score": 0.469,
+          "head": "| Author | Method | Accuracy | |---|---|---| | [23] | SVM | 98.8 | | [24] | GIST | 46.9 | | [25] | ResNet 50 |"
+        },
+        {
+          "chunk_id": "2304.09874v1_c0027",
+          "doc_id": "2304.09874v1",
+          "page": 5,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 357,
+          "ce_score": 0.827,
+          "head": "Based on the comparisons in Tables VI, VII, VIII the proposed work performs better than the existing works. Ac"
+        }
+      ]
+    },
+    {
+      "id": "G111",
+      "category": "numeric_table",
+      "question": "In SegSort's unsupervised semantic segmentation results on Pascal VOC 2012 validation, what mIoU does unsupervised training on train_aug alone give, compared with the baseline?",
+      "fused_rank": 2,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 12 SegSort_c0033",
+          "doc_id": "Reference 12 SegSort",
+          "page": 7,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 130,
+          "ce_score": 0.996,
+          "head": "Table 3. Quantitative results related to unsupervised semantic seg- mentation on Pascal VOC 2012 validation se"
+        },
+        {
+          "chunk_id": "Reference 12 SegSort_d002",
+          "doc_id": "Reference 12 SegSort",
+          "page": 7,
+          "type": "table",
+          "source": "docling",
+          "tokens": 219,
+          "ce_score": 0.999,
+          "head": "Table 3. Quantitative results related to unsupervised semantic segmentation on Pascal VOC 2012 validation set."
+        }
+      ]
+    },
+    {
+      "id": "G112",
+      "category": "numeric_table",
+      "question": "In the aerial-image ensemble paper's ISPRS test-set confusion matrices, how does adding the fully connected CRF change car accuracy and overall accuracy?",
+      "fused_rank": 1,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs_c0032",
+          "doc_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs",
+          "page": 6,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 80,
+          "ce_score": 0.989,
+          "head": "Table 1: Overall accuracies over the four images of our hold- out set. The fully connected CRF (FCN-FCRF) is o"
+        },
+        {
+          "chunk_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs_d002",
+          "doc_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs",
+          "page": 6,
+          "type": "table",
+          "source": "docling",
+          "tokens": 429,
+          "ce_score": 0.929,
+          "head": "Table 2: Confusion matrices and overall accuracies for the test set of the ISPRS benchmark (all numbers in %)."
+        },
+        {
+          "chunk_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs_d001",
+          "doc_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs",
+          "page": 6,
+          "type": "table",
+          "source": "docling",
+          "tokens": 237,
+          "ce_score": 0.989,
+          "head": "Table 1: Overall accuracies over the four images of our holdout set. The fully connected CRF (FCN-FCRF) is onl"
+        },
+        {
+          "chunk_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs_c0033",
+          "doc_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs",
+          "page": 6,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 28,
+          "ce_score": 0.262,
+          "head": "Table 2: Confusion matrices and overall accuracies for the test set of the ISPRS benchmark (all numbers in %)."
+        },
+        {
+          "chunk_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs_d000",
+          "doc_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs",
+          "page": 6,
+          "type": "table",
+          "source": "docling",
+          "tokens": 502,
+          "ce_score": 0.991,
+          "head": "Table 1: Overall accuracies over the four images of our holdout set. The fully connected CRF (FCN-FCRF) is onl"
+        },
+        {
+          "chunk_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs_c0029",
+          "doc_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs",
+          "page": 6,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 395,
+          "ce_score": 0.685,
+          "head": "Fig. 4 visually compares the output scores of all three models for four classes (red: high score, blue: low sc"
+        },
+        {
+          "chunk_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs_c0028",
+          "doc_id": "Reference 4 Semantic Segmentation of Aerial Images with an ensemble of CNNs",
+          "page": 6,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 399,
+          "ce_score": 0.987,
+          "head": "FCN-ImageNet+FCN-Pascal+FCN-Places tile 5 tile 7 tile 23 tile 30 Mean FCN 86.6 87.2 83.7 85.5 85.7 FCN-ImageNe"
+        }
+      ]
+    },
+    {
+      "id": "G113",
+      "category": "numeric_table",
+      "question": "What validation NLL does VQ-VAE-2 report for its top prior?",
+      "fused_rank": 1,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "1906.00446v1_c0030",
+          "doc_id": "1906.00446v1",
+          "page": 10,
+          "type": "table",
+          "source": "pymupdf",
+          "tokens": 70,
+          "ce_score": 0.763,
+          "head": "| | Train NLL Validation NLL Train MSE Validation MSE | |---|---| | Top prior<br>Bottom prior | 3.40 3.41 - -<"
+        },
+        {
+          "chunk_id": "1906.00446v1_d000",
+          "doc_id": "1906.00446v1",
+          "page": 10,
+          "type": "table",
+          "source": "docling",
+          "tokens": 91,
+          "ce_score": 0.456,
+          "head": "| | Train NLL | Validation NLL | Train MSE | Validation MSE | |---|---|---|---|---| | Top prior | 3.40 | 3.41 "
+        },
+        {
+          "chunk_id": "1906.00446v1_c0027",
+          "doc_id": "1906.00446v1",
+          "page": 10,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 387,
+          "ce_score": 0.944,
+          "head": "5.2 Quantitative Evaluation In this section, we report the results of our quantitative evaluations based on se"
+        },
+        {
+          "chunk_id": "1906.00446v1_c0029",
+          "doc_id": "1906.00446v1",
+          "page": 10,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 78,
+          "ce_score": 0.005,
+          "head": "Top-1 Accuracy Top-5 Accuracy BigGAN deep 42.65 65.92 VQ-VAE 54.83 77.59 VQ-VAE after reconstructing 58.74 80."
+        },
+        {
+          "chunk_id": "1906.00446v1_d001",
+          "doc_id": "1906.00446v1",
+          "page": 10,
+          "type": "table",
+          "source": "docling",
+          "tokens": 110,
+          "ce_score": 0.001,
+          "head": "Table 2: Classification Accuracy Score (CAS) [25] for the real dataset, BigGAN-deep and our model. | | Top-1 A"
+        }
+      ]
+    },
+    {
+      "id": "G114",
+      "category": "numeric_table",
+      "question": "How many vehicles are annotated in the S split of the satellite vehicle-detection dataset?",
+      "fused_rank": 2,
+      "raw_rank": 5,
+      "served_rank": 5,
+      "right_chunks": [
+        {
+          "chunk_id": "2210.11815v1_c0025",
+          "doc_id": "2210.11815v1",
+          "page": 7,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 278,
+          "ce_score": 0.022,
+          "head": "TABLE III RESULTS OF EACH METHOD ON EACH DATASET FOR VEHICLE DETECTION (%). THE VALUES ARE ’MEAN (SD)’ ACROSS "
+        }
+      ]
+    },
+    {
+      "id": "G115",
+      "category": "numeric_table_text",
+      "question": "What clustering accuracy does Deep Embedded Clustering report on MNIST?",
+      "fused_rank": 13,
+      "raw_rank": 4,
+      "served_rank": 4,
+      "right_chunks": [
+        {
+          "chunk_id": "1511.06335v2_c0020",
+          "doc_id": "1511.06335v2",
+          "page": 5,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 128,
+          "ce_score": 0.754,
+          "head": "Table 2. Comparison of clustering accuracy (Eq. 10) on four datasets. Method MNIST STL-HOG REUTERS-10k REUTERS"
+        }
+      ]
+    },
+    {
+      "id": "G116",
+      "category": "numeric_table_text",
+      "question": "On REUTERS-10k, how much does backpropagation fine-tuning improve DEC's clustering accuracy?",
+      "fused_rank": 1,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "1511.06335v2_c0017",
+          "doc_id": "1511.06335v2",
+          "page": 5,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 208,
+          "ce_score": 0.205,
+          "head": "0.75 0.85 0.7 0.8 0.65 0.75 0.6 Accuracy 0.7 0.55 0.65 0.5 0.6 0.45 0.55 0.4 2 4 6 8 0.35 2 4 6 8 0.5 Paramete"
+        },
+        {
+          "chunk_id": "1511.06335v2_d001",
+          "doc_id": "1511.06335v2",
+          "page": 5,
+          "type": "table",
+          "source": "docling",
+          "tokens": 185,
+          "ce_score": 0.823,
+          "head": "Table 2. Comparison of clustering accuracy (Eq. 10) on four datasets. | Method | MNIST | STL-HOG | REUTERS-10k"
+        },
+        {
+          "chunk_id": "1511.06335v2_c0020",
+          "doc_id": "1511.06335v2",
+          "page": 5,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 128,
+          "ce_score": 0.967,
+          "head": "Table 2. Comparison of clustering accuracy (Eq. 10) on four datasets. Method MNIST STL-HOG REUTERS-10k REUTERS"
+        },
+        {
+          "chunk_id": "1511.06335v2_c0016",
+          "doc_id": "1511.06335v2",
+          "page": 5,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 400,
+          "ce_score": 0.995,
+          "head": "DEC DEC w/o backprop Kmeans LDGMI SEC 0.9 0.4 0.85 0.35 0.8 0.75 0.3 Accuracy Accuracy Accuracy 0.7 0.25 0.65 "
+        }
+      ]
+    },
+    {
+      "id": "G117",
+      "category": "numeric_table_text",
+      "question": "How many data points does the full REUTERS dataset used in the DEC experiments contain?",
+      "fused_rank": 5,
+      "raw_rank": 8,
+      "served_rank": null,
+      "right_chunks": [
+        {
+          "chunk_id": "1511.06335v2_c0014",
+          "doc_id": "1511.06335v2",
+          "page": 4,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 84,
+          "ce_score": 0.062,
+          "head": "Table 1. Dataset statistics. Dataset # Points # classes Dimension % of largest class MNIST (LeCun et al., 1998"
+        },
+        {
+          "chunk_id": "1511.06335v2_d000",
+          "doc_id": "1511.06335v2",
+          "page": 4,
+          "type": "table",
+          "source": "docling",
+          "tokens": 135,
+          "ce_score": 0.036,
+          "head": "Table 1. Dataset statistics. | Dataset | # Points | # classes | Dimension | % of largest class | |---|---|---|"
+        },
+        {
+          "chunk_id": "1511.06335v2_c0013",
+          "doc_id": "1511.06335v2",
+          "page": 4,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 264,
+          "ce_score": 0.015,
+          "head": "In order to study the performance and generality of dif- ferent algorithms, we perform experiment on two image"
+        }
+      ],
+      "displaced_by": [
+        {
+          "chunk_id": "1511.06335v2_c0022",
+          "doc_id": "1511.06335v2",
+          "page": 6,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 400,
+          "ce_score": 0.917,
+          "head": "4.4. Experiment results We evaluate the performance of our algorithm both quan- titatively and qualitatively. "
+        },
+        {
+          "chunk_id": "1511.06335v2_c0016",
+          "doc_id": "1511.06335v2",
+          "page": 5,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 400,
+          "ce_score": 0.738,
+          "head": "DEC DEC w/o backprop Kmeans LDGMI SEC 0.9 0.4 0.85 0.35 0.8 0.75 0.3 Accuracy Accuracy Accuracy 0.7 0.25 0.65 "
+        },
+        {
+          "chunk_id": "Reference 15 2023_Segment_Anything_2304.02643v1_c0058",
+          "doc_id": "Reference 15 2023_Segment_Anything_2304.02643v1",
+          "page": 12,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 291,
+          "ce_score": 0.429,
+          "head": "12 5 points mIoU (23 datasets) 1 point (oracle) 70 3 points 65 1 point (oracle) 60 1 point 2 points 91M ViT-B "
+        },
+        {
+          "chunk_id": "1511.06335v2_c0020",
+          "doc_id": "1511.06335v2",
+          "page": 5,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 128,
+          "ce_score": 0.169,
+          "head": "Table 2. Comparison of clustering accuracy (Eq. 10) on four datasets. Method MNIST STL-HOG REUTERS-10k REUTERS"
+        },
+        {
+          "chunk_id": "1511.06335v2_c0025",
+          "doc_id": "1511.06335v2",
+          "page": 7,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 358,
+          "ce_score": 0.117,
+          "head": "(a) Epoch 0 (b) Epoch 3 (c) Epoch 6 (d) Epoch 9 (e) Epoch 12 Method MNIST STL-HOG REUTERS-10k REUTERS AE+k-mea"
+        },
+        {
+          "chunk_id": "Reference 15 2023_Segment_Anything_2304.02643v1_c0119",
+          "doc_id": "Reference 15 2023_Segment_Anything_2304.02643v1",
+          "page": 23,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 394,
+          "ce_score": 0.087,
+          "head": "For instance segmentation experiments, we evaluate cas- cade ViTDet-H [62] and SAM in order to test the hypoth"
+        }
+      ]
+    },
+    {
+      "id": "G118",
+      "category": "numeric_table_text",
+      "question": "What unsupervised accuracy and mIoU does STEGO report on Cityscapes?",
+      "fused_rank": 1,
+      "raw_rank": 3,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "2203.08414v1_d002",
+          "doc_id": "2203.08414v1",
+          "page": 9,
+          "type": "table",
+          "source": "docling",
+          "tokens": 138,
+          "ce_score": 0.998,
+          "head": "Table 3: Results on the Cityscapes Dataset (27 Classes). STEGO improves significantly over all baselines in bo"
+        },
+        {
+          "chunk_id": "2203.08414v1_c0038",
+          "doc_id": "2203.08414v1",
+          "page": 9,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 35,
+          "ce_score": 0.963,
+          "head": "Table 3: Results on the Cityscapes Dataset (27 Classes). STEGO improves significantly over all baselines in bo"
+        },
+        {
+          "chunk_id": "2203.08414v1_c0034",
+          "doc_id": "2203.08414v1",
+          "page": 9,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 288,
+          "ce_score": 0.943,
+          "head": "detail and fidelity. We note that prior works did not publish pretrained models or linear probe results on Cit"
+        },
+        {
+          "chunk_id": "2203.08414v1_c0035",
+          "doc_id": "2203.08414v1",
+          "page": 9,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 232,
+          "ce_score": 0.926,
+          "head": "To understand the impact of STEGO’s architectural components we perform an ablation analysis on the CocoStuff "
+        },
+        {
+          "chunk_id": "2203.08414v1_c0036",
+          "doc_id": "2203.08414v1",
+          "page": 9,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 219,
+          "ce_score": 0.996,
+          "head": "We have found that modern self-supervised visual backbones can be refined to yield state of the art unsupervis"
+        },
+        {
+          "chunk_id": "2203.08414v1_c0033",
+          "doc_id": "2203.08414v1",
+          "page": 9,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 272,
+          "ce_score": 0.961,
+          "head": "0-Clamp 5-Crop SC CRF Unsup. Linear Probe Acc. mIoU Acc. mIoU MoCoV2 ✓ 48.4 20.8 70.7 26.5 ViT-S 34.2 7.3 54.9"
+        }
+      ]
+    },
+    {
+      "id": "G119",
+      "category": "numeric_table_text",
+      "question": "On the 27-class CocoStuff validation set, what unsupervised accuracy and mIoU does STEGO report?",
+      "fused_rank": 1,
+      "raw_rank": 2,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "2203.08414v1_c0026",
+          "doc_id": "2203.08414v1",
+          "page": 7,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 121,
+          "ce_score": 0.978,
+          "head": "4.1 EVALUATION DETAILS Datasets Following Cho et al. (2021), we evaluate STEGO on the 27 mid-level classes of "
+        },
+        {
+          "chunk_id": "2203.08414v1_c0027",
+          "doc_id": "2203.08414v1",
+          "page": 7,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 335,
+          "ce_score": 1.0,
+          "head": "Table 1: Comparison of unsupervised segmentation architectures on 27 class CocoStuff validation set. STEGO sig"
+        },
+        {
+          "chunk_id": "2203.08414v1_d000",
+          "doc_id": "2203.08414v1",
+          "page": 7,
+          "type": "table",
+          "source": "docling",
+          "tokens": 464,
+          "ce_score": 0.999,
+          "head": "Table 1: Comparison of unsupervised segmentation architectures on 27 class CocoStuff validation set. STEGO sig"
+        }
+      ]
+    },
+    {
+      "id": "G120",
+      "category": "numeric_table_text",
+      "question": "What unsupervised segmentation accuracy does IIC report on the 6-label Potsdam variant, and how does it compare with its Potsdam-3 result?",
+      "fused_rank": 1,
+      "raw_rank": 1,
+      "served_rank": 2,
+      "right_chunks": [
+        {
+          "chunk_id": "1807.06653v4_c0040",
+          "doc_id": "1807.06653v4",
+          "page": 8,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 81,
+          "ce_score": 0.954,
+          "head": "Figure 7: Example segmentation results (un- and semi-supervised). Left: COCO-Stuff-3 (non-stuff pixels in blac"
+        },
+        {
+          "chunk_id": "1807.06653v4_c0037",
+          "doc_id": "1807.06653v4",
+          "page": 8,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 263,
+          "ce_score": 0.644,
+          "head": "Training. The convolutional implementation of IIC (eq. (5)) was used with d = 10. For Potsdam-3 and COCO- Stuf"
+        },
+        {
+          "chunk_id": "1807.06653v4_c0038",
+          "doc_id": "1807.06653v4",
+          "page": 8,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 332,
+          "ce_score": 0.993,
+          "head": "for Potsdam, Potsdam-3; 50M for COCO-Stuff, COCO- Stuff-3) and tested on the full test set to obtain accuracy."
+        },
+        {
+          "chunk_id": "1807.06653v4_c0036",
+          "doc_id": "1807.06653v4",
+          "page": 8,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 256,
+          "ce_score": 0.916,
+          "head": "COCO-Stuff-3 COCO-Stuff Potsdam-3 Potsdam Random CNN 37.3 19.4 38.2 28.3 K-means [44]† 52.2 14.1 45.7 35.3 SIF"
+        }
+      ]
+    },
+    {
+      "id": "G124",
+      "category": "method",
+      "question": "What are the steps of the SLIC superpixel algorithm?",
+      "fused_rank": null,
+      "raw_rank": null,
+      "served_rank": null,
+      "right_chunks": []
+    },
+    {
+      "id": "G125",
+      "category": "method",
+      "question": "What steps does the Felzenszwalb and Huttenlocher graph-based segmentation algorithm follow?",
+      "fused_rank": 2,
+      "raw_rank": 7,
+      "served_rank": null,
+      "right_chunks": [
+        {
+          "chunk_id": "efficient-graph-based-image-segmentation-tyi8hqdokm_c0018",
+          "doc_id": "efficient-graph-based-image-segmentation-tyi8hqdokm",
+          "page": 6,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 325,
+          "ce_score": 0.281,
+          "head": "We now turn to the segmentation algorithm, which is closely related to Kruskal’s algorithm for constructing a "
+        }
+      ],
+      "displaced_by": [
+        {
+          "chunk_id": "efficient-graph-based-image-segmentation-tyi8hqdokm_c0000",
+          "doc_id": "efficient-graph-based-image-segmentation-tyi8hqdokm",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 365,
+          "ce_score": 0.974,
+          "head": "International Journal of Computer Vision 59(2), 167–181, 2004 c⃝2004 Kluwer Academic Publishers. Manufactured "
+        },
+        {
+          "chunk_id": "1711.08506v1_c0004",
+          "doc_id": "1711.08506v1",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 302,
+          "ce_score": 0.96,
+          "head": "2. Related Work We briefly discuss related work on segmentation, convo- lutional networks, and autoencoders. 2"
+        },
+        {
+          "chunk_id": "Reference 18 SLIC_c0034",
+          "doc_id": "Reference 18 SLIC",
+          "page": 14,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 390,
+          "ce_score": 0.86,
+          "head": "1. Ren, X., Malik, J.: Learning a classification model for segmentation. ICCV (2003) 10–17 2. Hoiem, D., Efros"
+        },
+        {
+          "chunk_id": "2007.09990v1_c0011",
+          "doc_id": "2007.09990v1",
+          "page": 3,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 400,
+          "ce_score": 0.836,
+          "head": "Most of the weakly supervised segmentation algorithms [31], [25], [26], [30] generate a training target from t"
+        },
+        {
+          "chunk_id": "1711.08506v1_c0015",
+          "doc_id": "1711.08506v1",
+          "page": 5,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 184,
+          "ce_score": 0.757,
+          "head": "We then build hierarchical segmentation from this weighted boundaries by using the countour2ucm stage de- scri"
+        },
+        {
+          "chunk_id": "efficient-graph-based-image-segmentation-tyi8hqdokm_c0001",
+          "doc_id": "efficient-graph-based-image-segmentation-tyi8hqdokm",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 321,
+          "ce_score": 0.404,
+          "head": "Our goal is to develop computational approaches to image segmentation that are broadly useful, much in the way"
+        }
+      ]
+    },
+    {
+      "id": "G126",
+      "category": "method",
+      "question": "After computing the top eigenvectors, what steps complete the Ng, Jordan and Weiss spectral clustering algorithm?",
+      "fused_rank": 1,
+      "raw_rank": 5,
+      "served_rank": 5,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 6 spectral-clustering-analysis-and-an-algorithm-Paper_c0002",
+          "doc_id": "Reference 6 spectral-clustering-analysis-and-an-algorithm-Paper",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 387,
+          "ce_score": 0.474,
+          "head": "ond eigenvector of a graph's Laplacian is used to define a semi-optimal cut. Here, the eigenvector is seen as "
+        },
+        {
+          "chunk_id": "Reference 6 spectral-clustering-analysis-and-an-algorithm-Paper_c0003",
+          "doc_id": "Reference 6 spectral-clustering-analysis-and-an-algorithm-Paper",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 301,
+          "ce_score": 0.138,
+          "head": "2. Define D to be the diagonal matrix whose (i, i)-element is the sum of A's i-th row, and construct the matri"
+        },
+        {
+          "chunk_id": "Reference 6 spectral-clustering-analysis-and-an-algorithm-Paper_c0004",
+          "doc_id": "Reference 6 spectral-clustering-analysis-and-an-algorithm-Paper",
+          "page": 2,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 210,
+          "ce_score": 0.035,
+          "head": "At first sight, this algorithm seems to make little sense. Since we run K-means in step 5, why not just apply "
+        }
+      ]
+    },
+    {
+      "id": "G127",
+      "category": "method",
+      "question": "What process does DeepCluster repeat during training?",
+      "fused_rank": null,
+      "raw_rank": null,
+      "served_rank": null,
+      "right_chunks": []
+    },
+    {
+      "id": "G128",
+      "category": "unnamed_target",
+      "question": "How can a contrastive learner keep a large and consistent dictionary of negative keys without needing a very large batch?",
+      "fused_rank": 2,
+      "raw_rank": 2,
+      "served_rank": 2,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 8_Momentum_Contrast_for_Unsupervised_Visual_Representation_Learning_CVPR_2020_paper_c0002",
+          "doc_id": "Reference 8_Momentum_Contrast_for_Unsupervised_Visual_Representation_Learning_CVPR_2020_paper",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 306,
+          "ce_score": 0.976,
+          "head": "19729 contrastive loss similarity q k0 k1 k2 ... queue encoder momentum encoder xquery xkey 0 xkey 1 xkey 2 .."
+        },
+        {
+          "chunk_id": "Reference 8_Momentum_Contrast_for_Unsupervised_Visual_Representation_Learning_CVPR_2020_paper_c0003",
+          "doc_id": "Reference 8_Momentum_Contrast_for_Unsupervised_Visual_Representation_Learning_CVPR_2020_paper",
+          "page": 1,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 147,
+          "ce_score": 0.768,
+          "head": "Figure 1. Momentum Contrast (MoCo) trains a visual represen- tation encoder by matching an encoded query q to "
+        },
+        {
+          "chunk_id": "Reference 8_Momentum_Contrast_for_Unsupervised_Visual_Representation_Learning_CVPR_2020_paper_c0001",
+          "doc_id": "Reference 8_Momentum_Contrast_for_Unsupervised_Visual_Representation_Learning_CVPR_2020_paper",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 365,
+          "ce_score": 0.062,
+          "head": "1. Introduction Unsupervised representation learning is highly success- ful in natural language processing, e."
+        },
+        {
+          "chunk_id": "Reference 8_Momentum_Contrast_for_Unsupervised_Visual_Representation_Learning_CVPR_2020_paper_c0000",
+          "doc_id": "Reference 8_Momentum_Contrast_for_Unsupervised_Visual_Representation_Learning_CVPR_2020_paper",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 242,
+          "ce_score": 0.103,
+          "head": "Momentum Contrast for Unsupervised Visual Representation Learning Kaiming He Haoqi Fan Yuxin Wu Saining Xie Ro"
+        }
+      ]
+    },
+    {
+      "id": "G129",
+      "category": "unnamed_target",
+      "question": "Which self-supervised pre-training approach for vision transformers hides random image patches and learns by reconstructing the missing pixels?",
+      "fused_rank": 3,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "2111.06377v3_c0000",
+          "doc_id": "2111.06377v3",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 382,
+          "ce_score": 1.0,
+          "head": "Masked Autoencoders Are Scalable Vision Learners ∗equal technical contribution †project lead Facebook AI Resea"
+        },
+        {
+          "chunk_id": "2111.06377v3_c0003",
+          "doc_id": "2111.06377v3",
+          "page": 1,
+          "type": "caption",
+          "source": "pymupdf",
+          "tokens": 121,
+          "ce_score": 0.861,
+          "head": "Figure 1. Our MAE architecture. During pre-training, a large random subset of image patches (e.g., 75%) is mas"
+        }
+      ]
+    },
+    {
+      "id": "G130",
+      "category": "unnamed_target",
+      "question": "Which method avoids pairwise feature comparisons by predicting the cluster code of one view from the representation of another view?",
+      "fused_rank": 2,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 9 SwAV - Unsupervised learning of Visual features by contrasting cluster assignments_c0000",
+          "doc_id": "Reference 9 SwAV - Unsupervised learning of Visual features by contrasting cluster assignments",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 369,
+          "ce_score": 0.99,
+          "head": "Unsupervised Learning of Visual Features by Contrasting Cluster Assignments Mathilde Caron1,2 Ishan Misra2 Jul"
+        }
+      ]
+    },
+    {
+      "id": "G131",
+      "category": "unnamed_target",
+      "question": "Which approach trains a convnet by repeatedly running k-means on its features and treating the cluster assignments as supervision?",
+      "fused_rank": null,
+      "raw_rank": null,
+      "served_rank": null,
+      "right_chunks": []
+    },
+    {
+      "id": "G132",
+      "category": "unnamed_target",
+      "question": "Which superpixel method clusters pixels using both colour and image-plane position to produce compact, nearly uniform regions?",
+      "fused_rank": 1,
+      "raw_rank": 1,
+      "served_rank": 1,
+      "right_chunks": [
+        {
+          "chunk_id": "Reference 18 SLIC_c0000",
+          "doc_id": "Reference 18 SLIC",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 356,
+          "ce_score": 0.999,
+          "head": "SLIC Superpixels⋆ Radhakrishna Achanta, Appu Shaji, Kevin Smith, Aurelien Lucchi, Pascal Fua, and Sabine S¨uss"
+        },
+        {
+          "chunk_id": "Reference 18 SLIC_c0001",
+          "doc_id": "Reference 18 SLIC",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 233,
+          "ce_score": 0.992,
+          "head": "For superpixels to be useful they must be fast, easy to use, and produce high quality segmentations. Unfortuna"
+        }
+      ]
+    },
+    {
+      "id": "G133",
+      "category": "unnamed_target",
+      "question": "Which self-supervised method learns without negative pairs by training one network to predict another network's representation of a differently augmented view?",
+      "fused_rank": 5,
+      "raw_rank": 2,
+      "served_rank": 2,
+      "right_chunks": [
+        {
+          "chunk_id": "2006.07733v3_c0000",
+          "doc_id": "2006.07733v3",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 392,
+          "ce_score": 0.973,
+          "head": "Bootstrap Your Own Latent A New Approach to Self-Supervised Learning Elena Buchatskaya1 Carl Doersch1 Bernardo"
+        },
+        {
+          "chunk_id": "2006.07733v3_c0002",
+          "doc_id": "2006.07733v3",
+          "page": 1,
+          "type": "body_text",
+          "source": "pymupdf",
+          "tokens": 237,
+          "ce_score": 0.998,
+          "head": "Mohammad Gheshlaghi Azar1 Bilal Piot1 Koray Kavukcuoglu1 Rémi Munos1 Michal Valko1 We introduce Bootstrap Your"
+        }
+      ]
+    }
+  ]
+}
