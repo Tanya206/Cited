@@ -12,10 +12,14 @@ item where reranking pushed the right page out of the top 6, the chunk that took
 It also counts candidate pairs longer than the cross-encoder's input limit (they are truncated).
 
     python -m eval.rerank_diagnosis --dataset eval/golden_v2.json
+    python -m eval.rerank_diagnosis --model BAAI/bge-reranker-base   # head-to-head (same pool)
+
+Latency is the wall time of the served rerank call (20 pairs) per question, on this machine.
 """
 
 import argparse
 import json
+import time
 from collections import Counter
 from datetime import date
 from pathlib import Path
@@ -25,6 +29,7 @@ import chromadb
 from sentence_transformers import SentenceTransformer
 
 from app.core.bm25_index import load_index
+from app.core.reranker import MODEL_NAME as RERANK_MODEL
 from app.core.reranker import Reranker
 from app.core.retrieval import BM25_INDEX_DIR, CHROMA_PATH, COLLECTION_NAME, MODEL_NAME, hybrid_retrieve
 from eval.golden import answerable_items
@@ -62,13 +67,16 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", type=Path, default=Path("eval/golden_v2.json"))
     parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument("--model", default=RERANK_MODEL, help="cross-encoder to test (default: served)")
     args = parser.parse_args()
 
     items = answerable_items(json.loads(args.dataset.read_text(encoding="utf-8")))
     collection = chromadb.PersistentClient(path=CHROMA_PATH).get_collection(name=COLLECTION_NAME)
     embed_model = SentenceTransformer(MODEL_NAME)
     bm25, chunk_map = load_index(BM25_INDEX_DIR)
-    reranker = Reranker()
+    reranker = Reranker(args.model)
+    reranker.rerank("warm up", [{"text": "warm up", "chunk_type": "body_text"}], 1)
+    latencies = []
     ce_tokenizer = reranker.model.tokenizer
     ce_limit = reranker.model.max_seq_length or ce_tokenizer.model_max_length
 
@@ -91,7 +99,9 @@ def main() -> None:
         ]
         score_of = {c["chunk_id"]: s for c, s in zip(pool, scores, strict=True)}
         raw = [c for c, _ in sorted(zip(pool, scores, strict=True), key=lambda pair: pair[1], reverse=True)]
+        started = time.perf_counter()
         served = reranker.rerank(question, pool, TOP)
+        latencies.append(time.perf_counter() - started)
         for c in pool:
             pairs_total += 1
             n_tokens = len(ce_tokenizer(question, c["text"], truncation=False)["input_ids"])
@@ -115,8 +125,18 @@ def main() -> None:
     def within(rank):
         return rank is not None and rank <= TOP
 
+    def mrr(key):
+        return round(sum(1 / r[key] for r in rows if within(r[key])) / len(rows), 4)
+
+    latencies.sort()
     summary = {
+        "model": args.model,
         "n": len(rows),
+        "mrr6_fused": mrr("fused_rank"),
+        "mrr6_raw_cross_encoder": mrr("raw_rank"),
+        "mrr6_served": mrr("served_rank"),
+        "rerank_seconds_p50": round(latencies[len(latencies) // 2], 3),
+        "rerank_seconds_p95": round(latencies[int(0.95 * (len(latencies) - 1))], 3),
         "right_page_in_pool": sum(r["fused_rank"] is not None for r in rows),
         "top6_fused": sum(within(r["fused_rank"]) for r in rows),
         "top6_raw_cross_encoder": sum(within(r["raw_rank"]) for r in rows),
@@ -145,11 +165,13 @@ def main() -> None:
             "pool": POOL,
             "top": TOP,
             "llm_calls": 0,
+            "reranker": args.model,
         },
         "summary": summary,
         "items": rows,
     }
-    out = args.out or Path(f"eval/results/rerank_diagnosis_{args.dataset.stem}_{date.today().isoformat()}.json")
+    slug = "" if args.model == RERANK_MODEL else "_" + args.model.split("/")[-1]
+    out = args.out or Path(f"eval/results/rerank_diagnosis_{args.dataset.stem}{slug}_{date.today().isoformat()}.json")
     out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(summary, indent=2))
     print(f"wrote {out}")
