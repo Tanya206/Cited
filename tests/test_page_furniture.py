@@ -71,3 +71,29 @@ def test_lines_differing_only_in_numbers_count_as_the_same_line():
     # dry run (python -m eval.header_audit) lists every removed line so this can be reviewed.
     pages = [f"IEEE Trans. vol. 39, p. {i}\ntext {w}" for i, w in enumerate(["a", "b", "c", "d"], start=1)]
     assert "ieee trans. vol. #, p. #" in find_running_lines(pages)
+
+
+def test_chunk_document_strips_headers_from_body_chunks_and_logs_them(tmp_path):
+    import json
+
+    from app.core.chunking import chunk_document
+
+    header = "Saha et al.: Unsupervised Single-Scene Segmentation"
+    pages = [{"page_number": 1, "body_text": f"{header}\nAbstract text.", "tables": [], "captions": []}]
+    topics = {2: "clustering", 3: "superpixels", 4: "contrastive loss", 5: "graph cuts"}
+    for n, topic in topics.items():
+        body = f"{header}\nMethod text about {topic}.\n1 Footnote citing a {topic} paper.\n{header}"
+        pages.append({"page_number": n, "body_text": body, "tables": [], "captions": []})
+    path = tmp_path / "doc.json"
+    path.write_text(json.dumps({"doc_id": "doc", "pages": pages}), encoding="utf-8")
+
+    log: list[dict] = []
+    chunks, _ = chunk_document(str(path), log)
+    by_page = {c["page_number"]: c["text"] for c in chunks}
+
+    assert by_page[1].startswith(header)  # title page kept
+    for n, topic in topics.items():
+        assert not by_page[n].startswith(header)  # running header gone
+        assert by_page[n].endswith(header)  # same text at the bottom of the page is kept
+        assert f"1 Footnote citing a {topic} paper." in by_page[n]
+    assert [(r["page_number"], r["line"]) for r in log] == [(n, header) for n in range(2, 6)]
