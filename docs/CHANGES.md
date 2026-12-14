@@ -646,3 +646,28 @@ and keep the README.
 - **Updated:** ADR 004 (CI section, platform-drift limit), `eval/results/ci_gate_red_build_2026-12-11.md`,
   `docs/STATUS.md`.
 - **Still open:** owner approval of the tolerance (1 question, 0.03 MRR, 15% index shape).
+
+## 2026-12-13: S27 ligatures folded at chunk time; index rebuilt (branch `ws/s27-ligatures`)
+
+- **Problem:** 4,324 ligature characters (U+FB00-FB06) in about 1,450 of 3,031 real chunks. The bge
+  tokenizer read `eﬃciently` as `[UNK]` and `classiﬁcation` as `class ##i ##ﬁ ##cation`; BM25 could
+  not match the plain spelling.
+- **Options:** full NFKC (measured over `data/chunks.jsonl`: would also change 1,122 other
+  characters, including `280²` -> `2802` and loose accents in author names) versus a map of the 7
+  ligature characters only. Chose the map (owner, 2026-12-13). Applied in chunking, not
+  extraction, so the extraction JSON stays a faithful copy of the PDF and the rebuild skips
+  extraction.
+- **Change:** `fold_ligatures` in `app/core/text_utils.py`, applied when chunking reads the
+  extraction JSON and the Docling sidecars. 5 tests; plus `tests/test_query_prefix.py` (below).
+- **Rebuild (G3, owner approved):** previous index copied to `data/baseline_pre_s27_2026-12-13/`;
+  chunks -> embeddings -> BM25. 3,003 chunks (was 3,031), 0 ligatures, 0 over 510 tokens. Golden v1
+  (68) and v2 (101) validate, 0 errors. No LLM calls.
+- **Result (served @6, page hits):** v1 48/60 -> 48/60 (0 gained, 0 lost; MRR 0.537 -> 0.536);
+  v2 75/90 -> 77/90 (2 gained, 0 lost, p = 0.5; MRR 0.574 -> 0.580). Vector @6 on v2: 4 gained, 1
+  lost. Kept as a correctness fix with no measured harm, not claimed as an improvement.
+  `eval/results/ladder_s27_2026-12-13/COMPARISON.md`.
+- **CI gate:** baseline re-recorded (served @6 32/40, vector @6 29/40, 331 chunks). Three breaks
+  still fail; the query-prefix break now passes (vector @6 29 -> 28, at the tolerance), so the
+  prefix is asserted by a unit test that fails when it is removed.
+- **Invalidates:** chunk IDs (positional, M2): old answer runs and traces refer to the old IDs.
+  Ragas and table-answer numbers were measured on the previous index and are not re-run.
