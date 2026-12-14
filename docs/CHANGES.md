@@ -671,3 +671,19 @@ and keep the README.
   prefix is asserted by a unit test that fails when it is removed.
 - **Invalidates:** chunk IDs (positional, M2): old answer runs and traces refer to the old IDs.
   Ragas and table-answer numbers were measured on the previous index and are not re-run.
+
+## 2026-12-14: H4 reranker kept, failure modes documented (branch `ws/h4-reranker`)
+
+- **Problem:** the reranker costs about 1.1 s of 1.17 s local request time; its benefit was unproven (H4).
+- **Measured (no LLM calls):** `python -m eval.rerank_diagnosis --dataset eval/golden_v2.json` on the
+  S27 index. v2 (n=90): fused top 6 76, served 77 (3 gained, 2 lost); MRR +0.038 [-0.039, +0.117].
+  v1 (n=60): MRR +0.047 [-0.055, +0.151], 48 vs 50 fused. Raw cross-encoder = served (77): table rules
+  have no effect. Truncation 13/1,800 pairs.
+- **Failure modes:** running page headers (G14; S30), topical over authoritative (G34; S31),
+  procedural text ranked down (G33, G126, G07; hypothesis). Wins: comparison questions (G42 12 -> 1).
+- **Options:** remove (saves 1.1 s); keep; strip headers and re-measure (G3 rebuild); stronger
+  reranker (G2 download). **Decision:** keep, record the limits (owner, 2026-12-14). Header stripping
+  and `bge-reranker-base` deferred to the roadmap so the build can finish: their measured upside
+  today is about 1 question in 90.
+- **Record:** ADR 005.
+

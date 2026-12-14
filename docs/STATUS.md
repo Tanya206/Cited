@@ -3,12 +3,14 @@
 Rewritten at the end of every session. Read this first, then the last entries of
 `docs/CHANGES.md` and `docs/GAPS.md`.
 
-**Last updated:** 2026-12-12 (behind the 3-day plan by about two days)
+**Last updated:** 2026-12-14 (owner target: finish the build today)
 **Merged:** 5B, 5C, 5D, 5F, 5E (PR #14). CI green on Linux (runs #46-#48); red-build proof on CI
 (run #49, gate failed as designed).
-**Branch (committed, not pushed):** `ws/s27-ligatures` (S27 fix, index rebuilt 2026-12-13, CI
-baseline re-recorded).
-**Next:** H4 reranker decision (re-measured on the new index), then 5G, then 5I.
+**Branches:** `ws/s27-ligatures` (pushed; PR open or merged by owner), `ws/h4-reranker` (stacked on it,
+committed, not pushed: reranker diagnosis and ADR 005).
+**Next (no more improvement loops; owner, 2026-12-14):** Ragas re-run on the final pipeline (G2,
+estimate first), then 5G Docker and AWS checklist, then 5I README. Header stripping (S30) and a
+stronger reranker (S31) are roadmap items, not build items.
 
 ## Owner decisions taken 2026-12-08
 
@@ -44,8 +46,6 @@ keep the README.
 
 ## Open decisions for the owner
 
-- H4 reranker: rerank costs 1.1 s of the 1.17 s local latency and showed no measured retrieval
-  benefit (2 gained, 4 lost on v1, p=0.69). Keeping it needs an answer-quality argument.
 - 5E gate tolerance: 1 question, 0.03 MRR, 15% index shape. In use since PR #14; owner's explicit
   approval pending.
 
