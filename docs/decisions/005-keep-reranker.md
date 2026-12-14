@@ -62,7 +62,9 @@ are harmless and cheap, but they are not claimed as a benefit.
 ## Consequences
 
 - Claims about the reranker are limited to: "+0.04 MRR on v2 (CI includes 0), wins on comparison
-  questions, fails on repeated running headers". No claim of improved hit rate.
+  questions". No claim of improved hit rate. The running-header failure was fixed at chunk time
+  on 2026-12-14 (addendum below); the numbers in the Evidence section above are from the
+  index before that fix.
 - Latency stays dominated by reranking (p50 1.17 s local, stubbed model).
 
 ## Addendum 2026-12-14: header stripping done, stronger rerankers measured (owner asked for both)
