@@ -687,3 +687,23 @@ and keep the README.
   today is about 1 question in 90.
 - **Record:** ADR 005.
 
+## 2026-12-14: S30 running headers stripped; index rebuilt; reranker head-to-head (branch `ws/h4-reranker`)
+
+- **Problem:** 12 of 13 served page misses on v2 were in the 15 papers with running headers
+  (12/33 vs 1/57 elsewhere, Fisher p = 1.3e-5). Headers repeat the title on every page.
+- **Change:** `app/core/page_furniture.py`, applied in `chunk_document`. Only the first 3 lines of
+  pages 2+, repeated on >= 3 pages and >= 30% of pages, >= 3 words. Footers never touched (owner:
+  they can carry footnotes and references). Removed lines written to `data/stripped_headers.jsonl`
+  (D4). Dry run `python -m eval.header_audit`: 242 lines, 0.52% of words, 0 of 254 golden quotes.
+  9 tests.
+- **Rebuild (G3, owner approved):** backup `data/baseline_pre_s30_2026-12-14/`; 3,001 chunks, 0
+  over 510 tokens; golden v1 and v2 validate, 0 errors. CI gate 7/7 PASS, unchanged.
+- **Result:** served top 6 v1 48 -> 51/60, v2 77 -> 80/90 (G11, G14, G57 gained; 0 lost; p = 0.25).
+  Pool @20 lost G36. `eval/results/ladder_s30_2026-12-14/COMPARISON.md`.
+- **Reranker head-to-head (G2, owner approved downloads):** bge-reranker-base v2 74/90 vs MiniLM
+  80/90 (2 gained, 8 lost, p = 0.109), 9 s vs 1.4 s per request. mxbai-rerank-base-v1: 184 s per
+  request; the full run was stopped after 3 hours (my mistake: should have timed it first).
+  MiniLM kept. ADR 005 addendum.
+- **Invalidates:** chunk IDs again (positional, M2); Ragas and table-answer numbers predate this
+  index. The next Ragas run uses this index.
+

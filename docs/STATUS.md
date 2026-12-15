@@ -7,10 +7,12 @@ Rewritten at the end of every session. Read this first, then the last entries of
 **Merged:** 5B, 5C, 5D, 5F, 5E (PR #14). CI green on Linux (runs #46-#48); red-build proof on CI
 (run #49, gate failed as designed).
 **Branches:** `ws/s27-ligatures` (pushed; PR open or merged by owner), `ws/h4-reranker` (stacked on it,
-committed, not pushed: reranker diagnosis and ADR 005).
+committed, not pushed: reranker diagnosis, ADR 005, S30 header stripping with index rebuilt
+2026-12-14, reranker head-to-head: MiniLM kept).
 **Next (no more improvement loops; owner, 2026-12-14):** Ragas re-run on the final pipeline (G2,
 estimate first), then 5G Docker and AWS checklist, then 5I README. Header stripping (S30) and a
-stronger reranker (S31) are roadmap items, not build items.
+stronger reranker (S31) were done and measured on 2026-12-14 (owner's call): headers fixed
+(+3 served hits per set), larger rerankers worse and slower.
 
 ## Owner decisions taken 2026-12-08
 
@@ -50,5 +52,11 @@ keep the README.
   approval pending.
 
 ## Not verified
+
+- Results measured on an older index and not yet re-run on the 2026-12-14 index (3,001 chunks):
+  Ragas (`ragas_full_nemotron-3-ultra_2026-11-24`, before Docling, S27 and S30), table answers
+  (2026-12-08/09), load run and outage drill (2026-12-08). Their chunk IDs refer to the index of
+  their date (IDs are positional, gap M2). Retrieval ladders, the reranker diagnosis and the CI
+  gate are current.
 
 - Support check false-refusal rate beyond 24 out-of-sample answers.

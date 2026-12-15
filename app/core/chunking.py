@@ -15,6 +15,7 @@ import os
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from transformers import AutoTokenizer
 
+from app.core.page_furniture import find_running_lines, strip_running_lines
 from app.core.text_utils import fold_ligatures
 
 TOKENIZER = AutoTokenizer.from_pretrained("BAAI/bge-small-en-v1.5")
@@ -142,9 +143,10 @@ def chunk_captions(captions: list[dict], doc_id: str, page_number: int, start_id
     return chunks, idx
 
 
-def chunk_document(structured_path: str) -> tuple[list[dict], int]:
+def chunk_document(structured_path: str, removed_log: list[dict] | None = None) -> tuple[list[dict], int]:
     """Chunk one paper's structured JSON into embeddable chunks.
-    Returns (chunks, suspicious_tables_skipped)."""
+    Returns (chunks, suspicious_tables_skipped). Running headers removed from body text are
+    appended to ``removed_log`` (doc_id, page_number, line) when a list is given."""
     # Ligatures are folded here, where text enters the index, so BM25 and the embedder see
     # "fine", not "ﬁne". The extraction JSON stays a faithful copy of the PDF (gap S27).
     with open(structured_path, encoding="utf-8") as f:
@@ -154,11 +156,19 @@ def chunk_document(structured_path: str) -> tuple[list[dict], int]:
     all_chunks = []
     idx = 0
     total_skipped = 0
+    # Running headers (title, authors, venue repeated at the top of every page) make every chunk
+    # of a paper match a question that names it, so retrieval cannot tell its pages apart.
+    # Only repeated lines at the top of pages 2+ are removed; footers are kept (gap S30,
+    # app/core/page_furniture.py). Captions and tables are separate fields and are not touched.
+    running = find_running_lines([page["body_text"] for page in doc["pages"]])
 
     for page in doc["pages"]:
         page_number = page["page_number"]
 
-        body_chunks, idx = chunk_body_text(page["body_text"], doc_id, page_number, idx)
+        body_text, removed = strip_running_lines(page["body_text"], running, page_number)
+        if removed_log is not None:
+            removed_log.extend({"doc_id": doc_id, "page_number": page_number, "line": line} for line in removed)
+        body_chunks, idx = chunk_body_text(body_text, doc_id, page_number, idx)
         all_chunks.extend(body_chunks)
 
         table_chunks, idx, skipped = chunk_tables(page["tables"], doc_id, page_number, idx)
@@ -264,13 +274,14 @@ def chunk_all(structured_dir: str, output_path: str, docling_dir: str | None = N
     empty value to build the PyMuPDF-only index. Missing sidecar files are skipped."""
     all_chunks = []
     total_skipped = 0
+    removed_headers: list[dict] = []
     if docling_dir is None:
         docling_dir = os.getenv("DOCLING_TABLES_DIR", DEFAULT_DOCLING_DIR) or None
     files = [f for f in os.listdir(structured_dir) if f.endswith(".json")]
 
     for fname in sorted(files):
         path = os.path.join(structured_dir, fname)
-        chunks, skipped = chunk_document(path)
+        chunks, skipped = chunk_document(path, removed_headers)
         all_chunks.extend(chunks)
         total_skipped += skipped
         print(f"{fname[:-5]}: {len(chunks)} chunks ({skipped} suspicious tables skipped)")
@@ -284,6 +295,13 @@ def chunk_all(structured_dir: str, output_path: str, docling_dir: str | None = N
         for chunk in all_chunks:
             f.write(json.dumps(chunk) + "\n")
 
+    # Decision D4: never remove text silently. Every stripped header line is written next to the
+    # chunks file, so it can be checked against the PDF.
+    headers_path = os.path.join(os.path.dirname(output_path) or ".", "stripped_headers.jsonl")
+    with open(headers_path, "w", encoding="utf-8") as f:
+        for row in removed_headers:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
     by_type = {}
     for c in all_chunks:
         by_type[c["chunk_type"]] = by_type.get(c["chunk_type"], 0) + 1
@@ -293,6 +311,7 @@ def chunk_all(structured_dir: str, output_path: str, docling_dir: str | None = N
     print(f"\nTotal: {len(all_chunks)} chunks across {len(files)} papers")
     print(f"By type: {by_type}")
     print(f"Suspicious tables skipped (not embedded): {total_skipped}")
+    print(f"Running header lines removed: {len(removed_headers)} (listed in {headers_path})")
     if over_limit:
         print(f"⚠ {len(over_limit)} chunks exceed the 512-token embedding limit — check these before embedding")
         for c in over_limit[:5]:
