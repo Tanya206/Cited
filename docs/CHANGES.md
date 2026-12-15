@@ -714,3 +714,20 @@ and keep the README.
   fails every break that changes served results by two or more questions. Trade-off and reasons
   recorded in ADR 004 ("Tolerance decision"). Closes the open approval from PR #14.
 
+## 2026-12-15: Ragas re-run started on the final index; support-check bug S32 fixed (branch `ws/ragas-final`)
+
+- **Approved (G2):** full re-run. Estimate from the last run's recorded usage: answers about 234K
+  Groq tokens (90 x about 2.6K), refusal probes about 65K, judge about 1.65M NIM tokens (80 x 4
+  metrics, about 800 calls).
+- **Collection:** 73 of 90 answers on day 1 (191,362 Groq tokens), stopped at the daily limit;
+  resumed with `--resume`. File `eval/answer_runs_v2_2026-12-15.jsonl`.
+- **Finding:** 14 of 73 refused: 5 by the generator, 9 by the support check. The previous answer
+  file predates the support check (2026-12-08), so the two refusal counts are not comparable.
+  Reading the 9 withheld answers against the golden references: all correct. 1 bug (S32: list
+  markers read as numbers, G09 scored 0), 2 cited the wrong chunk (G48, G62: refusing an
+  unverifiable citation is the intended behaviour), 6 paraphrases below 0.4 (gap S26).
+- **Decision:** fix S32 (a bug); keep the 0.4 threshold. Lowering it now would tune it on the
+  answers being reported. The false-refusal rate is reported with the Ragas results.
+- **Fix:** `strip_list_markers` in `app/core/support.py`, 2 tests. G09 re-collected with
+  `--retry-id`.
+
