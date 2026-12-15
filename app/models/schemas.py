@@ -19,8 +19,12 @@ class Citation(
     page_number: int
     chunk_type: str
     source_image_path: str | None = None
-    paper_path: str
-    highlight_path: str
+    # Paths on this API that serve the PDF and a highlighted page image. None when the server
+    # does not serve PDFs (SERVE_PDFS=false, the public demo: most papers are not ours to share).
+    paper_path: str | None = None
+    highlight_path: str | None = None
+    # The paper's public page (arXiv abstract or a verified link), when one is known.
+    source_url: str | None = None
 
 
 # The response includes the answer, citations, refusal state, and retrieval
