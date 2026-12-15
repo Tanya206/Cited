@@ -106,3 +106,23 @@ def test_failures_are_logged_with_status(monkeypatch, tmp_path):
     assert client.post("/answer", json={"query": "What does SimCLR use?"}).status_code == 502
     record = json.loads((tmp_path / "requests.jsonl").read_text(encoding="utf-8").splitlines()[-1])
     assert record["status"] == 502 and record["error"] == "generation"
+
+
+def test_numbered_list_markers_are_not_claims():
+    # G09 (2026-12-15): a correct four-item answer scored 0 because "1." and "4." were read as
+    # numbers missing from the evidence.
+    from app.core.support import lexical_support
+
+    evidence = "SimCLR has a data augmentation module, a base encoder, a projection head and a contrastive loss."
+    answer = (
+        "SimCLR has four components:\n1. A data augmentation module. 2. A base encoder. "
+        "3. A projection head. 4. A contrastive loss."
+    )
+    assert lexical_support(answer, [evidence])["score"] > 0.4
+
+
+def test_a_sentence_ending_in_an_integer_still_checks_that_number():
+    from app.core.support import lexical_support
+
+    evidence = "The model reached an accuracy of 76 on the benchmark."
+    assert lexical_support("The model reached 85. The benchmark was hard.", [evidence])["score"] == 0.0

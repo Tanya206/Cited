@@ -53,9 +53,27 @@ def _fold(text: str) -> str:
     return _KILO.sub(lambda match: f"{float(match.group(1)) * 1000:g}", folded)
 
 
+# A list marker ("1. ", "2) ") before a capitalised item. Only removed when the answer has a
+# numbered list (markers 1 and 2 both present), so a sentence ending in an integer ("reached 85.
+# The ...") keeps its number and is still checked.
+_ENUMERATOR = re.compile(r"(?:(?<=^)|(?<=[\s:;]))(\d{1,2})[.)](?=\s+[A-Z(])")
+
+
+def strip_list_markers(text: str) -> str:
+    """Remove numbered-list markers, which are not claims (gap S32: G09's "1." and "4." were
+    read as numbers missing from the evidence, and a correct answer scored 0)."""
+    markers = {int(match.group(1)) for match in _ENUMERATOR.finditer(text)}
+    if not {1, 2} <= markers:
+        return text
+    run = set()
+    while len(run) + 1 in markers:
+        run.add(len(run) + 1)
+    return _ENUMERATOR.sub(lambda match: "" if int(match.group(1)) in run else match.group(0), text)
+
+
 def split_sentences(answer: str) -> list[str]:
     """Split on sentence-final punctuation; keeps decimals (85.5) and "vs." intact."""
-    text = " ".join(unicodedata.normalize("NFKC", answer).split())
+    text = " ".join(strip_list_markers(unicodedata.normalize("NFKC", answer)).split())
     text = _CHUNK_ID.sub("", text)
     protected = _ABBREVIATIONS.sub(lambda match: match.group(0).replace(".", _PLACEHOLDER), text)
     parts = _SENTENCE_SPLIT.split(protected)
