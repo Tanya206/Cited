@@ -707,3 +707,10 @@ and keep the README.
 - **Invalidates:** chunk IDs again (positional, M2); Ragas and table-answer numbers predate this
   index. The next Ragas run uses this index.
 
+## 2026-12-15: CI gate tolerance approved as is
+
+- **Decision (owner):** keep 1 question, 0.03 page MRR, 15% index shape. A strict gate (0 questions,
+  MRR 0.001) was explained and declined: the build is near its end and the current gate already
+  fails every break that changes served results by two or more questions. Trade-off and reasons
+  recorded in ADR 004 ("Tolerance decision"). Closes the open approval from PR #14.
+
