@@ -1,6 +1,6 @@
 # 004: CI gates on deterministic retrieval over a synthetic corpus
 
-Date: 2026-12-10, revised 2026-12-11 (corpus v2). Status: accepted (tolerance pending owner approval). Decision D3, workstream 5E,
+Date: 2026-12-10, revised 2026-12-11 (corpus v2). Status: accepted; tolerance approved by the owner 2026-12-15. Decision D3, workstream 5E,
 gap M7.
 
 ## Context
@@ -107,3 +107,16 @@ per-retriever checks were added after the query-prefix break passed on the first
 - **Findings on the way** (logged in `docs/GAPS.md`): ligature characters in half the real index
   (S27), the abstract read after both columns on two-column first pages (S28), and a stale-payload
   bug in `scripts/ask_ids.py` (fixed).
+
+## Tolerance decision (owner, 2026-12-15)
+
+Kept as is: 1 question, 0.03 page MRR, 15% index shape. A strict gate (0 questions, MRR 0.001)
+was considered, because the gate measured as deterministic (identical repeated runs; Linux CI
+equal to the Windows baseline). Not adopted. Reasons: one question in 40 is the gate's
+resolution; a tolerance absorbs a near-tie swapped by a future library or runner update without
+a red build on an unchanged codebase; changes smaller than one question are covered by unit
+tests for configuration invariants (`tests/test_query_prefix.py`) and by the real-corpus ladders
+run before each merge that touches retrieval. Known cost: a regression of exactly one question
+passes the gate (the query-prefix break did). Revisit if a one-question regression reaches main
+unnoticed.
+

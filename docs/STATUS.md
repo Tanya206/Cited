@@ -26,7 +26,7 @@ keep the README.
 |---|---|---|
 | 1 (8 Dec) | G63; S20; rest of 5D (load run, report, runbook, drill); 5F Docling | done: Docling default (table answers 15/29 -> 21/29, v1 page hit 48/60 unchanged, p = 0.109) |
 | 2 (9 Dec) | S25 fix on `ws/5f-docling` (owner asked before opening the 5F PR); then 5E CI (lint, lock, synthetic fixture gate, red-build proof) | S25 done: 0 truncated chunks, index 3,031, table answers 21/29, v1 page hit 48/60. 5E next |
-| 3 (10-11 Dec) | 5E CI (moved from day 2): ruff, synthetic-corpus retrieval gate, red-build proof; corpus v2 (4-5 page papers, answers spread over pages) after owner review | done, merged (PR #14); green on Linux; red build confirmed on CI (run #49); tolerance approval pending |
+| 3 (10-11 Dec) | 5E CI (moved from day 2): ruff, synthetic-corpus retrieval gate, red-build proof; corpus v2 (4-5 page papers, answers spread over pages) after owner review | done, merged (PR #14); green on Linux; red build confirmed on CI (run #49); tolerance approved 2026-12-15 (kept as is, ADR 004) |
 | 4 (12 Dec on) | S27 ligature fix (proposal, G3); 5G Docker and AWS checklist; 5I README | |
 
 ## Done today (evidence in `docs/CHANGES.md`)
@@ -48,8 +48,6 @@ keep the README.
 
 ## Open decisions for the owner
 
-- 5E gate tolerance: 1 question, 0.03 MRR, 15% index shape. In use since PR #14; owner's explicit
-  approval pending.
 
 ## Not verified
 
