@@ -56,19 +56,27 @@ def _fold(text: str) -> str:
 # A list marker ("1. ", "2) ") before a capitalised item. Only removed when the answer has a
 # numbered list (markers 1 and 2 both present), so a sentence ending in an integer ("reached 85.
 # The ...") keeps its number and is still checked.
-_ENUMERATOR = re.compile(r"(?:(?<=^)|(?<=[\s:;]))(\d{1,2})[.)](?=\s+[A-Z(])")
+_ENUMERATOR = re.compile(
+    r"(?:(?<=^)|(?<=[\s:;]))"
+    r"(?:\((?P<paren>\d{1,2})\)(?=\s+\w)"  # inline "(1) initialise ... (2) assign ..." (G124)
+    r"|(?P<dot>\d{1,2})[.)](?=\s+[A-Z(]))"  # "1. Sort ..." or "1) Sort ..." (G09)
+)
+
+
+def _marker_number(match: re.Match) -> int:
+    return int(match.group("paren") or match.group("dot"))
 
 
 def strip_list_markers(text: str) -> str:
     """Remove numbered-list markers, which are not claims (gap S32: G09's "1." and "4." were
     read as numbers missing from the evidence, and a correct answer scored 0)."""
-    markers = {int(match.group(1)) for match in _ENUMERATOR.finditer(text)}
+    markers = {_marker_number(match) for match in _ENUMERATOR.finditer(text)}
     if not {1, 2} <= markers:
         return text
     run = set()
     while len(run) + 1 in markers:
         run.add(len(run) + 1)
-    return _ENUMERATOR.sub(lambda match: "" if int(match.group(1)) in run else match.group(0), text)
+    return _ENUMERATOR.sub(lambda match: "" if _marker_number(match) in run else match.group(0), text)
 
 
 def split_sentences(answer: str) -> list[str]:

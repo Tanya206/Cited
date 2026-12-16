@@ -126,3 +126,17 @@ def test_a_sentence_ending_in_an_integer_still_checks_that_number():
 
     evidence = "The model reached an accuracy of 76 on the benchmark."
     assert lexical_support("The model reached 85. The benchmark was hard.", [evidence])["score"] == 0.0
+
+
+def test_inline_parenthesised_step_markers_are_not_claims():
+    # G124 (2026-12-16): "(1) ... (3) ... (4)" in a correct SLIC answer were read as numbers.
+    from app.core.support import lexical_support
+
+    evidence = (
+        "SLIC initialises cluster centres on a grid, assigns pixels to the nearest centre and updates the centres."
+    )
+    answer = (
+        "SLIC proceeds in steps: (1) initialises cluster centres on a grid; "
+        "(2) assigns pixels to the nearest centre; (3) updates the centres."
+    )
+    assert lexical_support(answer, [evidence])["score"] > 0.4
