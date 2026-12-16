@@ -3,7 +3,11 @@
 Rewritten at the end of every session. Read this first, then the last entries of
 `docs/CHANGES.md` and `docs/GAPS.md`.
 
-**Last updated:** 2026-12-14 (owner target: finish the build today)
+**Last updated:** 2026-12-16
+**Final answer-quality numbers:** `eval/results/FINAL_2026-12-16.md` (Ragas n=73, refusals,
+tables, all on the 2026-12-14 index). Branch `ws/ragas-final`, committed, not pushed.
+**5G:** branch `ws/5g-deploy` (demo protections, Dockerfile, compose, `docs/DEPLOYMENT.md`),
+committed, not pushed. Next: 5G walkthrough and owner AWS steps, then 5I README.
 **Merged:** 5B, 5C, 5D, 5F, 5E (PR #14). CI green on Linux (runs #46-#48); red-build proof on CI
 (run #49, gate failed as designed).
 **Branches:** `ws/s27-ligatures` (pushed; PR open or merged by owner), `ws/h4-reranker` (stacked on it,
@@ -52,9 +56,9 @@ keep the README.
 ## Not verified
 
 - Results measured on an older index and not yet re-run on the 2026-12-14 index (3,001 chunks):
-  Ragas (`ragas_full_nemotron-3-ultra_2026-11-24`, before Docling, S27 and S30), table answers
-  (2026-12-08/09), load run and outage drill (2026-12-08). Their chunk IDs refer to the index of
+  load run and outage drill (2026-12-08). Ragas, refusals and table answers were re-run
+  2026-12-15/16. Their chunk IDs refer to the index of
   their date (IDs are positional, gap M2). Retrieval ladders, the reranker diagnosis and the CI
   gate are current.
 
-- Support check false-refusal rate beyond 24 out-of-sample answers.
+- Second-judge agreement on the Ragas scores (one judge, one run).
