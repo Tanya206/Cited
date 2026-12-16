@@ -59,7 +59,7 @@ def _fold(text: str) -> str:
 _ENUMERATOR = re.compile(
     r"(?:(?<=^)|(?<=[\s:;]))"
     r"(?:\((?P<paren>\d{1,2})\)(?=\s+\w)"  # inline "(1) initialise ... (2) assign ..." (G124)
-    r"|(?P<dot>\d{1,2})[.)](?=\s+[A-Z(]))"  # "1. Sort ..." or "1) Sort ..." (G09)
+    r"|(?P<dot>\d{1,2})[.)](?=\s+[*_]*[A-Z(]))"  # "1. Sort ..." or "1) Sort ..." (G09)
 )
 
 

@@ -140,3 +140,11 @@ def test_inline_parenthesised_step_markers_are_not_claims():
         "(2) assigns pixels to the nearest centre; (3) updates the centres."
     )
     assert lexical_support(answer, [evidence])["score"] > 0.4
+
+
+def test_markdown_bold_list_items_are_still_list_markers():
+    # G124 re-collected (2026-12-16): "1. **Initialize** ..." kept "1" and "2" as claims.
+    from app.core.support import strip_list_markers
+
+    text = "Steps:\n1. **Initialize** centres. 2. **Assign** pixels. 3. Update."
+    assert strip_list_markers(text) == "Steps:\n **Initialize** centres.  **Assign** pixels.  Update."
