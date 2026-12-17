@@ -6,9 +6,11 @@ Rewritten at the end of every session. Read this first, then the last entries of
 **Last updated:** 2026-12-17
 **Final answer-quality numbers:** `eval/results/FINAL_2026-12-16.md` (Ragas n=73, refusals,
 tables, all on the 2026-12-14 index). Merged (PR #20).
-**5G:** branch `ws/5g-deploy`, rebased on main after PR #20 (demo protections, Dockerfile,
-compose, `docs/DEPLOYMENT.md`, walkthrough). Committed, not pushed. Next: owner pushes and merges;
-owner's AWS steps (G5, `docs/DEPLOYMENT.md` section 4) whenever she chooses; then 5I README.
+**5G:** merged (PR #21). AWS preparation on `ws/5g-aws` (committed, not pushed): t3.small chosen
+(credits), image built on the laptop and saved to a file (`cited:0b5b99d`, 986 MiB), peak memory
+measured under 5 real queries on 2 CPUs (API 1,095 MiB), reranker kept (ADR 005 addendum), demo
+limit 6 -> 2 per minute (S36). Next: owner pushes and merges, then follows `docs/DEPLOYMENT.md`
+section 4 (G5); re-measure on the instance with `scripts/measure_deploy.py`.
 **Merged:** 5B, 5C, 5D, 5F, 5E (PR #14), final Ragas run (PR #20). CI green on Linux (runs #46-#48); red-build proof on CI
 (run #49, gate failed as designed).
 **Branches:** S27, H4/S30, tolerance and Ragas-final work all merged (PRs #16-#20). Old local

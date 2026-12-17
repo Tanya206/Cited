@@ -37,7 +37,7 @@ evaluation scripts behave exactly as before. Tests: `tests/test_demo_protection.
 - `docker-compose.yml` (local mode): API on host port 8765, UI on 8501, PDFs served, no limits.
   The index in `./data` is mounted, not baked in (built from papers, and it changes on rebuild).
 - `docker-compose.demo.yml` (demo mode, layered on top): the API gets no public port, PDFs off,
-  6 answers per minute, 60 per day, only `chroma_db` and `bm25_index` mounted.
+  2 answers per minute (was 6; see section 8), 60 per day, only `chroma_db` and `bm25_index` mounted.
 - `.dockerignore`: keeps `data/`, `venv/`, `.env`, results and git history out of the build.
 - `docs/DEPLOYMENT.md`: glossary, local run, AWS free-plan facts with sources and dates,
   instance choice, the owner's step-by-step list, rollback and key rotation.
@@ -113,3 +113,44 @@ modes from the same image, configured only by environment variables. The public 
 the scarcest resource, the free LLM quota, with a rate limit and a daily cap that are checked
 before any work is done, hides the API behind the UI, and serves no copyrighted PDFs. I sized the
 instance from measured memory, 1.4 GB for the API, not from a guess."
+
+## 8. Update 2026-12-17: preparing for AWS (t3.small)
+
+Three things were settled before the first deploy, each with a measurement.
+
+**Build off the server.** Installing PyTorch is the most memory-hungry step, and t3.small has
+2 GiB. So the image is built on the laptop, saved to a file (`docker save | gzip`, 986 MiB for
+`cited:0b5b99d`), copied with `scp`, and loaded on the server (`docker load`). The server only
+runs it (`up -d --no-build`). This also means the server runs the exact image that was measured.
+
+**Peak memory under real questions.** `docker stats` shows memory now; the kernel's cgroup file
+`memory.peak` shows the highest it has ever been. With both containers pinned to 2 CPUs
+(`docker-compose.measure.yml`) and 5 real golden questions (`scripts/measure_deploy.py`): API
+peak 1,095 MiB, UI 73 MiB, answers 3.0-4.3 s. With Ubuntu and Docker that is about 1.5-1.6 GiB of
+2 GiB, so the server also gets 2 GB of swap. If it does not fit, the fallback is unchanged: switch
+the instance type to c7i-flex.large (4 GiB), no rebuild.
+
+**Reranker decided first: kept** (ADR 005, addendum 2026-12-17). On 2 CPUs it costs 1.6-2.0 s per
+answer and uses a fraction of the 1.1 GiB; it gains 4 page hits net on v2; t3.small earns more CPU
+credits than the demo can spend; and every reported number was measured with it.
+
+**A bug found by measuring:** at 6 answers per minute, 2 of 5 quick real questions failed with
+the provider's rate-limit error. Groq's free tier allows 8K tokens per minute and each answer uses
+about 3K, so only about 2 answers fit in a minute. The demo limit is now 2 per minute; a third
+request gets our own 429 (checked: third non-question in a minute returned 429, Retry-After 59,
+no tokens spent). Gap S36.
+
+See it yourself (Docker Desktop running):
+
+```powershell
+docker compose -f docker-compose.yml -f docker-compose.demo.yml -f docker-compose.measure.yml up -d --no-build
+```
+
+```powershell
+Get-Content scripts/measure_deploy.py -Raw | docker compose -f docker-compose.yml -f docker-compose.demo.yml exec -T api python -
+```
+
+Interview line: "I sized the server from peak memory under real queries, not from a guess, pinned
+to the same CPU count as the target. Measuring also exposed a mismatch between my rate limit and
+the provider's tokens-per-minute limit, which I fixed so users get a clear 'wait a minute' instead
+of an error."

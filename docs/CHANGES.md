@@ -778,3 +778,29 @@ rebuilds); instance c7i-flex.large (2 GiB types too small for the measured 1.37 
 
 **New gaps:** S34 (per-minute limit is global behind the UI; 19 papers without a public link),
 S35 (image 4.06 GB because serving and evaluation share one lock file).
+
+## 2026-12-17: AWS preparation on t3.small (branch `ws/5g-aws`)
+
+Owner decision: deploy on t3.small, build off the server, measure peak memory under real queries,
+decide the reranker first, keep the c7i-flex.large fallback.
+
+- **Cost** (AWS price data, read 2026-12-17): c7i-flex.large $0.0848/h (about $61 a month),
+  t3.small $0.0224/h in Mumbai. Owner's remaining credit is about $58.59, shared with another
+  project, so the cheaper type is the one that keeps the demo up.
+- **Image built on the laptop** from 0b5b99d (`cited:0b5b99d`, linux/amd64), saved as a 986 MiB
+  gzip file with a SHA-256 checksum, to be loaded on the server. The server never builds.
+- **Measured** (2 CPUs pinned, 5 real golden questions, about 15K Groq tokens): API peak 1,095 MiB
+  (cgroup `memory.peak`), UI 73 MiB, rerank 1.6-2.0 s, answers 3.0-4.3 s, 2,806-3,268 tokens,
+  0 refused. Files: `docker-compose.measure.yml`, `scripts/measure_deploy.py`.
+- **Reranker kept** for the demo (ADR 005 addendum): +4 v2 page hits net, fits memory and CPU
+  credits (24 earned per hour vs about 8 used at the maximum rate), and it is the evaluated system.
+  Rejected: removing it, or a smaller pool (both unevaluated).
+- **Fix (S36):** demo per-minute limit 6 -> 2. At 6, 2 of 5 quick queries got the provider's
+  rate-limit error (Groq free tier 8K tokens per minute, about 3K per answer). Verified: three
+  non-questions in a minute, the third returned 429 with Retry-After 59, no tokens spent.
+- `DEMO_PORT` (committed earlier on this branch) maps the UI to port 80 on the server.
+- `docs/DEPLOYMENT.md`: measured table, instance choice and fallback, ship-the-image steps,
+  rollback by image tag.
+
+Not verified: anything on AWS (owner's steps, G5); Ubuntu and Docker overhead on the instance
+(estimated 300-400 MiB); 2 laptop CPUs are not identical to 2 AWS vCPUs.
