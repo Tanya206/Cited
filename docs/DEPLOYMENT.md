@@ -113,6 +113,23 @@ about 1.4 GiB, so the 2 GiB types (t8i.small, t9g.small) leave too little for th
 the UI. Rerank on 2 vCPUs will be slower than on the laptop (16 logical CPUs); measure it after
 deploying with `python -m eval.request_report`. Check the hourly credit cost in the console first.
 
+### What it costs in credits (AWS public price list, read 2026-12-17)
+
+The free plan does not make eligible instances free: they draw down the credits. On-demand Linux
+prices from AWS's price data (`b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/...`, the data
+behind https://aws.amazon.com/ec2/pricing/on-demand/), same in us-east-1 and ap-south-1 (Mumbai)
+for c7i-flex.large:
+
+| Type | vCPU / memory | $/hour | 24/7 for 30 days |
+|---|---|---|---|
+| c7i-flex.large | 2 / 4 GiB | 0.0848 | about $61 |
+| t3.small | 2 / 2 GiB | 0.0208 (us-east-1), 0.0224 (Mumbai) | about $15-16 |
+
+Add the disk (30 GB gp3) and the public IPv4 address; check both in the console's cost estimate.
+With $100 of credits, c7i-flex.large running all day lasts roughly 6 weeks; t3.small lasts the
+whole 6-month plan. When the credits run out the free plan suspends the account; it does not
+start charging the card (FAQ, Free Plan Q3 and Q5).
+
 ### Steps (the owner does these; each needs her account)
 
 1. **Account:** create the AWS account on the free plan. Turn on MFA for the root user.
@@ -130,8 +147,8 @@ deploying with `python -m eval.request_report`. Check the hourly credit cost in 
    (about 64 MB). No PDFs, no crops.
 8. **Secrets:** create `.env` on the instance by hand (`nano .env`) from `.env.example`. It never
    leaves the instance and is never committed.
-9. **Start:** `docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d --build`.
-   To serve on port 80, change the UI mapping to `"80:8501"` in the demo file on the instance.
+9. **Start:** add `DEMO_PORT=80` to `.env` (the UI is then served on the normal web port), then
+   `docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d --build`.
 10. **Check:** `docker compose ps` shows both healthy; open `http://<public-ip>/`.
 
 HTTPS needs a domain name and a reverse proxy (Caddy obtains the certificate automatically).

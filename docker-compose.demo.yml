@@ -23,6 +23,11 @@ services:
       - logs:/app/logs
 
   ui:
+    # DEMO_PORT=80 on the server (in its .env) serves the UI on the normal web port; defaults to
+    # 8501 so a local rehearsal needs no admin rights. !override replaces the base mapping
+    # instead of adding to it.
+    ports: !override
+      - "${DEMO_PORT:-8501}:8501"
     environment:
       CITED_BROWSER_API_URL: ""
     volumes: !reset []
