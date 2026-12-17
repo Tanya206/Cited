@@ -40,12 +40,16 @@ visitor's browser ──> ui container (Streamlit, :8501) ──> api container 
   highlighted pages served, no limits.
 - **Demo mode** (adds `docker-compose.demo.yml`): only the UI is published; the API has no public
   port, so the limits cannot be bypassed. `SERVE_PDFS=false`: citations link to the paper's arXiv
-  page (25 of 44 papers have one; the rest show name and page). Limits: 6 answers per minute, 60
+  page (25 of 44 papers have one; the rest show name and page). Limits: 2 answers per minute, 60
   per day. Only `chroma_db` and `bm25_index` are copied to the server: no PDFs, no crops.
 
-Why 60 per day: Groq's free gpt-oss-20b limit is 200K tokens per day (`docs/research/llm-providers.md`);
-answers measured at about 2,600 tokens each (`eval/answer_runs_v2.jsonl`, mean of 90), so about 75
-answers fit. 60 leaves room for repair calls and retries.
+Why these limits: Groq's free gpt-oss-20b limits are 8K tokens per minute and 200K per day
+(`docs/research/llm-providers.md`). Five real answers in the container on 2026-12-17 used
+2,806-3,268 tokens each, so the provider allows about 2 answers per minute and about 65 per day.
+At the earlier setting of 6 per minute, 2 of 5 quick queries failed with the provider's rate-limit
+error (HTTP 503, `provider_rate_limit` in the request log). At 2 per minute the third request in a
+minute gets our own 429 with `Retry-After`, which the UI explains. 60 per day leaves room for repair
+calls.
 
 Known limit of the per-minute rule: the UI calls the API from its own server, so all visitors
 share one address and the per-minute limit works as a global throttle (`app/core/rate_limit.py`).
@@ -90,28 +94,56 @@ docker compose exec api whoami         # prints "cited", not "root"
 | c7i-flex.large: 2 vCPU, 4 GiB memory | https://aws.amazon.com/ec2/instance-types/compute-optimized/ |
 | t8i.small / t9g.small: 2 vCPU, 2 GiB | https://aws.amazon.com/ec2/instance-types/general-purpose/ |
 
-Not confirmed from AWS pages: memory of t3.small, t4g.small and m7i-flex.large (the page was
-cut off when read), the hourly cost each type draws from the credits, and whether AWS Budgets
-is free. Check these in the AWS console before choosing.
+t3.small is 2 vCPU, 2 GiB and c7i-flex.large 2 vCPU, 4 GiB (AWS price data, read 2026-12-17,
+next section). Not confirmed: whether AWS Budgets is free.
 
 **What this means for Cited:** the free-plan demo is temporary by design. It runs at most 6
 months, and stops earlier if the credits are spent. The README must say so, and the project must
 not depend on the demo being up (the local Docker run is the reproducible path).
 
-### Measured on the owner's laptop (2026-12-15, demo mode, `docker stats`)
+### Measured before deploying (owner's laptop, demo mode)
+
+2026-12-15, all CPUs, `docker stats`: image 4.06 GB; API 1.37 GiB after one answer (current
+usage); UI 66 MiB; one answer 3.5 s; healthy, non-root, 429 over the limit, 404 on `/papers`.
+
+2026-12-17, **both containers pinned to 2 logical CPUs** (`docker-compose.measure.yml`, like the
+2 vCPUs of t3.small and c7i-flex.large), image `cited:0b5b99d`, 5 real golden questions
+(G09, G14, G42, G57, G108) through `/answer` with `scripts/measure_deploy.py`:
 
 | | value |
 |---|---|
-| Image size | 4.06 GB (CPU PyTorch plus the evaluation libraries in the shared lock file) |
-| API container memory after start and one answer | 1.37 GiB |
-| UI container memory | 66 MiB |
-| One answer, end to end inside the container | 3.5 s (rerank 1.7 s, generate 1.4 s) |
-| Health, non-root user, 429 on the 7th request in a minute, 404 on `/papers` | all checked |
+| PyTorch threads / visible CPUs | 2 / 2 |
+| API memory after start, before any query | 723 MiB |
+| **API peak memory over the 5 queries** (cgroup `memory.peak`) | **1,095 MiB** |
+| API memory after the queries | 915 MiB |
+| UI peak memory (no UI traffic) | 73 MiB |
+| Rerank per request | 1.6-2.0 s |
+| Generate per request | 1.0-1.5 s |
+| End to end per answer | 3.0-4.3 s |
+| Tokens per answer | 2,806-3,268 |
+| Answers refused | 0 of 5 |
 
-**Instance choice: c7i-flex.large** (free-tier eligible; 2 vCPU, 4 GiB). The API alone needs
-about 1.4 GiB, so the 2 GiB types (t8i.small, t9g.small) leave too little for the OS, Docker and
-the UI. Rerank on 2 vCPUs will be slower than on the laptop (16 logical CPUs); measure it after
-deploying with `python -m eval.request_report`. Check the hourly credit cost in the console first.
+Caveat: 2 laptop CPUs are not identical to 2 AWS vCPUs (a vCPU is one hyperthread); re-measure
+on the instance with the same script after deploying.
+
+### Instance choice: t3.small, with c7i-flex.large as the fallback
+
+Memory budget on t3.small (2 GiB): API peak 1,095 MiB + UI about 75 MiB + Ubuntu and Docker
+(estimate, not measured: 300-400 MiB) is about 1.5-1.6 GiB. It fits with little margin, so the
+server also gets 2 GB of swap as a safety net. The build, which needs the most memory (installing
+PyTorch), does not run on the server: the image is built on the laptop and shipped as a file.
+
+CPU: t3 instances are burstable. A t3.small earns 24 CPU credits per hour (one credit is one
+vCPU at 100% for one minute; baseline 20% per vCPU; at most 576 credits banked;
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html,
+read 2026-12-17). One answer uses about 2 s on 2 vCPUs, about 0.07 credits. At the demo's maximum
+of 2 answers per minute that is about 8 credits per hour, below the 24 earned, so the reranker
+always runs at full speed. Choose credit specification "Standard" so a surge is throttled instead
+of billed.
+
+**Fallback, unchanged:** if the API is killed for lack of memory, swap use stays high, or answers
+take more than about 20 s, stop the instance, change its type to **c7i-flex.large** (2 vCPU,
+4 GiB), and start it. Same disk, same image, no rebuild. It draws credits about 4 times faster.
 
 ### What it costs in credits (AWS public price list, read 2026-12-17)
 
@@ -125,54 +157,58 @@ for c7i-flex.large:
 | c7i-flex.large | 2 / 4 GiB | 0.0848 | about $61 |
 | t3.small | 2 / 2 GiB | 0.0208 (us-east-1), 0.0224 (Mumbai) | about $15-16 |
 
-Add the disk (30 GB gp3) and the public IPv4 address; check both in the console's cost estimate.
+Add the disk (20 GiB gp3) and the public IPv4 address; check both in the console's cost estimate.
 With $100 of credits, c7i-flex.large running all day lasts roughly 6 weeks; t3.small lasts the
 whole 6-month plan. When the credits run out the free plan suspends the account; it does not
 start charging the card (FAQ, Free Plan Q3 and Q5).
 
 ### Steps (the owner does these; each needs her account)
 
-1. **Account:** create the AWS account on the free plan. Turn on MFA for the root user.
-2. **Spending guard, before anything else:** in Billing, create a budget with an email alert
-   (for example at $1 actual and $5 forecast). Rule 11: no instance is launched before this exists.
-3. **Launch the instance:** EC2, Ubuntu Server LTS, type c7i-flex.large, a new key pair (the
-   `.pem` file stays on your laptop, never in the repo), storage about 30 GB (check what the free
-   plan includes).
+1. **Account:** free plan, MFA on for the root user. Check credits (Billing, Credits) and the
+   Explore AWS widget on Console Home, filter "Earn AWS credits".
+2. **Spending guard, before anything else:** Billing, Budgets, monthly cost budget with an email
+   alert. Rule 11: no instance is launched before this exists.
+3. **Launch the instance** (region ap-south-1, Mumbai): Ubuntu Server 24.04 LTS, 64-bit (x86),
+   type **t3.small**, a new key pair (`.pem` stays in `~/.ssh` on the laptop, never in the repo),
+   20 GiB gp3, credit specification Standard.
 4. **Firewall (security group):** SSH (22) from "My IP" only; HTTP (80) from anywhere. Nothing
    else. The API port is never opened.
-5. **Install Docker** on the instance, following Docker's own instructions for Ubuntu
-   (https://docs.docker.com/engine/install/ubuntu/).
-6. **Code:** `git clone https://github.com/Tanya206/Cited.git` on the instance.
-7. **Index only:** copy `data/chroma_db` and `data/bm25_index` from the laptop with `scp`
-   (about 64 MB). No PDFs, no crops.
-8. **Secrets:** create `.env` on the instance by hand (`nano .env`) from `.env.example`. It never
-   leaves the instance and is never committed.
-9. **Start:** add `DEMO_PORT=80` to `.env` (the UI is then served on the normal web port), then
-   `docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d --build`.
-10. **Check:** `docker compose ps` shows both healthy; open `http://<public-ip>/`.
+5. **Server preparation:** 2 GB swap file; Docker from Docker's install script
+   (https://docs.docker.com/engine/install/ubuntu/); add the `ubuntu` user to the `docker` group;
+   `git clone https://github.com/Tanya206/Cited.git` (for the compose files and code paths).
+6. **Ship the image** (no build on the server). On the laptop, from Git Bash:
+   `docker save cited:<tag> cited:latest | gzip -1 > ~/cited-image/cited-<tag>.tar.gz`
+   (2026-12-17: `cited:0b5b99d`, 986 MiB, 43 s), then `scp` it to the server, and on the server
+   `gunzip -c cited-<tag>.tar.gz | docker load`, then delete the file. Check with `sha256sum` on both
+   sides that the file arrived intact. The image is linux/amd64, which matches t3 and c7i
+   (Intel); it would not run on the Graviton types (t4g, t9g).
+7. **Index only:** `scp -r data/chroma_db data/bm25_index` to `~/Cited/data/` (about 63 MB), then
+   `sudo chown -R 10001:10001 ~/Cited/data` so the container user `cited` (uid 10001) owns it.
+8. **Secrets:** `cp .env.example .env`, put the Groq key in it with `nano`, add `DEMO_PORT=80`.
+   It never leaves the instance and is never committed.
+9. **Start:** `docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d --no-build`.
+10. **Check:** `docker compose ... ps` shows both healthy; open `http://<public-ip>/`; run
+    `scripts/measure_deploy.py` as in the measurement above, plus `free -h`, and record the numbers.
 
 HTTPS needs a domain name and a reverse proxy (Caddy obtains the certificate automatically).
 Not set up yet: TODO(owner) decide whether the demo needs a domain.
 
 ## 5. Rollback and key rotation
 
-**Version every deploy.** Build with the commit as the tag, so each version can be restarted:
+**Version every deploy.** The image is tagged with the commit it was built from
+(`cited:<short-sha>`), and each shipped file keeps that tag in its name. Keep the previous file
+on the laptop.
 
-```bash
-git pull && docker build -t cited:$(git rev-parse --short HEAD) -t cited:latest .
-docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d
-```
+**Deploy a new version:** build on the laptop (`docker build -t cited:<new> -t cited:latest .`),
+ship it as in step 6, then on the server `git pull` and
+`docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d --no-build`.
 
-**Rollback:** check out the last good commit and start it again (the index is mounted, so it is
-not affected):
-
-```bash
-git checkout <last-good-commit>
-docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d --build
-```
+**Rollback:** load the previous image file (or, if it is still on the server,
+`docker tag cited:<last-good> cited:latest`), `git checkout <last-good>` for the matching compose
+files, and run the same `up -d --no-build`. The index is mounted, so it is not affected.
 
 **Rotate the provider key** (after a leak, or routinely): create a new key in the provider
-console, put it in `.env` on the instance, `docker compose ... up -d` (containers restart with the
+console, put it in `.env` on the instance, `docker compose ... up -d --no-build` (containers restart with the
 new value), then revoke the old key in the console. No code change, no rebuild, nothing in Git.
 
 **Shut it down** (to stop using credits): `docker compose ... down`, then stop or terminate the
