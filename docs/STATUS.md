@@ -3,20 +3,18 @@
 Rewritten at the end of every session. Read this first, then the last entries of
 `docs/CHANGES.md` and `docs/GAPS.md`.
 
-**Last updated:** 2026-12-16
+**Last updated:** 2026-12-17
 **Final answer-quality numbers:** `eval/results/FINAL_2026-12-16.md` (Ragas n=73, refusals,
-tables, all on the 2026-12-14 index). Branch `ws/ragas-final`, committed, not pushed.
-**5G:** branch `ws/5g-deploy` (demo protections, Dockerfile, compose, `docs/DEPLOYMENT.md`),
-committed, not pushed. Next: 5G walkthrough and owner AWS steps, then 5I README.
-**Merged:** 5B, 5C, 5D, 5F, 5E (PR #14). CI green on Linux (runs #46-#48); red-build proof on CI
+tables, all on the 2026-12-14 index). Merged (PR #20).
+**5G:** branch `ws/5g-deploy`, rebased on main after PR #20 (demo protections, Dockerfile,
+compose, `docs/DEPLOYMENT.md`, walkthrough). Committed, not pushed. Next: owner pushes and merges;
+owner's AWS steps (G5, `docs/DEPLOYMENT.md` section 4) whenever she chooses; then 5I README.
+**Merged:** 5B, 5C, 5D, 5F, 5E (PR #14), final Ragas run (PR #20). CI green on Linux (runs #46-#48); red-build proof on CI
 (run #49, gate failed as designed).
-**Branches:** `ws/s27-ligatures` (pushed; PR open or merged by owner), `ws/h4-reranker` (stacked on it,
-committed, not pushed: reranker diagnosis, ADR 005, S30 header stripping with index rebuilt
-2026-12-14, reranker head-to-head: MiniLM kept).
-**Next (no more improvement loops; owner, 2026-12-14):** Ragas re-run on the final pipeline (G2,
-estimate first), then 5G Docker and AWS checklist, then 5I README. Header stripping (S30) and a
-stronger reranker (S31) were done and measured on 2026-12-14 (owner's call): headers fixed
-(+3 served hits per set), larger rerankers worse and slower.
+**Branches:** S27, H4/S30, tolerance and Ragas-final work all merged (PRs #16-#20). Old local
+branches can be deleted by the owner (gap L5). Only `ws/5g-deploy` is unmerged.
+**Next:** merge 5G; owner's AWS steps when she chooses (G5); 5I README with the final numbers;
+then 5H interview prep. No more improvement loops (owner, 2026-12-14).
 
 ## Owner decisions taken 2026-12-08
 
