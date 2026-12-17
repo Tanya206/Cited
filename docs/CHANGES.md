@@ -714,3 +714,44 @@ and keep the README.
   fails every break that changes served results by two or more questions. Trade-off and reasons
   recorded in ADR 004 ("Tolerance decision"). Closes the open approval from PR #14.
 
+## 2026-12-15: Ragas re-run started on the final index; support-check bug S32 fixed (branch `ws/ragas-final`)
+
+- **Approved (G2):** full re-run. Estimate from the last run's recorded usage: answers about 234K
+  Groq tokens (90 x about 2.6K), refusal probes about 65K, judge about 1.65M NIM tokens (80 x 4
+  metrics, about 800 calls).
+- **Collection:** 73 of 90 answers on day 1 (191,362 Groq tokens), stopped at the daily limit;
+  resumed with `--resume`. File `eval/answer_runs_v2_2026-12-15.jsonl`.
+- **Finding:** 14 of 73 refused: 5 by the generator, 9 by the support check. The previous answer
+  file predates the support check (2026-12-08), so the two refusal counts are not comparable.
+  Reading the 9 withheld answers against the golden references: all correct. 1 bug (S32: list
+  markers read as numbers, G09 scored 0), 2 cited the wrong chunk (G48, G62: refusing an
+  unverifiable citation is the intended behaviour), 6 paraphrases below 0.4 (gap S26).
+- **Decision:** fix S32 (a bug); keep the 0.4 threshold. Lowering it now would tune it on the
+  answers being reported. The false-refusal rate is reported with the Ragas results.
+- **Fix:** `strip_list_markers` in `app/core/support.py`, 2 tests. G09 re-collected with
+  `--retry-id`.
+
+## 2026-12-16: final answer-quality run finished (branch `ws/ragas-final`)
+
+Full write-up with caveats: `eval/results/FINAL_2026-12-16.md`. Config: index 2026-12-14 (3,001
+chunks), generator gpt-oss-20b, prompt answer_v1, k=20/6, support check 0.4, judge Nemotron-3
+Ultra (NIM), embeddings bge-small.
+
+- **Collection:** all 90 answerable v2 items. About 240K Groq tokens over two days, resumed with
+  `--resume`. G09, G124 and G28 were re-collected after the S32 fixes.
+- **Ragas (n=73 answered):** faithfulness 0.917 (CI 0.859-0.964), answer relevancy 0.884,
+  context precision 0.754, context recall 0.925. 730 judge calls, 1.49M tokens. Not comparable
+  like-for-like with the 2026-12-07 run (different index, and the support check changes which
+  items are answered).
+- **Refusals:** 22/25 must-refuse refused, clarification correct, false refusals 17/90 (7
+  generator, 10 support check; all 10 withheld answers were correct by reading).
+- **Tables:** 18/26 answerable, the same count as 2026-12-09 (2 items lost, 2 gained); table
+  refusals 2/3.
+- **New gap S33:** numeric misattribution. A real number from the wrong cell passes the lexical
+  check (G106, G122, R11). Documented, not fixed.
+- **S32 extended twice** (cfab4a9 inline "(1)", 24348f4 markdown bold). Each found on a real
+  re-collected answer; 3 tests. Stopped there: G124's last answer is a paraphrase below 0.4, and
+  further changes would be tuning on the reported set.
+- **Ops note:** the NIM judge stalled from about 19:30 to 22:00 (a one-token ping got no reply
+  in 180 s). The runner backed off and resumed; no scores were lost.
+
