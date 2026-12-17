@@ -1,0 +1,10 @@
+# Measurement only: pin both containers to 2 logical CPUs, like t3.small (2 vCPUs), to measure
+# latency and peak memory before deploying. Not for the demo itself. Use with the demo file:
+#   docker compose -f docker-compose.yml -f docker-compose.demo.yml -f docker-compose.measure.yml up -d --no-build
+#   Get-Content scripts/measure_deploy.py -Raw | docker compose -f docker-compose.yml -f docker-compose.demo.yml exec -T api python -
+
+services:
+  api:
+    cpuset: "0,1"
+  ui:
+    cpuset: "0,1"

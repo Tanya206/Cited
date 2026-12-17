@@ -93,3 +93,29 @@ Latency is one rerank call of 20 real chunks on the owner's laptop CPU (3 timed 
 **Decision unchanged: MiniLM stays.** It is the most accurate of the three on both golden sets
 and 6.5x faster than the next. Larger was not better on this corpus; why bge-reranker-base
 loses was not investigated (gap S31 remains a limitation).
+
+## Addendum 2026-12-17: keep the reranker in the deployed demo (t3.small, 2 vCPUs)
+
+Question asked before deploying: on a 2-vCPU, 2 GiB server, does the reranker still earn its cost,
+or should the demo serve the fused top 6 without it?
+
+Evidence:
+
+- **Retrieval, current index** (`eval/results/rerank_diagnosis_golden_v{1,2}_s30_MiniLM_2026-12-14.json`,
+  no LLM calls): served top 6 against fused top 6, v2 80/90 vs 76/90 (gained G11, G42, G56, G57,
+  G115; lost G34), MRR@6 0.592 vs 0.544; v1 51/60 vs 50/60 (4 gained, 3 lost). Not significant at
+  this n (v2: 5 against 1 discordant), but the same direction on both sets.
+- **Latency on 2 CPUs** (`docker-compose.measure.yml`, `scripts/measure_deploy.py`, 5 real
+  queries): rerank 1.6-2.0 s, answer 3.0-4.3 s end to end.
+- **Memory:** the whole API, reranker included, peaked at 1,095 MiB. The cross-encoder is a 23M
+  parameter model; removing it would not change which instance is needed.
+- **CPU credits:** about 0.07 credits per answer; at the demo's 2 answers per minute at most
+  about 8 per hour against 24 earned (AWS burstable table, read 2026-12-17). No throttling.
+- **The reported numbers were measured with it.** The final Ragas, refusal and table results
+  (`eval/results/FINAL_2026-12-16.md`) all use the reranker. A demo without it would serve a
+  configuration that was never evaluated.
+
+Decision: keep MiniLM in the demo. Rejected: removing it (saves about 1.8 s per answer, but loses
+4 v2 hits net and serves an unevaluated system); a smaller candidate pool (also unevaluated). The
+known cost stays: in 5 of the 7 generator refusals the reranker pushed found evidence below
+rank 6 (gap S31).
