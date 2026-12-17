@@ -1,0 +1,18 @@
+# Keep secrets, data and local environments out of the image build context.
+.env
+.env.*
+!.env.example
+venv/
+data/
+logs/
+eval/
+docs/
+tests/
+scripts/
+.git/
+.github/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+CLAUDE.md

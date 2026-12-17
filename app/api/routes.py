@@ -17,8 +17,10 @@ from app.core.bm25_index import load_index
 from app.core.generation import GenerationError, ProviderRateLimitError, generate_cited_answer
 from app.core.llm_client import get_llm_settings
 from app.core.observability import answer_trace, flush_traces
+from app.core.paper_links import source_url
 from app.core.prompts import load_prompt
 from app.core.query_validation import is_actionable_question
+from app.core.rate_limit import RateLimiter
 from app.core.request_log import log_request
 from app.core.reranker import Reranker
 from app.core.retrieval import (
@@ -33,6 +35,23 @@ from app.models.schemas import AnswerRequest, AnswerResponse, Citation
 
 router = APIRouter(tags=["answers"])
 RAW_PAPERS_DIR = Path("data/raw_papers").resolve()
+# One limiter per process (the demo runs a single uvicorn worker); limits come from the
+# environment and are off unless set (app/core/rate_limit.py). Created on first use, so values
+# from .env (loaded at startup) are seen.
+_limiter: RateLimiter | None = None
+
+
+def limiter() -> RateLimiter:
+    global _limiter
+    if _limiter is None:
+        _limiter = RateLimiter.from_env()
+    return _limiter
+
+
+def serve_pdfs() -> bool:
+    """Serve corpus PDFs and highlighted page images. On by default for local use; the public
+    demo sets SERVE_PDFS=false because most papers are not redistributable (gap M8)."""
+    return os.getenv("SERVE_PDFS", "true").strip().lower() not in {"0", "false", "no"}
 
 
 @dataclass
@@ -135,12 +154,16 @@ def health(request: Request) -> dict[str, str]:
 @router.get("/papers/{doc_id}")
 def open_paper(doc_id: str) -> FileResponse:
     """Serve a corpus PDF; browser PDF viewers use #page=N anchors."""
+    if not serve_pdfs():
+        raise HTTPException(status_code=404, detail="PDFs are not served by this deployment.")
     return FileResponse(paper_path(doc_id), media_type="application/pdf")
 
 
 @router.get("/evidence/{chunk_id}/highlight")
 def highlight_evidence(chunk_id: str, request: Request, q: str = "") -> Response:
     """Render a cited page and mark excerpts that match the evidence chunk."""
+    if not serve_pdfs():
+        raise HTTPException(status_code=404, detail="PDFs are not served by this deployment.")
     services: Services = request.app.state.services
     chunk = next(
         (item for item in services.chunk_id_map if item["chunk_id"] == chunk_id),
@@ -173,6 +196,17 @@ def _support_min_score() -> float:
 
 @router.post("/answer", response_model=AnswerResponse)
 def answer(payload: AnswerRequest, request: Request) -> AnswerResponse:
+    # Checked first, so a rejected request costs no retrieval CPU and no provider tokens.
+    client = request.client.host if request.client else "unknown"
+    allowed, retry_after, reason = limiter().check(client)
+    if not allowed:
+        log_request({"query": payload.query, "status": 429, "error": f"rate_limited_{reason}"})
+        message = (
+            "The demo's daily answer budget is used up; it resets at 00:00 UTC."
+            if reason == "daily_cap"
+            else "Too many questions in the last minute; please wait and try again."
+        )
+        raise HTTPException(status_code=429, detail=message, headers={"Retry-After": str(retry_after)})
     # Server-side stage timings in milliseconds. A provider call is one attempt
     # (create_llm_client sets max_retries=0), so "generate" never includes rate-limit waits
     # or retries; those happen in the client and are recorded there.
@@ -275,6 +309,7 @@ def answer(payload: AnswerRequest, request: Request) -> AnswerResponse:
                 refusal_reason = "unsupported"
         lap("support_ms", mark)
 
+        pdfs = serve_pdfs()
         citations = [
             Citation(
                 chunk_id=chunk_id,
@@ -282,8 +317,17 @@ def answer(payload: AnswerRequest, request: Request) -> AnswerResponse:
                 page_number=int(by_id[chunk_id]["page_number"]),
                 chunk_type=by_id[chunk_id]["chunk_type"],
                 source_image_path=by_id[chunk_id].get("source_image_path"),
-                paper_path=f"/papers/{quote(by_id[chunk_id]['doc_id'], safe='')}#page={by_id[chunk_id]['page_number']}",
-                highlight_path=f"/evidence/{quote(chunk_id, safe='')}/highlight?q={quote(payload.query, safe='')}",
+                paper_path=(
+                    f"/papers/{quote(by_id[chunk_id]['doc_id'], safe='')}#page={by_id[chunk_id]['page_number']}"
+                    if pdfs
+                    else None
+                ),
+                highlight_path=(
+                    f"/evidence/{quote(chunk_id, safe='')}/highlight?q={quote(payload.query, safe='')}"
+                    if pdfs
+                    else None
+                ),
+                source_url=source_url(by_id[chunk_id]["doc_id"]),
             )
             for chunk_id in citation_ids
         ]

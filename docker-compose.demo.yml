@@ -1,0 +1,28 @@
+# Public demo overrides (workstream 5G). Use together with the base file:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d --build
+#
+# - The API is not published to the internet: only the UI is. Visitors reach the API only
+#   through the UI, so the limits below cannot be bypassed by calling the API directly.
+# - No PDFs or page images are served (most papers are not ours to share); citations link to
+#   the paper's public page.
+# - Limits protect the free LLM quota (Groq gpt-oss-20b: 200K tokens/day, about 2,600 tokens per
+#   answer measured, so about 75 answers/day). The cap leaves headroom for retries.
+
+services:
+  api:
+    ports: !reset []
+    environment:
+      SERVE_PDFS: "false"
+      RATE_LIMIT_PER_MINUTE: "6"
+      DAILY_ANSWER_CAP: "60"
+      CORS_ORIGINS: ""
+    volumes: !override
+      - ./data/chroma_db:/app/data/chroma_db # only the index; no PDFs or crops on the server
+      - ./data/bm25_index:/app/data/bm25_index
+      - logs:/app/logs
+
+  ui:
+    environment:
+      CITED_BROWSER_API_URL: ""
+    volumes: !reset []

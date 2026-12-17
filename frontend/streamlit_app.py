@@ -8,6 +8,10 @@ import streamlit as st
 from render import answer_card_html  # streamlit puts this file's folder on sys.path
 
 API_URL = os.getenv("CITED_API_URL", "http://127.0.0.1:8000")
+# Links and images below are fetched by the visitor's browser, not by this server. In Docker the
+# server reaches the API at http://api:8000, an address the browser cannot see, so the browser
+# gets its own base URL (defaults to the same one for a plain local run).
+BROWSER_API_URL = os.getenv("CITED_BROWSER_API_URL", API_URL)
 
 st.set_page_config(page_title="Cited", page_icon="*", layout="wide")
 st.markdown(
@@ -43,8 +47,13 @@ with st.form("question_form"):
 if submitted and query.strip():
     try:
         response = requests.post(f"{API_URL}/answer", json={"query": query}, timeout=120)
-        response.raise_for_status()
-        st.session_state["answer_data"] = response.json()
+        if response.status_code in (429, 503):
+            # Demo limits (429) or the provider's free-tier limit (503): say so plainly.
+            st.warning(response.json().get("detail", "The service is busy; please try again later."))
+            st.session_state.pop("answer_data", None)
+        else:
+            response.raise_for_status()
+            st.session_state["answer_data"] = response.json()
     except requests.RequestException as error:
         st.error(f"Could not reach the API: {error}")
 
@@ -71,18 +80,27 @@ if data:
             first_citation = citations[0]
             st.markdown(f"#### {doc_id}")
             st.caption(f"Cited pages: {', '.join(map(str, pages))}")
-            st.link_button("Open paper", f"{API_URL}{first_citation['paper_path']}")
+            # The public demo serves no PDFs (SERVE_PDFS=false): paper_path is None and the paper
+            # is linked to its public page instead. Table crops are page images, so they are
+            # hidden in that mode too.
+            if first_citation.get("paper_path") is None:
+                if first_citation.get("source_url"):
+                    st.link_button("Open paper (public page)", first_citation["source_url"])
+                st.divider()
+                continue
+            st.link_button("Open paper", f"{BROWSER_API_URL}{first_citation['paper_path']}")
 
             by_page = {citation["page_number"]: citation for citation in citations}
             page_links = " | ".join(
-                f"[Open page {page}]({API_URL}{citation['paper_path']})" for page, citation in sorted(by_page.items())
+                f"[Open page {page}]({BROWSER_API_URL}{citation['paper_path']})"
+                for page, citation in sorted(by_page.items())
             )
             st.markdown(page_links)
             with st.expander("Show highlighted evidence"):
                 for page, citation in sorted(by_page.items()):
                     st.caption(f"Page {page} | {citation['chunk_type']} | {citation['chunk_id']}")
                     st.image(
-                        f"{API_URL}{citation['highlight_path']}",
+                        f"{BROWSER_API_URL}{citation['highlight_path']}",
                         caption="Paleturquoise marks the retrieved evidence text.",
                     )
             for citation in citations:

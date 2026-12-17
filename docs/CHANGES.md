@@ -755,3 +755,26 @@ Ultra (NIM), embeddings bge-small.
 - **Ops note:** the NIM judge stalled from about 19:30 to 22:00 (a one-token ping got no reply
   in 180 s). The runner backed off and resumed; no scores were lost.
 
+
+## 2026-12-17: 5G deployment (branch `ws/5g-deploy`, rebased on main after PR #20)
+
+**What:** demo protections behind environment flags (rate limit per minute and daily cap with
+HTTP 429, `SERVE_PDFS=false` with arXiv links, CORS closed), a two-stage `Dockerfile` (models
+baked in, non-root user `cited`, health check, one worker), `docker-compose.yml` (local) and
+`docker-compose.demo.yml` (public), `docs/DEPLOYMENT.md`, walkthrough `docs/walkthrough/5g-deploy.md`.
+
+**Why:** the free Groq quota (about 75 answers per day at the measured 2,600 tokens per answer)
+must be protected from strangers, and most papers may not be redistributed.
+
+**Verified (2026-12-15, laptop, demo mode):** both containers healthy; `whoami` = `cited`; 7th
+request in a minute returns 429; `/papers/...` returns 404; one answer 3.5 s end to end; API
+1.37 GiB, UI 66 MiB; image 4.06 GB. `pytest` and `ruff` re-run after the rebase (see below).
+
+**Decisions:** daily cap 60 (not 75: headroom for repairs and retries); limiter in process
+memory (one worker; Redis rejected as an extra service); index mounted, not baked (licensing,
+rebuilds); instance c7i-flex.large (2 GiB types too small for the measured 1.37 GiB API).
+
+**Not verified:** local-mode compose as a container test; anything on AWS (owner's steps, G5).
+
+**New gaps:** S34 (per-minute limit is global behind the UI; 19 papers without a public link),
+S35 (image 4.06 GB because serving and evaluation share one lock file).

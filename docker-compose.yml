@@ -1,0 +1,44 @@
+# Local run of Cited in containers: the API and the Streamlit UI, from one image.
+#
+#   docker compose up --build        then open http://localhost:8501 (UI), http://localhost:8765/docs (API)
+#
+# Needs: a built index in ./data (chunks -> embeddings -> BM25, see README) and a .env file
+# with the provider key (copy .env.example). Nothing secret or copyrighted is baked into the image.
+# The public demo adds docker-compose.demo.yml on top (limits on, no PDFs, API not exposed).
+
+services:
+  api:
+    build: .
+    image: cited:latest
+    env_file: .env
+    environment:
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - ./data:/app/data # the index, mounted (not baked: built from papers we may not redistribute)
+      - logs:/app/logs # request log survives restarts
+    ports:
+      - "8765:8000" # host 8765: port 8000 is taken by another container on the owner's laptop (gap S13)
+    restart: unless-stopped
+
+  ui:
+    image: cited:latest
+    depends_on:
+      api:
+        condition: service_healthy # wait until the API has loaded the models and the index
+    command: ["streamlit", "run", "frontend/streamlit_app.py", "--server.port", "8501", "--server.address", "0.0.0.0", "--server.headless", "true"]
+    environment:
+      CITED_API_URL: http://api:8000 # container-to-container address
+      CITED_BROWSER_API_URL: http://localhost:8765 # what the visitor's browser uses for PDF links
+    volumes:
+      - ./data:/app/data:ro # table crops shown in local mode
+    ports:
+      - "8501:8501"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  logs:
