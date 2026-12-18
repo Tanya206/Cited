@@ -78,7 +78,8 @@ if data:
         for doc_id, citations in citations_by_paper.items():
             pages = sorted({citation["page_number"] for citation in citations})
             first_citation = citations[0]
-            st.markdown(f"#### {doc_id}")
+            # Real title from app/core/paper_titles.json; the file-name ID if none is recorded.
+            st.markdown(f"#### {first_citation.get('paper_title') or doc_id}")
             st.caption(f"Cited pages: {', '.join(map(str, pages))}")
             # The public demo serves no PDFs (SERVE_PDFS=false): paper_path is None and the paper
             # is linked to its public page instead. Table crops are page images, so they are

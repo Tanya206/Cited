@@ -25,6 +25,8 @@ class Citation(
     highlight_path: str | None = None
     # The paper's public page (arXiv abstract or a verified link), when one is known.
     source_url: str | None = None
+    # The paper's real title for display (doc_id is the file name and stays the key).
+    paper_title: str | None = None
 
 
 # The response includes the answer, citations, refusal state, and retrieval

@@ -17,7 +17,7 @@ from app.core.bm25_index import load_index
 from app.core.generation import GenerationError, ProviderRateLimitError, generate_cited_answer
 from app.core.llm_client import get_llm_settings
 from app.core.observability import answer_trace, flush_traces
-from app.core.paper_links import source_url
+from app.core.paper_links import paper_title, source_url
 from app.core.prompts import load_prompt
 from app.core.query_validation import is_actionable_question
 from app.core.rate_limit import RateLimiter
@@ -328,6 +328,7 @@ def answer(payload: AnswerRequest, request: Request) -> AnswerResponse:
                     else None
                 ),
                 source_url=source_url(by_id[chunk_id]["doc_id"]),
+                paper_title=paper_title(by_id[chunk_id]["doc_id"]),
             )
             for chunk_id in citation_ids
         ]

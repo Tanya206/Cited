@@ -14,6 +14,22 @@ from pathlib import Path
 
 ARXIV_ID = re.compile(r"(?<![\d.])(\d{4}\.\d{4,5})(v\d+)?(?![\d])")
 LINKS_FILE = Path(__file__).with_name("paper_links.json")
+# Doc ID -> the paper's real title, read from each PDF's first page (gap S37). The doc ID is
+# the PDF file name and stays the key everywhere (chunk IDs, golden set, results); the title
+# is only what people see.
+TITLES_FILE = Path(__file__).with_name("paper_titles.json")
+
+
+@cache
+def _titles() -> dict[str, str]:
+    if not TITLES_FILE.exists():
+        return {}
+    return json.loads(TITLES_FILE.read_text(encoding="utf-8"))
+
+
+def paper_title(doc_id: str) -> str:
+    """The paper's title for display; the doc ID itself when no title is recorded."""
+    return _titles().get(doc_id, doc_id)
 
 
 @cache

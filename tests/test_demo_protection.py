@@ -94,6 +94,8 @@ def test_demo_mode_serves_no_pdfs_and_links_to_arxiv(monkeypatch):
     citation = body["citations"][0]
     assert citation["paper_path"] is None and citation["highlight_path"] is None
     assert citation["source_url"] == "https://arxiv.org/abs/2002.05709v3"
+    # Not a corpus paper, so no recorded title: the display name falls back to the doc ID.
+    assert citation["paper_title"] == "2002.05709v3"
     assert client.get("/papers/2002.05709v3").status_code == 404
     assert client.get(f"/evidence/{CHUNK['chunk_id']}/highlight").status_code == 404
 

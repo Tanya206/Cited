@@ -804,3 +804,70 @@ decide the reranker first, keep the c7i-flex.large fallback.
 
 Not verified: anything on AWS (owner's steps, G5); Ubuntu and Docker overhead on the instance
 (estimated 300-400 MiB); 2 laptop CPUs are not identical to 2 AWS vCPUs.
+
+## 2026-12-17: deployed on AWS t3.small; on-instance measurement (branch `ws/5g-live`)
+
+Problem: the t3.small choice rested on a laptop measurement pinned to 2 CPUs, with the OS
+overhead estimated, not measured. It had to be confirmed on the real instance.
+
+Done (owner's hands, G5): Mumbai t3.small, Ubuntu 24.04 x86, 20 GiB gp3, credit spec Standard,
+SSH from her IP only, HTTP open; 2 GB swap; Docker 29.10.2; image `cited:0b5b99d` shipped as a
+file and loaded (image ID `5cbb278e4567`, same as the laptop); index copied and owned by uid
+10001; `up -d --no-build`; both containers healthy; API port not published, UI on port 80.
+Budget: $10 per month, charge type excluding credits, alert at 80% actual.
+
+Verification: `scripts/measure_deploy.py` on the server (5 golden questions, about 15K Groq
+tokens) plus `free -h` and `docker stats`. API cgroup peak 1,206 MiB (laptop 1,095); 901 MiB
+available after the run; swap 252 MiB; Ubuntu plus Docker 437 MiB before the app; answers
+4.3-9.1 s; rerank 3.0-4.4 s because PyTorch picked 1 thread (2 vCPUs = 1 physical core);
+1 of 5 refused (G42, answered on the laptop: generator non-determinism on a borderline item;
+not a rate). Table in `docs/DEPLOYMENT.md`, "Measured on the instance".
+
+Decision: t3.small confirmed; no fallback trigger fired (no OOM kill, swap not high, answers
+under 20 s). Alternatives: move to c7i-flex.large now (rejected: 4 times the credit burn for no
+measured need); force 2 PyTorch threads (not done: hyperthreads of one core give little, and
+answers are already well under the trigger).
+
+Not verified yet: an answer through the public UI in a browser.
+
+## 2026-12-18: real paper titles in the UI (gap S37, branch `ws/5g-live`)
+
+Problem: the demo named each cited paper by its doc ID, which is the PDF filename: 20 of 44
+were "Reference N ..." and 24 bare numbers (`1210.5644v1`; the owner's IGARSS paper showed as
+`2025362135`). Evidence: `frontend/streamlit_app.py` printed `doc_id`.
+
+Options: (a) rename the PDFs: rejected, the doc ID is the key in chunk IDs, the golden set, the
+Chroma and BM25 indexes and every saved result, so it means a rebuild (G3), golden edits (G4) and
+re-measuring everything; (b) a display-title map, chosen: only the label changes, retrieval,
+prompt and answers stay identical, so no number is invalidated.
+
+Decision: `app/core/paper_titles.json` (44 entries). Titles read from each PDF's first page: the
+extracted text, and for 8 papers whose title extraction scrambled (DeepCluster, ViT, PiCIE,
+RSPrompter, SAM for remote sensing, the MS-SSIM loss paper, the Science of the Total
+Environment paper, plus checks on others) the title-sized text read with PyMuPDF. None from
+memory. `paper_title()` in `app/core/paper_links.py` (falls back to the doc ID); citations carry
+`paper_title`; the UI heading uses it.
+
+Safety net (owner's suggestion): `humanise` in `frontend/render.py` replaces any paper ID in the
+answer prose with its title at display time only; API, eval scripts and CI keep the raw answer.
+One regex pass, longest ID first (so "Reference 13 ..." is never read as "Reference 1"), whole
+tokens only, applied before HTML escaping. Measured need: 0 of 90 answers in
+`eval/answer_runs_v2_2026-12-15.jsonl` contain a paper ID; run over those 90 it changed 0. The
+"skip citation markers" step was not needed: citations are a separate response field, and
+0 of 90 answers contain `[...]`.
+
+Also repaired: commit 418ac2e (from a discarded conversation turn) had garbled the non-ASCII
+characters of the S27 row in `docs/GAPS.md` and duplicated the S36 row; the file was restored
+from de64c21 and S37 rewritten.
+
+Verification: `tests/test_paper_titles.py` (titles cover exactly the 44 golden doc IDs, so it
+runs on a clean checkout; fallback; longest-first; partial matches untouched; escaping kept);
+`test_demo_protection.py` checks `paper_title` on the API citation. Full suite and ruff below.
+Deploy: needs a new image (frontend and app changed); same ship-a-file steps as 2026-12-17.
+Shipped 2026-12-18: before the swap the running API container was on image `sha256:5cbb278e4567`
+(old, file names shown, checked with `docker inspect`); after loading `cited-9b5456f.tar.gz`
+(sha256 `8d72faccc4bc...`) and `up -d --no-build`, the owner confirmed in a browser at the public
+IP that answers appear and source headings show real paper titles. Incident on the way: scp timed
+out on port 22 because the owner's home IP had changed and the SSH rule allows only "My IP";
+fixed by re-selecting My IP in the security group (documented for next time). Rollback image
+`cited:0b5b99d` remains on the server.
