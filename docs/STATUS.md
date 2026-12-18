@@ -9,14 +9,15 @@ tables, all on the 2026-12-14 index). Merged (PR #20).
 **5G:** deployed 2026-12-17 on AWS t3.small (Mumbai), PRs #21 and #23 merged. Both containers
 healthy; on-instance measurement: API cgroup peak 1,206 MiB, 901 MiB available, swap 252 MiB,
 answers 4.3-9.1 s (PyTorch uses 1 thread there). t3.small confirmed; fallback not needed
-(`docs/DEPLOYMENT.md`, "Measured on the instance"). Not yet confirmed: an answer through the
-public UI in a browser. S37 (2026-12-18): the UI now shows real paper titles
-(`app/core/paper_titles.json`); needs a new image shipped to the server.
+(`docs/DEPLOYMENT.md`, "Measured on the instance"). S37 (2026-12-18): the UI shows real paper
+titles (`app/core/paper_titles.json`); image `cited:9b5456f` shipped to the server 2026-12-18
+and the owner confirmed in a browser that answers appear with real titles. Old image
+`cited:0b5b99d` kept on the server for rollback.
 **Merged:** 5B, 5C, 5D, 5F, 5E (PR #14), final Ragas run (PR #20). CI green on Linux (runs #46-#48); red-build proof on CI
 (run #49, gate failed as designed).
 **Branches:** S27, H4/S30, tolerance and Ragas-final work all merged (PRs #16-#20). Old local
 branches can be deleted by the owner (gap L5). `ws/5g-live` holds the on-instance numbers.
-**Next:** owner confirms the browser answer; 5I README with the final numbers;
+**Next:** owner merges `ws/5g-live`; 5I README with the final numbers;
 then 5H interview prep. No more improvement loops (owner, 2026-12-14).
 
 ## Owner decisions taken 2026-12-08

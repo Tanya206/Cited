@@ -211,7 +211,10 @@ start charging the card (FAQ, Free Plan Q3 and Q5).
    type **t3.small**, a new key pair (`.pem` stays in `~/.ssh` on the laptop, never in the repo),
    20 GiB gp3, credit specification Standard.
 4. **Firewall (security group):** SSH (22) from "My IP" only; HTTP (80) from anywhere. Nothing
-   else. The API port is never opened.
+   else. The API port is never opened. If SSH or scp later times out on port 22 while the
+   website still loads, the laptop's public IP has changed (seen 2026-12-18): Security tab ->
+   security group -> Edit inbound rules -> SSH source "My IP" -> Save. Check with
+   `Test-NetConnection <ip> -Port 22`. A stop/start also changes the instance's public IP.
 5. **Server preparation:** 2 GB swap file; Docker from Docker's install script
    (https://docs.docker.com/engine/install/ubuntu/); add the `ubuntu` user to the `docker` group;
    `git clone https://github.com/Tanya206/Cited.git` (for the compose files and code paths).

@@ -864,3 +864,10 @@ Verification: `tests/test_paper_titles.py` (titles cover exactly the 44 golden d
 runs on a clean checkout; fallback; longest-first; partial matches untouched; escaping kept);
 `test_demo_protection.py` checks `paper_title` on the API citation. Full suite and ruff below.
 Deploy: needs a new image (frontend and app changed); same ship-a-file steps as 2026-12-17.
+Shipped 2026-12-18: before the swap the running API container was on image `sha256:5cbb278e4567`
+(old, file names shown, checked with `docker inspect`); after loading `cited-9b5456f.tar.gz`
+(sha256 `8d72faccc4bc...`) and `up -d --no-build`, the owner confirmed in a browser at the public
+IP that answers appear and source headings show real paper titles. Incident on the way: scp timed
+out on port 22 because the owner's home IP had changed and the SSH rule allows only "My IP";
+fixed by re-selecting My IP in the security group (documented for next time). Rollback image
+`cited:0b5b99d` remains on the server.
