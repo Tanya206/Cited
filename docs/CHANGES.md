@@ -897,3 +897,32 @@ in-memory PDF, runs on a clean checkout): the cited paragraph is marked and a li
 only mentions the query word is not; the fallback still marks something. Full suite 149 passed;
 ruff check and format clean. Deploy: local image rebuilt; the public demo is unaffected because it
 serves no PDFs (`SERVE_PDFS=false`).
+
+## 2026-12-18: the support check refused a correct author answer (gap S39, branch `ws/s38-highlight`)
+
+Problem: the owner asked "which paper is written by Tanya Sharma?" and got a refusal. The request
+log shows retrieval was right (`2025362135_c0002`, the chunk holding the author line, ranked
+first) and the model's answer was right ("The paper written by Tanya Sharma is paper
+2025362135.", citing that chunk). Our lexical support check (gap S20) scored it 0.0 and withheld
+it. Two causes: (1) the model named the paper by its doc ID, and the check requires every number
+in an answer to appear in the evidence, so the ID read as an invented number; (2) the PDF's
+affiliation superscripts are extracted glued to the names ("Sharma1"), so "sharma" never matched.
+
+Options: (a) lower `SUPPORT_MIN_SCORE`: rejected, it would let real unsupported answers through
+(R08, G108, G109 were refused at 0.4); (b) tell the prompt never to write doc IDs: changes the
+prompt version and the answers, needs re-measuring with LLM calls; (c) treat a paper ID as a
+name, not a claim, and let the evidence side match a word without trailing footnote digits,
+chosen: the narrowest change, no LLM calls, no index change.
+
+Decision: `strip_paper_ids` in `app/core/paper_links.py` (whole-token, longest ID first, the same
+rule as the display safety net) runs in `split_sentences` after chunk IDs are removed. In
+`lexical_support` the evidence words also include each word with up to two trailing digits
+removed (only after three letters, and only on the evidence side, so an answer's numbers are
+still checked).
+
+Verification: old (HEAD) vs new check over all 240 saved answers in `eval/answer_runs*.jsonl`
+(scored against each record's retrieved contexts): 0 scores changed, 0 crossed the 0.4
+threshold, so no recorded number moves. This case: 0.0 -> 0.667. Three new tests in
+`tests/test_support.py`, including that a real number not in the evidence still scores 0. Full
+suite 152 passed; ruff clean. Also a lesson for the display safety net (S37): this was the first
+observed answer with a doc ID in its prose, so `humanise` now has a real case.
