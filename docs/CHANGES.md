@@ -871,3 +871,29 @@ IP that answers appear and source headings show real paper titles. Incident on t
 out on port 22 because the owner's home IP had changed and the SSH rule allows only "My IP";
 fixed by re-selecting My IP in the security group (documented for next time). Rollback image
 `cited:0b5b99d` remains on the server.
+
+## 2026-12-18: highlight the cited passage, not the query words (gap S38, branch `ws/s38-highlight`)
+
+Problem: the owner asked "what is SimCLR and where is it used" in the local demo; the highlighted
+page marked each "SimCLR" and each "where" (not a stopword), not the passage the answer came from.
+Evidence: `highlight_rectangles` in `app/api/routes.py` searched the page for query phrases first
+and used the chunk's own sentences only if no query word appeared on the page.
+
+Options: (a) store each chunk's bounding boxes at extraction: exact, but changes extraction and
+chunking and needs a full rebuild (G3); (b) align the chunk's words to the page's words at request
+time, chosen: no rebuild, no index change, retrieval and answers untouched; (c) keep keyword
+highlighting and add the chunk in a second colour: rejected, the keyword marks are what misled.
+
+Decision: `chunk_region_rectangles` lowercases and strips punctuation from both word sequences
+(ligatures expanded), aligns them with `difflib.SequenceMatcher`, keeps runs of at least 4 words
+and merges matched words into one rectangle per text line. The old query-phrase logic is the
+fallback when nothing aligns.
+
+Verification: over 301 chunks sampled evenly from `data/chunks.jsonl`, the median share of a
+chunk's words located on its page is 1.0 and 96% are at least half located; the 4 with none are
+fragments such as "4325". Rendered SimCLR page 2 before and after: before, 8 marks on "SimCLR"
+and "where"; after, the cited bullet list and paragraph. `tests/test_highlight_region.py` (an
+in-memory PDF, runs on a clean checkout): the cited paragraph is marked and a line elsewhere that
+only mentions the query word is not; the fallback still marks something. Full suite 149 passed;
+ruff check and format clean. Deploy: local image rebuilt; the public demo is unaffected because it
+serves no PDFs (`SERVE_PDFS=false`).

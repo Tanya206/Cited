@@ -12,12 +12,13 @@ answers 4.3-9.1 s (PyTorch uses 1 thread there). t3.small confirmed; fallback no
 (`docs/DEPLOYMENT.md`, "Measured on the instance"). S37 (2026-12-18): the UI shows real paper
 titles (`app/core/paper_titles.json`); image `cited:9b5456f` shipped to the server 2026-12-18
 and the owner confirmed in a browser that answers appear with real titles. Old image
-`cited:0b5b99d` kept on the server for rollback.
+`cited:0b5b99d` kept on the server for rollback. S38 (2026-12-18, `ws/s38-highlight`): the local
+highlight view now marks the cited passage, not the query words.
 **Merged:** 5B, 5C, 5D, 5F, 5E (PR #14), final Ragas run (PR #20). CI green on Linux (runs #46-#48); red-build proof on CI
 (run #49, gate failed as designed).
 **Branches:** S27, H4/S30, tolerance and Ragas-final work all merged (PRs #16-#20). Old local
-branches can be deleted by the owner (gap L5). `ws/5g-live` holds the on-instance numbers.
-**Next:** owner merges `ws/5g-live`; 5I README with the final numbers;
+branches can be deleted by the owner (gap L5). `ws/5g-live` merged (PR #24).
+**Next:** owner merges `ws/s38-highlight`; LinkedIn video from the local demo; 5I README with the final numbers;
 then 5H interview prep. No more improvement loops (owner, 2026-12-14).
 
 ## Owner decisions taken 2026-12-08

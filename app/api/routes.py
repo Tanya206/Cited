@@ -4,6 +4,7 @@ import os
 import re
 import time
 from dataclasses import dataclass
+from difflib import SequenceMatcher
 from pathlib import Path
 from urllib.parse import quote
 
@@ -114,8 +115,46 @@ def _query_phrases(query: str) -> list[str]:
     return list(dict.fromkeys(sorted(phrases, key=lambda value: (-len(value.split()), -len(value)))))
 
 
+_LIGATURES = str.maketrans({"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl"})
+# A run of fewer matching words than this is treated as a coincidence (for example "of the
+# model"), not as part of the cited chunk.
+_MIN_RUN_WORDS = 4
+
+
+def _word_key(token: str) -> str:
+    return re.sub(r"[^0-9a-z]", "", token.translate(_LIGATURES).lower())
+
+
+def chunk_region_rectangles(page: pymupdf.Page, text: str) -> list[pymupdf.Rect]:
+    """Locate the cited chunk's own words on the page, one rectangle per text line.
+
+    Chunks keep no coordinates, so the chunk's word sequence is aligned to the page's word
+    sequence (difflib); runs of at least _MIN_RUN_WORDS words count. This marks the region the
+    answer was taken from, not every place a query word happens to appear (gap S38).
+    """
+    page_words = page.get_text("words")  # (x0, y0, x1, y1, word, block, line, word_no)
+    keyed = [(index, _word_key(word[4])) for index, word in enumerate(page_words)]
+    keyed = [(index, key) for index, key in keyed if key]
+    chunk_keys = [key for key in (_word_key(token) for token in text.split()) if key]
+    matcher = SequenceMatcher(None, [key for _, key in keyed], chunk_keys, autojunk=False)
+    lines: dict[tuple[int, int], pymupdf.Rect] = {}
+    for block in matcher.get_matching_blocks():
+        if block.size < _MIN_RUN_WORDS:
+            continue
+        for offset in range(block.size):
+            word = page_words[keyed[block.a + offset][0]]
+            line = (word[5], word[6])
+            rectangle = pymupdf.Rect(word[:4])
+            lines[line] = lines[line] | rectangle if line in lines else rectangle
+    return list(lines.values())
+
+
 def highlight_rectangles(page: pymupdf.Page, text: str, query: str = "") -> list[pymupdf.Rect]:
-    """Highlight query-matching evidence instead of arbitrary long sentences."""
+    """Highlight the cited chunk's region; fall back to query phrases if it cannot be found."""
+    region = chunk_region_rectangles(page, text)
+    if region:
+        return region
+
     normalized = re.sub(r"\s+", " ", text).replace("ﬁ", "fi").replace("ﬂ", "fl")
     rectangles: list[pymupdf.Rect] = []
 
