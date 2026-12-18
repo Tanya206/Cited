@@ -829,3 +829,38 @@ measured need); force 2 PyTorch threads (not done: hyperthreads of one core give
 answers are already well under the trigger).
 
 Not verified yet: an answer through the public UI in a browser.
+
+## 2026-12-18: real paper titles in the UI (gap S37, branch `ws/5g-live`)
+
+Problem: the demo named each cited paper by its doc ID, which is the PDF filename: 20 of 44
+were "Reference N ..." and 24 bare numbers (`1210.5644v1`; the owner's IGARSS paper showed as
+`2025362135`). Evidence: `frontend/streamlit_app.py` printed `doc_id`.
+
+Options: (a) rename the PDFs: rejected, the doc ID is the key in chunk IDs, the golden set, the
+Chroma and BM25 indexes and every saved result, so it means a rebuild (G3), golden edits (G4) and
+re-measuring everything; (b) a display-title map, chosen: only the label changes, retrieval,
+prompt and answers stay identical, so no number is invalidated.
+
+Decision: `app/core/paper_titles.json` (44 entries). Titles read from each PDF's first page: the
+extracted text, and for 8 papers whose title extraction scrambled (DeepCluster, ViT, PiCIE,
+RSPrompter, SAM for remote sensing, the MS-SSIM loss paper, the Science of the Total
+Environment paper, plus checks on others) the title-sized text read with PyMuPDF. None from
+memory. `paper_title()` in `app/core/paper_links.py` (falls back to the doc ID); citations carry
+`paper_title`; the UI heading uses it.
+
+Safety net (owner's suggestion): `humanise` in `frontend/render.py` replaces any paper ID in the
+answer prose with its title at display time only; API, eval scripts and CI keep the raw answer.
+One regex pass, longest ID first (so "Reference 13 ..." is never read as "Reference 1"), whole
+tokens only, applied before HTML escaping. Measured need: 0 of 90 answers in
+`eval/answer_runs_v2_2026-12-15.jsonl` contain a paper ID; run over those 90 it changed 0. The
+"skip citation markers" step was not needed: citations are a separate response field, and
+0 of 90 answers contain `[...]`.
+
+Also repaired: commit 418ac2e (from a discarded conversation turn) had garbled the non-ASCII
+characters of the S27 row in `docs/GAPS.md` and duplicated the S36 row; the file was restored
+from de64c21 and S37 rewritten.
+
+Verification: `tests/test_paper_titles.py` (titles cover exactly the 44 golden doc IDs, so it
+runs on a clean checkout; fallback; longest-first; partial matches untouched; escaping kept);
+`test_demo_protection.py` checks `paper_title` on the API citation. Full suite and ruff below.
+Deploy: needs a new image (frontend and app changed); same ship-a-file steps as 2026-12-17.

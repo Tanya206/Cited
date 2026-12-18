@@ -10,7 +10,8 @@ tables, all on the 2026-12-14 index). Merged (PR #20).
 healthy; on-instance measurement: API cgroup peak 1,206 MiB, 901 MiB available, swap 252 MiB,
 answers 4.3-9.1 s (PyTorch uses 1 thread there). t3.small confirmed; fallback not needed
 (`docs/DEPLOYMENT.md`, "Measured on the instance"). Not yet confirmed: an answer through the
-public UI in a browser.
+public UI in a browser. S37 (2026-12-18): the UI now shows real paper titles
+(`app/core/paper_titles.json`); needs a new image shipped to the server.
 **Merged:** 5B, 5C, 5D, 5F, 5E (PR #14), final Ragas run (PR #20). CI green on Linux (runs #46-#48); red-build proof on CI
 (run #49, gate failed as designed).
 **Branches:** S27, H4/S30, tolerance and Ragas-final work all merged (PRs #16-#20). Old local
