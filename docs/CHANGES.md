@@ -804,3 +804,28 @@ decide the reranker first, keep the c7i-flex.large fallback.
 
 Not verified: anything on AWS (owner's steps, G5); Ubuntu and Docker overhead on the instance
 (estimated 300-400 MiB); 2 laptop CPUs are not identical to 2 AWS vCPUs.
+
+## 2026-12-17: deployed on AWS t3.small; on-instance measurement (branch `ws/5g-live`)
+
+Problem: the t3.small choice rested on a laptop measurement pinned to 2 CPUs, with the OS
+overhead estimated, not measured. It had to be confirmed on the real instance.
+
+Done (owner's hands, G5): Mumbai t3.small, Ubuntu 24.04 x86, 20 GiB gp3, credit spec Standard,
+SSH from her IP only, HTTP open; 2 GB swap; Docker 29.10.2; image `cited:0b5b99d` shipped as a
+file and loaded (image ID `5cbb278e4567`, same as the laptop); index copied and owned by uid
+10001; `up -d --no-build`; both containers healthy; API port not published, UI on port 80.
+Budget: $10 per month, charge type excluding credits, alert at 80% actual.
+
+Verification: `scripts/measure_deploy.py` on the server (5 golden questions, about 15K Groq
+tokens) plus `free -h` and `docker stats`. API cgroup peak 1,206 MiB (laptop 1,095); 901 MiB
+available after the run; swap 252 MiB; Ubuntu plus Docker 437 MiB before the app; answers
+4.3-9.1 s; rerank 3.0-4.4 s because PyTorch picked 1 thread (2 vCPUs = 1 physical core);
+1 of 5 refused (G42, answered on the laptop: generator non-determinism on a borderline item;
+not a rate). Table in `docs/DEPLOYMENT.md`, "Measured on the instance".
+
+Decision: t3.small confirmed; no fallback trigger fired (no OOM kill, swap not high, answers
+under 20 s). Alternatives: move to c7i-flex.large now (rejected: 4 times the credit burn for no
+measured need); force 2 PyTorch threads (not done: hyperthreads of one core give little, and
+answers are already well under the trigger).
+
+Not verified yet: an answer through the public UI in a browser.

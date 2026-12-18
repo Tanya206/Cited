@@ -126,6 +126,45 @@ usage); UI 66 MiB; one answer 3.5 s; healthy, non-root, 429 over the limit, 404 
 Caveat: 2 laptop CPUs are not identical to 2 AWS vCPUs (a vCPU is one hyperthread); re-measure
 on the instance with the same script after deploying.
 
+### Measured on the instance (t3.small, Mumbai, 2026-12-17)
+
+Same image (`cited:0b5b99d`, image ID `5cbb278e4567`, identical to the laptop's), same index,
+same script and questions, run by the owner on the server right after `up -d --no-build`; then
+`free -h` and `docker stats --no-stream`:
+
+| | laptop, 2 CPUs | t3.small |
+|---|---|---|
+| PyTorch threads / visible CPUs | 2 / 2 | **1 / 2** |
+| API cgroup memory before queries (`memory.current`) | 723 MiB | 1,018 MiB |
+| **API cgroup peak** (`memory.peak`) | 1,095 MiB | **1,206 MiB** |
+| API after the queries (`docker stats`, excludes reclaimable file cache) | - | 540 MiB |
+| UI (`docker stats`) | 73 MiB | 56 MiB |
+| Rerank per request | 1.6-2.0 s | 3.0-4.4 s |
+| Generate per request | 1.0-1.5 s | 0.9-4.1 s |
+| End to end per answer | 3.0-4.3 s | 4.3-9.1 s (9.1 s was the first query) |
+| Tokens per answer | 2,806-3,268 | 2,698-3,320 |
+| Answers refused | 0 of 5 | 1 of 5 (G42) |
+| Host after the run (`free -h`) | - | used 1.0 GiB, available 901 MiB, swap used 252 MiB of 2 GiB |
+
+Ubuntu plus Docker before the app started: 437 MiB used (`free -h`), close to the 300-400 MiB
+estimate.
+
+Reading it:
+- **Memory fits.** No container was killed, 901 MiB stayed available and swap use was 252 MiB.
+  The cgroup numbers count file cache the kernel can drop (the model files read from disk),
+  which is why `memory.current` (about 1 GiB) is higher than what `docker stats` shows (540 MiB).
+- **Reranking is about 2 times slower** because PyTorch used 1 thread, not 2. PyTorch defaults
+  to the number of physical cores, and the 2 vCPUs of a t3.small are two hyperthreads of one
+  core (to confirm: `lscpu` on the server should show `Core(s) per socket: 1`). Answers still
+  take under 10 s, far below the 20 s fallback trigger.
+- **G42 was refused on the server but answered on the laptop.** Same image and index; the
+  generator (Groq) is not deterministic even at temperature 0, and G42 is one of the borderline
+  items the reranker only just gained (ADR 005). One item in five is not a rate; the measured
+  refusal numbers remain those in `eval/results/FINAL_2026-12-16.md`.
+
+**Decision: t3.small confirmed. None of the fallback triggers fired**, so c7i-flex.large is not
+needed.
+
 ### Instance choice: t3.small, with c7i-flex.large as the fallback
 
 Memory budget on t3.small (2 GiB): API peak 1,095 MiB + UI about 75 MiB + Ubuntu and Docker
