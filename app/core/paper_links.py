@@ -33,6 +33,24 @@ def paper_title(doc_id: str) -> str:
 
 
 @cache
+def _paper_id_pattern() -> re.Pattern | None:
+    ids = sorted(_titles(), key=len, reverse=True)  # longest first: "Reference 13" before "Reference 1"
+    if not ids:
+        return None
+    return re.compile(r"(?<![\w.])(?:" + "|".join(re.escape(i) for i in ids) + r")(?![\w])")
+
+
+def strip_paper_ids(text: str) -> str:
+    """Remove paper IDs (PDF file names) written in prose; they name a paper, they claim nothing.
+
+    Gap S39: an answer "The paper written by Tanya Sharma is paper 2025362135." was refused
+    because the support check read the doc ID 2025362135 as a number missing from the evidence.
+    """
+    pattern = _paper_id_pattern()
+    return pattern.sub("", text) if pattern else text
+
+
+@cache
 def _manual_links() -> dict[str, str]:
     if not LINKS_FILE.exists():
         return {}

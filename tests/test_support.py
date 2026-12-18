@@ -148,3 +148,24 @@ def test_markdown_bold_list_items_are_still_list_markers():
 
     text = "Steps:\n1. **Initialize** centres. 2. **Assign** pixels. 3. Update."
     assert strip_list_markers(text) == "Steps:\n **Initialize** centres.  **Assign** pixels.  Update."
+
+
+AUTHOR_CHUNK = (
+    "Tanya Sharma1, Ichchhit Baranwal2, Neeraj Badal2, Dr. Bhavana Bansal1, Anuja Sharma2\n"
+    "1Jaypee Institute of Information Technology, Noida, India"
+)
+
+
+def test_paper_id_in_the_answer_is_not_a_missing_number():
+    # Gap S39 (2026-12-18): the model named the paper by its doc ID; "2025362135" was read as
+    # a number missing from the evidence and a correct answer scored 0.
+    answer = "The paper written by Tanya Sharma is paper 2025362135."
+    assert lexical_support(answer, [AUTHOR_CHUNK])["score"] >= 0.4
+
+
+def test_affiliation_digit_glued_to_a_name_still_matches():
+    assert lexical_support("Anuja Sharma is an author.", [AUTHOR_CHUNK])["score"] >= 0.4
+
+
+def test_numbers_that_are_not_paper_ids_are_still_checked():
+    assert lexical_support("Tanya Sharma reported 93.4 accuracy.", [AUTHOR_CHUNK])["score"] == 0.0

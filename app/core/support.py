@@ -21,6 +21,8 @@ from __future__ import annotations
 import re
 import unicodedata
 
+from app.core.paper_links import strip_paper_ids
+
 NLI_MODEL_NAME = "cross-encoder/nli-deberta-v3-xsmall"
 
 _SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(\"'])")
@@ -35,6 +37,7 @@ _THOUSANDS = re.compile(r"(?<=\d),(?=\d{3}\b)")
 _KILO = re.compile(r"\b(\d+(?:\.\d+)?)\s?k\b")
 _WORD = re.compile(r"[a-z0-9]+(?:\.[0-9]+)?")
 _NUMBER = re.compile(r"\d+(?:\.\d+)?")
+_FOOTNOTE_DIGITS = re.compile(r"(?<=[a-z]{3})\d{1,2}$")
 _STOPWORDS = frozenset(
     "the a an and or of to in on for with by from as at is are was were be been being this that "
     "these those it its into than then which who whom whose what when where how why their there "
@@ -83,6 +86,9 @@ def split_sentences(answer: str) -> list[str]:
     """Split on sentence-final punctuation; keeps decimals (85.5) and "vs." intact."""
     text = " ".join(strip_list_markers(unicodedata.normalize("NFKC", answer)).split())
     text = _CHUNK_ID.sub("", text)
+    # Paper IDs ("2025362135", "1210.5644v1") name a paper; a number inside one is not a claim
+    # to check against the evidence (gap S39).
+    text = " ".join(strip_paper_ids(text).split())
     protected = _ABBREVIATIONS.sub(lambda match: match.group(0).replace(".", _PLACEHOLDER), text)
     parts = _SENTENCE_SPLIT.split(protected)
     return [part.replace(_PLACEHOLDER, ".").strip() for part in parts if part.strip()]
@@ -114,6 +120,10 @@ def lexical_support(answer: str, cited_texts: list[str]) -> dict:
     evidence = " ".join(cited_texts)
     evidence_numbers = _numbers(evidence)
     evidence_words = _content_words(evidence) | evidence_numbers
+    # Footnote and affiliation marks are extracted glued to the word ("Tanya Sharma1"), so the
+    # evidence also counts the word without its trailing digits (gap S39). Evidence side only:
+    # an answer's "gpt4" is not loosened to "gpt".
+    evidence_words |= {_FOOTNOTE_DIGITS.sub("", word) for word in evidence_words if _FOOTNOTE_DIGITS.search(word)}
     sentences = []
     for sentence in split_sentences(answer):
         words = _content_words(sentence) - _NOTHING_TO_CHECK
