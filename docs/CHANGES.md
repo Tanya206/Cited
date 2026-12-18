@@ -926,3 +926,47 @@ threshold, so no recorded number moves. This case: 0.0 -> 0.667. Three new tests
 `tests/test_support.py`, including that a real number not in the evidence still scores 0. Full
 suite 152 passed; ruff clean. Also a lesson for the display safety net (S37): this was the first
 observed answer with a doc ID in its prose, so `humanise` now has a real case.
+
+## 2026-12-18: workstream 5I, README, architecture and decision records (branch `ws/5i-docs`)
+
+What changed:
+- `README.md` rewritten: pitch, both paths as a diagram, results with n, date, config and
+  source file, design decisions linked to ADRs, quickstart, API, configuration, limitations,
+  caveats, roadmap.
+- `docs/ARCHITECTURE.md` (new): every stage, why it is built that way, the failure modes
+  actually found, and what breaks at scale.
+- ADR 006 (no LangChain orchestration, D2), ADR 007 (RRF constant), ADR 008 (generator and
+  judge).
+- Walkthrough `docs/walkthrough/5i-docs.md`.
+- A status table, with evidence, in `docs/DEFINITION_OF_DONE.md`.
+
+### Decision: RRF k stays 10 (ADR 007)
+- **Problem:** k=10 had no recorded reason (2026-11-18 audit); the literature default is 60.
+- **Measurement:** `eval/rrf_k_compare.py` (new). It fetches the vector and BM25 lists once per
+  question and fuses the same pair with k=10 and k=60, so the comparison is paired. No LLM
+  calls.
+- **Results:**
+  - Golden v1 (n=60) and v2 (n=90): 0 page hits gained or lost at k=6 or k=20.
+  - Fused page MRR -0.003 (v1) and +0.002 (v2), both CIs include 0.
+  - Served (reranked) results identical.
+- **Why:** the reranker reorders the pool, so k matters only through pool membership, which
+  did not change.
+- **Decision:** keep 10; changing it would only churn baselines.
+- **Found on the way (gap S40):** two separate ladder runs on the same index differed for
+  2 of 60 v1 items in the vector step (G24, G10). Chroma's HNSW search is approximate. Hence
+  the paired design. The unpaired k=60 ladder is kept as the evidence
+  (`eval/results/rrf_k60_2026-12-18/`).
+
+### Clean-clone build
+- Fresh `git clone` of 8396bfd, `docker build` exit 0 in 17 s (layer cache warm).
+- In the container: `import app.main, frontend.render` succeeded, and `paper_title` returned the
+  real title.
+- Not tested: a cold build with an empty cache, and running from the clone (it needs the papers
+  and indexes, which are not in git).
+
+### Verification of the docs
+- Every number in the README was copied from its source file, named next to it.
+- Response fields checked against `app/models/schemas.py`.
+- Validation rules checked against `app/core/query_validation.py`.
+- Status codes checked against `app/api/routes.py`: 429 for our limits, 503 for the provider.
+- The 100x-documents row is marked "not measured".
