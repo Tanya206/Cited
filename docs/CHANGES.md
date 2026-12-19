@@ -897,3 +897,76 @@ in-memory PDF, runs on a clean checkout): the cited paragraph is marked and a li
 only mentions the query word is not; the fallback still marks something. Full suite 149 passed;
 ruff check and format clean. Deploy: local image rebuilt; the public demo is unaffected because it
 serves no PDFs (`SERVE_PDFS=false`).
+
+## 2026-12-18: the support check refused a correct author answer (gap S39, branch `ws/s38-highlight`)
+
+Problem: the owner asked "which paper is written by Tanya Sharma?" and got a refusal. The request
+log shows retrieval was right (`2025362135_c0002`, the chunk holding the author line, ranked
+first) and the model's answer was right ("The paper written by Tanya Sharma is paper
+2025362135.", citing that chunk). Our lexical support check (gap S20) scored it 0.0 and withheld
+it. Two causes: (1) the model named the paper by its doc ID, and the check requires every number
+in an answer to appear in the evidence, so the ID read as an invented number; (2) the PDF's
+affiliation superscripts are extracted glued to the names ("Sharma1"), so "sharma" never matched.
+
+Options: (a) lower `SUPPORT_MIN_SCORE`: rejected, it would let real unsupported answers through
+(R08, G108, G109 were refused at 0.4); (b) tell the prompt never to write doc IDs: changes the
+prompt version and the answers, needs re-measuring with LLM calls; (c) treat a paper ID as a
+name, not a claim, and let the evidence side match a word without trailing footnote digits,
+chosen: the narrowest change, no LLM calls, no index change.
+
+Decision: `strip_paper_ids` in `app/core/paper_links.py` (whole-token, longest ID first, the same
+rule as the display safety net) runs in `split_sentences` after chunk IDs are removed. In
+`lexical_support` the evidence words also include each word with up to two trailing digits
+removed (only after three letters, and only on the evidence side, so an answer's numbers are
+still checked).
+
+Verification: old (HEAD) vs new check over all 240 saved answers in `eval/answer_runs*.jsonl`
+(scored against each record's retrieved contexts): 0 scores changed, 0 crossed the 0.4
+threshold, so no recorded number moves. This case: 0.0 -> 0.667. Three new tests in
+`tests/test_support.py`, including that a real number not in the evidence still scores 0. Full
+suite 152 passed; ruff clean. Also a lesson for the display safety net (S37): this was the first
+observed answer with a doc ID in its prose, so `humanise` now has a real case.
+
+## 2026-12-18: workstream 5I, README, architecture and decision records (branch `ws/5i-docs`)
+
+What changed:
+- `README.md` rewritten: pitch, both paths as a diagram, results with n, date, config and
+  source file, design decisions linked to ADRs, quickstart, API, configuration, limitations,
+  caveats, roadmap.
+- `docs/ARCHITECTURE.md` (new): every stage, why it is built that way, the failure modes
+  actually found, and what breaks at scale.
+- ADR 006 (no LangChain orchestration, D2), ADR 007 (RRF constant), ADR 008 (generator and
+  judge).
+- Walkthrough `docs/walkthrough/5i-docs.md`.
+- A status table, with evidence, in `docs/DEFINITION_OF_DONE.md`.
+
+### Decision: RRF k stays 10 (ADR 007)
+- **Problem:** k=10 had no recorded reason (2026-11-18 audit); the literature default is 60.
+- **Measurement:** `eval/rrf_k_compare.py` (new). It fetches the vector and BM25 lists once per
+  question and fuses the same pair with k=10 and k=60, so the comparison is paired. No LLM
+  calls.
+- **Results:**
+  - Golden v1 (n=60) and v2 (n=90): 0 page hits gained or lost at k=6 or k=20.
+  - Fused page MRR -0.003 (v1) and +0.002 (v2), both CIs include 0.
+  - Served (reranked) results identical.
+- **Why:** the reranker reorders the pool, so k matters only through pool membership, which
+  did not change.
+- **Decision:** keep 10; changing it would only churn baselines.
+- **Found on the way (gap S40):** two separate ladder runs on the same index differed for
+  2 of 60 v1 items in the vector step (G24, G10). Chroma's HNSW search is approximate. Hence
+  the paired design. The unpaired k=60 ladder is kept as the evidence
+  (`eval/results/rrf_k60_2026-12-18/`).
+
+### Clean-clone build
+- Fresh `git clone` of 8396bfd, `docker build` exit 0 in 17 s (layer cache warm).
+- In the container: `import app.main, frontend.render` succeeded, and `paper_title` returned the
+  real title.
+- Not tested: a cold build with an empty cache, and running from the clone (it needs the papers
+  and indexes, which are not in git).
+
+### Verification of the docs
+- Every number in the README was copied from its source file, named next to it.
+- Response fields checked against `app/models/schemas.py`.
+- Validation rules checked against `app/core/query_validation.py`.
+- Status codes checked against `app/api/routes.py`: 429 for our limits, 503 for the provider.
+- The 100x-documents row is marked "not measured".

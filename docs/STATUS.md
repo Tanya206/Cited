@@ -3,7 +3,7 @@
 Rewritten at the end of every session. Read this first, then the last entries of
 `docs/CHANGES.md` and `docs/GAPS.md`.
 
-**Last updated:** 2026-12-17
+**Last updated:** 2026-12-18
 **Final answer-quality numbers:** `eval/results/FINAL_2026-12-16.md` (Ragas n=73, refusals,
 tables, all on the 2026-12-14 index). Merged (PR #20).
 **5G:** deployed 2026-12-17 on AWS t3.small (Mumbai), PRs #21 and #23 merged. Both containers
@@ -18,8 +18,10 @@ highlight view now marks the cited passage, not the query words.
 (run #49, gate failed as designed).
 **Branches:** S27, H4/S30, tolerance and Ragas-final work all merged (PRs #16-#20). Old local
 branches can be deleted by the owner (gap L5). `ws/5g-live` merged (PR #24).
-**Next:** owner merges `ws/s38-highlight`; LinkedIn video from the local demo; 5I README with the final numbers;
-then 5H interview prep. No more improvement loops (owner, 2026-12-14).
+**5I (2026-12-18, `ws/5i-docs`, branched from `ws/s38-highlight`):** README, ARCHITECTURE.md,
+ADRs 006-008, walkthrough, DoD status table. RRF k=10 vs 60 measured equal (ADR 007).
+**Next:** owner pushes `ws/s38-highlight` then `ws/5i-docs` and merges in that order; ships the
+S39 image to AWS; LinkedIn video from the local demo; then 5H interview prep. No more improvement loops (owner, 2026-12-14).
 
 ## Owner decisions taken 2026-12-08
 

@@ -77,3 +77,30 @@ n, k and date. A v1 number is never compared with a v2 number. No accuracy claim
   Cerebras, Mistral. Every limit verified from official docs with page and date (rule 11).
 - 5A also fixes H2 (HTML injection) and M1 (rate-limit handling).
 - The retrieval comparison ladder runs first in 5B, before any LLM spend.
+
+## Status, 2026-12-18 (end of the build, workstream 5I)
+
+The boxes above stay as ratified. The table below shows which items are met, with evidence.
+"Met" means the evidence file exists and was read on 2026-12-18.
+
+| Item | Status | Evidence |
+|---|---|---|
+| Retrieval ladder, v1 and v2, k=6 and k=20 | Met | `eval/results/ladder_s30_2026-12-14/` (5 steps, paired McNemar tests) |
+| Ragas, all four metrics | Met: n=73 (the answered items of 90 v2), context recall on v2 | `eval/results/FINAL_2026-12-16.md` |
+| Refusal: 8 items + at least 15 probes; false-refusal rate; validation and evidence refusals counted separately | Met: 22/25 refused, false refusals 17/90 (7 generator, 10 support check) | same file, section 2 |
+| Latency: p50/p95/p99 for local stages over 1,000+ requests; end to end p50/p95 over 50+ | Met: 1,000 stubbed requests; 85 real answers | `docs/RUNBOOK.md` section 2; `eval/results/load_c1_n1000_2026-12-08.report.json` |
+| Tokens, estimated cost (price page and date), citation coverage, failure rate | Met | `docs/RUNBOOK.md` section 2 (Groq price page read 2026-12-08) |
+| Docling tables, default-or-flag by the pre-set rule | Met | ADR 003, `docs/walkthrough/5f-docling.md` |
+| No quality targets on Ragas; every shortfall diagnosed | Met | FINAL file: faithfulness zeros, false refusals and generator refusals read by hand |
+| CI green on a clean clone, deterministic gate, red build shown | Met | ADR 004; CI runs #46-#48 green, run #49 red as designed |
+| Tests: overlap rule, numeric header, prompt loading | Met | `tests/test_extract.py`, `tests/test_prompts.py` |
+| Prompts versioned in YAML, version in traces and eval results | Met | ADR 001; `prompt_version` and `prompt_sha256` in `logs/requests.jsonl` and result files |
+| Traces: IDs, prompt, response, tokens, per-stage latency, validation refusals included | Met | `app/core/request_log.py`, `app/core/observability.py`; walkthrough 5d |
+| Injected-failure postmortem | Met | `docs/RUNBOOK.md` (provider outage drill, 2026-12-08) |
+| No raw HTML from model output; provider limits return 503 with Retry-After | Met | `frontend/render.py` escapes; `app/api/routes.py` 503 path; tests |
+| `docker build` and run from a clean clone | Met for the build | 2026-12-18: fresh `git clone` of `ws/s38-highlight` (8396bfd), `docker build` exit 0, the image imports the app and loads titles (layer cache warm, so not a cold-build time). Running needs the papers and indexes, which cannot be committed; steps in README and `docs/DEPLOYMENT.md` |
+| Public AWS deployment: health check, rate limit, cap, no PDFs, budget set first | Met | `docs/DEPLOYMENT.md`; deployed 2026-12-17, titles confirmed in a browser 2026-12-18 |
+| No secrets in repo or history; `.gitignore` covers `data/`, `venv/`, `.env` | Met at the 5A scan | `docs/CHANGES.md` 5A key scan |
+| MIT licence; papers never committed | Met | `LICENSE`; `data/` gitignored |
+| README, ARCHITECTURE, ADRs (D1-D3, RRF k, judge and generator, Docling), GAPS, CHANGES, walkthroughs, RUNBOOK | Met on `ws/5i-docs` | ADRs 001-008; `docs/walkthrough/5a`-`5i` |
+| Understanding (5H): 12 stages, mock interview | **Not started** | Next workstream |
