@@ -15,6 +15,27 @@ Every number below comes from a committed script and a recorded configuration. T
 measured against a golden set written by the author (and, for many table items, by Claude Code),
 so they are not accuracy claims (see "Caveats").
 
+## Demo
+
+https://github.com/user-attachments/assets/3047b327-c23f-437a-9031-18d3cd78a6ab
+
+**Live demo:** http://13.201.82.150 (AWS EC2 t3.small, Mumbai). Plain HTTP and a bare IP
+address, limited to 2 answers a minute per visitor and 60 a day in total to protect the free
+generator quota. The public demo does not serve the PDFs, so the highlighted-page view is local only (see
+"Quickstart"). The address changes if the instance is restarted; if it does not load, run the
+project locally.
+
+| A cited answer | The cited passage, highlighted in the paper |
+|---|---|
+| ![Answer to "What is SimCLR? Where is it used?" with retrieved and reranked counts](docs/images/answer.png) | ![SimCLR paper page 1 with the cited passage highlighted](docs/images/highlight.png) |
+| **A refusal: the topic is not in the corpus** | **One request traced in Langfuse** |
+| ![Refusal for "What is NeRF?"](docs/images/refusal.png) | ![Langfuse trace with support score, token usage and per-stage timings](docs/images/langfuse.png) |
+
+The highlighted page is from Chen et al., *A Simple Framework for Contrastive Learning of Visual
+Representations* (arXiv:2002.05709), shown to illustrate the evidence view. The trace shows the
+support score, the token usage of the one provider call, and where the 2.3 s went: rerank
+1.23 s, generation 0.90 s, retrieval 0.16 s.
+
 ## Architecture
 
 ```mermaid
@@ -239,7 +260,8 @@ docs/                    architecture, decisions (ADRs), runbook, deployment, ch
 - A reranker trained on scientific text, compared on the ladder before adoption.
 - An NLI or LLM support check for paraphrases, measured against the lexical one.
 - A second Ragas judge for an agreement figure.
-- HTTPS and a stable address for the demo.
+- HTTPS and a stable address for the demo (an Elastic IP and a domain; skipped for now to
+  stay within the free credits).
 
 ## Licence and data
 

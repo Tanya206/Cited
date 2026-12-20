@@ -3,7 +3,7 @@
 Rewritten at the end of every session. Read this first, then the last entries of
 `docs/CHANGES.md` and `docs/GAPS.md`.
 
-**Last updated:** 2026-12-18
+**Last updated:** 2026-12-20
 **Final answer-quality numbers:** `eval/results/FINAL_2026-12-16.md` (Ragas n=73, refusals,
 tables, all on the 2026-12-14 index). Merged (PR #20).
 **5G:** deployed 2026-12-17 on AWS t3.small (Mumbai), PRs #21 and #23 merged. Both containers
@@ -20,8 +20,9 @@ highlight view now marks the cited passage, not the query words.
 branches can be deleted by the owner (gap L5). `ws/5g-live` merged (PR #24).
 **5I (2026-12-18, `ws/5i-docs`, branched from `ws/s38-highlight`):** README, ARCHITECTURE.md,
 ADRs 006-008, walkthrough, DoD status table. RRF k=10 vs 60 measured equal (ADR 007).
-**Next:** owner pushes `ws/s38-highlight` then `ws/5i-docs` and merges in that order; ships the
-S39 image to AWS; LinkedIn video from the local demo; then 5H interview prep. No more improvement loops (owner, 2026-12-14).
+**Merged (owner, 2026-12-19):** `ws/s38-highlight` and `ws/5i-docs` (PR #26); local `ws/*` branches deleted.
+**README media (2026-12-20, `ws/readme-media`):** demo video, live link, four screenshots. Gap S41 (definition questions refused) logged, not fixed.
+**Next:** owner reviews and pushes `ws/readme-media`; sets the GitHub About text; publishes the LinkedIn post; optionally ships the S39 image (`cited:9e36a46`) to AWS; checks Cost Explorer (credits $75.96, 125 days on 2026-12-20). Then 5H interview prep. No more improvement loops (owner, 2026-12-14 and 2026-12-19).
 
 ## Owner decisions taken 2026-12-08
 

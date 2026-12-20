@@ -970,3 +970,26 @@ What changed:
 - Validation rules checked against `app/core/query_validation.py`.
 - Status codes checked against `app/api/routes.py`: 429 for our limits, 503 for the provider.
 - The 100x-documents row is marked "not measured".
+
+## 2026-12-20: README demo section, screenshots and video (branch `ws/readme-media`)
+
+- **What:** a "Demo" section at the top of `README.md`:
+  - the captioned demo video (48 s, hosted as a GitHub attachment, uploaded by the owner);
+  - the live demo link `http://13.201.82.150`, with its limits stated: plain HTTP, bare IP,
+    2 answers a minute per visitor and 60 a day (`docker-compose.demo.yml`), no PDFs served;
+  - four screenshots taken by the owner in `docs/images/`: a cited answer, the highlighted
+    evidence page, a refusal, and a Langfuse trace.
+- **Why:** reviewers and recruiters see the system working before they read the numbers.
+- **Decisions:**
+  - No Elastic IP (owner, 2026-12-20: stay within the free credits). The address changes on a
+    stop and start; the README says so. Roadmap item updated.
+  - Not Streamlit Community Cloud: it deploys from a public repo, and the indexes hold the
+    papers' text, which is not committed.
+- **Checked:** all four screenshots were viewed before committing. No email, browser tabs or
+  unrelated queries are visible. The highlight screenshot shows part of page 1 of the SimCLR
+  arXiv paper, credited in the README. The timings quoted under the screenshots are the ones
+  visible in `langfuse.png` (total 2,292 ms; rerank 1,232; generate 900; retrieve 158).
+- **Also logged:** gap S41. Two definition questions on 2026-12-19 were refused because the
+  defining chunk was not in the top 6 and the model filled in from its own knowledge. Diagnosed
+  from the request log and a retrieval replay, not fixed (owner decision).
+- **No code changed.** No LLM calls were made for this change.
